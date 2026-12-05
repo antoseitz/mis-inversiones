@@ -1589,20 +1589,6 @@
    "ma": true,
    "l": false
   },
-  "CRWD": {
-   "n": "CrowdStrike",
-   "m": "USD",
-   "d": 1.0,
-   "w": "XTB|Fintual",
-   "k": "accion",
-   "mk": "EE.UU.",
-   "px": 267.309998,
-   "clp": 275166.242303,
-   "e": "mantener",
-   "rm": 0.966565,
-   "ma": true,
-   "l": false
-  },
   "CSCO": {
    "n": "Cisco",
    "m": "USD",
@@ -9636,6 +9622,20 @@
    "clp": 54290.0311,
    "e": "considerar vender",
    "rm": 0.398176,
+   "ma": true,
+   "l": false
+  },
+  "CRWD": {
+   "n": "CrowdStrike",
+   "m": "USD",
+   "d": 1.0,
+   "w": "XTB|Fintual",
+   "k": "accion",
+   "mk": "EE.UU.",
+   "px": 267.309998,
+   "clp": 275166.242303,
+   "e": "mantener",
+   "rm": 0.966565,
    "ma": true,
    "l": false
   }
