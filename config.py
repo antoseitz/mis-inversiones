@@ -39,10 +39,11 @@ DIAS_RETRO_MAX = 520               # en la primera corrida se reconstruyen senal
 # ---------------- Senales ----------------
 LIQ_MIN_USD_MM = 2.0               # volumen transado minimo (millones de USD al dia, promedio 20 dias)
 MAX_POR_DIA = {"recomendada": 10, "ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
-ENFRIAMIENTO = {"recomendada": 15, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
+ENFRIAMIENTO = {"recomendada": 21, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
 
 # ---------------- Recomendacion del mes ----------------
-# Se arma el primer dia habil de cada mes (rebalanceo mensual: pocas operaciones, poco costo).
+# Se calcula cada dia. Se registran solo las que ENTRAN a la lista (una accion no se vuelve a
+# registrar antes de ~1 mes), y cada una se mide a ~3 meses.
 # Pesos del puntaje FIJADOS DE ANTEMANO segun los estudios, no ajustados a los resultados:
 PESOS_RECOMENDACION = {"momentum_12_1": 0.50, "cerca_maximo_52s": 0.25, "volumen_semanal": 0.25}
 MAX_POR_GRUPO = 2                  # maximo de acciones del mismo sector / pais en la cartera

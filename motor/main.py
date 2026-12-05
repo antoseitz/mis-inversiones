@@ -79,6 +79,35 @@ def pesos_por_vol(filas):
         x["peso"] = float(wi)
 
 
+def estado_accion(t, f, hoy, rango_mom):
+    """La regla para lo que ya tienes: mantener mientras siga sobre su promedio de 200 dias y con
+    momentum en la mitad superior del universo."""
+    if t not in f["sobre_ma200"]:
+        return "sin seguimiento"
+    return "mantener" if bool(f["sobre_ma200"].at[hoy, t]) and rango_mom.get(t, 0) >= 0.5 else "considerar vender"
+
+
+def estado_universo(p, f, info, acciones, lista_hoy):
+    """Datos compactos de cada instrumento, para la pestaña 'Mi cartera' (calculada en el navegador)."""
+    hoy = p.cierre.index[-1]
+    rango_mom = f["mom"][acciones].iloc[-1].rank(pct=True)
+    en_lista = {x["ticker"] for x in lista_hoy}
+    out = {}
+    for t in p.cierre.columns:
+        c = p.cierre.at[hoy, t]
+        if not np.isfinite(c):
+            continue
+        sector = info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else ""
+        out[t] = {"n": info.loc[t, "nombre"], "m": info.loc[t, "moneda"], "d": float(info.loc[t, "divisor"]),
+                  "w": str(info.loc[t, "donde"]), "k": info.loc[t, "tipo"],
+                  "mk": registro.mercado(t, sector), "px": c / float(info.loc[t, "divisor"]),
+                  "clp": c * p.a_clp.at[hoy, t],
+                  "e": estado_accion(t, f, hoy, rango_mom) if info.loc[t, "tipo"] == "accion" else None,
+                  "rm": rango_mom.get(t), "ma": bool(f["sobre_ma200"].at[hoy, t]),
+                  "l": t in en_lista}
+    return out
+
+
 def seleccion_hoy(cand, p, f, info, grupos):
     """Lo que la regla elegiria con el cierre de HOY: para empezar a invertir ya, sin esperar al mes."""
     hoy = p.cierre.index[-1]
@@ -126,13 +155,7 @@ def armar_cartera(todas, p, f, info, acciones, marc):
         i0 = pos.get(s.fecha, len(cal) - 1)
         dias = len(cal) - 1 - i0
         ahora_clp = p.cierre.at[hoy, t] * p.a_clp.at[hoy, t] if t in p.cierre else np.nan
-        sigue = bool(t in p.cierre and f["sobre_ma200"].at[hoy, t] and rango_mom.get(t, 0) >= 0.5)
-        if dias >= h:
-            estado = "plazo cumplido: revisar"
-        elif sigue:
-            estado = "mantener"
-        else:
-            estado = "considerar vender"
+        estado = "plazo cumplido: revisar" if dias >= h else estado_accion(t, f, hoy, rango_mom)
         return {"ticker": t, "nombre": s.nombre, "fecha": s.fecha, "dias": dias,
                 "mercado": registro.mercado(t, info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else ""),
                 "sector": info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else "",
@@ -151,6 +174,7 @@ def armar_cartera(todas, p, f, info, acciones, marc):
     pesos_por_vol(actual)
     i_ult = pos.get(ultima, len(cal) - 1)
     previas = rec[(rec["fecha"] < ultima) & rec["fecha"].map(lambda d: len(cal) - 1 - pos.get(d, 0) <= h + 5)]
+    previas = previas.sort_values("fecha").drop_duplicates("ticker", keep="last").sort_values("fecha", ascending=False)
     st = marc["tipos"].get("recomendada", {}).get(str(h), {})
     return {"fecha": ultima, "dias_desde": len(cal) - 1 - i_ult, "acciones": actual,
             "anteriores": [fila(s) for s in previas.itertuples(index=False)],
@@ -248,6 +272,11 @@ def main():
     cartera = armar_cartera(todas, p, f, info, acciones, marc)
     cartera["hoy"] = seleccion_hoy(cand, p, f, info, grupos)
     cartera["fecha_hoy"] = cal[-1]
+    nuevas_hoy = set(todas.loc[(todas["tipo"] == "recomendada") & (todas["fecha"] == cal[-1].strftime("%Y-%m-%d")), "ticker"])
+    for x in cartera["hoy"]:
+        x["nueva"] = x["ticker"] in nuevas_hoy
+    guardar("universo.json", {"fecha": cal[-1], "usdclp": p.usdclp.iloc[-1], "plazo": config.PLAZO["recomendada"],
+                              "costo": config.COSTO_POR_LADO, "i": estado_universo(p, f, info, acciones, cartera["hoy"])})
     hoy = cal[-1]
     hoy_s = todas[todas["fecha"] == hoy.strftime("%Y-%m-%d")]
     lista = []

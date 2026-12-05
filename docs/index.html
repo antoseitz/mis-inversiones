@@ -44,6 +44,24 @@
   .estado-mantener { color: var(--bien); font-weight: 600; } .estado-vender { color: var(--mal); font-weight: 600; }
   .estado-revisar { color: var(--aviso); font-weight: 600; }
   .bases li { margin: 4px 0; font-size: 14px; }
+  .pestanas { display: flex; gap: 4px; border-bottom: 2px solid var(--tinta); margin: 18px 0 0; }
+  .pestanas a { padding: 8px 14px; text-decoration: none; color: var(--suave); font-weight: 600; border-radius: 6px 6px 0 0; }
+  .pestanas a.activa { background: var(--tinta); color: #fff; }
+  #vista-mercado > h2:first-child { border-top: 0; }
+  .formulario { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 8px 0; }
+  .formulario label, .boton { display: flex; flex-direction: column; font-size: 12px; color: var(--suave); gap: 3px; }
+  .formulario input, .formulario select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #bbb; border-radius: 6px; min-width: 150px; color: var(--tinta); background: var(--fondo); }
+  button, .boton { font: inherit; font-size: 14px; padding: 7px 14px; border: 1px solid var(--tinta); border-radius: 6px; background: var(--fondo); color: var(--tinta); cursor: pointer; }
+  .formulario button { background: var(--tinta); color: #fff; }
+  .botones { display: flex; gap: 8px; margin: 24px 0; flex-wrap: wrap; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
+  .kpis div { border: 1px solid var(--linea); border-radius: 8px; padding: 10px 12px; }
+  .kpis span { display: block; font-size: 12px; color: var(--suave); } .kpis b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .barra-mk { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 6px 0 2px; background: var(--linea); }
+  .kpis b * { font-size: inherit; }
+  .kpis > div > b + span, .kpis > div > b + .pos, .kpis > div > b + .neg { display: inline; font-size: 13px; }
+  td.regla { white-space: normal; min-width: 260px; text-align: left; }
+  .quitar { border: 0; background: none; color: var(--suave); cursor: pointer; font-size: 16px; padding: 0 4px; }
   .punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--bien); margin-right: 5px; }
   .punto.off { background: #bbb; }
   .tabla { overflow-x: auto; }
@@ -67,6 +85,36 @@
   <p class="sub">Señales diarias sobre acciones de EE.UU., Europa y Asia, medidas en pesos chilenos y descontando lo que cobra la app. Cada señal queda registrada y se revisa si acertó.</p>
   <div class="barra" id="barra"></div>
   <div id="avisos"></div>
+  <nav class="pestanas">
+    <a href="#mercado" data-v="mercado" class="activa">Recomendaciones y mercado</a>
+    <a href="#mi-cartera" data-v="mi-cartera">Mi cartera</a>
+  </nav>
+
+  <div id="vista-mi-cartera" hidden>
+    <p class="sub">Anota lo que compraste y la página te dice cuánto vale hoy en pesos, cuánto ganas y qué dice la regla de cada una. <b>Todo queda guardado solo en este navegador</b>: no se sube a GitHub ni a ningún servidor. Para verlo en otro aparato usa "Exportar" e "Importar".</p>
+    <div id="mc-resumen"></div>
+    <div id="mc-tabla"></div>
+    <h3>Agregar una compra</h3>
+    <form id="mc-form" class="formulario">
+      <label>Acción o ETF<input name="ticker" list="mc-lista" placeholder="ej. AAPL, 7203.T, SPY" required autocomplete="off"></label>
+      <label>App<select name="app"><option>XTB</option><option>Fintual</option><option>Otra</option></select></label>
+      <label>Cantidad de acciones<input name="cantidad" type="number" step="any" min="0" placeholder="ej. 0,35" required></label>
+      <label>Pagaste en total (pesos)<input name="pagado" type="number" step="any" min="0" placeholder="ej. 100000" required></label>
+      <label>Fecha de compra<input name="fecha" type="date" required></label>
+      <button type="submit">Agregar</button>
+    </form>
+    <datalist id="mc-lista"></datalist>
+    <h3>Si tienes plata para invertir</h3>
+    <div class="formulario"><label>Monto disponible (pesos)<input id="mc-efectivo" type="number" step="any" min="0" placeholder="ej. 500000"></label></div>
+    <div id="mc-sugerencia"></div>
+    <div class="botones">
+      <button id="mc-exportar" type="button">Exportar</button>
+      <label class="boton">Importar<input id="mc-importar" type="file" accept=".json" hidden></label>
+      <button id="mc-borrar" type="button">Borrar todo</button>
+    </div>
+  </div>
+
+  <div id="vista-mercado">
 
   <h2>Recomendación: dónde invertir</h2>
   <div id="cartera"></div>
@@ -101,6 +149,7 @@
     <p>Esto no es una recomendación de inversión. Es una herramienta para ordenar ideas y ver qué reglas han funcionado.</p>
   </details>
 
+  </div>
   <footer id="pie"></footer>
 </main>
 <script>
@@ -109,7 +158,7 @@ const pct = (x, d = 1) => x == null ? "–" : (x * 100).toFixed(d).replace(".", 
 const pctSigno = (x, d = 1) => x == null ? "–" : `<span class="${x >= 0 ? "pos" : "neg"}">${x >= 0 ? "+" : ""}${pct(x, d)}</span>`;
 const num = (x, d = 0) => x == null ? "–" : Number(x).toLocaleString("es-CL", { maximumFractionDigits: d, minimumFractionDigits: d });
 const p100 = x => x == null ? null : x / 100;
-let MARC = null, ORIGEN = "todas";
+let MARC = null, ORIGEN = "todas", UNI = null, HOY = null, ULT_Q = {};
 
 async function cargar(nombre) {
   const r = await fetch(`datos/${nombre}?t=${Date.now()}`);
@@ -181,7 +230,7 @@ function tablaHoy(L) {
   return `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th><th>Peso</th>
     <th title="Subida en 12 meses sin contar el último">Subió 12m</th><th>Bajo máx.</th><th title="Volumen de la última semana vs las 10 anteriores">Vol. sem.</th>
     <th>Precio al cierre</th><th>Ahora</th></tr></thead><tbody>` +
-    L.map(a => `<tr><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span></td>
+    L.map(a => `<tr><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span>${a.nueva ? ' <span class="chip">nueva</span>' : ""}</td>
       <td class="izq">${a.mercado}${a.sector && !a.sector.startsWith("Asia") ? `<br><span class="sub">${a.sector}</span>` : ""}</td>
       <td class="izq">${a.donde.join(", ")}</td><td><b>${pct(a.peso, 0)}</b></td>
       <td>${pctSigno(a.mom, 0)}</td><td>${pct(a.dist52)}</td><td>${a.volsem == null ? "–" : num(a.volsem, 1) + "x"}</td>
@@ -190,40 +239,30 @@ function tablaHoy(L) {
 
 function pintarCartera(H) {
   const C = H.cartera;
-  if (!C || ((!C.acciones || !C.acciones.length) && (!C.hoy || !C.hoy.length))) { $("#cartera").innerHTML = `<p class="vacio">Todavía no hay recomendación armada.</p>`; return; }
+  if (!C || !C.hoy || !C.hoy.length) { $("#cartera").innerHTML = `<p class="vacio">Hoy ninguna acción cumple la regla.</p>`; return; }
   const R = C.regimen || {}, E = C.evidencia || {}, et = E.todas || {}, ev = E.vivo || {}, ve = E.veredicto || {};
   let html = `<p class="sub">${H.descripciones.recomendada}</p>`;
   html += R.spy_sobre_ma200
     ? `<div class="regimen bien"><b>Mercado en alza</b>: el S&amp;P 500 está sobre su promedio de 200 días (${pctSigno(R.spy_r12)} en 12 meses). Es el contexto en que esta estrategia suele funcionar mejor.</div>`
     : `<div class="regimen mal"><b>Mercado en baja</b>: el S&amp;P 500 está bajo su promedio de 200 días. Históricamente el momentum sufre caídas fuertes cuando el mercado rebota después de bajar: si inviertes, considera un monto menor.</div>`;
-  if (C.hoy && C.hoy.length) {
-    html += `<h3>Para empezar hoy <span class="sub">· con el cierre del ${C.fecha_hoy}</span></h3>
-      <p class="sub">Lo que la regla elige con los datos de hoy. Si vas a invertir ya, esta es la lista. Después de comprar, revisa una vez al mes con el "Estado" de abajo.</p>` + tablaHoy(C.hoy);
-  }
-  html += `<h3>Registrada del mes <span class="sub">· la que se mide para el marcador</span></h3>`;
+  html += `<h3>Recomendación de hoy <span class="sub">· con el cierre del ${C.fecha_hoy}</span></h3>
+    <p class="sub">Las 10 que la regla elige hoy (máximo 2 por sector o país). "Nueva" = entró hoy a la lista. Si vas a invertir ahora, reparte según el "Peso".</p>` + tablaHoy(C.hoy);
   html += `<div class="plan">
-    <div><b>Armada el ${C.fecha}</b>hace ${C.dias_desde} días hábiles. Se registra el primer día hábil de cada mes para medir la regla sin trampas.</div>
-    <div><b>Plazo: ~3 meses (${C.plazo} días hábiles)</b>Revisar una vez al mes. Vender antes si queda en "considerar vender".</div>
-    <div><b>Cuánto en cada una</b>La columna "Peso": menos en las más volátiles, ninguna más de 20%. Ej.: con $1.000.000, 15% = $150.000.</div>
-    <div><b>Costo</b>~1% ida y vuelta con cuenta en pesos (más impuestos en algunas bolsas de Europa y Asia).</div>
+    <div><b>Plazo: ~3 meses (${C.plazo} días hábiles)</b>Lo que compres, revísalo una vez al mes en la pestaña "Mi cartera". No hace falta mirar a diario.</div>
+    <div><b>Cuánto en cada una</b>Columna "Peso": menos en las más volátiles, ninguna más de 20%. Ej.: con $1.000.000, 15% = $150.000.</div>
+    <div><b>Cuándo vender</b>Si queda en "considerar vender" (bajo su promedio de 200 días o perdió fuerza) o al cumplir ~3 meses si ya no está en la lista.</div>
+    <div><b>Costo</b>~1% ida y vuelta con cuenta en pesos (más impuestos en algunas bolsas). Por eso no conviene cambiar seguido.</div>
   </div>`;
-  html += `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th><th>Peso</th>
-    <th title="Subida en 12 meses sin contar el último">Subió 12m</th><th>Bajo máx.</th><th title="Volumen de la última semana vs las 10 anteriores">Vol. sem.</th><th>Desde armada</th><th class="izq">Estado</th></tr></thead><tbody>` +
-    C.acciones.map(a => `<tr><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span></td>
-      <td class="izq">${a.mercado}${a.sector && !a.sector.startsWith("Asia") ? `<br><span class="sub">${a.sector}</span>` : ""}</td>
-      <td class="izq">${a.donde.join(", ")}</td><td><b>${pct(a.peso, 0)}</b></td>
-      <td>${pctSigno(a.mom, 0)}</td><td>${pct(a.dist52)}</td><td>${a.volsem == null ? "–" : num(a.volsem, 1) + "x"}</td>
-      <td class="vivo-c" data-tk="${a.ticker}">${pctSigno(a.desde_senal_clp)}</td>
-      <td class="izq ${ESTADO_CLASE[a.estado] || ""}">${a.estado}</td></tr>`).join("") + `</tbody></table></div>`;
   const ok = ve.suficiente ? (ve.le_gana_a_spy ? `<b class="pos">a este plazo le ha ganado al S&amp;P 500</b>` : `<b class="neg">a este plazo no le ha ganado al S&amp;P 500</b>`) : `<b>todavía es poca evidencia</b> (pocos periodos distintos)`;
-  html += `<div class="hist" style="margin-top:12px">
-    <b>¿Cómo le ha ido a esta regla?</b> Comprando cada mes las elegidas y vendiendo a los ${C.plazo} días:
-    ${et.n ? `${pctSigno(et.media_neta)} neto en pesos por acción en promedio, positiva ${pct(et.pct_ganadoras, 0)} de las veces; vs S&amp;P 500 ${pctSigno(et.exceso_spy)} (${num(et.n)} casos, ${num(et.periodos)} periodos)` : "todavía sin casos cerrados"}.
+  html += `<div class="hist">
+    <b>¿Cómo le ha ido a esta regla?</b> Comprando cada acción el día que entró a la lista y vendiendo a los ${C.plazo} días:
+    ${et.n ? `${pctSigno(et.media_neta)} neto en pesos en promedio, positiva ${pct(et.pct_ganadoras, 0)} de las veces; vs S&amp;P 500 ${pctSigno(et.exceso_spy)} (${num(et.n)} casos, ${num(et.periodos)} periodos)` : "todavía sin casos cerrados"}.
     ${ev.n ? `<br>Solo en vivo: ${pctSigno(ev.media_neta)} neto (${num(ev.n)} casos).` : `<br>Aún sin casos en vivo: lo anterior es reconstruido hacia atrás y tiende a verse mejor que la realidad.`}
     <br>Veredicto: ${ok}.</div>`;
-  if (C.anteriores && C.anteriores.length) {
-    html += `<h3>Recomendaciones anteriores que siguen dentro de su plazo</h3><div class="tabla"><table><thead><tr><th class="izq">Armada</th><th class="izq">Acción</th><th>Días</th><th>Desde entonces (pesos)</th><th class="izq">Estado hoy</th></tr></thead><tbody>` +
-      C.anteriores.map(a => `<tr><td class="izq">${a.fecha}</td><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span></td><td>${a.dias}</td>
+  const ant = [...(C.acciones || []), ...(C.anteriores || [])].filter(a => a.fecha !== C.fecha_hoy || !C.hoy.some(x => x.ticker === a.ticker));
+  if (ant.length) {
+    html += `<h3>Recomendadas en los últimos 3 meses <span class="sub">· cómo van y qué dice la regla hoy</span></h3><div class="tabla"><table><thead><tr><th class="izq">Entró</th><th class="izq">Acción</th><th>Días</th><th>Desde entonces (pesos)</th><th class="izq">Estado hoy</th></tr></thead><tbody>` +
+      ant.map(a => `<tr><td class="izq">${a.fecha}</td><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span></td><td>${a.dias}</td>
         <td class="vivo-c" data-tk="${a.ticker}" data-ref="${a.precio_clp}">${pctSigno(a.desde_senal_clp)}</td><td class="izq ${ESTADO_CLASE[a.estado] || ""}">${a.estado}</td></tr>`).join("") + `</tbody></table></div>`;
   }
   html += `<details><summary>En qué se basa (estudios)</summary><ul class="bases">
@@ -232,7 +271,7 @@ function pintarCartera(H) {
     <li><b>Cerca del máximo de 52 semanas</b> (25%): George y Hwang (2004), <i>The 52-Week High and Momentum Investing</i>.</li>
     <li><b>Volumen semanal inusualmente alto</b> (25%): Gervais, Kaniel y Mingelgrin (2001), <i>The High-Volume Return Premium</i>.</li>
     <li><b>Menos peso a Japón</b>: Asness, Moskowitz y Pedersen (2013), <i>Value and Momentum Everywhere</i>: el momentum funciona en casi todos los países, pero ha sido débil en Japón.</li>
-    <li><b>Una vez al mes y plazo de ~3 meses</b>: para que el 1% de comisión pese poco frente a la ganancia esperada.</li>
+    <li><b>Plazo de ~3 meses</b>: para que el 1% de comisión pese poco frente a la ganancia esperada.</li>
     <li>Los porcentajes del puntaje se fijaron de antemano y no se ajustaron mirando los resultados.</li></ul></details>`;
   $("#cartera").innerHTML = html;
 }
@@ -304,19 +343,23 @@ async function iniciarVivo(H) {
   let url = "";
   try { url = (await (await fetch(`vivo.json?t=${Date.now()}`)).json()).url || ""; } catch (e) {}
   if (!url) return;
-  const cart = H.cartera ? [...(H.cartera.acciones || []), ...(H.cartera.anteriores || []), ...(H.cartera.hoy || [])] : [];
-  const tks = new Set([...H.senales.map(s => s.ticker), ...H.mercados.map(m => m.ticker), ...cart.map(a => a.ticker)]);
-  const monedas = new Set(["CLP", ...H.senales.map(s => s.moneda), ...cart.map(a => a.moneda)]);
-  monedas.forEach(m => FX[m] && tks.add(FX[m][0]));
-  const lista = [...tks], lotes = [];
-  for (let i = 0; i < lista.length; i += 40) lotes.push(lista.slice(i, i + 40));
+  function lotesActuales() {
+    const cart = H.cartera ? [...(H.cartera.acciones || []), ...(H.cartera.anteriores || []), ...(H.cartera.hoy || [])] : [];
+    const tks = new Set([...H.senales.map(s => s.ticker), ...H.mercados.map(m => m.ticker), ...cart.map(a => a.ticker)]);
+    const monedas = new Set(["CLP", ...H.senales.map(s => s.moneda), ...cart.map(a => a.moneda)]);
+    if (UNI) leerCartera().posiciones.forEach(x => { const u = UNI.i[x.ticker]; if (u) { tks.add(x.ticker); monedas.add(u.m); } });
+    monedas.forEach(m => FX[m] && tks.add(FX[m][0]));
+    const lista = [...tks], lotes = [];
+    for (let i = 0; i < lista.length; i += 40) lotes.push(lista.slice(i, i + 40));
+    return lotes;
+  }
 
   async function refrescar() {
     if (document.hidden) return;
     try {
-      const partes = await Promise.all(lotes.map(l => fetch(`${url}?t=${encodeURIComponent(l.join(","))}`).then(r => r.json())));
+      const partes = await Promise.all(lotesActuales().map(l => fetch(`${url}?t=${encodeURIComponent(l.join(","))}`).then(r => r.json())));
       const Q = Object.assign({}, ...partes.map(p => p.datos));
-      pintarVivo(H, Q);
+      pintarVivo(H, Q); ULT_Q = Q; pintarMiCartera();
       const hora = new Date().toLocaleTimeString("es-CL");
       $("#estado-vivo").innerHTML = `<span class="punto"></span>Precios en vivo: <b>${hora}</b> (cada ${CADA_SEG} s; Europa y Asia pueden venir con ~15 min de atraso)`;
     } catch (e) {
@@ -369,7 +412,129 @@ function pintarVivo(H, Q) {
   });
 }
 
-Promise.all([cargar("hoy.json"), cargar("marcador.json")]).then(([H, M]) => {
+// ---------- Mi cartera (solo en este navegador) ----------
+const CLAVE = "mis-inversiones.cartera.v1";
+function leerCartera() {
+  try { const c = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (c && Array.isArray(c.posiciones)) return c; } catch (e) {}
+  return { posiciones: [] };
+}
+function guardarCartera(c) { try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch (e) {} }
+const peso$ = x => x == null ? "–" : "$" + num(x);
+const pesoSigno = x => x == null ? "–" : `<span class="${x >= 0 ? "pos" : "neg"}">${x >= 0 ? "+" : "−"}$${num(Math.abs(x))}</span>`;
+
+function precioClp(t) {      // pesos por 1 accion: en vivo si hay, si no el ultimo cierre
+  const u = UNI && UNI.i[t]; if (!u) return null;
+  const q = ULT_Q[t], fx = q ? aClp(ULT_Q, u.m) : null;
+  return q && fx ? (q.p / u.d) * fx : u.clp;
+}
+
+function consejo(x, u, dias) {
+  const plazo = 91;  // ~3 meses calendario
+  if (!u) return ["sin datos", "No está en el universo de la página: no hay precio ni regla para esta."];
+  if (u.k !== "accion") return ["ETF", "Es un ETF (mercado completo): no aplica la regla de momentum. Mantener según tu plan."];
+  if (u.e === "considerar vender") return ["considerar vender", "Ya no cumple la regla: bajo su promedio de 200 días o perdió fuerza frente a las demás."];
+  if (dias >= plazo && !u.l) return ["plazo cumplido: revisar", "Pasaron ~3 meses y ya no está en la recomendación de hoy: considera cambiarla por una de la lista."];
+  if (dias >= plazo && u.l) return ["mantener", "Pasaron ~3 meses pero sigue en la recomendación de hoy: no vale la pena pagar la comisión de cambiarla."];
+  return ["mantener", u.l ? "Sigue en la recomendación de hoy." : "Sigue cumpliendo la regla."];
+}
+
+function pintarMiCartera() {
+  if (!UNI) return;
+  const C = leerCartera(), hoy = new Date();
+  const costo = app => (UNI.costo[app] != null ? UNI.costo[app] : Math.max(...Object.values(UNI.costo)));
+  let tInv = 0, tVal = 0, tNeto = 0; const porMk = {};
+  const filas = C.posiciones.map(x => {
+    const u = UNI.i[x.ticker], px = precioClp(x.ticker);
+    const valor = px != null ? px * x.cantidad : null;
+    const dias = Math.floor((hoy - new Date(x.fecha + "T12:00:00")) / 864e5);
+    const neto = valor != null ? valor * (1 - costo(x.app)) - x.pagado : null;
+    tInv += x.pagado; tVal += valor != null ? valor : x.pagado; tNeto += neto != null ? neto : 0;
+    const mk = u ? u.mk : "Otro"; porMk[mk] = (porMk[mk] || 0) + (valor != null ? valor : x.pagado);
+    const [estado, texto] = consejo(x, u, dias);
+    return `<tr><td class="izq"><b>${x.ticker}</b> <span class="sub">${u ? u.n : ""}</span></td><td class="izq">${x.app}</td>
+      <td>${num(x.cantidad, 4)}</td><td>${peso$(x.pagado)}</td><td>${peso$(valor)}</td>
+      <td>${pesoSigno(valor != null ? valor - x.pagado : null)} <span class="sub">${valor != null ? pctSigno(valor / x.pagado - 1) : ""}</span></td>
+      <td>${pesoSigno(neto)}</td><td>${dias}</td>
+      <td class="regla"><span class="${ESTADO_CLASE[estado] || ""}">${estado}</span><br><span class="sub">${texto}</span></td>
+      <td><button class="quitar" title="Quitar" data-id="${x.id}">✕</button></td></tr>`;
+  });
+  if (!C.posiciones.length) {
+    $("#mc-resumen").innerHTML = "";
+    $("#mc-tabla").innerHTML = `<p class="vacio">Todavía no anotaste compras. Agrega la primera abajo.</p>`;
+  } else {
+    const colores = ["#111", "#555", "#888", "#aaa", "#ccc", "#0a7a3d", "#8a5a00", "#b3261e"];
+    const mks = Object.entries(porMk).sort((a, b) => b[1] - a[1]);
+    $("#mc-resumen").innerHTML = `<div class="kpis">
+      <div><span>Invertido</span><b>${peso$(tInv)}</b></div>
+      <div><span>Vale hoy</span><b>${peso$(tVal)}</b></div>
+      <div><span>Ganancia</span><b>${pesoSigno(tVal - tInv)}</b> ${pctSigno(tInv ? tVal / tInv - 1 : null)}</div>
+      <div><span>Si vendieras todo hoy (con comisión)</span><b>${pesoSigno(tNeto)}</b></div></div>
+      <div class="barra-mk">${mks.map(([m, v], k) => `<div style="width:${100 * v / tVal}%;background:${colores[k % colores.length]}" title="${m}"></div>`).join("")}</div>
+      <p class="sub">${mks.map(([m, v], k) => `<span style="color:${colores[k % colores.length]}">■</span> ${m} ${pct(v / tVal, 0)}`).join(" · ")}</p>`;
+    $("#mc-tabla").innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">App</th><th>Cantidad</th><th>Pagaste</th><th>Vale hoy</th>
+      <th>Ganancia</th><th>Si vendes hoy</th><th>Días</th><th class="izq">Qué dice la regla</th><th></th></tr></thead><tbody>${filas.join("")}</tbody></table></div>
+      <p class="sub">"Vale hoy" usa el precio en vivo cuando la bolsa está abierta, o el último cierre. "Si vendes hoy" ya descuenta la comisión de venta de la app.</p>`;
+    document.querySelectorAll(".quitar").forEach(b => b.onclick = () => {
+      const c = leerCartera(); c.posiciones = c.posiciones.filter(p => p.id !== b.dataset.id); guardarCartera(c); pintarMiCartera();
+    });
+  }
+  pintarSugerencia();
+}
+
+function pintarSugerencia() {
+  const ef = parseFloat($("#mc-efectivo").value || "0");
+  const lista = (HOY && HOY.cartera && HOY.cartera.hoy) || [];
+  if (!ef || !lista.length) { $("#mc-sugerencia").innerHTML = `<p class="sub">Escribe un monto y te muestro cómo repartirlo según la recomendación de hoy.</p>`; return; }
+  const tengo = new Set(leerCartera().posiciones.map(p => p.ticker));
+  const L = lista.filter(a => !tengo.has(a.ticker)), tot = L.reduce((s, a) => s + (a.peso || 0), 0);
+  if (!L.length) { $("#mc-sugerencia").innerHTML = `<p class="sub">Ya tienes todas las de la lista de hoy.</p>`; return; }
+  $("#mc-sugerencia").innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Dónde</th><th>Monto</th><th>Aprox. acciones</th></tr></thead><tbody>` +
+    L.map(a => { const m = ef * a.peso / tot, px = precioClp(a.ticker) || a.precio_clp;
+      return `<tr><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span></td><td class="izq">${a.donde.join(", ")}</td><td>${peso$(m)}</td><td>${px ? num(m / px, 3) : "–"}</td></tr>`; }).join("") +
+    `</tbody></table></div><p class="sub">Reparto según el "Peso" de la recomendación de hoy, sin las que ya tienes. Montos muy chicos (menos de ~$20.000) pierden más en comisiones mínimas: si el monto es poco, mejor elegir menos acciones.</p>`;
+}
+
+function iniciarMiCartera() {
+  $("#mc-lista").innerHTML = Object.entries(UNI.i).map(([t, u]) => `<option value="${t}">${u.n} · ${u.mk}</option>`).join("");
+  $("#mc-form").fecha.valueAsDate = new Date();
+  $("#mc-form").onsubmit = ev => {
+    ev.preventDefault();
+    const f = ev.target, c = leerCartera();
+    c.posiciones.push({ id: String(Date.now()), ticker: f.ticker.value.trim().toUpperCase(), app: f.app.value,
+      cantidad: parseFloat(f.cantidad.value), pagado: parseFloat(f.pagado.value), fecha: f.fecha.value });
+    guardarCartera(c); f.reset(); f.fecha.valueAsDate = new Date(); pintarMiCartera();
+  };
+  $("#mc-efectivo").oninput = pintarSugerencia;
+  $("#mc-exportar").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(leerCartera(), null, 1)], { type: "application/json" }));
+    a.download = "mi-cartera.json"; a.click();
+  };
+  $("#mc-importar").onchange = async ev => {
+    try { const c = JSON.parse(await ev.target.files[0].text()); if (Array.isArray(c.posiciones)) { guardarCartera(c); pintarMiCartera(); } } catch (e) {}
+  };
+  $("#mc-borrar").onclick = () => { if (leerCartera().posiciones.length && confirmarBorrado()) { guardarCartera({ posiciones: [] }); pintarMiCartera(); } };
+  pintarMiCartera();
+}
+function confirmarBorrado() {
+  const b = $("#mc-borrar");
+  if (b.dataset.seguro) { delete b.dataset.seguro; b.textContent = "Borrar todo"; return true; }
+  b.dataset.seguro = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; setTimeout(() => { delete b.dataset.seguro; b.textContent = "Borrar todo"; }, 4000);
+  return false;
+}
+
+function mostrarVista() {
+  const v = location.hash === "#mi-cartera" ? "mi-cartera" : "mercado";
+  $("#vista-mi-cartera").hidden = v !== "mi-cartera";
+  $("#vista-mercado").hidden = v !== "mercado";
+  document.querySelectorAll(".pestanas a").forEach(a => a.classList.toggle("activa", a.dataset.v === v));
+}
+window.addEventListener("hashchange", mostrarVista);
+mostrarVista();
+
+Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json").catch(() => null)]).then(([H, M, U]) => {
+  HOY = H; UNI = U;
+  if (UNI) iniciarMiCartera(); else $("#mc-tabla").innerHTML = `<p class="vacio">Falta correr "Diario" una vez para tener los precios.</p>`;
   MARC = M;
   pintarHoy(H, M); pintarCartera(H); pintarMarcador(); pintarMercados(H); pintarRecientes(M); pintarAyuda(H);
   iniciarVivo(H);

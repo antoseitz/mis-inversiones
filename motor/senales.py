@@ -74,10 +74,6 @@ def candidatos(f: dict, acciones: list) -> dict:
     return out
 
 
-def primer_dia_mes(cal, i) -> bool:
-    return i > 0 and cal[i].month != cal[i - 1].month
-
-
 def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None) -> list:
     """Recorre las fechas nuevas en orden y elige las mejores de cada tipo, sin repetir una
     accion que ya se senalo hace menos de ENFRIAMIENTO dias (contando las ya registradas)."""
@@ -92,18 +88,29 @@ def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None) -
     for d in fechas_nuevas:
         i = pos[d]
         for tipo, tabla in cand.items():
-            if tipo == "recomendada" and not primer_dia_mes(cal, i):
-                continue
             fila = tabla.loc[d].dropna().sort_values(ascending=False)
-            n, por_grupo = 0, {}
-            for tk, sc in fila.items():
-                if i - ultimo.get((tipo, tk), -10**9) < config.ENFRIAMIENTO[tipo]:
-                    continue
-                if tipo == "recomendada" and grupos:   # diversificar: pocas del mismo sector o pais
-                    gr = grupos.get(tk, tk)
+            if tipo == "recomendada":
+                # la lista del dia: las 10 mejores, maximo MAX_POR_GRUPO por sector o pais.
+                # Se registran solo las que ENTRAN (no registradas en el ultimo ~mes); no se rellena
+                # con otras mas abajo, para que lo registrado sea exactamente lo que se recomendo.
+                lista, por_grupo = [], {}
+                for tk, sc in fila.items():
+                    gr = (grupos or {}).get(tk, tk)
                     if por_grupo.get(gr, 0) >= config.MAX_POR_GRUPO:
                         continue
                     por_grupo[gr] = por_grupo.get(gr, 0) + 1
+                    lista.append((tk, sc))
+                    if len(lista) >= config.MAX_POR_DIA[tipo]:
+                        break
+                for tk, sc in lista:
+                    if i - ultimo.get((tipo, tk), -10**9) >= config.ENFRIAMIENTO[tipo]:
+                        elegidas.append({"fecha": d, "ticker": tk, "tipo": tipo, "puntaje": round(float(sc), 3)})
+                    ultimo[(tipo, tk)] = i      # mientras siga en la lista, no se vuelve a registrar
+                continue
+            n = 0
+            for tk, sc in fila.items():
+                if i - ultimo.get((tipo, tk), -10**9) < config.ENFRIAMIENTO[tipo]:
+                    continue
                 elegidas.append({"fecha": d, "ticker": tk, "tipo": tipo, "puntaje": round(float(sc), 3)})
                 ultimo[(tipo, tk)] = i
                 n += 1
