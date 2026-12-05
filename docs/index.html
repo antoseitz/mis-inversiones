@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis inversiones</title>
+<style>
+  :root {
+    --tinta: #111; --suave: #555; --linea: #e3e3e3; --fondo: #fff; --panel: #f6f6f4;
+    --bien: #0a7a3d; --mal: #b3261e; --aviso: #8a5a00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta);
+         font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1060px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 40px 0 6px; padding-top: 16px; border-top: 2px solid var(--tinta); }
+  h3 { font-size: 15px; margin: 22px 0 6px; }
+  h3 .sub { font-weight: 400; }
+  p { margin: 6px 0; }
+  .sub { color: var(--suave); font-size: 14px; }
+  .barra { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 14px 0 0; font-size: 14px; }
+  .barra b { font-variant-numeric: tabular-nums; }
+  .aviso { background: #fff6e0; border: 1px solid #f0d48a; color: var(--aviso); padding: 10px 12px;
+           border-radius: 6px; margin: 14px 0; font-size: 14px; }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .tarjeta { border: 1px solid var(--linea); border-radius: 8px; padding: 12px 14px; background: var(--fondo); }
+  .tarjeta .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .tarjeta .tk { font-weight: 700; font-size: 16px; }
+  .tarjeta .nom { color: var(--suave); font-size: 13px; }
+  .chips { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
+  .chip { font-size: 12px; border: 1px solid var(--tinta); border-radius: 10px; padding: 0 7px; }
+  .datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 8px; font-size: 13px; margin: 8px 0; }
+  .datos span { color: var(--suave); display: block; font-size: 11px; }
+  .hist { background: var(--panel); border-radius: 6px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
+  .pos { color: var(--bien); } .neg { color: var(--mal); }
+  .tabla { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--linea); text-align: right; white-space: nowrap; }
+  th { font-weight: 600; font-size: 12px; color: var(--suave); border-bottom: 1px solid var(--tinta); }
+  th:first-child, td:first-child, td.izq, th.izq { text-align: left; }
+  tr.mejor td { background: #eef7f1; }
+  .vacio { color: var(--suave); font-style: italic; padding: 8px 0; }
+  .selector { display: inline-flex; border: 1px solid var(--tinta); border-radius: 6px; overflow: hidden; margin: 6px 0 10px; }
+  .selector button { border: 0; background: var(--fondo); padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .selector button.activo { background: var(--tinta); color: #fff; }
+  details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; }
+  footer { margin-top: 48px; color: var(--suave); font-size: 13px; }
+  @media (max-width: 520px) { .datos { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 22px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mis inversiones</h1>
+  <p class="sub">Señales diarias sobre acciones de EE.UU. y Europa, medidas en pesos chilenos y descontando lo que cobra la app. Cada señal queda registrada y se revisa si acertó.</p>
+  <div class="barra" id="barra"></div>
+  <div id="avisos"></div>
+
+  <h2>Señales de hoy</h2>
+  <p class="sub">Calculadas con el cierre del día. La compra que se mide es en la apertura del día siguiente.</p>
+  <div id="hoy"></div>
+
+  <h2>¿Acertó? Marcador histórico</h2>
+  <p class="sub">Qué habría pasado si hubieras comprado cada señal y la vendieras después de 5, 10, 20 o 60 días hábiles. Ganancia <b>neta</b>: en pesos y ya restado el costo de comprar y vender (~1% ida y vuelta). La columna "vs S&amp;P 500" compara con haber dejado la plata en el índice esas mismas fechas.</p>
+  <div class="selector" id="sel-origen">
+    <button data-o="todas" class="activo">Todas</button><button data-o="vivo">Solo en vivo</button>
+  </div>
+  <div id="marcador"></div>
+
+  <h2>Mercados del mundo</h2>
+  <p class="sub">ETFs de países y sectores, rentabilidad en pesos (incluye lo que se movió el dólar). Ordenados por los últimos 3 meses.</p>
+  <div class="tabla" id="mercados"></div>
+
+  <h2>Últimas señales cerradas</h2>
+  <p class="sub">Señales cuyo plazo de 20 días ya terminó.</p>
+  <div class="tabla" id="recientes"></div>
+
+  <h2>Cómo leer esto</h2>
+  <div id="ayuda"></div>
+  <details><summary>Cómo se mide, en detalle</summary>
+    <p>La señal usa solo información hasta el cierre del día t. La compra se mide a la apertura de t+1 y la venta al cierre de t+h. Todo se pasa a pesos con el tipo de cambio de cada día, así que si el dólar sube, ganas más aunque la acción no se mueva (y al revés).</p>
+    <p>Costo: con cuenta en pesos, XTB cobra 0,5% al convertir al comprar y 0,5% al vender; Fintual Acciones cerca de 0,45% por lado. Se usa la app más barata en la que se puede comprar esa acción.</p>
+    <p>"Retro" son señales reconstruidas hacia atrás con las mismas reglas, para tener historia desde el primer día. Tienen un sesgo: se usa la lista <i>actual</i> del S&amp;P 500, así que faltan las empresas que quebraron o salieron del índice. "En vivo" son las que se registraron el mismo día; esas son la prueba honesta.</p>
+    <p>"Compra al cierre" compara con comprar al cierre de t+1 en vez de la apertura: sirve para ver si conviene esperar hasta el final del día para comprar.</p>
+    <p>Esto no es una recomendación de inversión. Es una herramienta para ordenar ideas y ver qué reglas han funcionado.</p>
+  </details>
+
+  <footer id="pie"></footer>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const pct = (x, d = 1) => x == null ? "–" : (x * 100).toFixed(d).replace(".", ",") + "%";
+const pctSigno = (x, d = 1) => x == null ? "–" : `<span class="${x >= 0 ? "pos" : "neg"}">${x >= 0 ? "+" : ""}${pct(x, d)}</span>`;
+const num = (x, d = 0) => x == null ? "–" : Number(x).toLocaleString("es-CL", { maximumFractionDigits: d, minimumFractionDigits: d });
+const p100 = x => x == null ? null : x / 100;
+let MARC = null, ORIGEN = "todas";
+
+async function cargar(nombre) {
+  const r = await fetch(`datos/${nombre}?t=${Date.now()}`);
+  if (!r.ok) throw new Error(nombre);
+  return r.json();
+}
+
+function pintarHoy(H, M) {
+  $("#barra").innerHTML = `
+    <div>Datos al <b>${H.fecha}</b></div>
+    <div>Dólar <b>$${num(H.usdclp, 1)}</b> (${pctSigno(H.usdclp_r1m)} en el mes)</div>
+    <div>S&amp;P 500 en pesos: ${pctSigno(H.spy_clp_r1m)} en el mes</div>`;
+  if (H.sintetico) $("#avisos").innerHTML = `<div class="aviso">Datos de prueba (sintéticos). Todavía no corre con precios reales.</div>`;
+  const porTipo = {};
+  H.senales.forEach(s => (porTipo[s.tipo] ??= []).push(s));
+  let html = "";
+  for (const tipo of Object.keys(H.nombres)) {
+    const lista = porTipo[tipo] || [];
+    html += `<h3>${H.nombres[tipo]} <span class="sub">· ${H.descripciones[tipo]}</span></h3>`;
+    if (!lista.length) { html += `<p class="vacio">Sin señales de este tipo hoy.</p>`; continue; }
+    html += `<div class="tarjetas">` + lista.map(s => tarjeta(s)).join("") + `</div>`;
+  }
+  $("#hoy").innerHTML = html;
+}
+
+function tarjeta(s) {
+  const h = s.plazo_sugerido;
+  let hist;
+  if (!h) hist = `Todavía no hay historia suficiente para este tipo de señal.`;
+  else {
+    hist = `En el pasado (${num(s.hist_n)} casos), vendiendo a <b>${h} días</b>: ${pctSigno(s.hist_media_neta)} neto en promedio, positiva ${pct(s.hist_pct_ganadoras, 0)} de las veces; vs S&amp;P 500 ${pctSigno(s.hist_exceso_spy)}.`;
+    if (!s.hist_le_gana_a_spy) hist += ` <b class="neg">Ojo: este tipo de señal no le ha ganado al S&amp;P 500 en ningún plazo.</b>`;
+  }
+  return `<div class="tarjeta">
+    <div class="cab"><span class="tk">${s.ticker}</span><span>${num(s.precio, 2)} ${s.moneda} · $${num(s.precio_clp)}</span></div>
+    <div class="nom">${s.nombre} · ${s.region}${s.sector ? " · " + s.sector : ""}</div>
+    <div class="chips">${s.donde.map(d => `<span class="chip">${d}</span>`).join("")}</div>
+    <div class="datos">
+      <div><span>Hoy</span>${pctSigno(p100(s.r1d))}</div>
+      <div><span>5 días</span>${pctSigno(p100(s.r1s))}</div>
+      <div><span>1 mes</span>${pctSigno(p100(s.r1m))}</div>
+      <div><span>12 meses</span>${pctSigno(p100(s.r12), 0)}</div>
+      <div><span>Vol. vs normal</span>${s.volx == null ? "–" : num(s.volx, 1) + "x"}</div>
+      <div><span>RSI</span>${num(s.rsi)}</div>
+      <div><span>Bajo máx. 1 año</span>${pct(p100(s.dist52))}</div>
+      <div><span>Mov. típico</span>±${pct(s.mov_tipico, 0)}</div>
+    </div>
+    <div class="hist">${hist}</div>
+  </div>`;
+}
+
+function pintarMarcador() {
+  const M = MARC;
+  if (!M || !Object.keys(M.tipos || {}).length) { $("#marcador").innerHTML = `<p class="vacio">Todavía no hay señales con plazo cumplido.</p>`; return; }
+  let html = `<p class="sub">${num(M.n_senales)} señales registradas desde ${M.desde} (${num(M.n_vivo)} en vivo). La fila marcada es el plazo que mejor le fue contra el S&amp;P 500.</p>`;
+  for (const tipo of Object.keys(M.nombres)) {
+    const t = M.tipos[tipo]; if (!t) continue;
+    html += `<h3>${M.nombres[tipo]}</h3><div class="tabla"><table><thead><tr>
+      <th class="izq">Vender a</th><th>Casos</th><th>Ganancia neta prom.</th><th>Mediana</th><th>% positivas</th>
+      <th>vs S&amp;P 500</th><th>% le gana</th><th>vs promedio acciones</th><th>Compra al cierre</th><th>Peor</th></tr></thead><tbody>`;
+    for (const h of M.horizontes) {
+      const s = (t[h] || {})[ORIGEN] || { n: 0 };
+      const mejor = ORIGEN === "todas" && M.mejor_h[tipo] === h;
+      if (!s.n) { html += `<tr><td>${h} días</td><td>0</td><td colspan="8" class="izq vacio">sin casos aún</td></tr>`; continue; }
+      const cierreNeto = s.media_cierre == null ? null : s.media_neta + (s.media_cierre - s.media_apertura);
+      html += `<tr class="${mejor ? "mejor" : ""}"><td>${h} días</td><td>${num(s.n)}${s.n < 30 ? " *" : ""}</td>
+        <td>${pctSigno(s.media_neta, 2)}</td><td>${pctSigno(s.mediana_neta, 2)}</td><td>${pct(s.pct_ganadoras, 0)}</td>
+        <td>${pctSigno(s.exceso_spy, 2)}</td><td>${pct(s.pct_gana_a_spy, 0)}</td><td>${pctSigno(s.exceso_base, 2)}</td>
+        <td>${pctSigno(cierreNeto, 2)}</td><td>${pctSigno(s.peor, 0)}</td></tr>`;
+    }
+    html += `</tbody></table></div>`;
+  }
+  html += `<p class="sub">* menos de 30 casos: muy poco para sacar conclusiones.</p>`;
+  $("#marcador").innerHTML = html;
+}
+
+function pintarMercados(H) {
+  if (!H.mercados.length) { $("#mercados").innerHTML = `<p class="vacio">Sin datos.</p>`; return; }
+  $("#mercados").innerHTML = `<table><thead><tr><th class="izq">Mercado</th><th class="izq">Grupo</th><th>1 mes</th><th>3 meses</th><th>12 meses</th>
+    <th>Volatilidad anual</th><th>Bajo su máximo</th><th class="izq">Tendencia</th></tr></thead><tbody>` +
+    H.mercados.map(m => `<tr><td>${m.nombre} <span class="sub">${m.ticker}</span></td><td class="izq">${m.region}</td>
+      <td>${pctSigno(m.r1m)}</td><td>${pctSigno(m.r3m)}</td><td>${pctSigno(m.r12)}</td><td>${pct(m.vol, 0)}</td>
+      <td>${pct(m.dist52)}</td><td class="izq">${m.sobre_ma200 ? "sobre su promedio de 200 días" : "bajo su promedio de 200 días"}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+function pintarRecientes(M) {
+  const R = M.recientes || [];
+  if (!R.length) { $("#recientes").innerHTML = `<p class="vacio">Todavía ninguna.</p>`; return; }
+  $("#recientes").innerHTML = `<table><thead><tr><th class="izq">Señal</th><th class="izq">Acción</th><th class="izq">Tipo</th><th class="izq">Vendida</th>
+    <th>Neto en pesos</th><th>S&amp;P 500</th><th>Diferencia</th><th class="izq">Origen</th></tr></thead><tbody>` +
+    R.map(r => `<tr><td>${r.fecha}</td><td class="izq"><b>${r.ticker}</b> <span class="sub">${r.nombre}</span></td><td class="izq">${M.nombres[r.tipo]}</td>
+      <td class="izq">${r.fecha_salida}</td><td>${pctSigno(r.ret_neto)}</td><td>${pctSigno(r.spy)}</td><td>${pctSigno(r.exceso_spy)}</td>
+      <td class="izq">${r.origen}</td></tr>`).join("") + `</tbody></table>`;
+}
+
+function pintarAyuda(H) {
+  $("#ayuda").innerHTML = Object.keys(H.nombres).map(k => `<p><b>${H.nombres[k]}:</b> ${H.descripciones[k]}</p>`).join("") +
+    `<p><b>Plazo sugerido:</b> el número de días al que, históricamente, ese tipo de señal le fue mejor contra el S&amp;P 500. Si ningún plazo le ganó, la tarjeta lo advierte.</p>
+     <p><b>Movimiento típico:</b> cuánto suele moverse esa acción (arriba o abajo) en ese plazo, solo por su volatilidad. Sirve para dimensionar el riesgo.</p>`;
+}
+
+document.querySelectorAll("#sel-origen button").forEach(b => b.onclick = () => {
+  ORIGEN = b.dataset.o;
+  document.querySelectorAll("#sel-origen button").forEach(x => x.classList.toggle("activo", x === b));
+  pintarMarcador();
+});
+
+Promise.all([cargar("hoy.json"), cargar("marcador.json")]).then(([H, M]) => {
+  MARC = M;
+  pintarHoy(H, M); pintarMarcador(); pintarMercados(H); pintarRecientes(M); pintarAyuda(H);
+  $("#pie").textContent = `Generado ${H.generado_utc} UTC.`;
+}).catch(e => {
+  $("#hoy").innerHTML = `<div class="aviso">Todavía no hay datos. Corre el proceso "Diario" en la pestaña Actions de GitHub.</div>`;
+  console.error(e);
+});
+</script>
+</body>
+</html>

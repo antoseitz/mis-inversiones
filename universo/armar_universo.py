@@ -1,0 +1,110 @@
+"""Arma universo/instrumentos.csv: S&P 500 + grandes empresas europeas + ETFs de paises/sectores.
+
+Uso:  python universo/armar_universo.py          (usa sp500_wikipedia.csv local)
+      python universo/armar_universo.py --web    (baja la lista actual del S&P 500 antes)
+"""
+import csv
+import sys
+import urllib.request
+from pathlib import Path
+
+AQUI = Path(__file__).parent
+URL_SP = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
+
+# (ticker Yahoo, nombre, pais, moneda, divisor)  divisor 100: la bolsa de Londres cotiza en peniques
+EUROPA = [
+    # Alemania
+    ("SAP.DE", "SAP", "Alemania", "EUR", 1), ("SIE.DE", "Siemens", "Alemania", "EUR", 1),
+    ("ALV.DE", "Allianz", "Alemania", "EUR", 1), ("DTE.DE", "Deutsche Telekom", "Alemania", "EUR", 1),
+    ("MBG.DE", "Mercedes-Benz", "Alemania", "EUR", 1), ("BMW.DE", "BMW", "Alemania", "EUR", 1),
+    ("BAS.DE", "BASF", "Alemania", "EUR", 1), ("BAYN.DE", "Bayer", "Alemania", "EUR", 1),
+    ("ADS.DE", "Adidas", "Alemania", "EUR", 1), ("IFX.DE", "Infineon", "Alemania", "EUR", 1),
+    ("MUV2.DE", "Munich Re", "Alemania", "EUR", 1), ("DB1.DE", "Deutsche Boerse", "Alemania", "EUR", 1),
+    ("RHM.DE", "Rheinmetall", "Alemania", "EUR", 1), ("DBK.DE", "Deutsche Bank", "Alemania", "EUR", 1),
+    ("VOW3.DE", "Volkswagen", "Alemania", "EUR", 1), ("EOAN.DE", "E.ON", "Alemania", "EUR", 1),
+    # Francia
+    ("MC.PA", "LVMH", "Francia", "EUR", 1), ("OR.PA", "L'Oreal", "Francia", "EUR", 1),
+    ("RMS.PA", "Hermes", "Francia", "EUR", 1), ("TTE.PA", "TotalEnergies", "Francia", "EUR", 1),
+    ("SAN.PA", "Sanofi", "Francia", "EUR", 1), ("AIR.PA", "Airbus", "Francia", "EUR", 1),
+    ("SU.PA", "Schneider Electric", "Francia", "EUR", 1), ("AI.PA", "Air Liquide", "Francia", "EUR", 1),
+    ("BNP.PA", "BNP Paribas", "Francia", "EUR", 1), ("CS.PA", "AXA", "Francia", "EUR", 1),
+    ("DG.PA", "Vinci", "Francia", "EUR", 1), ("SAF.PA", "Safran", "Francia", "EUR", 1),
+    ("EL.PA", "EssilorLuxottica", "Francia", "EUR", 1), ("KER.PA", "Kering", "Francia", "EUR", 1),
+    ("GLE.PA", "Societe Generale", "Francia", "EUR", 1), ("DSY.PA", "Dassault Systemes", "Francia", "EUR", 1),
+    # Paises Bajos
+    ("ASML.AS", "ASML", "Paises Bajos", "EUR", 1), ("PRX.AS", "Prosus", "Paises Bajos", "EUR", 1),
+    ("INGA.AS", "ING", "Paises Bajos", "EUR", 1), ("AD.AS", "Ahold Delhaize", "Paises Bajos", "EUR", 1),
+    ("HEIA.AS", "Heineken", "Paises Bajos", "EUR", 1), ("ADYEN.AS", "Adyen", "Paises Bajos", "EUR", 1),
+    # España e Italia
+    ("ITX.MC", "Inditex", "España", "EUR", 1), ("SAN.MC", "Banco Santander", "España", "EUR", 1),
+    ("IBE.MC", "Iberdrola", "España", "EUR", 1), ("BBVA.MC", "BBVA", "España", "EUR", 1),
+    ("TEF.MC", "Telefonica", "España", "EUR", 1), ("AMS.MC", "Amadeus", "España", "EUR", 1),
+    ("ENEL.MI", "Enel", "Italia", "EUR", 1), ("ISP.MI", "Intesa Sanpaolo", "Italia", "EUR", 1),
+    ("UCG.MI", "UniCredit", "Italia", "EUR", 1), ("ENI.MI", "Eni", "Italia", "EUR", 1),
+    ("RACE.MI", "Ferrari", "Italia", "EUR", 1),
+    # Suiza
+    ("NESN.SW", "Nestle", "Suiza", "CHF", 1), ("ROG.SW", "Roche", "Suiza", "CHF", 1),
+    ("NOVN.SW", "Novartis", "Suiza", "CHF", 1), ("UBSG.SW", "UBS", "Suiza", "CHF", 1),
+    ("ZURN.SW", "Zurich Insurance", "Suiza", "CHF", 1), ("ABBN.SW", "ABB", "Suiza", "CHF", 1),
+    ("CFR.SW", "Richemont", "Suiza", "CHF", 1), ("LONN.SW", "Lonza", "Suiza", "CHF", 1),
+    # Reino Unido (peniques)
+    ("SHEL.L", "Shell", "Reino Unido", "GBP", 100), ("AZN.L", "AstraZeneca", "Reino Unido", "GBP", 100),
+    ("HSBA.L", "HSBC", "Reino Unido", "GBP", 100), ("ULVR.L", "Unilever", "Reino Unido", "GBP", 100),
+    ("BP.L", "BP", "Reino Unido", "GBP", 100), ("GSK.L", "GSK", "Reino Unido", "GBP", 100),
+    ("RIO.L", "Rio Tinto", "Reino Unido", "GBP", 100), ("DGE.L", "Diageo", "Reino Unido", "GBP", 100),
+    ("REL.L", "RELX", "Reino Unido", "GBP", 100), ("LSEG.L", "London Stock Exchange", "Reino Unido", "GBP", 100),
+    ("BARC.L", "Barclays", "Reino Unido", "GBP", 100), ("LLOY.L", "Lloyds", "Reino Unido", "GBP", 100),
+    ("RR.L", "Rolls-Royce", "Reino Unido", "GBP", 100), ("BA.L", "BAE Systems", "Reino Unido", "GBP", 100),
+    ("GLEN.L", "Glencore", "Reino Unido", "GBP", 100), ("TSCO.L", "Tesco", "Reino Unido", "GBP", 100),
+    # Nordicos
+    ("NOVO-B.CO", "Novo Nordisk", "Dinamarca", "DKK", 1), ("DSV.CO", "DSV", "Dinamarca", "DKK", 1),
+    ("VOLV-B.ST", "Volvo", "Suecia", "SEK", 1), ("ATCO-A.ST", "Atlas Copco", "Suecia", "SEK", 1),
+    ("ERIC-B.ST", "Ericsson", "Suecia", "SEK", 1), ("INVE-B.ST", "Investor AB", "Suecia", "SEK", 1),
+    ("EQNR.OL", "Equinor", "Noruega", "NOK", 1), ("DNB.OL", "DNB Bank", "Noruega", "NOK", 1),
+]
+
+# ETFs que cotizan en EE.UU. (en USD). Sirven de referencia y para el mapa de mercados.
+ETFS = [
+    ("SPY", "S&P 500", "EE.UU."), ("QQQ", "Nasdaq 100", "EE.UU."), ("IWM", "Empresas chicas EE.UU.", "EE.UU."),
+    ("VT", "Mundo entero", "Mundo"), ("VGK", "Europa", "Europa"), ("EWG", "Alemania", "Europa"),
+    ("EWU", "Reino Unido", "Europa"), ("EWQ", "Francia", "Europa"), ("EWJ", "Japon", "Asia"),
+    ("EWY", "Corea del Sur", "Asia"), ("EWT", "Taiwan", "Asia"), ("FXI", "China grandes empresas", "Asia"),
+    ("MCHI", "China amplio", "Asia"), ("INDA", "India", "Asia"), ("VWO", "Emergentes", "Emergentes"),
+    ("EWZ", "Brasil", "Latinoamerica"), ("EWW", "Mexico", "Latinoamerica"), ("ECH", "Chile", "Latinoamerica"),
+    ("GLD", "Oro", "Materias primas"), ("TLT", "Bonos EE.UU. 20+ años", "Bonos"),
+    ("XLK", "Tecnologia EE.UU.", "Sector"), ("XLF", "Financiero EE.UU.", "Sector"),
+    ("XLE", "Energia EE.UU.", "Sector"), ("XLV", "Salud EE.UU.", "Sector"), ("SMH", "Semiconductores", "Sector"),
+]
+
+
+def main():
+    sp = AQUI / "sp500_wikipedia.csv"
+    if "--web" in sys.argv:
+        with urllib.request.urlopen(URL_SP, timeout=30) as r:
+            sp.write_bytes(r.read())
+    filas = []
+    with open(sp, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            filas.append({"ticker": r["Symbol"].replace(".", "-"), "nombre": r["Security"], "tipo": "accion",
+                          "region": "EE.UU.", "sector": r["GICS Sector"], "moneda": "USD", "divisor": 1,
+                          "donde": "XTB|Fintual"})
+    for t, n, pais, mon, div in EUROPA:
+        filas.append({"ticker": t, "nombre": n, "tipo": "accion", "region": pais, "sector": "",
+                      "moneda": mon, "divisor": div, "donde": "XTB"})
+    for t, n, reg in ETFS:
+        filas.append({"ticker": t, "nombre": n, "tipo": "etf", "region": reg, "sector": "",
+                      "moneda": "USD", "divisor": 1, "donde": "XTB|Fintual"})
+    vistos, unicas = set(), []
+    for r in filas:
+        if r["ticker"] not in vistos:
+            vistos.add(r["ticker"])
+            unicas.append(r)
+    with open(AQUI / "instrumentos.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(unicas[0]))
+        w.writeheader()
+        w.writerows(unicas)
+    print(f"{len(unicas)} instrumentos")
+
+
+if __name__ == "__main__":
+    main()
