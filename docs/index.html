@@ -88,7 +88,23 @@
   <nav class="pestanas">
     <a href="#mercado" data-v="mercado" class="activa">Recomendaciones y mercado</a>
     <a href="#mi-cartera" data-v="mi-cartera">Mi cartera</a>
+    <a href="#modelos" data-v="modelos">Dólar y modelos</a>
   </nav>
+
+  <div id="vista-modelos" hidden>
+    <h2 style="border-top:0">El dólar</h2>
+    <p class="sub">Todo lo que inviertes afuera se mide en pesos: si el dólar baja, pierdes aunque la acción no se mueva. VARX (como en tu curso) con incertidumbre DEPUC, tasa a 10 años y cobre; bandas con GARCH.</p>
+    <div id="mo-dolar"></div>
+    <h2>¿Qué hará Asia mañana? Contagio desde Nueva York</h2>
+    <p class="sub">VARX: el retorno de cada bolsa explicado por lo que hizo Nueva York el día anterior (exógena) y por su propio día anterior. Asia y Europa cierran antes de que abra Nueva York, así que lo de NY de hoy recién se refleja allá mañana.</p>
+    <div id="mo-contagio"></div>
+    <h2>¿Diversifica? Correlaciones que cambian (DCC-GARCH)</h2>
+    <p class="sub">Qué tan juntos se mueven hoy los mercados con EE.UU. Si la correlación es alta, invertir en ese mercado protege poco cuando EE.UU. cae.</p>
+    <div id="mo-dcc"></div>
+    <h2>¿Qué tan agitado está cada mercado? (GARCH)</h2>
+    <p class="sub">Volatilidad que el modelo espera para los próximos ~3 meses, comparada con la normal de ese mercado. La volatilidad sí se puede pronosticar, a diferencia de la dirección.</p>
+    <div id="mo-garch"></div>
+  </div>
 
   <div id="vista-mi-cartera" hidden>
     <p class="sub">Anota lo que compraste y la página te dice cuánto vale hoy en pesos, cuánto ganas y qué dice la regla de cada una. <b>Todo queda guardado solo en este navegador</b>: no se sube a GitHub ni a ningún servidor. Para verlo en otro aparato usa "Exportar" e "Importar".</p>
@@ -229,12 +245,12 @@ const ESTADO_CLASE = { "mantener": "estado-mantener", "considerar vender": "esta
 function tablaHoy(L) {
   return `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th><th>Peso</th>
     <th title="Subida en 12 meses sin contar el último">Subió 12m</th><th>Bajo máx.</th><th title="Volumen de la última semana vs las 10 anteriores">Vol. sem.</th>
-    <th>Precio al cierre</th><th>Ahora</th></tr></thead><tbody>` +
+    <th title="Movimiento típico (1 desviación) en 3 meses según GARCH">Rango 3m</th><th>Precio al cierre</th><th>Ahora</th></tr></thead><tbody>` +
     L.map(a => `<tr><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span>${a.nueva ? ' <span class="chip">nueva</span>' : ""}</td>
       <td class="izq">${a.mercado}${a.sector && !a.sector.startsWith("Asia") ? `<br><span class="sub">${a.sector}</span>` : ""}</td>
       <td class="izq">${a.donde.join(", ")}</td><td><b>${pct(a.peso, 0)}</b></td>
       <td>${pctSigno(a.mom, 0)}</td><td>${pct(a.dist52)}</td><td>${a.volsem == null ? "–" : num(a.volsem, 1) + "x"}</td>
-      <td>${num(a.precio, 2)} ${a.moneda}</td><td class="vivo-h" data-tk="${a.ticker}">–</td></tr>`).join("") + `</tbody></table></div>`;
+      <td>±${pct(a.rango_3m, 0)}</td><td>${num(a.precio, 2)} ${a.moneda}</td><td class="vivo-h" data-tk="${a.ticker}">–</td></tr>`).join("") + `</tbody></table></div>`;
 }
 
 function pintarCartera(H) {
@@ -412,6 +428,85 @@ function pintarVivo(H, Q) {
   });
 }
 
+// ---------- Dólar y modelos ----------
+function graficoDolar(D) {
+  const S = D.serie || []; if (S.length < 10) return "";
+  const W = 760, Hh = 220, pad = 40, fut = 20;
+  const ult = S[S.length - 1].tc, P = D.pronostico.find(x => x.h === 20) || D.pronostico[D.pronostico.length - 1];
+  const vals = S.map(x => x.tc).concat([P.lo80, P.hi80]);
+  const lo = Math.min(...vals) * 0.995, hi = Math.max(...vals) * 1.005, n = S.length + fut;
+  const X = i => pad + (W - pad - 10) * i / (n - 1), Y = v => 10 + (Hh - 40) * (1 - (v - lo) / (hi - lo));
+  const linea = S.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(x.tc).toFixed(1)}`).join("");
+  const i0 = S.length - 1;
+  const abanico = `M${X(i0)},${Y(ult)} L${X(n - 1)},${Y(P.hi80)} L${X(n - 1)},${Y(P.lo80)} Z`;
+  const ticks = [lo, (lo + hi) / 2, hi].map(v => `<text x="${pad - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#555">${num(v)}</text>
+    <line x1="${pad}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/>`).join("");
+  return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Dólar último año y rango esperado">
+    ${ticks}<path d="${abanico}" fill="#111" opacity="0.08"/><path d="${linea}" fill="none" stroke="#111" stroke-width="1.6"/>
+    <line x1="${X(i0)}" x2="${X(n - 1)}" y1="${Y(ult)}" y2="${Y(P.varx)}" stroke="#111" stroke-dasharray="4 3"/>
+    <text x="${pad}" y="${Hh - 8}" font-size="11" fill="#555">${S[0].f}</text>
+    <text x="${X(i0) - 4}" y="${Hh - 8}" font-size="11" fill="#555" text-anchor="end">hoy</text>
+    <text x="${W - 10}" y="${Hh - 8}" font-size="11" fill="#555" text-anchor="end">+20 días</text></svg>`;
+}
+
+function pintarModelos(Mo, H) {
+  if (!Mo) { $("#mo-dolar").innerHTML = `<p class="vacio">Falta correr "Diario" con la versión nueva.</p>`; return; }
+  const E = Mo.errores || {};
+  const D = Mo.dolar;
+  if (D) {
+    const mc = (D.marcador || {}).vivo && Object.keys(D.marcador.vivo).length ? D.marcador.vivo : (D.marcador || {}).todas || {};
+    const fuenteMc = (D.marcador || {}).vivo && Object.keys(D.marcador.vivo).length ? "en vivo" : "reconstruido hacia atrás";
+    const gana = Object.values(mc).some(x => x.ratio != null && x.ratio < 0.98);
+    const ef = D.efectos || {}, gx = D.garch_x, g = D.garch || {};
+    let h = `<div class="kpis"><div><span>Dólar observado (${D.fecha})</span><b>$${num(D.tc, 2)}</b> ${pctSigno(D.r1m)} en el mes</div>` +
+      D.pronostico.map(x => `<div><span>En ${x.h} día${x.h > 1 ? "s" : ""} hábil${x.h > 1 ? "es" : ""} (80% de probabilidad)</span><b>$${num(x.lo80)} – $${num(x.hi80)}</b> centro $${num(x.varx)}</div>`).join("") + `</div>`;
+    h += graficoDolar(D);
+    h += `<div class="hist"><b>¿Le gana el modelo a "el dólar de mañana = el de hoy"?</b> (${fuenteMc})<br>` +
+      Object.entries(mc).map(([hh, x]) => `A ${hh} día(s): error del modelo ${x.ratio == null ? "–" : (x.ratio < 1 ? `<b class="pos">${pct(1 - x.ratio, 0)} menor</b>` : `<b class="neg">${pct(x.ratio - 1, 0)} mayor</b>`)}, más cerca ${pct(x.pct_mas_cerca, 0)} de las veces, acierta si sube o baja ${pct(x.direccion, 0)}, el dólar cayó dentro de la banda ${pct(x.cobertura80, 0)} de las veces (debería ser ~80%). <span class="sub">(${x.n} casos)</span>`).join("<br>") +
+      `<br><b>Lectura:</b> ${gana ? "el modelo aporta algo a algún plazo; aun así, úsalo con cautela." : "el centro del pronóstico no le gana a suponer que el dólar se queda igual (lo normal en tipos de cambio: Meese y Rogoff). Lo útil son las <b>bandas</b> (cuánto podría moverse) y entender <b>qué lo mueve</b>, no apostar a la dirección."}</div>`;
+    h += `<h3>¿Qué mueve al dólar?</h3><ul class="bases">` +
+      (ef.depuc_sube_10 != null ? `<li>Si la <b>incertidumbre (DEPUC)</b> sube 10%, el modelo espera el dólar <b>${ef.depuc_sube_10 >= 0 ? "+" : ""}${num(ef.depuc_sube_10, 1)} pesos</b> en ~10 días.${D.coeficientes && D.coeficientes.D_ldepuc_L5 ? ` <span class="sub">(p = ${num(D.coeficientes.D_ldepuc_L5.p, 3)})</span>` : ""}</li>` : "") +
+      (ef.cobre_baja_10 != null ? `<li>Si el <b>cobre</b> baja 10%, el modelo espera el dólar <b>${ef.cobre_baja_10 >= 0 ? "+" : ""}${num(ef.cobre_baja_10, 1)} pesos</b>.${D.coeficientes && D.coeficientes.D_lcobre_L1 ? ` <span class="sub">(p = ${num(D.coeficientes.D_lcobre_L1.p, 3)})</span>` : ""}</li>` : "") +
+      `<li><b>Volatilidad (GARCH):</b> hoy ${pct(g.vol_hoy, 1)} anual, lo normal es ${pct(g.vol_larga, 1)}. ${g.vol_hoy > g.vol_larga * 1.15 ? "Está <b>más agitado</b> de lo normal." : g.vol_hoy < g.vol_larga * 0.85 ? "Está <b>más tranquilo</b> de lo normal." : "Está en niveles normales."}</li>` +
+      (gx ? `<li><b>GARCH-X:</b> ¿la incertidumbre (DEPUC) explica cuánto se mueve el dólar? ${gx.mejora ? `<b>Sí</b> (p = ${num(gx.p, 3)}): con más incertidumbre, el dólar se vuelve más volátil.` : `No de forma significativa (p = ${num(gx.p, 2)}): la DEPUC ayuda algo a explicar la dirección, pero no el tamaño de los movimientos.`}</li>` : "") +
+      `</ul><p class="sub">Modelo: VARX con ${D.rezagos} rezagos. Endógenas: ${D.variables.endogenas.join(", ")}. Exógenas: ${D.variables.exogenas.join(", ") || "ninguna"}. Fuentes: ${Object.values(D.fuentes).join(" · ")}.</p>`;
+    $("#mo-dolar").innerHTML = h;
+  } else $("#mo-dolar").innerHTML = `<p class="vacio">No se pudo calcular: ${E.dolar || "sin datos"}</p>`;
+
+  const C = Mo.contagio;
+  if (C) {
+    $("#mo-contagio").innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Bolsa</th><th title="Si NY sube 1%, al día siguiente esta bolsa sube b%">Efecto de NY</th><th>¿Significativo?</th>
+      <th title="Promedio del día siguiente cuando NY cayó más de 1,5%">Tras caída fuerte de NY</th><th>Acierta dirección</th><th>Sin modelo</th><th>NY último día</th><th>Esperado mañana</th></tr></thead><tbody>` +
+      Object.values(C).sort((a, b) => b.b - a.b).map(c => `<tr><td class="izq">${c.nombre}</td><td>${num(c.b, 2)}</td><td>${c.p < 0.05 ? "sí" : "no"} <span class="sub">p=${num(c.p, 3)}</span></td>
+        <td>${c.tras_caida_ny == null ? "–" : pctSigno(c.tras_caida_ny / 100, 2)} <span class="sub">(${c.n_caidas})</span></td>
+        <td>${pct(c.acierto_direccion, 0)}</td><td>${pct(c.acierto_base, 0)}</td><td>${pctSigno(c.ny_ultimo / 100, 2)}</td>
+        <td><b>${pctSigno(c.pronostico_manana / 100, 2)}</b></td></tr>`).join("") + `</tbody></table></div>
+      <p class="sub">"Efecto de NY": si Nueva York sube 1%, cuánto sube en promedio esa bolsa al día siguiente. "Acierta dirección" se mide fuera de muestra (el modelo solo usa datos anteriores a cada día) y se compara con "sin modelo" (apostar siempre a la dirección más común). Útil para elegir <b>cuándo entrar</b> a Asia: después de una caída fuerte de NY, Asia suele abrir abajo.</p>`;
+  } else $("#mo-contagio").innerHTML = `<p class="vacio">No se pudo calcular: ${E.contagio || "sin datos"}</p>`;
+
+  const Dc = Mo.dcc;
+  if (Dc) {
+    const nom = {}; (H.mercados || []).forEach(m => nom[m.ticker] = m.nombre);
+    const i0 = Dc.mercados.indexOf("SPY");
+    const filas = Dc.mercados.map((m, i) => ({ m, hoy: Dc.hoy[i0][i], prom: Dc.promedio[i0][i] })).filter(x => x.m !== "SPY").sort((a, b) => a.hoy - b.hoy);
+    const celda = v => `<td style="background:rgba(17,17,17,${Math.max(0, v) * 0.55});color:${v > 0.55 ? "#fff" : "#111"}">${num(v, 2)}</td>`;
+    $("#mo-dcc").innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Mercado</th><th>Correlación con EE.UU. hoy</th><th>Promedio 3 años</th><th class="izq">Lectura</th></tr></thead><tbody>` +
+      filas.map(x => `<tr><td class="izq">${nom[x.m] || x.m} <span class="sub">${x.m}</span></td><td><b>${num(x.hoy, 2)}</b></td><td>${num(x.prom, 2)}</td>
+        <td class="izq">${x.hoy < 0.3 ? "diversifica mucho" : x.hoy < 0.6 ? "diversifica algo" : "se mueve casi igual que EE.UU."}${x.hoy > x.prom + 0.1 ? " · más unido que lo normal" : x.hoy < x.prom - 0.1 ? " · más separado que lo normal" : ""}</td></tr>`).join("") +
+      `</tbody></table></div>
+      <details><summary>Ver todas las correlaciones de hoy</summary><div class="tabla"><table><thead><tr><th></th>${Dc.mercados.map(m => `<th>${m}</th>`).join("")}</tr></thead><tbody>` +
+      Dc.mercados.map((m, i) => `<tr><td class="izq"><b>${m}</b></td>${Dc.hoy[i].map(celda).join("")}</tr>`).join("") + `</tbody></table></div></details>
+      <p class="sub">ETFs en dólares (mismo horario, para que la comparación sea justa). Parámetros DCC: a = ${num(Dc.a, 3)}, b = ${num(Dc.b, 3)}.</p>`;
+  } else $("#mo-dcc").innerHTML = `<p class="vacio">No se pudo calcular: ${E.dcc || "sin datos"}</p>`;
+
+  const G = (H.mercados || []).filter(m => m.vol_3m != null);
+  $("#mo-garch").innerHTML = G.length ? `<div class="tabla"><table><thead><tr><th class="izq">Mercado</th><th>Volatilidad esperada 3 meses</th><th>Normal</th><th class="izq">Estado</th><th>Rango típico 3 meses</th></tr></thead><tbody>` +
+    G.sort((a, b) => a.vol_3m - b.vol_3m).map(m => `<tr><td class="izq">${m.nombre} <span class="sub">${m.ticker}</span></td><td>${pct(m.vol_3m, 0)}</td><td>${pct(m.vol_larga, 0)}</td>
+      <td class="izq">${m.vol_3m > m.vol_larga * 1.15 ? "más agitado que lo normal" : m.vol_3m < m.vol_larga * 0.85 ? "más tranquilo que lo normal" : "normal"}</td>
+      <td>±${pct(m.vol_3m * Math.sqrt(60 / 252), 0)}</td></tr>`).join("") + `</tbody></table></div>
+      <p class="sub">"Rango típico": cuánto suele subir o bajar en 3 meses (una desviación estándar; 2 de cada 3 veces queda dentro). En moneda del ETF (dólares).</p>` : `<p class="vacio">Sin datos.</p>`;
+}
+
 // ---------- Mi cartera (solo en este navegador) ----------
 const CLAVE = "mis-inversiones.cartera.v1";
 function leerCartera() {
@@ -524,16 +619,18 @@ function confirmarBorrado() {
 }
 
 function mostrarVista() {
-  const v = location.hash === "#mi-cartera" ? "mi-cartera" : "mercado";
+  const v = location.hash === "#mi-cartera" ? "mi-cartera" : location.hash === "#modelos" ? "modelos" : "mercado";
   $("#vista-mi-cartera").hidden = v !== "mi-cartera";
+  $("#vista-modelos").hidden = v !== "modelos";
   $("#vista-mercado").hidden = v !== "mercado";
   document.querySelectorAll(".pestanas a").forEach(a => a.classList.toggle("activa", a.dataset.v === v));
 }
 window.addEventListener("hashchange", mostrarVista);
 mostrarVista();
 
-Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json").catch(() => null)]).then(([H, M, U]) => {
+Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json").catch(() => null), cargar("modelos.json").catch(() => null)]).then(([H, M, U, Mo]) => {
   HOY = H; UNI = U;
+  try { pintarModelos(Mo, H); } catch (e) { console.error(e); }
   if (UNI) iniciarMiCartera(); else $("#mc-tabla").innerHTML = `<p class="vacio">Falta correr "Diario" una vez para tener los precios.</p>`;
   MARC = M;
   pintarHoy(H, M); pintarCartera(H); pintarMarcador(); pintarMercados(H); pintarRecientes(M); pintarAyuda(H);

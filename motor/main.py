@@ -10,7 +10,17 @@ import numpy as np
 import pandas as pd
 
 import config
-from motor import datos, registro, senales
+from motor import datos, dolar, modelos, registro, senales
+
+GARCH = pd.DataFrame()      # volatilidad pronosticada por GARCH(1,1), por instrumento
+
+
+def vol_pron(t, f, hoy):
+    """Volatilidad anual esperada para los proximos ~3 meses: GARCH si convergio, si no la de 90 dias."""
+    if t in GARCH.index and np.isfinite(GARCH.at[t, "vol_3m"]):
+        return float(GARCH.at[t, "vol_3m"])
+    v = f["vol90"].at[hoy, t] / 100
+    return float(v) if np.isfinite(v) else None
 
 RAIZ = registro.RAIZ
 SALIDA = RAIZ / "docs" / "datos"
@@ -62,7 +72,9 @@ def mapa_mercados(p, instr, f):
                       "r1m": ret(21)[t.ticker], "r3m": ret(63)[t.ticker], "r12": ret(252)[t.ticker],
                       "vol": f["vol20"][t.ticker].iloc[-1] / 100,
                       "sobre_ma200": bool(f["sobre_ma200"][t.ticker].iloc[-1]),
-                      "dist52": f["dist52"][t.ticker].iloc[-1] / 100})
+                      "dist52": f["dist52"][t.ticker].iloc[-1] / 100,
+                      "vol_3m": GARCH.at[t.ticker, "vol_3m"] if t.ticker in GARCH.index else None,
+                      "vol_larga": GARCH.at[t.ticker, "vol_larga"] if t.ticker in GARCH.index else None})
     return sorted(filas, key=lambda r: -(r["r3m"] if np.isfinite(r["r3m"]) else -9))
 
 
@@ -126,7 +138,8 @@ def seleccion_hoy(cand, p, f, info, grupos):
             "donde": str(info.loc[t, "donde"]).split("|"), "moneda": info.loc[t, "moneda"], "divisor": div,
             "precio": p.cierre.at[hoy, t] / div, "precio_clp": p.cierre.at[hoy, t] * p.a_clp.at[hoy, t],
             "mom": f["mom"].at[hoy, t] / 100, "dist52": f["dist52"].at[hoy, t] / 100,
-            "volsem": f["volsem"].at[hoy, t], "vol": f["vol90"].at[hoy, t] / 100,
+            "volsem": f["volsem"].at[hoy, t], "vol": vol_pron(t, f, hoy),
+            "rango_3m": (vol_pron(t, f, hoy) or 0) * np.sqrt(60 / 252),
             "r1s": f["r1s"].at[hoy, t] / 100,
         })
         if len(elegidas) >= config.MAX_POR_DIA["recomendada"]:
@@ -167,7 +180,7 @@ def armar_cartera(todas, p, f, info, acciones, marc):
                 "mom": f["mom"].at[hoy, t] / 100 if t in p.cierre else None,
                 "dist52": f["dist52"].at[hoy, t] / 100 if t in p.cierre else None,
                 "volsem": f["volsem"].at[hoy, t] if t in p.cierre else None,
-                "vol": f["vol90"].at[hoy, t] / 100 if t in p.cierre else None}
+                "vol": vol_pron(t, f, hoy) if t in p.cierre else None}
 
     ultima = rec["fecha"].max()
     actual = [fila(s) for s in rec[rec["fecha"] == ultima].itertuples(index=False)]
@@ -184,14 +197,41 @@ def armar_cartera(todas, p, f, info, acciones, marc):
                           "por_mercado": marc["por_mercado"].get("recomendada", {})}}
 
 
+def correr_modelos(p, sint):
+    """Dolar (VARX + GARCH/GARCH-X), contagio desde Nueva York (VARX) y correlaciones (DCC).
+    Si algo falla, la pagina igual se publica: el error queda anotado."""
+    out = {"errores": {}}
+    try:
+        local = RAIZ.parent / "dolar" / "datos" / "base_con_depuc.dta"
+        out["dolar"] = dolar.correr(p, local=local if sint and local.exists() else None)
+    except Exception as ex:
+        out["errores"]["dolar"] = f"{ex.__class__.__name__}: {ex}"
+    try:
+        idx = (modelos.sintetico_indices(p.cierre.index) if sint
+               else datos._bajar(list(modelos.INDICES), "5y", lote=20)["Close"])
+        idx.index = pd.to_datetime(idx.index).tz_localize(None) if getattr(idx.index, "tz", None) else pd.to_datetime(idx.index)
+        out["contagio"] = modelos.contagio(idx)
+    except Exception as ex:
+        out["errores"]["contagio"] = f"{ex.__class__.__name__}: {ex}"
+    try:
+        cols = [c for c in modelos.ETF_DCC if c in p.cierre]
+        out["dcc"] = modelos.dcc(p.cierre[cols])
+    except Exception as ex:
+        out["errores"]["dcc"] = f"{ex.__class__.__name__}: {ex}"
+    for k, v in out["errores"].items():
+        print(f"Modelo {k} fallo: {v}")
+    return out
+
+
 def main():
     global SALIDA
     sint = "--sintetico" in sys.argv
     if sint:   # la prueba escribe en prueba/ (ignorada por git) para no ensuciar el registro real
         prueba = RAIZ / "prueba"
         registro.F_SENALES, registro.F_RESULT = prueba / "senales.csv", prueba / "resultados.csv"
+        dolar.F_REG = prueba / "dolar.csv"
         SALIDA = prueba / "datos"
-        for f_ in ((registro.F_SENALES, registro.F_RESULT) if "--seguir" not in sys.argv else ()):
+        for f_ in ((registro.F_SENALES, registro.F_RESULT, dolar.F_REG) if "--seguir" not in sys.argv else ()):
             f_.unlink(missing_ok=True)
     instr = pd.read_csv(RAIZ / "universo" / "instrumentos.csv")
     p = datos.sintetico(instr) if sint else datos.descargar(instr, config.PERIODO_DESCARGA, config.BENCHMARK)
@@ -206,6 +246,12 @@ def main():
           f"({cal[0].date()} a {cal[-1].date()}), USD/CLP {p.usdclp.iloc[-1]:.1f}")
 
     f = senales.indicadores(p)
+    global GARCH
+    try:
+        GARCH = modelos.garch_vol(p.cierre)
+        print(f"GARCH: {len(GARCH)} instrumentos")
+    except Exception as ex:
+        print(f"GARCH fallo: {ex}")
     cand = senales.candidatos(f, acciones)
 
     # ---- 1. senales nuevas ----
@@ -323,6 +369,7 @@ def main():
         "cartera": cartera,
         "mercados": mapa_mercados(p, instr, f),
     })
+    guardar("modelos.json", correr_modelos(p, sint))
     guardar("marcador.json", {
         "fecha": hoy, "horizontes": config.HORIZONTES, "nombres": config.NOMBRES_SENAL,
         "n_senales": len(todas), "n_vivo": int((todas["origen"] == "vivo").sum()),

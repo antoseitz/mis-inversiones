@@ -16,7 +16,7 @@ concurrency:
 jobs:
   correr:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +27,10 @@ jobs:
       - name: Actualizar lista del S&P 500
         run: python universo/armar_universo.py --web || python universo/armar_universo.py
       - name: Calcular senales y marcador
+        env:
+          BCCH_TOKEN: ${{ secrets.BCCH_TOKEN }}
+          BCCH_USUARIO: ${{ secrets.BCCH_USUARIO }}
+          BCCH_CLAVE: ${{ secrets.BCCH_CLAVE }}
         run: python -m motor.main
       - name: Guardar en el repositorio
         run: |
