@@ -29,7 +29,8 @@ F_RESULT = RAIZ / "registro" / "resultados.csv"
 COLS_SENAL = ["id", "fecha", "ticker", "nombre", "tipo", "puntaje", "cierre_local", "moneda",
               "cierre_clp", "origen", "registrado_utc"]
 COLS_RES = ["id", "h", "fecha_salida", "ret_apertura", "ret_cierre", "ret_neto", "spy", "base",
-            "exceso_spy", "exceso_base", "costo_ida_vuelta", "calculado_utc"]
+            "exceso_spy", "exceso_base", "costo_ida_vuelta", "nota", "calculado_utc"]
+ESPERA_SIN_PRECIO = 15     # dias habiles que se espera un precio antes de darlo por perdido
 
 
 def leer(f, cols):
@@ -53,15 +54,22 @@ def costo_lado(donde: str) -> float:
 
 
 def retornos_futuros(p, acciones):
-    """Para cada h: tabla fecha-de-senal x ticker con el retorno en CLP de comprar en t+1 y vender en t+h."""
-    cl = p.cierre * p.a_clp
+    """Para cada h: tabla fecha-de-senal x ticker con el retorno en CLP de comprar en t+1 y vender en t+h.
+    Solo usa precios reales (no rellenados): si t+1 o t+h es feriado para esa accion, se compra o
+    vende en el siguiente dia que cotice (hasta 4 dias despues), con el dolar de ese dia."""
+    cl = p.cierre_bruto * p.a_clp
     op = p.apertura * p.a_clp
+    cl_sig = cl.bfill(limit=4)
+    ent_ap = op.bfill(limit=4).shift(-1)
+    ent_ci = cl_sig.shift(-1)
+    ult_valido = cl.ffill()
     out = {}
     for h in config.HORIZONTES:
-        salida = cl.shift(-h)
-        ap = salida / op.shift(-1) - 1
-        ci = salida / cl.shift(-1) - 1
-        out[h] = {"ap": ap, "ci": ci, "base": ap[acciones].mean(axis=1)}
+        salida = cl_sig.shift(-h)
+        ap = salida / ent_ap - 1
+        out[h] = {"ap": ap, "ci": salida / ent_ci - 1, "base": ap[acciones].mean(axis=1),
+                  "ap_ultimo": ult_valido.shift(-h) / ent_ap - 1,
+                  "ci_ultimo": ult_valido.shift(-h) / ent_ci - 1}
     return out
 
 
@@ -73,39 +81,60 @@ def evaluar(senales: pd.DataFrame, hechos: pd.DataFrame, p, instr, acciones) -> 
     ya = set(zip(hechos["id"], hechos["h"].astype(int))) if len(hechos) else set()
     fut = retornos_futuros(p, acciones)
     donde = instr.set_index("ticker")["donde"].to_dict()
+    region = instr.set_index("ticker")["region"].to_dict()
     bm = config.BENCHMARK
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     filas = []
     for s in senales.itertuples(index=False):
         d = pd.Timestamp(s.fecha)
         i = pos.get(d)
-        if i is None or s.ticker not in p.cierre:
+        if i is None:
             continue
         c = costo_lado(donde.get(s.ticker, ""))
+        imp = config.IMPUESTO_COMPRA.get(region.get(s.ticker, ""), 0.0)
         for h in config.HORIZONTES:
             if (s.id, h) in ya or i + h > len(cal) - 1:
                 continue
+            vencida = i + h + ESPERA_SIN_PRECIO <= len(cal) - 1
+            nota = ""
+            if s.ticker not in p.cierre:
+                if vencida:   # salio del universo y ya no hay precios: queda anotada, sin numero
+                    filas.append({"id": s.id, "h": h, "fecha_salida": cal[i + h].strftime("%Y-%m-%d"),
+                                  "nota": "sin precios", "calculado_utc": ahora})
+                continue
             ap = fut[h]["ap"].at[d, s.ticker]
             ci = fut[h]["ci"].at[d, s.ticker]
+            if not np.isfinite(ap):
+                if not vencida:
+                    continue          # todavia puede llegar el precio (feriado, Yahoo atrasado)
+                ap = fut[h]["ap_ultimo"].at[d, s.ticker]
+                ci = fut[h]["ci_ultimo"].at[d, s.ticker]
+                nota = "ultimo precio disponible" if np.isfinite(ap) else "sin precios"
             spy = fut[h]["ap"].at[d, bm]
             base = fut[h]["base"].at[d]
-            if not np.isfinite(ap):
+            if not np.isfinite(spy):
                 continue
-            neto = (1 + ap) * (1 - c) ** 2 - 1
+            neto = (1 + ap) * (1 - c) ** 2 * (1 - imp) - 1
             filas.append({"id": s.id, "h": h, "fecha_salida": cal[i + h].strftime("%Y-%m-%d"),
                           "ret_apertura": ap, "ret_cierre": ci, "ret_neto": neto, "spy": spy, "base": base,
                           "exceso_spy": neto - spy, "exceso_base": neto - base,
-                          "costo_ida_vuelta": 1 - (1 - c) ** 2, "calculado_utc": ahora})
+                          "costo_ida_vuelta": 1 - (1 - c) ** 2 * (1 - imp), "nota": nota,
+                          "calculado_utc": ahora})
     return pd.DataFrame(filas, columns=COLS_RES)
 
 
-def _stats(g: pd.DataFrame) -> dict:
+def _stats(g: pd.DataFrame, h: int) -> dict:
+    sin = int(g["ret_neto"].isna().sum())
+    g = g[g["ret_neto"].notna()]
     n = len(g)
     if n == 0:
-        return {"n": 0}
+        return {"n": 0, "sin_precio": sin}
     m, s = g["ret_neto"].mean(), g["ret_neto"].std()
+    # Las ventanas de h dias se traslapan: 50 senales en la misma semana son casi un solo dato.
+    # "periodos" cuenta cuantos tramos de h dias habiles distintos tienen al menos una senal.
+    dias = np.busday_count(np.datetime64("2000-01-03"), pd.to_datetime(g["fecha"]).values.astype("datetime64[D]"))
     return {
-        "n": n,
+        "n": n, "sin_precio": sin, "periodos": int(len(np.unique(dias // h))),
         "media_neta": m,
         "mediana_neta": g["ret_neto"].median(),
         "pct_ganadoras": (g["ret_neto"] > 0).mean(),
@@ -123,20 +152,23 @@ def _stats(g: pd.DataFrame) -> dict:
 
 
 def marcador(senales: pd.DataFrame, res: pd.DataFrame) -> dict:
+    out = {"tipos": {}, "plazo": config.PLAZO, "veredicto": {}}
     if res.empty:
-        return {"tipos": {}, "mejor_h": {}, "le_gana_a_spy": {}}
+        return out
     r = res.merge(senales[["id", "tipo", "origen", "fecha"]], on="id", how="inner")
-    out = {"tipos": {}, "mejor_h": {}, "le_gana_a_spy": {}}
     for tipo in config.NOMBRES_SENAL:
         out["tipos"][tipo] = {}
-        mejor, mejor_val = None, -np.inf
         for h in config.HORIZONTES:
             g = r[(r["tipo"] == tipo) & (r["h"] == h)]
-            todos = _stats(g)
-            out["tipos"][tipo][str(h)] = {"todas": todos, "vivo": _stats(g[g["origen"] == "vivo"])}
-            # el "mejor plazo" pide una muestra minima y se juzga por cuanto le gano a SPY
-            if todos["n"] >= 30 and todos["exceso_spy"] > mejor_val:
-                mejor, mejor_val = h, todos["exceso_spy"]
-        out["mejor_h"][tipo] = mejor
-        out["le_gana_a_spy"][tipo] = bool(mejor is not None and mejor_val > 0)
+            out["tipos"][tipo][str(h)] = {"todas": _stats(g, h), "vivo": _stats(g[g["origen"] == "vivo"], h)}
+        # veredicto al plazo fijo: manda lo "en vivo" cuando ya hay suficiente; si no, lo retro
+        h = config.PLAZO[tipo]
+        viv, tod = out["tipos"][tipo][str(h)]["vivo"], out["tipos"][tipo][str(h)]["todas"]
+        base = viv if viv.get("periodos", 0) >= config.MIN_PERIODOS else tod
+        out["veredicto"][tipo] = {
+            "fuente": "vivo" if base is viv else "todas",
+            "suficiente": base.get("periodos", 0) >= config.MIN_PERIODOS,
+            "le_gana_a_spy": bool(base.get("n") and base["exceso_spy"] > 0),
+            "le_gana_al_promedio": bool(base.get("n") and base["exceso_base"] > 0),
+        }
     return out

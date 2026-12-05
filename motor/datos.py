@@ -26,6 +26,7 @@ FX_YAHOO = {
 class Panel:
     apertura: pd.DataFrame
     cierre: pd.DataFrame
+    cierre_bruto: pd.DataFrame   # sin rellenar feriados (NaN si ese dia no cotizo)
     volumen: pd.DataFrame
     a_clp: pd.DataFrame      # multiplicar precio local por esto = precio en CLP
     a_usd: pd.DataFrame
@@ -81,8 +82,12 @@ def descargar(instr: pd.DataFrame, periodo: str, benchmark: str) -> Panel:
 
 def armar_panel(instr, op, cl, vo, fx_raw, benchmark) -> Panel:
     """Alinea todo al calendario del benchmark y calcula los factores de conversion."""
-    for t in (op, cl, vo, fx_raw):
-        t.index = pd.to_datetime(t.index).tz_localize(None).normalize()
+    def norm(t):
+        t = t.copy()
+        idx = pd.to_datetime(t.index)
+        t.index = (idx.tz_localize(None) if idx.tz is not None else idx).normalize()
+        return t[~t.index.duplicated(keep="last")].sort_index()
+    op, cl, vo, fx_raw = (norm(t) for t in (op, cl, vo, fx_raw))
     cal = cl[benchmark].dropna().index
     cl_ok = cl.reindex(cal)
     cierre = cl_ok.ffill(limit=5)
@@ -101,7 +106,28 @@ def armar_panel(instr, op, cl, vo, fx_raw, benchmark) -> Panel:
     a_usd = pd.DataFrame({c: usd_por[info.loc[c, "moneda"]] / float(info.loc[c, "divisor"]) for c in cols},
                          index=cal)
     a_clp = a_usd.mul(usdclp, axis=0)
-    return Panel(apertura[cols], cierre[cols], volumen[cols], a_clp, a_usd, usdclp)
+    return Panel(apertura[cols], cierre[cols], cl_ok[cols], volumen[cols], a_clp, a_usd, usdclp)
+
+
+def validar(p: Panel, instr: pd.DataFrame):
+    """Corta la corrida si los datos del ultimo dia estan incompletos o raros. Mejor no anotar
+    nada que anotar para siempre una senal o un resultado calculado con datos malos."""
+    ult = p.cierre.index[-1]
+    eeuu = [t for t in instr.loc[instr["moneda"] == "USD", "ticker"] if t in p.cierre_bruto]
+    cobertura = p.cierre_bruto.loc[ult, eeuu].notna().mean() if eeuu else 0
+    esperados = (instr["moneda"] == "USD").sum()
+    if len(eeuu) < 0.95 * esperados or cobertura < 0.95:
+        raise SystemExit(f"Descarga incompleta: {len(eeuu)}/{esperados} de EE.UU., "
+                         f"{cobertura:.0%} con cierre el {ult.date()}. No se registra nada hoy.")
+    clp = p.usdclp.dropna()
+    if not np.isfinite(p.usdclp.iloc[-1]) or len(clp) < 2:
+        raise SystemExit("Falta el dolar (CLP=X). No se registra nada hoy.")
+    salto = abs(clp.iloc[-1] / clp.iloc[-2] - 1)
+    if salto > 0.04:
+        raise SystemExit(f"El dolar salto {salto:.1%} en un dia: dato sospechoso, no se registra nada.")
+    faltan_fx = [c for c in p.a_clp.columns if not np.isfinite(p.a_clp.at[ult, c])]
+    if faltan_fx:
+        raise SystemExit(f"Falta tipo de cambio para {len(faltan_fx)} instrumentos (ej. {faltan_fx[:3]}).")
 
 
 def sintetico(instr: pd.DataFrame, dias=780, semilla=7) -> Panel:

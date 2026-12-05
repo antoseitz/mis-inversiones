@@ -1,610 +1,610 @@
-ticker,nombre,tipo,region,sector,moneda,divisor,donde
-MMM,3M,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-AOS,A. O. Smith,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-ABT,Abbott Laboratories,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-ABBV,AbbVie,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-ACN,Accenture,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-ADBE,Adobe Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-AMD,Advanced Micro Devices,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-AES,AES Corporation,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-AFL,Aflac,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-A,Agilent Technologies,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-APD,Air Products,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-ABNB,Airbnb,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-AKAM,Akamai Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-ALB,Albemarle Corporation,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-ARE,Alexandria Real Estate Equities,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-ALGN,Align Technology,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-ALLE,Allegion,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-LNT,Alliant Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-ALL,Allstate,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-GOOGL,Alphabet Inc. (Class A),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-GOOG,Alphabet Inc. (Class C),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-MO,Altria,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-AMZN,Amazon,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-AMCR,Amcor,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-AEE,Ameren,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-AEP,American Electric Power,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-AXP,American Express,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-AIG,American International Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-AMT,American Tower,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-AWK,American Water Works,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-AMP,Ameriprise Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-AME,Ametek,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-AMGN,Amgen,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-APH,Amphenol,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-ADI,Analog Devices,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-AON,Aon plc,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-APA,APA Corporation,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-APO,Apollo Global Management,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-AAPL,Apple Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-AMAT,Applied Materials,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-APP,AppLovin,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-APTV,Aptiv,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-ACGL,Arch Capital Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-ADM,Archer Daniels Midland,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-ARES,Ares Management,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-ANET,Arista Networks,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-AJG,Arthur J. Gallagher & Co.,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-AIZ,Assurant,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-T,AT&T,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-ATO,Atmos Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-ADSK,Autodesk,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-ADP,Automatic Data Processing,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-AZO,AutoZone,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-AVY,Avery Dennison,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-AXON,Axon Enterprise,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-BKR,Baker Hughes,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-BALL,Ball Corporation,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-BAC,Bank of America,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-BAX,Baxter International,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-BDX,Becton Dickinson,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-BRK-B,Berkshire Hathaway,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-BBY,Best Buy,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-TECH,Bio-Techne,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-BIIB,Biogen,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-BLK,BlackRock,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-BX,Blackstone Inc.,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-XYZ,"Block, Inc.",accion,EE.UU.,Financials,USD,1,XTB|Fintual
-BE,Bloom Energy,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-BNY,BNY Mellon,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-BA,Boeing,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-BKNG,Booking Holdings,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-BSX,Boston Scientific,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-BMY,Bristol Myers Squibb,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-AVGO,Broadcom,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-BR,Broadridge Financial Solutions,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-BRO,Brown & Brown,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-BF-B,Brown–Forman,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-BG,Bunge Global,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-BXP,"BXP, Inc.",accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-CHRW,C.H. Robinson,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-CDNS,Cadence Design Systems,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-CPT,Camden Property Trust,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-COF,Capital One,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CAH,Cardinal Health,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-CCL,Carnival Corporation,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-CARR,Carrier Global,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-CVNA,Carvana,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-CASY,Casey's,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-CAT,Caterpillar Inc.,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-CBOE,Cboe Global Markets,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CBRE,CBRE Group,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-CDW,CDW Corporation,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-COR,Cencora,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-CNC,Centene Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-CNP,CenterPoint Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-CF,CF Industries,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-CRL,Charles River Laboratories,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-SCHW,Charles Schwab Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CHTR,Charter Communications,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-CVX,Chevron Corporation,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-CMG,Chipotle Mexican Grill,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-CB,Chubb Limited,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CHD,Church & Dwight,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-CIEN,Ciena,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-CI,Cigna,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-CINF,Cincinnati Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CTAS,Cintas,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-CSCO,Cisco,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-C,Citigroup,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CFG,Citizens Financial Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CLX,Clorox,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-CME,CME Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CMS,CMS Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-KO,Coca-Cola Company (The),accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-CTSH,Cognizant,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-COHR,Coherent Corp.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-COIN,Coinbase,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CL,Colgate-Palmolive,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-CMCSA,Comcast,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-FIX,Comfort Systems USA,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-COP,ConocoPhillips,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-ED,Consolidated Edison,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-STZ,Constellation Brands,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-CEG,Constellation Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-COO,Cooper Companies (The),accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-CPRT,Copart,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-GLW,Corning Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-CPAY,Corpay,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CSGP,CoStar Group,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-COST,Costco,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-CRH,CRH plc,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-CRWD,CrowdStrike,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-CCI,Crown Castle,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-CSX,CSX Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-CMI,Cummins,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-CVS,CVS Health,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-DHR,Danaher Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-DRI,Darden Restaurants,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-DDOG,Datadog,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-DVA,DaVita,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-DECK,Deckers Brands,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-DE,Deere & Company,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-DELL,Dell Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-DAL,Delta Air Lines,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-DVN,Devon Energy,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-DXCM,Dexcom,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-FANG,Diamondback Energy,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-DLR,Digital Realty,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-DG,Dollar General,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-DLTR,Dollar Tree,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-D,Dominion Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-DPZ,Domino's,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-DASH,DoorDash,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-DOV,Dover Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-DOW,Dow Inc.,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-DHI,D. R. Horton,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-DTE,DTE Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-DUK,Duke Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-DD,DuPont,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-ETN,Eaton Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-EBAY,eBay Inc.,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-ECHO,EchoStar,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-ECL,Ecolab,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-EIX,Edison International,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-EW,Edwards Lifesciences,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-ELV,Elevance Health,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-EME,Emcor,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-EMR,Emerson Electric,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-ETR,Entergy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-EOG,EOG Resources,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-EQT,EQT Corporation,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-EFX,Equifax,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-EQIX,Equinix,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-ERIE,Erie Indemnity,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-ESS,Essex Property Trust,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-EL,Estée Lauder Companies (The),accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-EG,Everest Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-EVRG,Evergy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-P,Everpure,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-ES,Eversource Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-EXC,Exelon,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-EXE,Expand Energy,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-EXPE,Expedia Group,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-EXPD,Expeditors International,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-EXR,Extra Space Storage,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-XOM,ExxonMobil,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-FFIV,"F5, Inc.",accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-FDS,FactSet,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-FICO,Fair Isaac,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-FAST,Fastenal,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-FRT,Federal Realty Investment Trust,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-FDX,FedEx,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-FDXF,FedEx Freight,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-FERG,Ferguson Enterprises,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-FIS,Fidelity National Information Services,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-FITB,Fifth Third Bancorp,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-FSLR,First Solar,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-FE,FirstEnergy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-FISV,Fiserv,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-FLEX,Flex Ltd.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-F,Ford Motor Company,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-FTNT,Fortinet,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-FTV,Fortive,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-FOXA,Fox Corporation (Class A),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-FOX,Fox Corporation (Class B),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-BEN,Franklin Resources,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-FCX,Freeport-McMoRan,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-GRMN,Garmin,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-IT,Gartner,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-GE,GE Aerospace,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-GEHC,GE HealthCare,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-GEV,GE Vernova,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-GEN,Gen Digital,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-GNRC,Generac,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-GD,General Dynamics,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-GIS,General Mills,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-GM,General Motors,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-GPC,Genuine Parts Company,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-GILD,Gilead Sciences,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-GPN,Global Payments,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-GL,Globe Life,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-GDDY,GoDaddy,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-GS,Goldman Sachs,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-HAL,Halliburton,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-HIG,Hartford (The),accion,EE.UU.,Financials,USD,1,XTB|Fintual
-HAS,Hasbro,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-HCA,HCA Healthcare,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-DOC,Healthpeak Properties,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-HSIC,Henry Schein,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-HSY,Hershey Company (The),accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-HPE,Hewlett Packard Enterprise,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-HLT,Hilton Worldwide,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-HD,Home Depot (The),accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-HONA,Honeywell Aerospace,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-HON,Honeywell Technologies,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-HRL,Hormel Foods,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-HST,Host Hotels & Resorts,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-HWM,Howmet Aerospace,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-HPQ,HP Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-HUBB,Hubbell Incorporated,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-HUM,Humana,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-HBAN,Huntington Bancshares,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-HII,Huntington Ingalls Industries,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-IBM,IBM,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-IEX,IDEX Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-IDXX,Idexx Laboratories,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-ITW,Illinois Tool Works,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-ILMN,"Illumina, Inc.",accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-INCY,Incyte,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-IR,Ingersoll Rand,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-PODD,Insulet Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-INTC,Intel,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-IBKR,Interactive Brokers,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-ICE,Intercontinental Exchange,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-IFF,International Flavors & Fragrances,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-IP,International Paper,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-INTU,Intuit,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-ISRG,Intuitive Surgical,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-IVZ,Invesco,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-INVH,Invitation Homes,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-IQV,IQVIA,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-IRM,Iron Mountain,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-JBHT,J.B. Hunt,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-JBL,Jabil,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-JKHY,Jack Henry & Associates,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-J,Jacobs Solutions,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-JNJ,Johnson & Johnson,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-JCI,Johnson Controls,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-JPM,JPMorgan Chase,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-KDP,Keurig Dr Pepper,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-KEY,KeyCorp,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-KEYS,Keysight Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-KMB,Kimberly-Clark,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-KIM,Kimco Realty,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-KMI,Kinder Morgan,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-KKR,KKR & Co.,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-KLAC,KLA Corporation,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-KHC,Kraft Heinz,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-KR,Kroger,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-LHX,L3Harris,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-LH,Labcorp,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-LRCX,Lam Research,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-LVS,Las Vegas Sands,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-LDOS,Leidos,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-LEN,Lennar,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-LII,Lennox International,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-LLY,Lilly (Eli),accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-LIN,Linde plc,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-LYV,Live Nation Entertainment,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-LMT,Lockheed Martin,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-L,Loews Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-LOW,Lowe's,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-LULU,Lululemon Athletica,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-LITE,Lumentum,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-LYB,LyondellBasell,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-MTB,M&T Bank,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-MPC,Marathon Petroleum,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-MAR,Marriott International,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-MRSH,Marsh McLennan,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-MLM,Martin Marietta Materials,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-MRVL,Marvell Technology,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-MAS,Masco,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-MA,Mastercard,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-MKC,McCormick & Company,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-MCD,McDonald's,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-MCK,McKesson,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-MDT,Medtronic,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-MRK,Merck & Co.,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-META,Meta Platforms,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-MET,MetLife,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-MTD,Mettler Toledo,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-MGM,MGM Resorts,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-MCHP,Microchip Technology,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-MU,Micron Technology,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-MSFT,Microsoft,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-MAA,Mid-America Apartment Communities,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-MRNA,Moderna,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-MDLZ,Mondelez International,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-MPWR,Monolithic Power Systems,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-MNST,Monster Beverage,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-MCO,Moody's Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-MS,Morgan Stanley,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-MOS,Mosaic Company (The),accion,EE.UU.,Materials,USD,1,XTB|Fintual
-MSI,Motorola Solutions,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-MSCI,MSCI,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-NDAQ,"Nasdaq, Inc.",accion,EE.UU.,Financials,USD,1,XTB|Fintual
-NTAP,NetApp,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-NFLX,Netflix,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-NEM,Newmont,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-NWSA,News Corp (Class A),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-NWS,News Corp (Class B),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-NEE,NextEra Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-NKE,"Nike, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-NI,NiSource,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-NDSN,Nordson Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-NSC,Norfolk Southern,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-NTRS,Northern Trust,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-NOC,Northrop Grumman,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-NCLH,Norwegian Cruise Line Holdings,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-NRG,NRG Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-NUE,Nucor,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-NVDA,Nvidia,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-NVR,"NVR, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-NXPI,NXP Semiconductors,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-ORLY,O'Reilly Automotive,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-OXY,Occidental Petroleum,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-OKTA,"Okta, Inc.",accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-ODFL,Old Dominion,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-OMC,Omnicom Group,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-ON,ON Semiconductor,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-OKE,Oneok,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-ORCL,Oracle Corporation,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-OTIS,Otis Worldwide,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-PCAR,Paccar,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-PKG,Packaging Corporation of America,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-PLTR,Palantir Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-PANW,Palo Alto Networks,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-PH,Parker Hannifin,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-PAYX,Paychex,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-PYPL,PayPal,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-PNR,Pentair,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-PEP,PepsiCo,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-PFE,Pfizer,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-PCG,PG&E Corporation,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-PM,Philip Morris International,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-PSX,Phillips 66,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-PNW,Pinnacle West Capital,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-PNC,PNC Financial Services,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-PPG,PPG Industries,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-PPL,PPL Corporation,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-PFG,Principal Financial Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-PG,Procter & Gamble,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-PGR,Progressive Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-PLD,Prologis,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-PRU,Prudential Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-PTC,PTC Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-PEG,Public Service Enterprise Group,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-PSA,Public Storage,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-PHM,PulteGroup,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-Q,Qnity Electronics,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-QCOM,Qualcomm,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-PWR,Quanta Services,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-DGX,Quest Diagnostics,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-RL,Ralph Lauren Corporation,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-RJF,Raymond James Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-RDDT,Reddit,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-O,Realty Income,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-REG,Regency Centers,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-REGN,Regeneron Pharmaceuticals,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-RF,Regions Financial Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-RSG,Republic Services,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-RMD,ResMed,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-RVTY,Revvity,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-HOOD,Robinhood Markets,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-ROK,Rockwell Automation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-ROL,"Rollins, Inc.",accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-ROP,Roper Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-ROST,Ross Stores,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-RCL,Royal Caribbean Group,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-RTX,RTX Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-SPGI,S&P Global,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-CRM,Salesforce,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-SNDK,Sandisk,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-SBAC,SBA Communications,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-SLB,Schlumberger,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-STX,Seagate Technology,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-SRE,Sempra,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-NOW,ServiceNow,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-SHW,Sherwin-Williams,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-SPG,Simon Property Group,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-SKYD,Skydance,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-SWKS,Skyworks Solutions,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-SJM,J.M. Smucker Company (The),accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-SW,Smurfit Westrock,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-SNA,Snap-on,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-SOLV,Solventum,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-SO,Southern Company,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-LUV,Southwest Airlines,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-SWK,Stanley Black & Decker,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-SBUX,Starbucks,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-STT,State Street Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-STLD,Steel Dynamics,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-STE,Steris,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-SYK,Stryker Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-SMCI,Supermicro,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-SYF,Synchrony Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-SNPS,Synopsys,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-SYY,Sysco,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-TMUS,T-Mobile US,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-TROW,T. Rowe Price,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-TTWO,Take-Two Interactive,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-TPR,"Tapestry, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-TRGP,Targa Resources,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-TGT,Target Corporation,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-TEL,TE Connectivity,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-TDY,Teledyne Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-TER,Teradyne,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-TSLA,"Tesla, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-TXN,Texas Instruments,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-TPL,Texas Pacific Land Corporation,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-TXT,Textron,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-TMO,Thermo Fisher Scientific,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-TJX,TJX Companies,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-TKO,TKO Group Holdings,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-TSCO,Tractor Supply,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-TT,Trane Technologies,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-TDG,TransDigm Group,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-TRV,Travelers Companies (The),accion,EE.UU.,Financials,USD,1,XTB|Fintual
-TRMB,Trimble Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-TFC,Truist Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-TWLO,Twilio,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-TYL,Tyler Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-TSN,Tyson Foods,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-USB,U.S. Bancorp,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-UBER,Uber,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-UDR,"UDR, Inc.",accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-ULTA,Ulta Beauty,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-UNP,Union Pacific Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-UAL,United Airlines Holdings,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-UPS,United Parcel Service,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-URI,United Rentals,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-UNH,UnitedHealth Group,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-UHS,Universal Health Services,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-VLO,Valero Energy,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-VEEV,Veeva Systems,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-VTR,Ventas,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-VLTO,Veralto,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-VRSN,Verisign,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-VRSK,Verisk Analytics,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-VZ,Verizon,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-VRTX,Vertex Pharmaceuticals,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-VRT,Vertiv,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-VTRS,Viatris,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-VICI,Vici Properties,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-V,Visa Inc.,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-VST,Vistra Corp.,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-VMRK,Vivmark Residential,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-VMC,Vulcan Materials Company,accion,EE.UU.,Materials,USD,1,XTB|Fintual
-VYLR,Vylor,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-WRB,W. R. Berkley Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-GWW,W. W. Grainger,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-WAB,Wabtec,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-WMT,Walmart,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual
-DIS,Walt Disney Company (The),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual
-WM,Waste Management,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-WAT,Waters Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-WEC,WEC Energy Group,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-WFC,Wells Fargo,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-WELL,Welltower,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-WST,West Pharmaceutical Services,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-WDC,Western Digital,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-WY,Weyerhaeuser,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual
-WSM,"Williams-Sonoma, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-WMB,Williams Companies,accion,EE.UU.,Energy,USD,1,XTB|Fintual
-WTW,Willis Towers Watson,accion,EE.UU.,Financials,USD,1,XTB|Fintual
-WDAY,"Workday, Inc.",accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-WYNN,Wynn Resorts,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-XEL,Xcel Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual
-XYL,Xylem Inc.,accion,EE.UU.,Industrials,USD,1,XTB|Fintual
-YUM,Yum! Brands,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual
-ZBRA,Zebra Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual
-ZBH,Zimmer Biomet,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-ZTS,Zoetis,accion,EE.UU.,Health Care,USD,1,XTB|Fintual
-SAP.DE,SAP,accion,Alemania,,EUR,1,XTB
-SIE.DE,Siemens,accion,Alemania,,EUR,1,XTB
-ALV.DE,Allianz,accion,Alemania,,EUR,1,XTB
-DTE.DE,Deutsche Telekom,accion,Alemania,,EUR,1,XTB
-MBG.DE,Mercedes-Benz,accion,Alemania,,EUR,1,XTB
-BMW.DE,BMW,accion,Alemania,,EUR,1,XTB
-BAS.DE,BASF,accion,Alemania,,EUR,1,XTB
-BAYN.DE,Bayer,accion,Alemania,,EUR,1,XTB
-ADS.DE,Adidas,accion,Alemania,,EUR,1,XTB
-IFX.DE,Infineon,accion,Alemania,,EUR,1,XTB
-MUV2.DE,Munich Re,accion,Alemania,,EUR,1,XTB
-DB1.DE,Deutsche Boerse,accion,Alemania,,EUR,1,XTB
-RHM.DE,Rheinmetall,accion,Alemania,,EUR,1,XTB
-DBK.DE,Deutsche Bank,accion,Alemania,,EUR,1,XTB
-VOW3.DE,Volkswagen,accion,Alemania,,EUR,1,XTB
-EOAN.DE,E.ON,accion,Alemania,,EUR,1,XTB
-MC.PA,LVMH,accion,Francia,,EUR,1,XTB
-OR.PA,L'Oreal,accion,Francia,,EUR,1,XTB
-RMS.PA,Hermes,accion,Francia,,EUR,1,XTB
-TTE.PA,TotalEnergies,accion,Francia,,EUR,1,XTB
-SAN.PA,Sanofi,accion,Francia,,EUR,1,XTB
-AIR.PA,Airbus,accion,Francia,,EUR,1,XTB
-SU.PA,Schneider Electric,accion,Francia,,EUR,1,XTB
-AI.PA,Air Liquide,accion,Francia,,EUR,1,XTB
-BNP.PA,BNP Paribas,accion,Francia,,EUR,1,XTB
-CS.PA,AXA,accion,Francia,,EUR,1,XTB
-DG.PA,Vinci,accion,Francia,,EUR,1,XTB
-SAF.PA,Safran,accion,Francia,,EUR,1,XTB
-EL.PA,EssilorLuxottica,accion,Francia,,EUR,1,XTB
-KER.PA,Kering,accion,Francia,,EUR,1,XTB
-GLE.PA,Societe Generale,accion,Francia,,EUR,1,XTB
-DSY.PA,Dassault Systemes,accion,Francia,,EUR,1,XTB
-ASML.AS,ASML,accion,Paises Bajos,,EUR,1,XTB
-PRX.AS,Prosus,accion,Paises Bajos,,EUR,1,XTB
-INGA.AS,ING,accion,Paises Bajos,,EUR,1,XTB
-AD.AS,Ahold Delhaize,accion,Paises Bajos,,EUR,1,XTB
-HEIA.AS,Heineken,accion,Paises Bajos,,EUR,1,XTB
-ADYEN.AS,Adyen,accion,Paises Bajos,,EUR,1,XTB
-ITX.MC,Inditex,accion,España,,EUR,1,XTB
-SAN.MC,Banco Santander,accion,España,,EUR,1,XTB
-IBE.MC,Iberdrola,accion,España,,EUR,1,XTB
-BBVA.MC,BBVA,accion,España,,EUR,1,XTB
-TEF.MC,Telefonica,accion,España,,EUR,1,XTB
-AMS.MC,Amadeus,accion,España,,EUR,1,XTB
-ENEL.MI,Enel,accion,Italia,,EUR,1,XTB
-ISP.MI,Intesa Sanpaolo,accion,Italia,,EUR,1,XTB
-UCG.MI,UniCredit,accion,Italia,,EUR,1,XTB
-ENI.MI,Eni,accion,Italia,,EUR,1,XTB
-RACE.MI,Ferrari,accion,Italia,,EUR,1,XTB
-NESN.SW,Nestle,accion,Suiza,,CHF,1,XTB
-ROG.SW,Roche,accion,Suiza,,CHF,1,XTB
-NOVN.SW,Novartis,accion,Suiza,,CHF,1,XTB
-UBSG.SW,UBS,accion,Suiza,,CHF,1,XTB
-ZURN.SW,Zurich Insurance,accion,Suiza,,CHF,1,XTB
-ABBN.SW,ABB,accion,Suiza,,CHF,1,XTB
-CFR.SW,Richemont,accion,Suiza,,CHF,1,XTB
-LONN.SW,Lonza,accion,Suiza,,CHF,1,XTB
-SHEL.L,Shell,accion,Reino Unido,,GBP,100,XTB
-AZN.L,AstraZeneca,accion,Reino Unido,,GBP,100,XTB
-HSBA.L,HSBC,accion,Reino Unido,,GBP,100,XTB
-ULVR.L,Unilever,accion,Reino Unido,,GBP,100,XTB
-BP.L,BP,accion,Reino Unido,,GBP,100,XTB
-GSK.L,GSK,accion,Reino Unido,,GBP,100,XTB
-RIO.L,Rio Tinto,accion,Reino Unido,,GBP,100,XTB
-DGE.L,Diageo,accion,Reino Unido,,GBP,100,XTB
-REL.L,RELX,accion,Reino Unido,,GBP,100,XTB
-LSEG.L,London Stock Exchange,accion,Reino Unido,,GBP,100,XTB
-BARC.L,Barclays,accion,Reino Unido,,GBP,100,XTB
-LLOY.L,Lloyds,accion,Reino Unido,,GBP,100,XTB
-RR.L,Rolls-Royce,accion,Reino Unido,,GBP,100,XTB
-BA.L,BAE Systems,accion,Reino Unido,,GBP,100,XTB
-GLEN.L,Glencore,accion,Reino Unido,,GBP,100,XTB
-TSCO.L,Tesco,accion,Reino Unido,,GBP,100,XTB
-NOVO-B.CO,Novo Nordisk,accion,Dinamarca,,DKK,1,XTB
-DSV.CO,DSV,accion,Dinamarca,,DKK,1,XTB
-VOLV-B.ST,Volvo,accion,Suecia,,SEK,1,XTB
-ATCO-A.ST,Atlas Copco,accion,Suecia,,SEK,1,XTB
-ERIC-B.ST,Ericsson,accion,Suecia,,SEK,1,XTB
-INVE-B.ST,Investor AB,accion,Suecia,,SEK,1,XTB
-EQNR.OL,Equinor,accion,Noruega,,NOK,1,XTB
-DNB.OL,DNB Bank,accion,Noruega,,NOK,1,XTB
-SPY,S&P 500,etf,EE.UU.,,USD,1,XTB|Fintual
-QQQ,Nasdaq 100,etf,EE.UU.,,USD,1,XTB|Fintual
-IWM,Empresas chicas EE.UU.,etf,EE.UU.,,USD,1,XTB|Fintual
-VT,Mundo entero,etf,Mundo,,USD,1,XTB|Fintual
-VGK,Europa,etf,Europa,,USD,1,XTB|Fintual
-EWG,Alemania,etf,Europa,,USD,1,XTB|Fintual
-EWU,Reino Unido,etf,Europa,,USD,1,XTB|Fintual
-EWQ,Francia,etf,Europa,,USD,1,XTB|Fintual
-EWJ,Japon,etf,Asia,,USD,1,XTB|Fintual
-EWY,Corea del Sur,etf,Asia,,USD,1,XTB|Fintual
-EWT,Taiwan,etf,Asia,,USD,1,XTB|Fintual
-FXI,China grandes empresas,etf,Asia,,USD,1,XTB|Fintual
-MCHI,China amplio,etf,Asia,,USD,1,XTB|Fintual
-INDA,India,etf,Asia,,USD,1,XTB|Fintual
-VWO,Emergentes,etf,Emergentes,,USD,1,XTB|Fintual
-EWZ,Brasil,etf,Latinoamerica,,USD,1,XTB|Fintual
-EWW,Mexico,etf,Latinoamerica,,USD,1,XTB|Fintual
-ECH,Chile,etf,Latinoamerica,,USD,1,XTB|Fintual
-GLD,Oro,etf,Materias primas,,USD,1,XTB|Fintual
-TLT,Bonos EE.UU. 20+ años,etf,Bonos,,USD,1,XTB|Fintual
-XLK,Tecnologia EE.UU.,etf,Sector,,USD,1,XTB|Fintual
-XLF,Financiero EE.UU.,etf,Sector,,USD,1,XTB|Fintual
-XLE,Energia EE.UU.,etf,Sector,,USD,1,XTB|Fintual
-XLV,Salud EE.UU.,etf,Sector,,USD,1,XTB|Fintual
-SMH,Semiconductores,etf,Sector,,USD,1,XTB|Fintual
+ticker,nombre,tipo,region,sector,moneda,divisor,donde,activo
+MMM,3M,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+AOS,A. O. Smith,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+ABT,Abbott Laboratories,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+ABBV,AbbVie,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+ACN,Accenture,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+ADBE,Adobe Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+AMD,Advanced Micro Devices,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+AES,AES Corporation,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+AFL,Aflac,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+A,Agilent Technologies,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+APD,Air Products,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+ABNB,Airbnb,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+AKAM,Akamai Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+ALB,Albemarle Corporation,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+ARE,Alexandria Real Estate Equities,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+ALGN,Align Technology,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+ALLE,Allegion,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+LNT,Alliant Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+ALL,Allstate,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+GOOGL,Alphabet Inc. (Class A),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+GOOG,Alphabet Inc. (Class C),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+MO,Altria,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+AMZN,Amazon,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+AMCR,Amcor,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+AEE,Ameren,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+AEP,American Electric Power,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+AXP,American Express,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+AIG,American International Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+AMT,American Tower,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+AWK,American Water Works,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+AMP,Ameriprise Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+AME,Ametek,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+AMGN,Amgen,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+APH,Amphenol,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+ADI,Analog Devices,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+AON,Aon plc,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+APA,APA Corporation,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+APO,Apollo Global Management,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+AAPL,Apple Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+AMAT,Applied Materials,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+APP,AppLovin,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+APTV,Aptiv,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+ACGL,Arch Capital Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+ADM,Archer Daniels Midland,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+ARES,Ares Management,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+ANET,Arista Networks,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+AJG,Arthur J. Gallagher & Co.,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+AIZ,Assurant,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+T,AT&T,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+ATO,Atmos Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+ADSK,Autodesk,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+ADP,Automatic Data Processing,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+AZO,AutoZone,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+AVY,Avery Dennison,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+AXON,Axon Enterprise,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+BKR,Baker Hughes,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+BALL,Ball Corporation,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+BAC,Bank of America,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+BAX,Baxter International,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+BDX,Becton Dickinson,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+BRK-B,Berkshire Hathaway,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+BBY,Best Buy,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+TECH,Bio-Techne,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+BIIB,Biogen,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+BLK,BlackRock,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+BX,Blackstone Inc.,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+XYZ,"Block, Inc.",accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+BE,Bloom Energy,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+BNY,BNY Mellon,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+BA,Boeing,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+BKNG,Booking Holdings,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+BSX,Boston Scientific,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+BMY,Bristol Myers Squibb,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+AVGO,Broadcom,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+BR,Broadridge Financial Solutions,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+BRO,Brown & Brown,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+BF-B,Brown–Forman,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+BG,Bunge Global,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+BXP,"BXP, Inc.",accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+CHRW,C.H. Robinson,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+CDNS,Cadence Design Systems,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+CPT,Camden Property Trust,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+COF,Capital One,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CAH,Cardinal Health,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+CCL,Carnival Corporation,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+CARR,Carrier Global,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+CVNA,Carvana,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+CASY,Casey's,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+CAT,Caterpillar Inc.,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+CBOE,Cboe Global Markets,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CBRE,CBRE Group,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+CDW,CDW Corporation,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+COR,Cencora,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+CNC,Centene Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+CNP,CenterPoint Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+CF,CF Industries,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+CRL,Charles River Laboratories,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+SCHW,Charles Schwab Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CHTR,Charter Communications,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+CVX,Chevron Corporation,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+CMG,Chipotle Mexican Grill,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+CB,Chubb Limited,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CHD,Church & Dwight,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+CIEN,Ciena,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+CI,Cigna,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+CINF,Cincinnati Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CTAS,Cintas,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+CSCO,Cisco,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+C,Citigroup,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CFG,Citizens Financial Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CLX,Clorox,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+CME,CME Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CMS,CMS Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+KO,Coca-Cola Company (The),accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+CTSH,Cognizant,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+COHR,Coherent Corp.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+COIN,Coinbase,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CL,Colgate-Palmolive,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+CMCSA,Comcast,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+FIX,Comfort Systems USA,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+COP,ConocoPhillips,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+ED,Consolidated Edison,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+STZ,Constellation Brands,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+CEG,Constellation Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+COO,Cooper Companies (The),accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+CPRT,Copart,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+GLW,Corning Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+CPAY,Corpay,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CSGP,CoStar Group,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+COST,Costco,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+CRH,CRH plc,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+CRWD,CrowdStrike,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+CCI,Crown Castle,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+CSX,CSX Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+CMI,Cummins,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+CVS,CVS Health,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+DHR,Danaher Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+DRI,Darden Restaurants,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+DDOG,Datadog,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+DVA,DaVita,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+DECK,Deckers Brands,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+DE,Deere & Company,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+DELL,Dell Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+DAL,Delta Air Lines,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+DVN,Devon Energy,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+DXCM,Dexcom,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+FANG,Diamondback Energy,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+DLR,Digital Realty,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+DG,Dollar General,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+DLTR,Dollar Tree,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+D,Dominion Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+DPZ,Domino's,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+DASH,DoorDash,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+DOV,Dover Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+DOW,Dow Inc.,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+DHI,D. R. Horton,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+DTE,DTE Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+DUK,Duke Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+DD,DuPont,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+ETN,Eaton Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+EBAY,eBay Inc.,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+ECHO,EchoStar,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+ECL,Ecolab,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+EIX,Edison International,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+EW,Edwards Lifesciences,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+ELV,Elevance Health,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+EME,Emcor,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+EMR,Emerson Electric,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+ETR,Entergy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+EOG,EOG Resources,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+EQT,EQT Corporation,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+EFX,Equifax,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+EQIX,Equinix,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+ERIE,Erie Indemnity,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+ESS,Essex Property Trust,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+EL,Estée Lauder Companies (The),accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+EG,Everest Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+EVRG,Evergy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+P,Everpure,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+ES,Eversource Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+EXC,Exelon,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+EXE,Expand Energy,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+EXPE,Expedia Group,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+EXPD,Expeditors International,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+EXR,Extra Space Storage,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+XOM,ExxonMobil,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+FFIV,"F5, Inc.",accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+FDS,FactSet,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+FICO,Fair Isaac,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+FAST,Fastenal,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+FRT,Federal Realty Investment Trust,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+FDX,FedEx,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+FDXF,FedEx Freight,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+FERG,Ferguson Enterprises,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+FIS,Fidelity National Information Services,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+FITB,Fifth Third Bancorp,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+FSLR,First Solar,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+FE,FirstEnergy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+FISV,Fiserv,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+FLEX,Flex Ltd.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+F,Ford Motor Company,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+FTNT,Fortinet,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+FTV,Fortive,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+FOXA,Fox Corporation (Class A),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+FOX,Fox Corporation (Class B),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+BEN,Franklin Resources,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+FCX,Freeport-McMoRan,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+GRMN,Garmin,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+IT,Gartner,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+GE,GE Aerospace,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+GEHC,GE HealthCare,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+GEV,GE Vernova,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+GEN,Gen Digital,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+GNRC,Generac,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+GD,General Dynamics,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+GIS,General Mills,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+GM,General Motors,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+GPC,Genuine Parts Company,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+GILD,Gilead Sciences,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+GPN,Global Payments,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+GL,Globe Life,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+GDDY,GoDaddy,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+GS,Goldman Sachs,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+HAL,Halliburton,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+HIG,Hartford (The),accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+HAS,Hasbro,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+HCA,HCA Healthcare,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+DOC,Healthpeak Properties,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+HSIC,Henry Schein,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+HSY,Hershey Company (The),accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+HPE,Hewlett Packard Enterprise,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+HLT,Hilton Worldwide,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+HD,Home Depot (The),accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+HONA,Honeywell Aerospace,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+HON,Honeywell Technologies,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+HRL,Hormel Foods,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+HST,Host Hotels & Resorts,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+HWM,Howmet Aerospace,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+HPQ,HP Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+HUBB,Hubbell Incorporated,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+HUM,Humana,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+HBAN,Huntington Bancshares,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+HII,Huntington Ingalls Industries,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+IBM,IBM,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+IEX,IDEX Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+IDXX,Idexx Laboratories,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+ITW,Illinois Tool Works,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+ILMN,"Illumina, Inc.",accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+INCY,Incyte,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+IR,Ingersoll Rand,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+PODD,Insulet Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+INTC,Intel,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+IBKR,Interactive Brokers,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+ICE,Intercontinental Exchange,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+IFF,International Flavors & Fragrances,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+IP,International Paper,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+INTU,Intuit,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+ISRG,Intuitive Surgical,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+IVZ,Invesco,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+INVH,Invitation Homes,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+IQV,IQVIA,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+IRM,Iron Mountain,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+JBHT,J.B. Hunt,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+JBL,Jabil,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+JKHY,Jack Henry & Associates,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+J,Jacobs Solutions,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+JNJ,Johnson & Johnson,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+JCI,Johnson Controls,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+JPM,JPMorgan Chase,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+KDP,Keurig Dr Pepper,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+KEY,KeyCorp,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+KEYS,Keysight Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+KMB,Kimberly-Clark,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+KIM,Kimco Realty,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+KMI,Kinder Morgan,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+KKR,KKR & Co.,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+KLAC,KLA Corporation,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+KHC,Kraft Heinz,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+KR,Kroger,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+LHX,L3Harris,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+LH,Labcorp,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+LRCX,Lam Research,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+LVS,Las Vegas Sands,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+LDOS,Leidos,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+LEN,Lennar,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+LII,Lennox International,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+LLY,Lilly (Eli),accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+LIN,Linde plc,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+LYV,Live Nation Entertainment,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+LMT,Lockheed Martin,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+L,Loews Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+LOW,Lowe's,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+LULU,Lululemon Athletica,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+LITE,Lumentum,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+LYB,LyondellBasell,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+MTB,M&T Bank,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+MPC,Marathon Petroleum,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+MAR,Marriott International,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+MRSH,Marsh McLennan,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+MLM,Martin Marietta Materials,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+MRVL,Marvell Technology,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+MAS,Masco,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+MA,Mastercard,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+MKC,McCormick & Company,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+MCD,McDonald's,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+MCK,McKesson,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+MDT,Medtronic,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+MRK,Merck & Co.,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+META,Meta Platforms,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+MET,MetLife,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+MTD,Mettler Toledo,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+MGM,MGM Resorts,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+MCHP,Microchip Technology,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+MU,Micron Technology,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+MSFT,Microsoft,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+MAA,Mid-America Apartment Communities,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+MRNA,Moderna,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+MDLZ,Mondelez International,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+MPWR,Monolithic Power Systems,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+MNST,Monster Beverage,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+MCO,Moody's Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+MS,Morgan Stanley,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+MOS,Mosaic Company (The),accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+MSI,Motorola Solutions,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+MSCI,MSCI,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+NDAQ,"Nasdaq, Inc.",accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+NTAP,NetApp,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+NFLX,Netflix,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+NEM,Newmont,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+NWSA,News Corp (Class A),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+NWS,News Corp (Class B),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+NEE,NextEra Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+NKE,"Nike, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+NI,NiSource,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+NDSN,Nordson Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+NSC,Norfolk Southern,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+NTRS,Northern Trust,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+NOC,Northrop Grumman,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+NCLH,Norwegian Cruise Line Holdings,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+NRG,NRG Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+NUE,Nucor,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+NVDA,Nvidia,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+NVR,"NVR, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+NXPI,NXP Semiconductors,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+ORLY,O'Reilly Automotive,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+OXY,Occidental Petroleum,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+OKTA,"Okta, Inc.",accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+ODFL,Old Dominion,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+OMC,Omnicom Group,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+ON,ON Semiconductor,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+OKE,Oneok,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+ORCL,Oracle Corporation,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+OTIS,Otis Worldwide,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+PCAR,Paccar,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+PKG,Packaging Corporation of America,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+PLTR,Palantir Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+PANW,Palo Alto Networks,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+PH,Parker Hannifin,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+PAYX,Paychex,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+PYPL,PayPal,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+PNR,Pentair,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+PEP,PepsiCo,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+PFE,Pfizer,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+PCG,PG&E Corporation,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+PM,Philip Morris International,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+PSX,Phillips 66,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+PNW,Pinnacle West Capital,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+PNC,PNC Financial Services,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+PPG,PPG Industries,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+PPL,PPL Corporation,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+PFG,Principal Financial Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+PG,Procter & Gamble,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+PGR,Progressive Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+PLD,Prologis,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+PRU,Prudential Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+PTC,PTC Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+PEG,Public Service Enterprise Group,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+PSA,Public Storage,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+PHM,PulteGroup,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+Q,Qnity Electronics,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+QCOM,Qualcomm,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+PWR,Quanta Services,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+DGX,Quest Diagnostics,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+RL,Ralph Lauren Corporation,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+RJF,Raymond James Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+RDDT,Reddit,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+O,Realty Income,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+REG,Regency Centers,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+REGN,Regeneron Pharmaceuticals,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+RF,Regions Financial Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+RSG,Republic Services,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+RMD,ResMed,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+RVTY,Revvity,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+HOOD,Robinhood Markets,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+ROK,Rockwell Automation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+ROL,"Rollins, Inc.",accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+ROP,Roper Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+ROST,Ross Stores,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+RCL,Royal Caribbean Group,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+RTX,RTX Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+SPGI,S&P Global,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+CRM,Salesforce,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+SNDK,Sandisk,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+SBAC,SBA Communications,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+SLB,Schlumberger,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+STX,Seagate Technology,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+SRE,Sempra,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+NOW,ServiceNow,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+SHW,Sherwin-Williams,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+SPG,Simon Property Group,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+SKYD,Skydance,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+SWKS,Skyworks Solutions,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+SJM,J.M. Smucker Company (The),accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+SW,Smurfit Westrock,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+SNA,Snap-on,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+SOLV,Solventum,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+SO,Southern Company,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+LUV,Southwest Airlines,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+SWK,Stanley Black & Decker,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+SBUX,Starbucks,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+STT,State Street Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+STLD,Steel Dynamics,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+STE,Steris,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+SYK,Stryker Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+SMCI,Supermicro,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+SYF,Synchrony Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+SNPS,Synopsys,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+SYY,Sysco,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+TMUS,T-Mobile US,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+TROW,T. Rowe Price,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+TTWO,Take-Two Interactive,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+TPR,"Tapestry, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+TRGP,Targa Resources,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+TGT,Target Corporation,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+TEL,TE Connectivity,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+TDY,Teledyne Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+TER,Teradyne,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+TSLA,"Tesla, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+TXN,Texas Instruments,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+TPL,Texas Pacific Land Corporation,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+TXT,Textron,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+TMO,Thermo Fisher Scientific,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+TJX,TJX Companies,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+TKO,TKO Group Holdings,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+TSCO,Tractor Supply,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+TT,Trane Technologies,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+TDG,TransDigm Group,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+TRV,Travelers Companies (The),accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+TRMB,Trimble Inc.,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+TFC,Truist Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+TWLO,Twilio,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+TYL,Tyler Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+TSN,Tyson Foods,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+USB,U.S. Bancorp,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+UBER,Uber,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+UDR,"UDR, Inc.",accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+ULTA,Ulta Beauty,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+UNP,Union Pacific Corporation,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+UAL,United Airlines Holdings,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+UPS,United Parcel Service,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+URI,United Rentals,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+UNH,UnitedHealth Group,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+UHS,Universal Health Services,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+VLO,Valero Energy,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+VEEV,Veeva Systems,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+VTR,Ventas,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+VLTO,Veralto,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+VRSN,Verisign,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+VRSK,Verisk Analytics,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+VZ,Verizon,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+VRTX,Vertex Pharmaceuticals,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+VRT,Vertiv,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+VTRS,Viatris,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+VICI,Vici Properties,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+V,Visa Inc.,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+VST,Vistra Corp.,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+VMRK,Vivmark Residential,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+VMC,Vulcan Materials Company,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+VYLR,Vylor,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+WRB,W. R. Berkley Corporation,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+GWW,W. W. Grainger,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+WAB,Wabtec,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+WMT,Walmart,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
+DIS,Walt Disney Company (The),accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
+WM,Waste Management,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+WAT,Waters Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+WEC,WEC Energy Group,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+WFC,Wells Fargo,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+WELL,Welltower,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+WST,West Pharmaceutical Services,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+WDC,Western Digital,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+WY,Weyerhaeuser,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
+WSM,"Williams-Sonoma, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+WMB,Williams Companies,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
+WTW,Willis Towers Watson,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+WDAY,"Workday, Inc.",accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+WYNN,Wynn Resorts,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+XEL,Xcel Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+XYL,Xylem Inc.,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+YUM,Yum! Brands,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
+ZBRA,Zebra Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
+ZBH,Zimmer Biomet,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+ZTS,Zoetis,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
+SAP.DE,SAP,accion,Alemania,,EUR,1,XTB,1
+SIE.DE,Siemens,accion,Alemania,,EUR,1,XTB,1
+ALV.DE,Allianz,accion,Alemania,,EUR,1,XTB,1
+DTE.DE,Deutsche Telekom,accion,Alemania,,EUR,1,XTB,1
+MBG.DE,Mercedes-Benz,accion,Alemania,,EUR,1,XTB,1
+BMW.DE,BMW,accion,Alemania,,EUR,1,XTB,1
+BAS.DE,BASF,accion,Alemania,,EUR,1,XTB,1
+BAYN.DE,Bayer,accion,Alemania,,EUR,1,XTB,1
+ADS.DE,Adidas,accion,Alemania,,EUR,1,XTB,1
+IFX.DE,Infineon,accion,Alemania,,EUR,1,XTB,1
+MUV2.DE,Munich Re,accion,Alemania,,EUR,1,XTB,1
+DB1.DE,Deutsche Boerse,accion,Alemania,,EUR,1,XTB,1
+RHM.DE,Rheinmetall,accion,Alemania,,EUR,1,XTB,1
+DBK.DE,Deutsche Bank,accion,Alemania,,EUR,1,XTB,1
+VOW3.DE,Volkswagen,accion,Alemania,,EUR,1,XTB,1
+EOAN.DE,E.ON,accion,Alemania,,EUR,1,XTB,1
+MC.PA,LVMH,accion,Francia,,EUR,1,XTB,1
+OR.PA,L'Oreal,accion,Francia,,EUR,1,XTB,1
+RMS.PA,Hermes,accion,Francia,,EUR,1,XTB,1
+TTE.PA,TotalEnergies,accion,Francia,,EUR,1,XTB,1
+SAN.PA,Sanofi,accion,Francia,,EUR,1,XTB,1
+AIR.PA,Airbus,accion,Francia,,EUR,1,XTB,1
+SU.PA,Schneider Electric,accion,Francia,,EUR,1,XTB,1
+AI.PA,Air Liquide,accion,Francia,,EUR,1,XTB,1
+BNP.PA,BNP Paribas,accion,Francia,,EUR,1,XTB,1
+CS.PA,AXA,accion,Francia,,EUR,1,XTB,1
+DG.PA,Vinci,accion,Francia,,EUR,1,XTB,1
+SAF.PA,Safran,accion,Francia,,EUR,1,XTB,1
+EL.PA,EssilorLuxottica,accion,Francia,,EUR,1,XTB,1
+KER.PA,Kering,accion,Francia,,EUR,1,XTB,1
+GLE.PA,Societe Generale,accion,Francia,,EUR,1,XTB,1
+DSY.PA,Dassault Systemes,accion,Francia,,EUR,1,XTB,1
+ASML.AS,ASML,accion,Paises Bajos,,EUR,1,XTB,1
+PRX.AS,Prosus,accion,Paises Bajos,,EUR,1,XTB,1
+INGA.AS,ING,accion,Paises Bajos,,EUR,1,XTB,1
+AD.AS,Ahold Delhaize,accion,Paises Bajos,,EUR,1,XTB,1
+HEIA.AS,Heineken,accion,Paises Bajos,,EUR,1,XTB,1
+ADYEN.AS,Adyen,accion,Paises Bajos,,EUR,1,XTB,1
+ITX.MC,Inditex,accion,España,,EUR,1,XTB,1
+SAN.MC,Banco Santander,accion,España,,EUR,1,XTB,1
+IBE.MC,Iberdrola,accion,España,,EUR,1,XTB,1
+BBVA.MC,BBVA,accion,España,,EUR,1,XTB,1
+TEF.MC,Telefonica,accion,España,,EUR,1,XTB,1
+AMS.MC,Amadeus,accion,España,,EUR,1,XTB,1
+ENEL.MI,Enel,accion,Italia,,EUR,1,XTB,1
+ISP.MI,Intesa Sanpaolo,accion,Italia,,EUR,1,XTB,1
+UCG.MI,UniCredit,accion,Italia,,EUR,1,XTB,1
+ENI.MI,Eni,accion,Italia,,EUR,1,XTB,1
+RACE.MI,Ferrari,accion,Italia,,EUR,1,XTB,1
+NESN.SW,Nestle,accion,Suiza,,CHF,1,XTB,1
+ROG.SW,Roche,accion,Suiza,,CHF,1,XTB,1
+NOVN.SW,Novartis,accion,Suiza,,CHF,1,XTB,1
+UBSG.SW,UBS,accion,Suiza,,CHF,1,XTB,1
+ZURN.SW,Zurich Insurance,accion,Suiza,,CHF,1,XTB,1
+ABBN.SW,ABB,accion,Suiza,,CHF,1,XTB,1
+CFR.SW,Richemont,accion,Suiza,,CHF,1,XTB,1
+LONN.SW,Lonza,accion,Suiza,,CHF,1,XTB,1
+SHEL.L,Shell,accion,Reino Unido,,GBP,100,XTB,1
+AZN.L,AstraZeneca,accion,Reino Unido,,GBP,100,XTB,1
+HSBA.L,HSBC,accion,Reino Unido,,GBP,100,XTB,1
+ULVR.L,Unilever,accion,Reino Unido,,GBP,100,XTB,1
+BP.L,BP,accion,Reino Unido,,GBP,100,XTB,1
+GSK.L,GSK,accion,Reino Unido,,GBP,100,XTB,1
+RIO.L,Rio Tinto,accion,Reino Unido,,GBP,100,XTB,1
+DGE.L,Diageo,accion,Reino Unido,,GBP,100,XTB,1
+REL.L,RELX,accion,Reino Unido,,GBP,100,XTB,1
+LSEG.L,London Stock Exchange,accion,Reino Unido,,GBP,100,XTB,1
+BARC.L,Barclays,accion,Reino Unido,,GBP,100,XTB,1
+LLOY.L,Lloyds,accion,Reino Unido,,GBP,100,XTB,1
+RR.L,Rolls-Royce,accion,Reino Unido,,GBP,100,XTB,1
+BA.L,BAE Systems,accion,Reino Unido,,GBP,100,XTB,1
+GLEN.L,Glencore,accion,Reino Unido,,GBP,100,XTB,1
+TSCO.L,Tesco,accion,Reino Unido,,GBP,100,XTB,1
+NOVO-B.CO,Novo Nordisk,accion,Dinamarca,,DKK,1,XTB,1
+DSV.CO,DSV,accion,Dinamarca,,DKK,1,XTB,1
+VOLV-B.ST,Volvo,accion,Suecia,,SEK,1,XTB,1
+ATCO-A.ST,Atlas Copco,accion,Suecia,,SEK,1,XTB,1
+ERIC-B.ST,Ericsson,accion,Suecia,,SEK,1,XTB,1
+INVE-B.ST,Investor AB,accion,Suecia,,SEK,1,XTB,1
+EQNR.OL,Equinor,accion,Noruega,,NOK,1,XTB,1
+DNB.OL,DNB Bank,accion,Noruega,,NOK,1,XTB,1
+SPY,S&P 500,etf,EE.UU.,,USD,1,XTB|Fintual,1
+QQQ,Nasdaq 100,etf,EE.UU.,,USD,1,XTB|Fintual,1
+IWM,Empresas chicas EE.UU.,etf,EE.UU.,,USD,1,XTB|Fintual,1
+VT,Mundo entero,etf,Mundo,,USD,1,XTB|Fintual,1
+VGK,Europa,etf,Europa,,USD,1,XTB|Fintual,1
+EWG,Alemania,etf,Europa,,USD,1,XTB|Fintual,1
+EWU,Reino Unido,etf,Europa,,USD,1,XTB|Fintual,1
+EWQ,Francia,etf,Europa,,USD,1,XTB|Fintual,1
+EWJ,Japon,etf,Asia,,USD,1,XTB|Fintual,1
+EWY,Corea del Sur,etf,Asia,,USD,1,XTB|Fintual,1
+EWT,Taiwan,etf,Asia,,USD,1,XTB|Fintual,1
+FXI,China grandes empresas,etf,Asia,,USD,1,XTB|Fintual,1
+MCHI,China amplio,etf,Asia,,USD,1,XTB|Fintual,1
+INDA,India,etf,Asia,,USD,1,XTB|Fintual,1
+VWO,Emergentes,etf,Emergentes,,USD,1,XTB|Fintual,1
+EWZ,Brasil,etf,Latinoamerica,,USD,1,XTB|Fintual,1
+EWW,Mexico,etf,Latinoamerica,,USD,1,XTB|Fintual,1
+ECH,Chile,etf,Latinoamerica,,USD,1,XTB|Fintual,1
+GLD,Oro,etf,Materias primas,,USD,1,XTB|Fintual,1
+TLT,Bonos EE.UU. 20+ años,etf,Bonos,,USD,1,XTB|Fintual,1
+XLK,Tecnologia EE.UU.,etf,Sector,,USD,1,XTB|Fintual,1
+XLF,Financiero EE.UU.,etf,Sector,,USD,1,XTB|Fintual,1
+XLE,Energia EE.UU.,etf,Sector,,USD,1,XTB|Fintual,1
+XLV,Salud EE.UU.,etf,Sector,,USD,1,XTB|Fintual,1
+SMH,Semiconductores,etf,Sector,,USD,1,XTB|Fintual,1

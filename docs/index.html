@@ -80,7 +80,8 @@
   <details><summary>Cómo se mide, en detalle</summary>
     <p>La señal usa solo información hasta el cierre del día t. La compra se mide a la apertura de t+1 y la venta al cierre de t+h. Todo se pasa a pesos con el tipo de cambio de cada día, así que si el dólar sube, ganas más aunque la acción no se mueva (y al revés).</p>
     <p>Costo: con cuenta en pesos, XTB cobra 0,5% al convertir al comprar y 0,5% al vender; Fintual Acciones cerca de 0,45% por lado. Se usa la app más barata en la que se puede comprar esa acción.</p>
-    <p>"Retro" son señales reconstruidas hacia atrás con las mismas reglas, para tener historia desde el primer día. Tienen un sesgo: se usa la lista <i>actual</i> del S&amp;P 500, así que faltan las empresas que quebraron o salieron del índice. "En vivo" son las que se registraron el mismo día; esas son la prueba honesta.</p>
+    <p>"Retro" son señales reconstruidas hacia atrás con las mismas reglas, para tener historia desde el primer día. Tienen un sesgo: se usa la lista <i>actual</i> del S&amp;P 500, así que faltan las empresas que quebraron o salieron del índice. "En vivo" son las que se registraron antes de que abriera la bolsa al día siguiente; esas son la prueba honesta. Si un día el proceso falla y se pone al día después, esas señales quedan como "tardía" y no cuentan como en vivo.</p>
+    <p>Las acciones europeas incluyen impuestos a la compra (Reino Unido 0,5%, Francia 0,4%, España 0,2%, Italia 0,1%). Si una acción sale del índice o deja de cotizar, se sigue midiendo con su último precio, para que el marcador no olvide justo las que cayeron.</p>
     <p>"Compra al cierre" compara con comprar al cierre de t+1 en vez de la apertura: sirve para ver si conviene esperar hasta el final del día para comprar.</p>
     <p>Esto no es una recomendación de inversión. Es una herramienta para ordenar ideas y ver qué reglas han funcionado.</p>
   </details>
@@ -120,12 +121,15 @@ function pintarHoy(H, M) {
 }
 
 function tarjeta(s) {
-  const h = s.plazo_sugerido;
+  const h = s.plazo_sugerido, v = s.veredicto || {};
   let hist;
-  if (!h) hist = `Todavía no hay historia suficiente para este tipo de señal.`;
+  if (!s.hist_n) hist = `Plazo de esta señal: <b>${h} días</b>. Todavía no hay casos cerrados para evaluarla.`;
   else {
-    hist = `En el pasado (${num(s.hist_n)} casos), vendiendo a <b>${h} días</b>: ${pctSigno(s.hist_media_neta)} neto en promedio, positiva ${pct(s.hist_pct_ganadoras, 0)} de las veces; vs S&amp;P 500 ${pctSigno(s.hist_exceso_spy)}.`;
-    if (!s.hist_le_gana_a_spy) hist += ` <b class="neg">Ojo: este tipo de señal no le ha ganado al S&amp;P 500 en ningún plazo.</b>`;
+    hist = `Plazo de esta señal: <b>${h} días</b>. Antes (${num(s.hist_n)} casos en ${num(s.hist_periodos)} periodos distintos): ${pctSigno(s.hist_media_neta)} neto en promedio, positiva ${pct(s.hist_pct_ganadoras, 0)} de las veces; vs S&amp;P 500 ${pctSigno(s.hist_exceso_spy)}; vs promedio de acciones ${pctSigno(s.hist_exceso_base)}.`;
+    hist += s.vivo_n ? `<br>Solo en vivo (${num(s.vivo_n)} casos, ${num(s.vivo_periodos)} periodos): ${pctSigno(s.vivo_media_neta)} neto; vs S&amp;P 500 ${pctSigno(s.vivo_exceso_spy)}.`
+                     : `<br>Aún sin casos en vivo: lo de arriba es reconstruido hacia atrás.`;
+    if (!v.suficiente) hist += ` <b>Todavía es poca evidencia.</b>`;
+    else if (!v.le_gana_a_spy) hist += ` <b class="neg">Ojo: a este plazo no le ha ganado al S&amp;P 500.</b>`;
   }
   return `<div class="tarjeta">
     <div class="cab"><span class="tk">${s.ticker}</span><span>${num(s.precio, 2)} ${s.moneda} · $${num(s.precio_clp)}</span></div>
@@ -148,25 +152,25 @@ function tarjeta(s) {
 function pintarMarcador() {
   const M = MARC;
   if (!M || !Object.keys(M.tipos || {}).length) { $("#marcador").innerHTML = `<p class="vacio">Todavía no hay señales con plazo cumplido.</p>`; return; }
-  let html = `<p class="sub">${num(M.n_senales)} señales registradas desde ${M.desde} (${num(M.n_vivo)} en vivo). La fila marcada es el plazo que mejor le fue contra el S&amp;P 500.</p>`;
+  let html = `<p class="sub">${num(M.n_senales)} señales registradas desde ${M.desde} (${num(M.n_vivo)} en vivo). La fila marcada es el plazo fijo con que se juzga cada señal (se eligió antes de ver resultados). "Periodos" cuenta tramos distintos de tiempo: muchas señales en la misma semana valen casi como un solo dato.</p>`;
   for (const tipo of Object.keys(M.nombres)) {
     const t = M.tipos[tipo]; if (!t) continue;
     html += `<h3>${M.nombres[tipo]}</h3><div class="tabla"><table><thead><tr>
-      <th class="izq">Vender a</th><th>Casos</th><th>Ganancia neta prom.</th><th>Mediana</th><th>% positivas</th>
+      <th class="izq">Vender a</th><th>Casos</th><th>Periodos</th><th>Ganancia neta prom.</th><th>Mediana</th><th>% positivas</th>
       <th>vs S&amp;P 500</th><th>% le gana</th><th>vs promedio acciones</th><th>Compra al cierre</th><th>Peor</th></tr></thead><tbody>`;
     for (const h of M.horizontes) {
       const s = (t[h] || {})[ORIGEN] || { n: 0 };
-      const mejor = ORIGEN === "todas" && M.mejor_h[tipo] === h;
-      if (!s.n) { html += `<tr><td>${h} días</td><td>0</td><td colspan="8" class="izq vacio">sin casos aún</td></tr>`; continue; }
+      const mejor = M.plazo[tipo] === h;
+      if (!s.n) { html += `<tr class="${mejor ? "mejor" : ""}"><td>${h} días</td><td>0</td><td colspan="9" class="izq vacio">sin casos aún</td></tr>`; continue; }
       const cierreNeto = s.media_cierre == null ? null : s.media_neta + (s.media_cierre - s.media_apertura);
-      html += `<tr class="${mejor ? "mejor" : ""}"><td>${h} días</td><td>${num(s.n)}${s.n < 30 ? " *" : ""}</td>
+      html += `<tr class="${mejor ? "mejor" : ""}"><td>${h} días</td><td>${num(s.n)}</td><td>${num(s.periodos)}${s.periodos < M.min_periodos ? " *" : ""}</td>
         <td>${pctSigno(s.media_neta, 2)}</td><td>${pctSigno(s.mediana_neta, 2)}</td><td>${pct(s.pct_ganadoras, 0)}</td>
         <td>${pctSigno(s.exceso_spy, 2)}</td><td>${pct(s.pct_gana_a_spy, 0)}</td><td>${pctSigno(s.exceso_base, 2)}</td>
         <td>${pctSigno(cierreNeto, 2)}</td><td>${pctSigno(s.peor, 0)}</td></tr>`;
     }
     html += `</tbody></table></div>`;
   }
-  html += `<p class="sub">* menos de 30 casos: muy poco para sacar conclusiones.</p>`;
+  html += `<p class="sub">* menos de ${M.min_periodos} periodos distintos: muy poco para sacar conclusiones, aunque haya muchos casos.</p>`;
   $("#marcador").innerHTML = html;
 }
 
@@ -192,7 +196,7 @@ function pintarRecientes(M) {
 
 function pintarAyuda(H) {
   $("#ayuda").innerHTML = Object.keys(H.nombres).map(k => `<p><b>${H.nombres[k]}:</b> ${H.descripciones[k]}</p>`).join("") +
-    `<p><b>Plazo sugerido:</b> el número de días al que, históricamente, ese tipo de señal le fue mejor contra el S&amp;P 500. Si ningún plazo le ganó, la tarjeta lo advierte.</p>
+    `<p><b>Plazo:</b> cada tipo de señal se juzga a un plazo fijo, decidido de antemano (olas cortas 5 y 10 días, pre-ola 20, tendencia 60). No se elige "el plazo que mejor salió", porque eso hace que cualquier regla parezca buena.</p>
      <p><b>Movimiento típico:</b> cuánto suele moverse esa acción (arriba o abajo) en ese plazo, solo por su volatilidad. Sirve para dimensionar el riesgo.</p>`;
 }
 

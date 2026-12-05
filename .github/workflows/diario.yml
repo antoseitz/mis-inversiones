@@ -35,4 +35,9 @@ jobs:
           git add registro docs/datos universo
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -m "Datos $(date -u +%Y-%m-%d)"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase && git push; then ok=1; break; fi
+            sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "No se pudo subir"; exit 1; }

@@ -79,9 +79,11 @@ def main():
     p = datos.sintetico(instr) if sint else datos.descargar(instr, config.PERIODO_DESCARGA, config.BENCHMARK)
     if not sint:
         p = quitar_dia_incompleto(p)
+        datos.validar(p, instr)
     cal = p.cierre.index
     info = instr.set_index("ticker")
-    acciones = [t for t in p.cierre.columns if info.loc[t, "tipo"] == "accion"]
+    activo = info["activo"] if "activo" in info else pd.Series(1, index=info.index)
+    acciones = [t for t in p.cierre.columns if info.loc[t, "tipo"] == "accion" and activo[t] == 1]
     print(f"{len(p.cierre.columns)} instrumentos con datos, {len(cal)} dias "
           f"({cal[0].date()} a {cal[-1].date()}), USD/CLP {p.usdclp.iloc[-1]:.1f}")
 
@@ -105,7 +107,12 @@ def main():
         e["moneda"] = e["ticker"].map(info["moneda"])
         e["cierre_local"] = [p.cierre.at[d, t] for d, t in zip(e["fecha"], e["ticker"])]
         e["cierre_clp"] = [p.cierre.at[d, t] * p.a_clp.at[d, t] for d, t in zip(e["fecha"], e["ticker"])]
-        e["origen"] = np.where(primera_vez & (e["fecha"] < cal[-1]), "retro", "vivo")
+        # "vivo" = anotada antes de que abra la bolsa al dia siguiente (se pudo actuar a tiempo).
+        # Las de dias atrasados (corrida fallida, feriado de Yahoo) quedan como "tardia".
+        apertura_sig = cal[-1] + pd.offsets.BDay(1) + pd.Timedelta(hours=8)   # Europa abre ~08:00 UTC
+        a_tiempo = sint or pd.Timestamp.now(tz="UTC").tz_localize(None) < apertura_sig
+        e["origen"] = np.where(e["fecha"] < cal[-1], "retro" if primera_vez else "tardia",
+                               "vivo" if a_tiempo else "tardia")
         e["registrado_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
         e["fecha"] = e["fecha"].dt.strftime("%Y-%m-%d")
         e = e[~e["id"].isin(set(prev["id"]))]
@@ -127,26 +134,31 @@ def main():
     lista = []
     for s in hoy_s.itertuples(index=False):
         t = s.ticker
-        mh = marc["mejor_h"].get(s.tipo)
-        st = marc["tipos"].get(s.tipo, {}).get(str(mh), {}).get("todas", {}) if mh else {}
+        mh = config.PLAZO[s.tipo]
+        tt = marc["tipos"].get(s.tipo, {}).get(str(mh), {})
+        st, sv = tt.get("todas", {}), tt.get("vivo", {})
+        ver = marc["veredicto"].get(s.tipo, {})
         v = f["vol20"].at[hoy, t] / 100
         lista.append({
             "ticker": t, "nombre": s.nombre, "tipo": s.tipo, "puntaje": s.puntaje,
             "region": info.loc[t, "region"], "sector": info.loc[t, "sector"],
             "donde": info.loc[t, "donde"].split("|"), "moneda": s.moneda,
-            "precio": s.cierre_local, "precio_clp": s.cierre_clp,
+            "precio": s.cierre_local / float(info.loc[t, "divisor"]), "precio_clp": s.cierre_clp,
             "r1d": f["r1d"].at[hoy, t], "r1s": f["r1s"].at[hoy, t], "r1m": f["r1m"].at[hoy, t],
             "r12": f["r12"].at[hoy, t], "volx": f["volx"].at[hoy, t], "rsi": f["rsi"].at[hoy, t],
             "dist52": f["dist52"].at[hoy, t],
             "plazo_sugerido": mh, "hist_media_neta": st.get("media_neta"),
             "hist_pct_ganadoras": st.get("pct_ganadoras"), "hist_exceso_spy": st.get("exceso_spy"),
-            "hist_n": st.get("n"), "hist_le_gana_a_spy": marc["le_gana_a_spy"].get(s.tipo, False),
+            "hist_n": st.get("n"), "hist_periodos": st.get("periodos"), "hist_exceso_base": st.get("exceso_base"),
+            "vivo_n": sv.get("n", 0), "vivo_media_neta": sv.get("media_neta"),
+            "vivo_exceso_spy": sv.get("exceso_spy"), "vivo_periodos": sv.get("periodos", 0),
+            "veredicto": ver,
             # movimiento "normal" (1 desviacion) en el plazo sugerido, solo por volatilidad
-            "mov_tipico": v * math.sqrt((mh or 20) / 252) if np.isfinite(v) else None,
+            "mov_tipico": v * math.sqrt(mh / 252) if np.isfinite(v) else None,
         })
     recientes = (res.merge(todas[["id", "fecha", "ticker", "nombre", "tipo", "origen"]], on="id")
                  .sort_values(["fecha_salida", "fecha"], ascending=False))
-    recientes = recientes[recientes["h"] == 20].head(60)
+    recientes = recientes[(recientes["h"] == 20) & recientes["ret_neto"].notna()].head(60)
 
     bm = config.BENCHMARK
     spy_clp = p.cierre[bm] * p.a_clp[bm]
@@ -163,6 +175,7 @@ def main():
     guardar("marcador.json", {
         "fecha": hoy, "horizontes": config.HORIZONTES, "nombres": config.NOMBRES_SENAL,
         "n_senales": len(todas), "n_vivo": int((todas["origen"] == "vivo").sum()),
+        "min_periodos": config.MIN_PERIODOS,
         "desde": todas["fecha"].min() if len(todas) else None,
         **marc,
         "recientes": recientes[["fecha", "ticker", "nombre", "tipo", "origen", "fecha_salida",

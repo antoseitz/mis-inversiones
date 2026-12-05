@@ -11,6 +11,15 @@ COSTO_POR_LADO = {
 
 # ---------------- Que se mide ----------------
 HORIZONTES = [5, 10, 20, 60]        # dias habiles que se mantiene la compra
+
+# Impuestos a la compra de acciones en algunos paises de Europa (se suman al costo de entrada).
+# Reino Unido: stamp duty 0,5%. Francia: 0,4% (empresas grandes). Italia: 0,1%. España: 0,2%.
+IMPUESTO_COMPRA = {"Reino Unido": 0.005, "Francia": 0.004, "Italia": 0.001, "España": 0.002}
+
+# Plazo FIJO con que se juzga cada tipo de senal. Se decide de antemano y no se cambia segun los
+# resultados: elegir "el plazo que mejor salio" despues de verlos infla la evidencia.
+PLAZO = {"ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
+MIN_PERIODOS = 20                  # periodos independientes minimos para tomarse en serio un resultado
 BENCHMARK = "SPY"                   # S&P 500: "lo que habria ganado sin hacer nada"
 MONEDA_BASE = "CLP"
 

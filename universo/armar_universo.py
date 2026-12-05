@@ -98,7 +98,17 @@ def main():
     for r in filas:
         if r["ticker"] not in vistos:
             vistos.add(r["ticker"])
-            unicas.append(r)
+            unicas.append({**r, "activo": 1})
+    # Acciones que salieron del indice pero tienen senales registradas: se siguen descargando
+    # (activo=0, ya no generan senales) para poder medir como terminaron. Si no, el marcador
+    # olvidaria justo las que cayeron.
+    previo, reg = AQUI / "instrumentos.csv", AQUI.parent / "registro" / "senales.csv"
+    if previo.exists() and reg.exists():
+        con_senal = {r["ticker"] for r in csv.DictReader(open(reg, encoding="utf-8"))}
+        for r in csv.DictReader(open(previo, encoding="utf-8")):
+            if r["ticker"] not in vistos and r["ticker"] in con_senal:
+                vistos.add(r["ticker"])
+                unicas.append({**r, "activo": 0})
     with open(AQUI / "instrumentos.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(unicas[0]))
         w.writeheader()

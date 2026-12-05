@@ -37,7 +37,10 @@ assert not r2.duplicated(["id", "h"]).any(), "resultados duplicados"
 assert s2.iloc[: len(s1)].equals(s1), "cambiaron senales ya registradas"
 assert r2.iloc[: len(r1)].equals(r1), "cambiaron resultados ya registrados"
 nuevas = s2.iloc[len(s1):]
-assert (nuevas["origen"] == "vivo").all(), "las senales nuevas deben quedar como 'vivo'"
+ult = nuevas["fecha"].max()
+assert (nuevas.loc[nuevas["fecha"] == ult, "origen"] == "vivo").all(), "las del ultimo dia son 'vivo'"
+assert (nuevas.loc[nuevas["fecha"] < ult, "origen"] == "tardia").all(), "las atrasadas son 'tardia'"
+assert (s1.loc[s1["fecha"] < s1["fecha"].max(), "origen"] == "retro").all()
 assert pd.to_datetime(nuevas["fecha"]).min() > pd.to_datetime(s1["fecha"]).max()
 # ningun resultado puede tener fecha de salida posterior al ultimo dato disponible
 assert pd.to_datetime(r2["fecha_salida"]).max() <= pd.Timestamp("2026-12-03")
