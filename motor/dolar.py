@@ -17,7 +17,7 @@ from motor import bcch, registro
 warnings.filterwarnings("ignore")
 
 F_REG = registro.RAIZ / "registro" / "dolar.csv"
-COLS = ["fecha", "h", "base", "varx", "lo80", "hi80", "origen", "registrado_utc"]
+COLS = ["fecha", "h", "base", "varx", "lo80", "hi80", "origen", "registrado_utc", "modelo"]
 HS = [1, 5, 20]
 Z80 = 1.2816
 
@@ -172,6 +172,11 @@ def leer_reg():
     return pd.DataFrame(columns=COLS)
 
 
+def firma(x):
+    endog, exog = _cols(x)
+    return "+".join(endog + exog)
+
+
 def un_pronostico(x, p, fecha, origen):
     m = ajustar(x, p)
     niv = pronostico(m, x, p, max(HS))
@@ -181,7 +186,7 @@ def un_pronostico(x, p, fecha, origen):
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     return [{"fecha": fecha.strftime("%Y-%m-%d"), "h": h, "base": base, "varx": niv[h - 1],
              "lo80": niv[h - 1] * np.exp(-Z80 * sd[h - 1]), "hi80": niv[h - 1] * np.exp(Z80 * sd[h - 1]),
-             "origen": origen, "registrado_utc": ahora} for h in HS]
+             "origen": origen, "registrado_utc": ahora, "modelo": firma(x)} for h in HS]
 
 
 def evaluar(reg, x):
@@ -225,9 +230,12 @@ def correr(p_panel=None, local=None, retro_pasos=60):
     endog, exog = _cols(x)
     p = elegir_p(x)
     print(f"Dolar: {len(x)} dias ({x.index[0].date()} a {x.index[-1].date()}), variables {endog}+{exog}, rezagos {p}")
-    reg = leer_reg()
+    reg_todo = leer_reg()
+    if "modelo" not in reg_todo:
+        reg_todo["modelo"] = ""
+    reg = reg_todo[reg_todo["modelo"] == firma(x)]   # el marcador es de ESTE modelo (con sus variables)
     nuevas = []
-    if reg.empty:   # primera vez: pronosticos hacia atras, cada 5 dias, con datos solo hasta ese dia
+    if reg.empty:   # primera vez de este modelo: pronosticos hacia atras, cada 5 dias, con datos solo hasta ese dia
         for i in range(len(x) - 1 - 5 * retro_pasos, len(x) - 1, 5):
             nuevas += un_pronostico(x.iloc[: i + 1], p, x.index[i], "retro")
     ult = x.index[-1]
@@ -235,8 +243,13 @@ def correr(p_panel=None, local=None, retro_pasos=60):
         nuevas += un_pronostico(x, p, ult, "vivo")
     if nuevas:
         nv = pd.DataFrame(nuevas, columns=COLS)
+        if F_REG.exists() and F_REG.stat().st_size > 0 and "modelo" not in open(F_REG, encoding="utf-8").readline():
+            antiguo = leer_reg()
+            antiguo["modelo"] = "D_tc"
+            antiguo[COLS].to_csv(F_REG, index=False, float_format="%.6g")
         registro.agregar(F_REG, nv, COLS)
         reg = leer_reg()
+        reg = reg[reg["modelo"] == firma(x)]
 
     m = ajustar(x, p)
     niv = pronostico(m, x, p, max(HS))
@@ -285,7 +298,7 @@ def correr(p_panel=None, local=None, retro_pasos=60):
 
     tc = x["tc"]
     return {
-        "fecha": ult, "tc": float(tc.iloc[-1]), "fuentes": fuentes, "rezagos": p,
+        "fecha": ult, "tc": float(tc.iloc[-1]), "fuentes": fuentes, "rezagos": p, "modelo": firma(x),
         "variables": {"endogenas": endog, "exogenas": exog},
         "r1m": float(tc.iloc[-1] / tc.iloc[-22] - 1) if len(tc) > 22 else None,
         "pronostico": [{"h": h, "varx": float(niv[h - 1]),

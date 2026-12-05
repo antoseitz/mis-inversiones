@@ -22,24 +22,52 @@ def hay_credenciales() -> bool:
 
 
 def _get(params: dict) -> dict:
-    p = dict(params)
-    if os.environ.get("BCCH_TOKEN"):
-        p["token"] = os.environ["BCCH_TOKEN"]
-    else:
-        p["user"], p["pass"] = os.environ["BCCH_USUARIO"], os.environ["BCCH_CLAVE"]
-    url = BASE + "?" + urllib.parse.urlencode(p)
+    """Prueba con el token y, si falla, con usuario y clave."""
+    errores = []
+    for modo in ("token", "clave"):
+        p = dict(params)
+        if modo == "token" and os.environ.get("BCCH_TOKEN"):
+            p["token"] = os.environ["BCCH_TOKEN"]
+        elif modo == "clave" and os.environ.get("BCCH_USUARIO") and os.environ.get("BCCH_CLAVE"):
+            p["user"], p["pass"] = os.environ["BCCH_USUARIO"], os.environ["BCCH_CLAVE"]
+        else:
+            continue
+        try:
+            return _pedir(BASE + "?" + urllib.parse.urlencode(p))
+        except RuntimeError as e:
+            errores.append(f"[{modo}] {e}")
+    raise RuntimeError(" ; ".join(errores) or "sin credenciales")
+
+
+def _pedir(url: str) -> dict:
     ultimo = None
     for intento in range(3):
         try:
             with urllib.request.urlopen(url, timeout=60) as r:
-                d = json.loads(r.read().decode("utf-8"))
+                crudo = r.read()
+            try:
+                texto = crudo.decode("utf-8")
+            except UnicodeDecodeError:          # el BCCh a veces responde en latin-1
+                texto = crudo.decode("latin-1")
+            try:
+                d = json.loads(texto)
+            except json.JSONDecodeError:
+                limpio = " ".join(texto.split())[:160]
+                for k in ("BCCH_TOKEN", "BCCH_CLAVE", "BCCH_USUARIO"):
+                    if os.environ.get(k):
+                        limpio = limpio.replace(os.environ[k], "***")
+                raise RuntimeError(f"respuesta no es JSON: {limpio}")
             if str(d.get("Codigo")) != "0":
                 raise RuntimeError(f"BCCh respondio {d.get('Codigo')}: {d.get('Descripcion')}")
             return d
         except Exception as e:      # el mensaje nunca incluye la URL (llevaria la clave)
             ultimo = e
             time.sleep(5 * (intento + 1))
-    raise RuntimeError(f"No se pudo consultar la API del Banco Central: {ultimo.__class__.__name__}: {ultimo}")
+    msg = str(ultimo)
+    for k in ("BCCH_TOKEN", "BCCH_CLAVE", "BCCH_USUARIO"):
+        if os.environ.get(k):
+            msg = msg.replace(os.environ[k], "***")
+    raise RuntimeError(f"No se pudo consultar la API del Banco Central: {ultimo.__class__.__name__}: {msg}")
 
 
 def serie(codigo: str, desde: str) -> pd.Series:
