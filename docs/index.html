@@ -208,13 +208,54 @@ function montarTV(el, simbolo, extra = {}) {
     range: "12M", support_host: "https://www.tradingview.com", ...extra });
   el.firstChild.appendChild(sc);
 }
+/* Gráfico propio: velas de Yahoo (vía el Worker) dibujadas con Lightweight Charts, la librería
+   gratuita de TradingView. Sirve para cualquier bolsa, incluidas las asiáticas. */
+let LWC = null;
+function cargarLWC() {
+  if (LWC) return LWC;
+  LWC = new Promise((ok, mal) => { const sc = document.createElement("script");
+    sc.src = "https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js";
+    sc.onload = () => ok(window.LightweightCharts); sc.onerror = mal; document.head.appendChild(sc); });
+  return LWC;
+}
+const RANGOS_G = [["1d", "5m", "1 día"], ["5d", "15m", "5 días"], ["1mo", "60m", "1 mes"], ["6mo", "1d", "6 meses"], ["1y", "1d", "1 año"], ["5y", "1wk", "5 años"]];
+async function graficoPropio(el, t, k = 4) {
+  if (!VIVO) { el.innerHTML = `<p class="note">Para el gráfico propio hacen falta los precios en vivo (Worker de Cloudflare).</p>`; return; }
+  el.innerHTML = `<div class="row" style="justify-content:space-between"><div class="seg" id="g-rango">${RANGOS_G.map((r, i) => `<button data-k="${i}" aria-selected="${i === k}">${r[2]}</button>`).join("")}</div>
+    <span class="faint" style="font-size:12px" id="g-info">cargando…</span></div><div class="tvbox" id="g-lienzo" style="margin-top:10px"></div>`;
+  el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => graficoPropio(el, t, +b.dataset.k));
+  try {
+    const [L, d] = await Promise.all([cargarLWC(), fetch(`${VIVO}?g=${encodeURIComponent(t)}&r=${RANGOS_G[k][0]}&i=${RANGOS_G[k][1]}`).then(r => r.json())]);
+    if (!d || !d.t) throw new Error("sin datos");
+    const off = -new Date().getTimezoneOffset() * 60, diario = !["5m", "15m", "60m"].includes(RANGOS_G[k][1]);
+    const datos = d.t.map((x, i) => ({ time: diario ? x : x + off, open: d.o[i], high: d.h[i], low: d.l[i], close: d.c[i] })).filter(x => x.close != null && x.open != null);
+    const lienzo = $("#g-lienzo");
+    const ch = L.createChart(lienzo, { autoSize: true, layout: { background: { color: "#0d1626" }, textColor: "#8fa0bb" },
+      grid: { vertLines: { color: "rgba(29,42,66,.6)" }, horzLines: { color: "rgba(29,42,66,.6)" } },
+      timeScale: { timeVisible: !diario, secondsVisible: false, borderColor: "#253652" }, rightPriceScale: { borderColor: "#253652" } });
+    const se = ch.addCandlestickSeries({ upColor: "#22c55e", downColor: "#ef4444", borderVisible: false, wickUpColor: "#22c55e", wickDownColor: "#ef4444" });
+    se.setData(datos);
+    if (k === 0 && d.pc) se.createPriceLine({ price: d.pc, color: "#3b4d6b", lineStyle: 2, title: "cierre anterior" });
+    ch.timeScale().fitContent();
+    const u = datos[datos.length - 1], p0 = k === 0 && d.pc ? d.pc : datos[0].open;
+    $("#g-info").innerHTML = `${num(u.close, dec(u.close))} ${esc(d.cur || "")} · ${pctS(u.close / p0 - 1, 2)} en el periodo · Yahoo${diario ? "" : ", hora local, puede venir con ~15 min de atraso"}`;
+  } catch (e) { $("#g-info").textContent = "no se pudo cargar el gráfico"; }
+}
 function verGrafico(t, nombre) {
   const s = tvSimbolo(t), link = tvLink(t);
   $("#modal").innerHTML = `<div class="modal" id="modal-fondo"><div class="panel"><header><h2><span class="mono">${esc(t)}</span> ${esc(nombre || "")}</h2>
     <div class="row">${link ? `<a class="btn small" href="${link}" target="_blank" rel="noopener">Abrir en TradingView ↗</a>` : ""}<button class="btn small" id="cerrar">Cerrar ✕</button></div></header>
-    ${s ? `<div class="tvbox" id="tv-modal"></div><span class="faint" style="font-size:12px">Diario, último año. Puedes cambiar el plazo abajo del gráfico.</span>`
-        : `<p class="note">TradingView no permite insertar gráficos de bolsas asiáticas en otras páginas. Usa "Abrir en TradingView" o el mini gráfico de la tarjeta (precios de Yahoo).</p>`}</div></div>`;
-  if (s) montarTV($("#tv-modal"), s);
+    ${s ? `<div class="seg" id="g-fuente"><button data-f="tv" aria-selected="true">TradingView</button><button data-f="propio" aria-selected="false">Velas de Yahoo</button></div>` : ""}
+    <div id="g-cuerpo">${s ? `<div class="tvbox" id="tv-modal"></div>` : ""}</div>
+    <span class="faint" style="font-size:12px">${s ? "TradingView: diario, último año (cambia el plazo abajo del gráfico)." : "TradingView no permite insertar bolsas asiáticas, así que este gráfico se dibuja aquí con los precios de Yahoo y la librería gratuita de TradingView."}</span></div></div>`;
+  if (s) {
+    montarTV($("#tv-modal"), s);
+    $("#g-fuente").querySelectorAll("button").forEach(b => b.onclick = () => {
+      $("#g-fuente").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
+      if (b.dataset.f === "tv") { $("#g-cuerpo").innerHTML = `<div class="tvbox" id="tv-modal"></div>`; montarTV($("#tv-modal"), s); }
+      else graficoPropio($("#g-cuerpo"), t);
+    });
+  } else graficoPropio($("#g-cuerpo"), t);
   $("#cerrar").onclick = () => $("#modal").innerHTML = "";
   $("#modal-fondo").onclick = e => { if (e.target.id === "modal-fondo") $("#modal").innerHTML = ""; };
 }

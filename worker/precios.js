@@ -18,7 +18,18 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     if (origen && !ORIGENES.includes(origen)) return new Response("no autorizado", { status: 403, headers: cors });
 
-    const pedidos = (new URL(req.url).searchParams.get("t") || "")
+    const params = new URL(req.url).searchParams;
+    // modo grafico: ?g=7203.T&r=1y&i=1d  -> velas (para dibujar cualquier bolsa, incluida Asia)
+    const g = params.get("g");
+    if (g && /^[A-Za-z0-9.\-=^]{1,20}$/.test(g)) {
+      const r = RANGOS[params.get("r")] ? params.get("r") : "1y";
+      const i = RANGOS[r].includes(params.get("i")) ? params.get("i") : RANGOS[r][0];
+      return new Response(JSON.stringify(await velas(g, r, i)), {
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
+
+    const pedidos = (params.get("t") || "")
       .split(",").map(s => s.trim())
       .filter(s => /^[A-Za-z0-9.\-=^]{1,20}$/.test(s))
       .slice(0, MAX_TICKERS);
@@ -30,6 +41,26 @@ export default {
     });
   },
 };
+
+// rango -> intervalos permitidos (el primero es el por defecto)
+const RANGOS = { "1d": ["5m", "15m"], "5d": ["15m", "60m"], "1mo": ["60m", "1d"], "6mo": ["1d"], "1y": ["1d"], "5y": ["1wk"] };
+
+async function velas(t, r, i) {
+  for (const host of ["query1", "query2"]) {
+    try {
+      const resp = await fetch(
+        `https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?interval=${i}&range=${r}`,
+        { headers: { "User-Agent": "Mozilla/5.0", "Accept": "application/json" } });
+      if (!resp.ok) continue;
+      const res = (await resp.json())?.chart?.result?.[0];
+      if (!res?.timestamp) continue;
+      const q = res.indicators?.quote?.[0] || {};
+      return { t: res.timestamp, o: q.open, h: q.high, l: q.low, c: q.close, v: q.volume,
+               cur: res.meta?.currency, tz: res.meta?.exchangeTimezoneName, pc: res.meta?.chartPreviousClose };
+    } catch (e) { /* probar el otro servidor */ }
+  }
+  return null;
+}
 
 async function cotizar(t) {
   for (const host of ["query1", "query2"]) {
