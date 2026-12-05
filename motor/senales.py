@@ -30,6 +30,8 @@ def indicadores(p) -> dict:
         "sobre_ma200": c > c.rolling(200, min_periods=180).mean(),
         "volx": v / vprev20,
         "volx5": v.rolling(5, min_periods=4).mean() / v.shift(5).rolling(20, min_periods=15).mean(),
+        # volumen de la ultima semana vs las 10 semanas anteriores (Gervais, Kaniel y Mingelgrin)
+        "volsem": v.rolling(5, min_periods=4).mean() / v.shift(5).rolling(50, min_periods=40).mean(),
     }
 
 
@@ -38,6 +40,19 @@ def candidatos(f: dict, acciones: list) -> dict:
     g = {k: x[acciones] for k, x in f.items()}
     liq = g["liq"] >= config.LIQ_MIN_USD_MM
     out = {}
+
+    # Recomendacion: momentum 12-1 + cerca del maximo de 52 semanas + volumen semanal alto.
+    # Fuera: bajo su promedio de 200 dias, o recalentadas (reversion de corto plazo).
+    ok = (liq & g["sobre_ma200"] & (g["mom"] > 0) & (g["dist52"] >= -15)
+          & ~(g["r1s"] >= 10) & ~(g["rsi"] >= 80))
+    rk = lambda x: x.where(ok).rank(axis=1, pct=True)
+    w = config.PESOS_RECOMENDACION
+    rmom = rk(g["mom"])
+    sc = (w["momentum_12_1"] * rmom + w["cerca_maximo_52s"] * rk(g["dist52"])
+          + w["volumen_semanal"] * rk(g["volsem"].clip(upper=5)))
+    japon = [c for c in sc.columns if c.endswith(".T")]
+    sc[japon] = sc[japon] * config.CASTIGO_JAPON
+    out["recomendada"] = sc.where(ok & (rmom >= 0.7))
 
     ok = liq & (g["r1d"] >= 3) & (g["volx"] >= 1.5)
     out["ola_hoy"] = (g["r1d"] * g["volx"].clip(upper=6) ** 0.5 + 0.2 * g["r1s"]).where(ok)
@@ -59,7 +74,11 @@ def candidatos(f: dict, acciones: list) -> dict:
     return out
 
 
-def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal) -> list:
+def primer_dia_mes(cal, i) -> bool:
+    return i > 0 and cal[i].month != cal[i - 1].month
+
+
+def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None) -> list:
     """Recorre las fechas nuevas en orden y elige las mejores de cada tipo, sin repetir una
     accion que ya se senalo hace menos de ENFRIAMIENTO dias (contando las ya registradas)."""
     pos = {d: i for i, d in enumerate(cal)}
@@ -73,11 +92,18 @@ def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal) -> list:
     for d in fechas_nuevas:
         i = pos[d]
         for tipo, tabla in cand.items():
+            if tipo == "recomendada" and not primer_dia_mes(cal, i):
+                continue
             fila = tabla.loc[d].dropna().sort_values(ascending=False)
-            n = 0
+            n, por_grupo = 0, {}
             for tk, sc in fila.items():
                 if i - ultimo.get((tipo, tk), -10**9) < config.ENFRIAMIENTO[tipo]:
                     continue
+                if tipo == "recomendada" and grupos:   # diversificar: pocas del mismo sector o pais
+                    gr = grupos.get(tk, tk)
+                    if por_grupo.get(gr, 0) >= config.MAX_POR_GRUPO:
+                        continue
+                    por_grupo[gr] = por_grupo.get(gr, 0) + 1
                 elegidas.append({"fecha": d, "ticker": tk, "tipo": tipo, "puntaje": round(float(sc), 3)})
                 ultimo[(tipo, tk)] = i
                 n += 1

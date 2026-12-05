@@ -8,7 +8,10 @@ pueden comprar en XTB y Fintual), medida **en pesos chilenos** y **descontando e
 Cada día hábil, después del cierre de Nueva York, un proceso automático (GitHub Actions):
 
 1. baja precios de ~600 instrumentos (S&P 500, grandes europeas, ETFs de países y sectores);
-2. calcula las señales del día (olas, pre-olas, tendencia larga);
+2. arma la **recomendación del mes** (el primer día hábil de cada mes): momentum de 12 meses,
+   cercanía al máximo del año y volumen semanal alto, según estudios académicos; plazo ~3 meses,
+   pesos según volatilidad y diversificada por sector/país. También calcula las señales de corto plazo
+   (olas, pre-olas, tendencia larga), que quedan "solo para mirar";
 3. las **anota en un registro permanente** (`registro/senales.csv`);
 4. revisa las señales antiguas cuyo plazo ya se cumplió y anota si ganaron o perdieron
    (`registro/resultados.csv`), comparando con el S&P 500 en las mismas fechas;

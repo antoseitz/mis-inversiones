@@ -66,6 +66,68 @@ def mapa_mercados(p, instr, f):
     return sorted(filas, key=lambda r: -(r["r3m"] if np.isfinite(r["r3m"]) else -9))
 
 
+def armar_cartera(todas, p, f, info, acciones, marc):
+    """La recomendacion del mes vigente y el estado de las de los ultimos ~3 meses."""
+    cal, hoy = p.cierre.index, p.cierre.index[-1]
+    rec = todas[todas["tipo"] == "recomendada"]
+    bm = config.BENCHMARK
+    spy = p.cierre[bm]
+    ma200 = spy.rolling(200).mean().iloc[-1]
+    regimen = {"spy_sobre_ma200": bool(spy.iloc[-1] > ma200),
+               "spy_r12": spy.iloc[-1] / spy.iloc[-253] - 1 if len(spy) > 253 else None}
+    if rec.empty:
+        return {"fecha": None, "acciones": [], "anteriores": [], "regimen": regimen}
+    pos = {d.strftime("%Y-%m-%d"): i for i, d in enumerate(cal)}
+    rango_mom = f["mom"][acciones].iloc[-1].rank(pct=True)
+    h = config.PLAZO["recomendada"]
+
+    def fila(s):
+        t = s.ticker
+        i0 = pos.get(s.fecha, len(cal) - 1)
+        dias = len(cal) - 1 - i0
+        ahora_clp = p.cierre.at[hoy, t] * p.a_clp.at[hoy, t] if t in p.cierre else np.nan
+        sigue = bool(t in p.cierre and f["sobre_ma200"].at[hoy, t] and rango_mom.get(t, 0) >= 0.5)
+        if dias >= h:
+            estado = "plazo cumplido: revisar"
+        elif sigue:
+            estado = "mantener"
+        else:
+            estado = "considerar vender"
+        return {"ticker": t, "nombre": s.nombre, "fecha": s.fecha, "dias": dias,
+                "mercado": registro.mercado(t, info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else ""),
+                "sector": info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else "",
+                "region": info.loc[t, "region"], "donde": str(info.loc[t, "donde"]).split("|"),
+                "moneda": s.moneda, "divisor": float(info.loc[t, "divisor"]),
+                "precio": s.cierre_local / float(info.loc[t, "divisor"]), "precio_clp": s.cierre_clp,
+                "desde_senal_clp": ahora_clp / s.cierre_clp - 1 if s.cierre_clp else None,
+                "estado": estado, "puntaje": s.puntaje,
+                "mom": f["mom"].at[hoy, t] / 100 if t in p.cierre else None,
+                "dist52": f["dist52"].at[hoy, t] / 100 if t in p.cierre else None,
+                "volsem": f["volsem"].at[hoy, t] if t in p.cierre else None,
+                "vol": f["vol90"].at[hoy, t] / 100 if t in p.cierre else None}
+
+    ultima = rec["fecha"].max()
+    actual = [fila(s) for s in rec[rec["fecha"] == ultima].itertuples(index=False)]
+    # cuanto poner en cada una: menos en las mas volatiles (peso ~ 1/volatilidad), tope 20%
+    inv = np.array([1 / x["vol"] if x["vol"] and x["vol"] > 0 else 0 for x in actual])
+    if inv.sum() > 0:
+        w = inv / inv.sum()
+        for _ in range(5):
+            w = np.minimum(w, config.PESO_MAXIMO)
+            w = w / w.sum()
+        for x, wi in zip(actual, w):
+            x["peso"] = float(wi)
+    i_ult = pos.get(ultima, len(cal) - 1)
+    previas = rec[(rec["fecha"] < ultima) & rec["fecha"].map(lambda d: len(cal) - 1 - pos.get(d, 0) <= h + 5)]
+    st = marc["tipos"].get("recomendada", {}).get(str(h), {})
+    return {"fecha": ultima, "dias_desde": len(cal) - 1 - i_ult, "acciones": actual,
+            "anteriores": [fila(s) for s in previas.itertuples(index=False)],
+            "regimen": regimen, "plazo": h,
+            "evidencia": {"todas": st.get("todas", {}), "vivo": st.get("vivo", {}),
+                          "veredicto": marc["veredicto"].get("recomendada", {}),
+                          "por_mercado": marc["por_mercado"].get("recomendada", {})}}
+
+
 def main():
     global SALIDA
     sint = "--sintetico" in sys.argv
@@ -98,7 +160,21 @@ def main():
         nuevas_f = [d for d in cal[desde:] if d > ult]
     else:
         nuevas_f = list(cal[desde:])
-    elegidas = pd.DataFrame(senales.elegir(cand, nuevas_f, prev, cal))
+    grupos = {t: (info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) and info.loc[t, "sector"]
+                  and not str(info.loc[t, "sector"]).startswith("Asia") else info.loc[t, "region"])
+              for t in acciones}
+    elegidas = pd.DataFrame(senales.elegir(cand, nuevas_f, prev, cal, grupos))
+    elegidas["_retro"] = False
+    # tipos de senal nuevos (agregados despues): se reconstruye su historia hacia atras como "retro"
+    if len(prev):
+        nuevos_tipos = [t for t in cand if t not in set(prev["tipo"])]
+        if nuevos_tipos:
+            atras = [d for d in cal[desde:] if d <= ult]
+            extra = pd.DataFrame(senales.elegir({t: cand[t] for t in nuevos_tipos}, atras, prev, cal, grupos))
+            if len(extra):
+                extra["_retro"] = extra["fecha"] < cal[-1]
+                elegidas = pd.concat([extra, elegidas], ignore_index=True)
+                print(f"Historia reconstruida para {nuevos_tipos}: {len(extra)} senales")
     if len(elegidas):
         primera_vez = len(prev) == 0
         e = elegidas
@@ -117,8 +193,10 @@ def main():
         manana = cal[-1] + pd.offsets.BDay(1)
         ahora = pd.Timestamp.now(tz="UTC").tz_localize(None)
         a_tiempo = np.array([sint or ahora < manana + pd.Timedelta(hours=hora_apertura(t)) for t in e["ticker"]])
-        e["origen"] = np.where(e["fecha"] < cal[-1], "retro" if primera_vez else "tardia",
+        e["origen"] = np.where(e["fecha"] < cal[-1],
+                               np.where(e["_retro"] | primera_vez, "retro", "tardia"),
                                np.where(a_tiempo, "vivo", "tardia"))
+        e = e.sort_values(["fecha", "tipo"], kind="stable")
         e["registrado_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
         e["fecha"] = e["fecha"].dt.strftime("%Y-%m-%d")
         e = e[~e["id"].isin(set(prev["id"]))]
@@ -134,7 +212,8 @@ def main():
     res = registro.leer(registro.F_RESULT, registro.COLS_RES)
 
     # ---- 3. archivos para la pagina ----
-    marc = registro.marcador(todas, res)
+    marc = registro.marcador(todas, res, instr)
+    cartera = armar_cartera(todas, p, f, info, acciones, marc)
     hoy = cal[-1]
     hoy_s = todas[todas["fecha"] == hoy.strftime("%Y-%m-%d")]
     lista = []
@@ -176,7 +255,9 @@ def main():
         "spy_clp_r1m": spy_clp.iloc[-1] / spy_clp.iloc[-22] - 1,
         "costos": config.COSTO_POR_LADO,
         "nombres": config.NOMBRES_SENAL, "descripciones": config.DESCRIPCION_SENAL,
-        "senales": sorted(lista, key=lambda r: (list(config.NOMBRES_SENAL).index(r["tipo"]), -r["puntaje"])),
+        "senales": sorted([x for x in lista if x["tipo"] != "recomendada"],
+                          key=lambda r: (list(config.NOMBRES_SENAL).index(r["tipo"]), -r["puntaje"])),
+        "cartera": cartera,
         "mercados": mapa_mercados(p, instr, f),
     })
     guardar("marcador.json", {

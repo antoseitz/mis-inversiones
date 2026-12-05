@@ -27,7 +27,7 @@ APERTURA_UTC_EEUU = 14.5
 
 # Plazo FIJO con que se juzga cada tipo de senal. Se decide de antemano y no se cambia segun los
 # resultados: elegir "el plazo que mejor salio" despues de verlos infla la evidencia.
-PLAZO = {"ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
+PLAZO = {"recomendada": 60, "ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
 MIN_PERIODOS = 20                  # periodos independientes minimos para tomarse en serio un resultado
 BENCHMARK = "SPY"                   # S&P 500: "lo que habria ganado sin hacer nada"
 MONEDA_BASE = "CLP"
@@ -38,16 +38,29 @@ DIAS_RETRO_MAX = 520               # en la primera corrida se reconstruyen senal
 
 # ---------------- Senales ----------------
 LIQ_MIN_USD_MM = 2.0               # volumen transado minimo (millones de USD al dia, promedio 20 dias)
-MAX_POR_DIA = {"ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
-ENFRIAMIENTO = {"ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir la misma accion
+MAX_POR_DIA = {"recomendada": 10, "ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
+ENFRIAMIENTO = {"recomendada": 15, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
+
+# ---------------- Recomendacion del mes ----------------
+# Se arma el primer dia habil de cada mes (rebalanceo mensual: pocas operaciones, poco costo).
+# Pesos del puntaje FIJADOS DE ANTEMANO segun los estudios, no ajustados a los resultados:
+PESOS_RECOMENDACION = {"momentum_12_1": 0.50, "cerca_maximo_52s": 0.25, "volumen_semanal": 0.25}
+MAX_POR_GRUPO = 2                  # maximo de acciones del mismo sector / pais en la cartera
+PESO_MAXIMO = 0.20                 # ninguna accion mas del 20% de la cartera
+CASTIGO_JAPON = 0.85               # el momentum ha sido debil en Japon (Asness, Moskowitz y Pedersen)
 
 NOMBRES_SENAL = {
+    "recomendada": "Recomendación del mes",
     "ola_hoy": "Ola de hoy",
     "ola_semana": "Ola de la semana",
     "pre_ola": "Pre-ola",
     "tendencia": "Tendencia larga",
 }
 DESCRIPCION_SENAL = {
+    "recomendada": "Acciones que más subieron en 12 meses sin contar el último (momentum), cerca de su "
+                   "máximo del año y con volumen semanal inusualmente alto. Sobre su promedio de 200 días. "
+                   "Se descartan las que subieron demasiado en la última semana (tienden a devolver). "
+                   "Pensada para mantener ~3 meses y revisar una vez al mes.",
     "ola_hoy": "Subio 3% o mas hoy con al menos 1,5 veces su volumen normal.",
     "ola_semana": "Subio 8% o mas en 5 dias con volumen alto sostenido.",
     "pre_ola": "Todavia no se movio fuerte, pero junta señales previas: cerca de su maximo del año, "

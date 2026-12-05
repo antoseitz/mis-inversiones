@@ -155,11 +155,20 @@ def _stats(g: pd.DataFrame, h: int) -> dict:
     }
 
 
-def marcador(senales: pd.DataFrame, res: pd.DataFrame) -> dict:
-    out = {"tipos": {}, "plazo": config.PLAZO, "veredicto": {}}
+def mercado(t: str, sector: str = "") -> str:
+    suf = sufijo(t)
+    if not suf:
+        return "Asia (ADR en Nueva York)" if sector == "Asia (ADR)" else "EE.UU."
+    return {".T": "Japón", ".HK": "Hong Kong", ".KS": "Corea", ".TW": "Taiwán", ".NS": "India"}.get(suf, "Europa")
+
+
+def marcador(senales: pd.DataFrame, res: pd.DataFrame, instr: pd.DataFrame = None) -> dict:
+    out = {"tipos": {}, "plazo": config.PLAZO, "veredicto": {}, "por_mercado": {}}
     if res.empty:
         return out
-    r = res.merge(senales[["id", "tipo", "origen", "fecha"]], on="id", how="inner")
+    r = res.merge(senales[["id", "tipo", "origen", "fecha", "ticker"]], on="id", how="inner")
+    sector = instr.set_index("ticker")["sector"].fillna("").to_dict() if instr is not None else {}
+    r["mercado"] = [mercado(t, sector.get(t, "")) for t in r["ticker"]]
     for tipo in config.NOMBRES_SENAL:
         out["tipos"][tipo] = {}
         for h in config.HORIZONTES:
@@ -175,4 +184,6 @@ def marcador(senales: pd.DataFrame, res: pd.DataFrame) -> dict:
             "le_gana_a_spy": bool(base.get("n") and base["exceso_spy"] > 0),
             "le_gana_al_promedio": bool(base.get("n") and base["exceso_base"] > 0),
         }
+        g = r[(r["tipo"] == tipo) & (r["h"] == h)]
+        out["por_mercado"][tipo] = {m: _stats(x, h) for m, x in g.groupby("mercado")}
     return out
