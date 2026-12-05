@@ -11066,3 +11066,661 @@ id,fecha,ticker,nombre,tipo,puntaje,cierre_local,moneda,cierre_clp,origen,regist
 2026-12-04|PSX|tendencia,2026-12-04,PSX,Phillips 66,tendencia,89.535,251.83,USD,259231,vivo,2026-12-05 19:57
 2026-12-04|EQNR.OL|tendencia,2026-12-04,EQNR.OL,Equinor,tendencia,79.305,390.7,NOK,40771.6,vivo,2026-12-05 19:57
 2026-12-04|P|tendencia,2026-12-04,P,Everpure,tendencia,62.338,112.41,USD,115714,vivo,2026-12-05 19:57
+2024-12-17|PLTR|recomendada,2024-12-17,PLTR,Palantir Technologies,recomendada,0.918,74.39,USD,73167.8,retro,2026-12-05 21:02
+2024-12-17|APO|recomendada,2024-12-17,APO,Apollo Global Management,recomendada,0.913,170.893,USD,168086,retro,2026-12-05 21:02
+2024-12-17|WMT|recomendada,2024-12-17,WMT,Walmart,recomendada,0.889,93.9172,USD,92374.2,retro,2026-12-05 21:02
+2024-12-17|FOXA|recomendada,2024-12-17,FOXA,Fox Corporation (Class A),recomendada,0.884,48.1603,USD,47369,retro,2026-12-05 21:02
+2024-12-17|FOX|recomendada,2024-12-17,FOX,Fox Corporation (Class B),recomendada,0.876,45.5281,USD,44780.1,retro,2026-12-05 21:02
+2024-12-17|TPR|recomendada,2024-12-17,TPR,"Tapestry, Inc.",recomendada,0.833,61.9959,USD,60977.3,retro,2026-12-05 21:02
+2024-12-17|SAP.DE|recomendada,2024-12-17,SAP.DE,SAP,recomendada,0.821,232.955,EUR,240981,retro,2026-12-05 21:02
+2024-12-17|ISRG|recomendada,2024-12-17,ISRG,Intuitive Surgical,recomendada,0.819,545.16,USD,536203,retro,2026-12-05 21:02
+2024-12-17|WAB|recomendada,2024-12-17,WAB,Wabtec,recomendada,0.812,196.303,USD,193077,retro,2026-12-05 21:02
+2024-12-17|CASY|recomendada,2024-12-17,CASY,Casey's,recomendada,0.801,418.116,USD,411247,retro,2026-12-05 21:02
+2024-12-18|TKO|recomendada,2024-12-18,TKO,TKO Group Holdings,recomendada,0.863,138.696,USD,136215,retro,2026-12-05 21:02
+2024-12-18|TSM|recomendada,2024-12-18,TSM,TSMC,recomendada,0.804,191.455,USD,188030,retro,2026-12-05 21:02
+2024-12-19|CIEN|recomendada,2024-12-19,CIEN,Ciena,recomendada,0.812,85.79,USD,85268.4,retro,2026-12-05 21:02
+2024-12-19|2330.TW|recomendada,2024-12-19,2330.TW,TSMC,recomendada,0.785,1043.51,TWD,31739.1,retro,2026-12-05 21:02
+2024-12-20|AXON|recomendada,2024-12-20,AXON,Axon Enterprise,recomendada,0.816,631.69,USD,626100,retro,2026-12-05 21:02
+2024-12-20|SYF|recomendada,2024-12-20,SYF,Synchrony Financial,recomendada,0.814,63.2249,USD,62665.3,retro,2026-12-05 21:02
+2024-12-23|AXP|recomendada,2024-12-23,AXP,American Express,recomendada,0.818,292.324,USD,284866,retro,2026-12-05 21:02
+2024-12-23|WSM|recomendada,2024-12-23,WSM,"Williams-Sonoma, Inc.",recomendada,0.805,181.268,USD,176643,retro,2026-12-05 21:02
+2024-12-24|META|recomendada,2024-12-24,META,Meta Platforms,recomendada,0.812,604.284,USD,598229,retro,2026-12-05 21:02
+2024-12-26|GDDY|recomendada,2024-12-26,GDDY,GoDaddy,recomendada,0.767,206.2,USD,203888,retro,2026-12-05 21:02
+2024-12-27|BSX|recomendada,2024-12-27,BSX,Boston Scientific,recomendada,0.788,90.66,USD,89630.1,retro,2026-12-05 21:02
+2024-12-27|GRMN|recomendada,2024-12-27,GRMN,Garmin,recomendada,0.785,203.539,USD,201227,retro,2026-12-05 21:02
+2024-12-27|FTNT|recomendada,2024-12-27,FTNT,Fortinet,recomendada,0.781,96.08,USD,94988.5,retro,2026-12-05 21:02
+2024-12-30|1810.HK|recomendada,2024-12-30,1810.HK,Xiaomi,recomendada,0.942,34.45,HKD,4344.58,retro,2026-12-05 21:02
+2024-12-30|NFLX|recomendada,2024-12-30,NFLX,Netflix,recomendada,0.891,90.043,USD,88156.9,retro,2026-12-05 21:02
+2024-12-30|RL|recomendada,2024-12-30,RL,Ralph Lauren Corporation,recomendada,0.828,227.487,USD,222722,retro,2026-12-05 21:02
+2024-12-31|SMFG|recomendada,2024-12-31,SMFG,Sumitomo Mitsui,recomendada,0.81,14.26,USD,14165.2,retro,2026-12-05 21:02
+2025-01-02|NVDA|recomendada,2025-01-02,NVDA,Nvidia,recomendada,0.831,137.729,USD,136813,retro,2026-12-05 21:02
+2025-01-02|NRG|recomendada,2025-01-02,NRG,NRG Energy,recomendada,0.808,90.1709,USD,89571.2,retro,2026-12-05 21:02
+2025-01-03|IBKR|recomendada,2025-01-03,IBKR,Interactive Brokers,recomendada,0.85,45.4659,USD,45653.7,retro,2026-12-05 21:02
+2025-01-03|HOOD|recomendada,2025-01-03,HOOD,Robinhood Markets,recomendada,0.825,41.35,USD,41520.8,retro,2026-12-05 21:02
+2025-01-06|DECK|recomendada,2025-01-06,DECK,Deckers Brands,recomendada,0.865,208.47,USD,210634,retro,2026-12-05 21:02
+2025-01-08|RHM.DE|recomendada,2025-01-08,RHM.DE,Rheinmetall,recomendada,0.899,639.144,EUR,664099,retro,2026-12-05 21:02
+2025-01-08|UAL|recomendada,2025-01-08,UAL,United Airlines Holdings,recomendada,0.88,103.72,USD,104170,retro,2026-12-05 21:02
+2025-01-10|EBAY|recomendada,2025-01-10,EBAY,eBay Inc.,recomendada,0.834,64.1315,USD,64520.8,retro,2026-12-05 21:02
+2025-01-13|VST|recomendada,2025-01-13,VST,Vistra Corp.,recomendada,0.951,160.539,USD,161974,retro,2026-12-05 21:02
+2025-01-14|CEG|recomendada,2025-01-14,CEG,Constellation Energy,recomendada,0.897,285.556,USD,287843,retro,2026-12-05 21:02
+2025-01-14|HWM|recomendada,2025-01-14,HWM,Howmet Aerospace,recomendada,0.888,118.614,USD,119564,retro,2026-12-05 21:02
+2025-01-14|WMB|recomendada,2025-01-14,WMB,Williams Companies,recomendada,0.814,54.9111,USD,55351,retro,2026-12-05 21:02
+2025-01-14|ISP.MI|recomendada,2025-01-14,ISP.MI,Intesa Sanpaolo,recomendada,0.811,3.53805,EUR,3660.99,retro,2026-12-05 21:02
+2025-01-15|BARC.L|recomendada,2025-01-15,BARC.L,Barclays,recomendada,0.883,280.813,GBP,3450.62,retro,2026-12-05 21:02
+2025-01-15|GS|recomendada,2025-01-15,GS,Goldman Sachs,recomendada,0.877,581.788,USD,585337,retro,2026-12-05 21:02
+2025-01-15|BNY|recomendada,2025-01-15,BNY,BNY Mellon,recomendada,0.826,78.8666,USD,79347.7,retro,2026-12-05 21:02
+2025-01-16|MS|recomendada,2025-01-16,MS,Morgan Stanley,recomendada,0.859,129.182,USD,129891,retro,2026-12-05 21:02
+2025-01-16|2454.TW|recomendada,2025-01-16,2454.TW,MediaTek,recomendada,0.841,1396.24,TWD,42807.3,retro,2026-12-05 21:02
+2025-01-17|KMI|recomendada,2025-01-17,KMI,Kinder Morgan,recomendada,0.846,27.9761,USD,28341.4,retro,2026-12-05 21:02
+2025-01-17|MMM|recomendada,2025-01-17,MMM,3M,recomendada,0.845,135.92,USD,137695,retro,2026-12-05 21:02
+2025-01-22|SE|recomendada,2025-01-22,SE,Sea Limited,recomendada,0.859,118.36,USD,118766,retro,2026-12-05 21:02
+2025-01-22|ADS.DE|recomendada,2025-01-22,ADS.DE,Adidas,recomendada,0.858,251.032,EUR,262118,retro,2026-12-05 21:02
+2025-01-22|RR.L|recomendada,2025-01-22,RR.L,Rolls-Royce,recomendada,0.85,603.276,GBP,7467.17,retro,2026-12-05 21:02
+2025-01-22|ERIC-B.ST|recomendada,2025-01-22,ERIC-B.ST,Ericsson,recomendada,0.845,90.4771,SEK,8258.82,retro,2026-12-05 21:02
+2025-01-23|TKO|recomendada,2025-01-23,TKO,TKO Group Holdings,recomendada,0.847,148.288,USD,146925,retro,2026-12-05 21:02
+2025-01-23|PWR|recomendada,2025-01-23,PWR,Quanta Services,recomendada,0.846,354.16,USD,350905,retro,2026-12-05 21:02
+2025-01-24|IP|recomendada,2025-01-24,IP,International Paper,recomendada,0.88,54.9418,USD,54230.3,retro,2026-12-05 21:02
+2025-01-24|KKR|recomendada,2025-01-24,KKR,KKR & Co.,recomendada,0.854,163.322,USD,161207,retro,2026-12-05 21:02
+2025-01-27|GE|recomendada,2025-01-27,GE,GE Aerospace,recomendada,0.848,192.544,USD,186116,retro,2026-12-05 21:02
+2025-01-28|RCL|recomendada,2025-01-28,RCL,Royal Caribbean Group,recomendada,0.955,257.622,USD,254234,retro,2026-12-05 21:02
+2025-01-29|NCLH|recomendada,2025-01-29,NCLH,Norwegian Cruise Line Holdings,recomendada,0.834,28.46,USD,28290.1,retro,2026-12-05 21:02
+2025-01-30|ETR|recomendada,2025-01-30,ETR,Entergy,recomendada,0.808,77.0783,USD,76407.7,retro,2026-12-05 21:02
+2025-01-31|TWLO|recomendada,2025-01-31,TWLO,Twilio,recomendada,0.829,146.58,USD,144201,retro,2026-12-05 21:02
+2025-01-31|CBRE|recomendada,2025-01-31,CBRE,CBRE Group,recomendada,0.802,144.74,USD,142391,retro,2026-12-05 21:02
+2025-02-03|BKR|recomendada,2025-02-03,BKR,Baker Hughes,recomendada,0.878,45.6926,USD,45139.7,retro,2026-12-05 21:02
+2025-02-03|MFG|recomendada,2025-02-03,MFG,Mizuho,recomendada,0.842,5.47881,USD,5412.52,retro,2026-12-05 21:02
+2025-02-04|DASH|recomendada,2025-02-04,DASH,DoorDash,recomendada,0.806,194.57,USD,191681,retro,2026-12-05 21:02
+2025-02-05|GLW|recomendada,2025-02-05,GLW,Corning Inc.,recomendada,0.809,51.8989,USD,50430.2,retro,2026-12-05 21:02
+2025-02-06|TPR|recomendada,2025-02-06,TPR,"Tapestry, Inc.",recomendada,0.91,79.8631,USD,77484.8,retro,2026-12-05 21:02
+2025-02-07|FTNT|recomendada,2025-02-07,FTNT,Fortinet,recomendada,0.823,107.66,USD,103576,retro,2026-12-05 21:02
+2025-02-10|HOOD|recomendada,2025-02-10,HOOD,Robinhood Markets,recomendada,0.834,56.27,USD,53333.3,retro,2026-12-05 21:02
+2025-02-11|PLTR|recomendada,2025-02-11,PLTR,Palantir Technologies,recomendada,0.853,112.62,USD,108272,retro,2026-12-05 21:02
+2025-02-11|UCG.MI|recomendada,2025-02-11,UCG.MI,UniCredit,recomendada,0.852,41.7286,EUR,41327.1,retro,2026-12-05 21:02
+2025-02-12|JCI|recomendada,2025-02-12,JCI,Johnson Controls,recomendada,0.841,87.5517,USD,84139.8,retro,2026-12-05 21:02
+2025-02-13|NI|recomendada,2025-02-13,NI,NiSource,recomendada,0.843,37.7877,USD,36125,retro,2026-12-05 21:02
+2025-02-18|ECHO|recomendada,2025-02-18,ECHO,EchoStar,recomendada,0.851,30.14,USD,28547.4,retro,2026-12-05 21:02
+2025-02-18|EQT|recomendada,2025-02-18,EQT,EQT Corporation,recomendada,0.842,52.6687,USD,49885.7,retro,2026-12-05 21:02
+2025-02-19|CVNA|recomendada,2025-02-19,CVNA,Carvana,recomendada,0.873,56.364,USD,53487.7,retro,2026-12-05 21:02
+2025-02-20|FOXA|recomendada,2025-02-20,FOXA,Fox Corporation (Class A),recomendada,0.88,56.3162,USD,53543.2,retro,2026-12-05 21:02
+2025-02-20|GRMN|recomendada,2025-02-20,GRMN,Garmin,recomendada,0.822,222.643,USD,211680,retro,2026-12-05 21:02
+2025-02-20|BNY|recomendada,2025-02-20,BNY,BNY Mellon,recomendada,0.817,84.2502,USD,80101.7,retro,2026-12-05 21:02
+2025-02-21|LLOY.L|recomendada,2025-02-21,LLOY.L,Lloyds,recomendada,0.851,67.1425,GBP,801.628,retro,2026-12-05 21:02
+2025-02-21|PODD|recomendada,2025-02-21,PODD,Insulet Corporation,recomendada,0.816,282.8,USD,266480,retro,2026-12-05 21:02
+2025-02-21|DBK.DE|recomendada,2025-02-21,DBK.DE,Deutsche Bank,recomendada,0.812,18.4376,EUR,18243.2,retro,2026-12-05 21:02
+2025-02-24|XPEV|recomendada,2025-02-24,XPEV,XPeng,recomendada,0.808,18.14,USD,16883,retro,2026-12-05 21:02
+2025-02-25|WMT|recomendada,2025-02-25,WMT,Walmart,recomendada,0.792,96.1515,USD,90702.6,retro,2026-12-05 21:02
+2025-02-26|NRG|recomendada,2025-02-26,NRG,NRG Energy,recomendada,0.899,110.654,USD,104216,retro,2026-12-05 21:02
+2025-02-26|T|recomendada,2025-02-26,T,AT&T,recomendada,0.835,24.5808,USD,23150.7,retro,2026-12-05 21:02
+2025-02-26|PM|recomendada,2025-02-26,PM,Philip Morris International,recomendada,0.833,145.67,USD,137195,retro,2026-12-05 21:02
+2025-02-27|VTR|recomendada,2025-02-27,VTR,Ventas,recomendada,0.807,65.5753,USD,61768,retro,2026-12-05 21:02
+2025-02-28|HSBA.L|recomendada,2025-02-28,HSBA.L,HSBC,recomendada,0.825,932.696,GBP,11189.7,retro,2026-12-05 21:02
+2025-03-03|DTE.DE|recomendada,2025-03-03,DTE.DE,Deutsche Telekom,recomendada,0.847,33.7351,EUR,33044.9,retro,2026-12-05 21:02
+2025-03-05|GILD|recomendada,2025-03-05,GILD,Gilead Sciences,recomendada,0.819,110.316,USD,104472,retro,2026-12-05 21:02
+2025-03-05|GLE.PA|recomendada,2025-03-05,GLE.PA,Societe Generale,recomendada,0.805,38.1147,EUR,38358.9,retro,2026-12-05 21:02
+2025-03-06|0700.HK|recomendada,2025-03-06,0700.HK,Tencent,recomendada,0.843,533.081,HKD,64424.1,retro,2026-12-05 21:02
+2025-03-06|JD|recomendada,2025-03-06,JD,JD.com,recomendada,0.825,41.1937,USD,38683.8,retro,2026-12-05 21:02
+2025-03-07|9988.HK|recomendada,2025-03-07,9988.HK,Alibaba,recomendada,0.843,139.549,HKD,16670.8,retro,2026-12-05 21:02
+2025-03-07|MO|recomendada,2025-03-07,MO,Altria,recomendada,0.84,51.4335,USD,47756.5,retro,2026-12-05 21:02
+2025-03-12|7011.T|recomendada,2025-03-12,7011.T,Mitsubishi Heavy,recomendada,0.788,2405.9,JPY,15231.5,retro,2026-12-05 21:02
+2025-03-14|1211.HK|recomendada,2025-03-14,1211.HK,BYD,recomendada,0.873,126.59,HKD,15274,retro,2026-12-05 21:02
+2025-03-17|DB1.DE|recomendada,2025-03-17,DB1.DE,Deutsche Boerse,recomendada,0.797,261.799,EUR,261169,retro,2026-12-05 21:02
+2025-03-17|EVRG|recomendada,2025-03-17,EVRG,Evergy,recomendada,0.791,63.5668,USD,58277.8,retro,2026-12-05 21:02
+2025-03-17|NFLX|recomendada,2025-03-17,NFLX,Netflix,recomendada,0.769,95.002,USD,87097.4,retro,2026-12-05 21:02
+2025-03-18|SONY|recomendada,2025-03-18,SONY,Sony,recomendada,0.769,24.4516,USD,22495.5,retro,2026-12-05 21:02
+2025-03-19|SAN.MC|recomendada,2025-03-19,SAN.MC,Banco Santander,recomendada,0.822,6.21684,EUR,6234.32,retro,2026-12-05 21:02
+2025-03-19|0939.HK|recomendada,2025-03-19,0939.HK,China Construction Bank,recomendada,0.785,6.26735,HKD,739.438,retro,2026-12-05 21:02
+2025-03-20|WELL|recomendada,2025-03-20,WELL,Welltower,recomendada,0.782,143.937,USD,131888,retro,2026-12-05 21:02
+2025-03-21|PRX.AS|recomendada,2025-03-21,PRX.AS,Prosus,recomendada,0.799,42.9758,EUR,43230.6,retro,2026-12-05 21:02
+2025-03-28|TMUS|recomendada,2025-03-28,TMUS,T-Mobile US,recomendada,0.787,255.786,USD,238579,retro,2026-12-05 21:02
+2025-03-31|PGR|recomendada,2025-03-31,PGR,Progressive Corporation,recomendada,0.756,265.419,USD,243213,retro,2026-12-05 21:02
+2025-04-02|BRO|recomendada,2025-04-02,BRO,Brown & Brown,recomendada,0.797,122.368,USD,115764,retro,2026-12-05 21:02
+2025-04-02|AEE|recomendada,2025-04-02,AEE,Ameren,recomendada,0.773,96.6352,USD,91419.8,retro,2026-12-05 21:02
+2025-04-04|ALV.DE|recomendada,2025-04-04,ALV.DE,Allianz,recomendada,0.742,304.636,EUR,319294,retro,2026-12-05 21:02
+2025-04-04|WEC|recomendada,2025-04-04,WEC,WEC Energy Group,recomendada,0.688,98.4215,USD,93407.9,retro,2026-12-05 21:02
+2025-04-07|DGX|recomendada,2025-04-07,DGX,Quest Diagnostics,recomendada,0.719,160.151,USD,152950,retro,2026-12-05 21:02
+2025-04-07|BHARTIARTL.NS|recomendada,2025-04-07,BHARTIARTL.NS,Bharti Airtel,recomendada,0.677,1651.88,INR,18445.2,retro,2026-12-05 21:02
+2025-04-08|MUV2.DE|recomendada,2025-04-08,MUV2.DE,Munich Re,recomendada,0.774,502.5,EUR,543291,retro,2026-12-05 21:02
+2025-04-08|ZURN.SW|recomendada,2025-04-08,ZURN.SW,Zurich Insurance,recomendada,0.685,501.073,CHF,577309,retro,2026-12-05 21:02
+2025-04-09|HWM|recomendada,2025-04-09,HWM,Howmet Aerospace,recomendada,0.74,127.569,USD,127675,retro,2026-12-05 21:02
+2025-04-09|WMB|recomendada,2025-04-09,WMB,Williams Companies,recomendada,0.707,53.8392,USD,53883.9,retro,2026-12-05 21:02
+2025-04-09|EQT|recomendada,2025-04-09,EQT,EQT Corporation,recomendada,0.7,49.1333,USD,49174.1,retro,2026-12-05 21:02
+2025-04-10|UCG.MI|recomendada,2025-04-10,UCG.MI,UniCredit,recomendada,0.668,41.9734,EUR,45097.5,retro,2026-12-05 21:02
+2025-04-11|IBE.MC|recomendada,2025-04-11,IBE.MC,Iberdrola,recomendada,0.717,13.8643,EUR,15434.8,retro,2026-12-05 21:02
+2025-04-11|PNW|recomendada,2025-04-11,PNW,Pinnacle West Capital,recomendada,0.713,86.0236,USD,85067.9,retro,2026-12-05 21:02
+2025-04-11|TTWO|recomendada,2025-04-11,TTWO,Take-Two Interactive,recomendada,0.701,212.07,USD,209714,retro,2026-12-05 21:02
+2025-04-14|ATO|recomendada,2025-04-14,ATO,Atmos Energy,recomendada,0.773,148.881,USD,144602,retro,2026-12-05 21:02
+2025-04-16|DTE.DE|recomendada,2025-04-16,DTE.DE,Deutsche Telekom,recomendada,0.739,31.0531,EUR,33978.4,retro,2026-12-05 21:02
+2025-04-16|RR.L|recomendada,2025-04-16,RR.L,Rolls-Royce,recomendada,0.711,724.051,GBP,9282.47,retro,2026-12-05 21:02
+2025-04-22|MMM|recomendada,2025-04-22,MMM,3M,recomendada,0.73,132.039,USD,126909,retro,2026-12-05 21:02
+2025-04-28|GILD|recomendada,2025-04-28,GILD,Gilead Sciences,recomendada,0.731,102.333,USD,95707,retro,2026-12-05 21:02
+2025-04-28|CASY|recomendada,2025-04-28,CASY,Casey's,recomendada,0.728,451.236,USD,422018,retro,2026-12-05 21:02
+2025-04-29|WRB|recomendada,2025-04-29,WRB,W. R. Berkley Corporation,recomendada,0.772,68.706,USD,64823.4,retro,2026-12-05 21:02
+2025-04-29|GLE.PA|recomendada,2025-04-29,GLE.PA,Societe Generale,recomendada,0.763,41.4024,EUR,44567.3,retro,2026-12-05 21:02
+2025-04-30|PPL|recomendada,2025-04-30,PPL,PPL Corporation,recomendada,0.817,34.8028,USD,32895.2,retro,2026-12-05 21:02
+2025-04-30|DNB.OL|recomendada,2025-04-30,DNB.OL,DNB Bank,recomendada,0.808,243.69,NOK,22209.4,retro,2026-12-05 21:02
+2025-05-02|VRSN|recomendada,2025-05-02,VRSN,Verisign,recomendada,0.882,278.293,USD,263616,retro,2026-12-05 21:02
+2025-05-02|GL|recomendada,2025-05-02,GL,Globe Life,recomendada,0.779,120.339,USD,113992,retro,2026-12-05 21:02
+2025-05-02|AJG|recomendada,2025-05-02,AJG,Arthur J. Gallagher & Co.,recomendada,0.778,325.875,USD,308688,retro,2026-12-05 21:02
+2025-05-05|PLTR|recomendada,2025-05-05,PLTR,Palantir Technologies,recomendada,0.861,123.77,USD,117325,retro,2026-12-05 21:02
+2025-05-05|CAH|recomendada,2025-05-05,CAH,Cardinal Health,recomendada,0.836,149.62,USD,141830,retro,2026-12-05 21:02
+2025-05-05|WELL|recomendada,2025-05-05,WELL,Welltower,recomendada,0.79,146.896,USD,139247,retro,2026-12-05 21:02
+2025-05-07|RHM.DE|recomendada,2025-05-07,RHM.DE,Rheinmetall,recomendada,0.796,1609.19,EUR,1.71308e+06,retro,2026-12-05 21:02
+2025-05-09|AXON|recomendada,2025-05-09,AXON,Axon Enterprise,recomendada,0.87,684.59,USD,644206,retro,2026-12-05 21:02
+2025-05-09|CVNA|recomendada,2025-05-09,CVNA,Carvana,recomendada,0.816,53.624,USD,50460.7,retro,2026-12-05 21:02
+2025-05-12|DRI|recomendada,2025-05-12,DRI,Darden Restaurants,recomendada,0.85,194.624,USD,181843,retro,2026-12-05 21:02
+2025-05-12|SE|recomendada,2025-05-12,SE,Sea Limited,recomendada,0.832,142.45,USD,133095,retro,2026-12-05 21:02
+2025-05-12|BNY|recomendada,2025-05-12,BNY,BNY Mellon,recomendada,0.829,84.7137,USD,79150.6,retro,2026-12-05 21:02
+2025-05-13|GEV|recomendada,2025-05-13,GEV,GE Vernova,recomendada,0.807,431.907,USD,408537,retro,2026-12-05 21:02
+2025-05-14|FOXA|recomendada,2025-05-14,FOXA,Fox Corporation (Class A),recomendada,0.835,53.8858,USD,50652.7,retro,2026-12-05 21:02
+2025-05-14|EQT|recomendada,2025-05-14,EQT,EQT Corporation,recomendada,0.8,55.3591,USD,52037.5,retro,2026-12-05 21:02
+2025-05-16|PODD|recomendada,2025-05-16,PODD,Insulet Corporation,recomendada,0.907,324.75,USD,304914,retro,2026-12-05 21:02
+2025-05-16|XEL|recomendada,2025-05-16,XEL,Xcel Energy,recomendada,0.829,69.0787,USD,64859.4,retro,2026-12-05 21:02
+2025-05-21|DTE.DE|recomendada,2025-05-21,DTE.DE,Deutsche Telekom,recomendada,0.797,33.2324,EUR,35351.1,retro,2026-12-05 21:02
+2025-05-22|1211.HK|recomendada,2025-05-22,1211.HK,BYD,recomendada,0.857,149.69,HKD,18035.2,retro,2026-12-05 21:02
+2025-05-22|LLOY.L|recomendada,2025-05-22,LLOY.L,Lloyds,recomendada,0.826,78.4386,GBP,992.784,retro,2026-12-05 21:02
+2025-05-22|RSG|recomendada,2025-05-22,RSG,Republic Services,recomendada,0.806,246.751,USD,232735,retro,2026-12-05 21:02
+2025-05-23|ATO|recomendada,2025-05-23,ATO,Atmos Energy,recomendada,0.801,151.09,USD,142395,retro,2026-12-05 21:02
+2025-05-27|RL|recomendada,2025-05-27,RL,Ralph Lauren Corporation,recomendada,0.855,281.418,USD,264710,retro,2026-12-05 21:02
+2025-05-29|7011.T|recomendada,2025-05-29,7011.T,Mitsubishi Heavy,recomendada,0.823,3267.59,JPY,21057.4,retro,2026-12-05 21:02
+2025-05-30|IBE.MC|recomendada,2025-05-30,IBE.MC,Iberdrola,recomendada,0.825,15.1603,EUR,16187.8,retro,2026-12-05 21:02
+2025-05-30|CME|recomendada,2025-05-30,CME,CME Group,recomendada,0.808,275.616,USD,258646,retro,2026-12-05 21:02
+2025-06-03|CRWD|recomendada,2025-06-03,CRWD,CrowdStrike,recomendada,0.84,122.19,USD,114695,retro,2026-12-05 21:02
+2025-06-03|NRG|recomendada,2025-06-03,NRG,NRG Energy,recomendada,0.812,157.871,USD,148187,retro,2026-12-05 21:02
+2025-06-05|VEEV|recomendada,2025-06-05,VEEV,Veeva Systems,recomendada,0.845,289.94,USD,271862,retro,2026-12-05 21:02
+2025-06-05|RCL|recomendada,2025-06-05,RCL,Royal Caribbean Group,recomendada,0.798,265.261,USD,248722,retro,2026-12-05 21:02
+2025-06-06|GILD|recomendada,2025-06-06,GILD,Gilead Sciences,recomendada,0.841,108.222,USD,100675,retro,2026-12-05 21:02
+2025-06-06|DSV.CO|recomendada,2025-06-06,DSV.CO,DSV,recomendada,0.817,1598.91,DKK,228379,retro,2026-12-05 21:02
+2025-06-09|HOOD|recomendada,2025-06-09,HOOD,Robinhood Markets,recomendada,0.922,73.4,USD,68342,retro,2026-12-05 21:02
+2025-06-09|NDAQ|recomendada,2025-06-09,NDAQ,"Nasdaq, Inc.",recomendada,0.818,83.8009,USD,78026.2,retro,2026-12-05 21:02
+2025-06-10|IBM|recomendada,2025-06-10,IBM,IBM,recomendada,0.84,265.596,USD,248523,retro,2026-12-05 21:02
+2025-06-10|DASH|recomendada,2025-06-10,DASH,DoorDash,recomendada,0.823,214.97,USD,201152,retro,2026-12-05 21:02
+2025-06-11|JBL|recomendada,2025-06-11,JBL,Jabil,recomendada,0.876,178.103,USD,167005,retro,2026-12-05 21:02
+2025-06-11|0388.HK|recomendada,2025-06-11,0388.HK,Hong Kong Exchanges,recomendada,0.817,401.216,HKD,47939.1,retro,2026-12-05 21:02
+2025-06-11|DBK.DE|recomendada,2025-06-11,DBK.DE,Deutsche Bank,recomendada,0.796,23.8303,EUR,25557.5,retro,2026-12-05 21:02
+2025-06-12|AVGO|recomendada,2025-06-12,AVGO,Broadcom,recomendada,0.885,253.15,USD,236343,retro,2026-12-05 21:02
+2025-06-16|BARC.L|recomendada,2025-06-16,BARC.L,Barclays,recomendada,0.843,325.499,GBP,4032.9,retro,2026-12-05 21:02
+2025-06-17|JCI|recomendada,2025-06-17,JCI,Johnson Controls,recomendada,0.831,102.575,USD,95989.2,retro,2026-12-05 21:02
+2025-06-18|TKO|recomendada,2025-06-18,TKO,TKO Group Holdings,recomendada,0.851,172.551,USD,163064,retro,2026-12-05 21:02
+2025-06-20|CS.PA|recomendada,2025-06-20,CS.PA,AXA,recomendada,0.843,40.1918,EUR,43522.5,retro,2026-12-05 21:02
+2025-06-20|MO|recomendada,2025-06-20,MO,Altria,recomendada,0.825,55.075,USD,51802.4,retro,2026-12-05 21:02
+2025-06-20|LYV|recomendada,2025-06-20,LYV,Live Nation Entertainment,recomendada,0.824,148.87,USD,140024,retro,2026-12-05 21:02
+2025-06-23|FOXA|recomendada,2025-06-23,FOXA,Fox Corporation (Class A),recomendada,0.849,55.306,USD,51959.9,retro,2026-12-05 21:02
+2025-06-23|CSCO|recomendada,2025-06-23,CSCO,Cisco,recomendada,0.834,65.3651,USD,61410.5,retro,2026-12-05 21:02
+2025-06-27|1810.HK|recomendada,2025-06-27,1810.HK,Xiaomi,recomendada,0.914,58.95,HKD,6990.27,retro,2026-12-05 21:02
+2025-06-27|VST|recomendada,2025-06-27,VST,Vistra Corp.,recomendada,0.819,193.705,USD,180291,retro,2026-12-05 21:02
+2025-07-01|GE|recomendada,2025-07-01,GE,GE Aerospace,recomendada,0.835,247.025,USD,230015,retro,2026-12-05 21:02
+2025-07-01|FLEX|recomendada,2025-07-01,FLEX,Flex Ltd.,recomendada,0.797,48.49,USD,45151,retro,2026-12-05 21:02
+2025-07-01|IBKR|recomendada,2025-07-01,IBKR,Interactive Brokers,recomendada,0.795,55.905,USD,52055.4,retro,2026-12-05 21:02
+2025-07-02|FFIV|recomendada,2025-07-02,FFIV,"F5, Inc.",recomendada,0.809,296.12,USD,274838,retro,2026-12-05 21:02
+2025-07-03|TPR|recomendada,2025-07-03,TPR,"Tapestry, Inc.",recomendada,0.914,88.4053,USD,81842.1,retro,2026-12-05 21:02
+2025-07-08|UCG.MI|recomendada,2025-07-08,UCG.MI,UniCredit,recomendada,0.896,53.6047,EUR,59197.7,retro,2026-12-05 21:02
+2025-07-08|MMM|recomendada,2025-07-08,MMM,3M,recomendada,0.854,149.63,USD,140793,retro,2026-12-05 21:02
+2025-07-09|SAN.MC|recomendada,2025-07-09,SAN.MC,Banco Santander,recomendada,0.894,7.27644,EUR,8046.99,retro,2026-12-05 21:02
+2025-07-09|RL|recomendada,2025-07-09,RL,Ralph Lauren Corporation,recomendada,0.85,286.642,USD,270370,retro,2026-12-05 21:02
+2025-07-15|FAST|recomendada,2025-07-15,FAST,Fastenal,recomendada,0.845,43.7412,USD,42340.6,retro,2026-12-05 21:02
+2025-07-15|EQT|recomendada,2025-07-15,EQT,EQT Corporation,recomendada,0.808,57.2057,USD,55374,retro,2026-12-05 21:02
+2025-07-16|SE|recomendada,2025-07-16,SE,Sea Limited,recomendada,0.814,161.3,USD,155951,retro,2026-12-05 21:02
+2025-07-16|ORCL|recomendada,2025-07-16,ORCL,Oracle Corporation,recomendada,0.812,237.702,USD,229819,retro,2026-12-05 21:02
+2025-07-17|NFLX|recomendada,2025-07-17,NFLX,Netflix,recomendada,0.81,127.417,USD,123267,retro,2026-12-05 21:02
+2025-07-18|ETR|recomendada,2025-07-18,ETR,Entergy,recomendada,0.844,83.2353,USD,80276.3,retro,2026-12-05 21:02
+2025-07-18|SCHW|recomendada,2025-07-18,SCHW,Charles Schwab Corporation,recomendada,0.826,93.9958,USD,90654.3,retro,2026-12-05 21:02
+2025-07-18|LITE|recomendada,2025-07-18,LITE,Lumentum,recomendada,0.825,102.22,USD,98586.1,retro,2026-12-05 21:02
+2025-07-21|RTX|recomendada,2025-07-21,RTX,RTX Corporation,recomendada,0.8,148.127,USD,142704,retro,2026-12-05 21:02
+2025-07-22|EBAY|recomendada,2025-07-22,EBAY,eBay Inc.,recomendada,0.776,80.2466,USD,76524.7,retro,2026-12-05 21:02
+2025-07-23|0700.HK|recomendada,2025-07-23,0700.HK,Tencent,recomendada,0.801,545.643,HKD,66051.8,retro,2026-12-05 21:02
+2025-07-24|APH|recomendada,2025-07-24,APH,Amphenol,recomendada,0.872,51.7961,USD,49105.8,retro,2026-12-05 21:02
+2025-07-24|KB|recomendada,2025-07-24,KB,KB Financial,recomendada,0.839,89.6415,USD,84985.6,retro,2026-12-05 21:02
+2025-07-24|FIX|recomendada,2025-07-24,FIX,Comfort Systems USA,recomendada,0.831,560.797,USD,531669,retro,2026-12-05 21:02
+2025-07-25|NDAQ|recomendada,2025-07-25,NDAQ,"Nasdaq, Inc.",recomendada,0.825,93.0817,USD,88404.3,retro,2026-12-05 21:02
+2025-07-25|T|recomendada,2025-07-25,T,AT&T,recomendada,0.811,26.4402,USD,25111.6,retro,2026-12-05 21:02
+2025-07-28|VRSN|recomendada,2025-07-28,VRSN,Verisign,recomendada,0.861,300.553,USD,281589,retro,2026-12-05 21:02
+2025-07-28|2318.HK|recomendada,2025-07-28,2318.HK,Ping An,recomendada,0.84,52.455,HKD,6260.93,retro,2026-12-05 21:02
+2025-07-29|1299.HK|recomendada,2025-07-29,1299.HK,AIA,recomendada,0.836,72.5158,HKD,8855.79,retro,2026-12-05 21:02
+2025-07-31|META|recomendada,2025-07-31,META,Meta Platforms,recomendada,0.901,770.305,USD,756001,retro,2026-12-05 21:02
+2025-07-31|STX|recomendada,2025-07-31,STX,Seagate Technology,recomendada,0.842,155.599,USD,152710,retro,2026-12-05 21:02
+2025-08-01|BE|recomendada,2025-08-01,BE,Bloom Energy,recomendada,0.9,36.72,USD,35699.2,retro,2026-12-05 21:02
+2025-08-01|CEG|recomendada,2025-08-01,CEG,Constellation Energy,recomendada,0.796,337.952,USD,328557,retro,2026-12-05 21:02
+2025-08-05|NRG|recomendada,2025-08-05,NRG,NRG Energy,recomendada,0.85,169.021,USD,163322,retro,2026-12-05 21:02
+2025-08-06|DASH|recomendada,2025-08-06,DASH,DoorDash,recomendada,0.808,258.08,USD,249396,retro,2026-12-05 21:02
+2025-08-07|BBVA.MC|recomendada,2025-08-07,BBVA.MC,BBVA,recomendada,0.821,14.4976,EUR,16475.1,retro,2026-12-05 21:02
+2025-08-08|GILD|recomendada,2025-08-08,GILD,Gilead Sciences,recomendada,0.858,115.726,USD,112235,retro,2026-12-05 21:02
+2025-08-08|LYV|recomendada,2025-08-08,LYV,Live Nation Entertainment,recomendada,0.798,153.13,USD,148510,retro,2026-12-05 21:02
+2025-08-11|TKO|recomendada,2025-08-11,TKO,TKO Group Holdings,recomendada,0.862,176.523,USD,170835,retro,2026-12-05 21:02
+2025-08-13|SYF|recomendada,2025-08-13,SYF,Synchrony Financial,recomendada,0.814,71.077,USD,67974.5,retro,2026-12-05 21:02
+2025-08-14|C|recomendada,2025-08-14,C,Citigroup,recomendada,0.838,92.9717,USD,88566.7,retro,2026-12-05 21:02
+2025-08-15|PRX.AS|recomendada,2025-08-15,PRX.AS,Prosus,recomendada,0.764,52.5425,EUR,59107.6,retro,2026-12-05 21:02
+2025-08-18|EXPE|recomendada,2025-08-18,EXPE,Expedia Group,recomendada,0.793,204.356,USD,196918,retro,2026-12-05 21:02
+2025-08-19|SE|recomendada,2025-08-19,SE,Sea Limited,recomendada,0.907,179.25,USD,172741,retro,2026-12-05 21:02
+2025-08-19|TME|recomendada,2025-08-19,TME,Tencent Music,recomendada,0.897,24.6295,USD,23735.2,retro,2026-12-05 21:02
+2025-08-19|ISP.MI|recomendada,2025-08-19,ISP.MI,Intesa Sanpaolo,recomendada,0.813,5.04456,EUR,5672.44,retro,2026-12-05 21:02
+2025-08-19|WYNN|recomendada,2025-08-19,WYNN,Wynn Resorts,recomendada,0.798,111.455,USD,107408,retro,2026-12-05 21:02
+2025-08-20|HSBA.L|recomendada,2025-08-20,HSBA.L,HSBC,recomendada,0.833,963.608,GBP,12515.7,retro,2026-12-05 21:02
+2025-08-22|RCL|recomendada,2025-08-22,RCL,Royal Caribbean Group,recomendada,0.833,336.874,USD,326913,retro,2026-12-05 21:02
+2025-08-27|VEEV|recomendada,2025-08-27,VEEV,Veeva Systems,recomendada,0.859,293.59,USD,283623,retro,2026-12-05 21:02
+2025-08-27|GLW|recomendada,2025-08-27,GLW,Corning Inc.,recomendada,0.819,66.2422,USD,63993.3,retro,2026-12-05 21:02
+2025-08-28|NTES|recomendada,2025-08-28,NTES,NetEase,recomendada,0.859,133.658,USD,129404,retro,2026-12-05 21:02
+2025-08-28|AVGO|recomendada,2025-08-28,AVGO,Broadcom,recomendada,0.84,305.848,USD,296113,retro,2026-12-05 21:02
+2025-08-28|WDC|recomendada,2025-08-28,WDC,Western Digital,recomendada,0.832,81.7486,USD,79146.6,retro,2026-12-05 21:02
+2025-08-28|ULTA|recomendada,2025-08-28,ULTA,Ulta Beauty,recomendada,0.811,530.63,USD,513740,retro,2026-12-05 21:02
+2025-08-28|IBKR|recomendada,2025-08-28,IBKR,Interactive Brokers,recomendada,0.806,62.3174,USD,60333.8,retro,2026-12-05 21:02
+2025-09-03|APP|recomendada,2025-09-03,APP,AppLovin,recomendada,0.786,487.35,USD,474260,retro,2026-12-05 21:02
+2025-09-05|2308.TW|recomendada,2025-09-05,2308.TW,Delta Electronics,recomendada,0.857,722.224,TWD,22864.8,retro,2026-12-05 21:02
+2025-09-05|TSM|recomendada,2025-09-05,TSM,TSMC,recomendada,0.812,240.103,USD,233318,retro,2026-12-05 21:02
+2025-09-08|CASY|recomendada,2025-09-08,CASY,Casey's,recomendada,0.844,519.192,USD,501908,retro,2026-12-05 21:02
+2025-09-08|APH|recomendada,2025-09-08,APH,Amphenol,recomendada,0.841,54.8108,USD,52986.1,retro,2026-12-05 21:02
+2025-09-08|BABA|recomendada,2025-09-08,BABA,Alibaba,recomendada,0.805,139.915,USD,135257,retro,2026-12-05 21:02
+2025-09-09|9988.HK|recomendada,2025-09-09,9988.HK,Alibaba,recomendada,0.844,141.741,HKD,17642.6,retro,2026-12-05 21:02
+2025-09-09|EME|recomendada,2025-09-09,EME,Emcor,recomendada,0.837,621.463,USD,602844,retro,2026-12-05 21:02
+2025-09-10|ANET|recomendada,2025-09-10,ANET,Arista Networks,recomendada,0.91,150.72,USD,145697,retro,2026-12-05 21:02
+2025-09-10|MUFG|recomendada,2025-09-10,MUFG,Mitsubishi UFJ,recomendada,0.836,15.74,USD,15215.4,retro,2026-12-05 21:02
+2025-09-10|MS|recomendada,2025-09-10,MS,Morgan Stanley,recomendada,0.824,149.791,USD,144799,retro,2026-12-05 21:02
+2025-09-11|RHM.DE|recomendada,2025-09-11,RHM.DE,Rheinmetall,recomendada,0.827,1861.89,EUR,2.09492e+06,retro,2026-12-05 21:02
+2025-09-12|DBK.DE|recomendada,2025-09-12,DBK.DE,Deutsche Bank,recomendada,0.852,30.4439,EUR,34022.5,retro,2026-12-05 21:02
+2025-09-12|TKO|recomendada,2025-09-12,TKO,TKO Group Holdings,recomendada,0.851,198.529,USD,189068,retro,2026-12-05 21:02
+2025-09-16|VST|recomendada,2025-09-16,VST,Vistra Corp.,recomendada,0.876,207.997,USD,197819,retro,2026-12-05 21:02
+2025-09-17|PRX.AS|recomendada,2025-09-17,PRX.AS,Prosus,recomendada,0.895,55.6687,EUR,62601.2,retro,2026-12-05 21:02
+2025-09-19|HOOD|recomendada,2025-09-19,HOOD,Robinhood Markets,recomendada,0.96,124.78,USD,119172,retro,2026-12-05 21:02
+2025-09-19|000660.KS|recomendada,2025-09-19,000660.KS,SK Hynix,recomendada,0.882,347723,KRW,239478,retro,2026-12-05 21:02
+2025-09-19|GRAB|recomendada,2025-09-19,GRAB,Grab,recomendada,0.844,6.39,USD,6102.83,retro,2026-12-05 21:02
+2025-09-19|BBVA.MC|recomendada,2025-09-19,BBVA.MC,BBVA,recomendada,0.844,15.3537,EUR,17290.1,retro,2026-12-05 21:02
+2025-09-22|JBL|recomendada,2025-09-22,JBL,Jabil,recomendada,0.929,232.888,USD,222394,retro,2026-12-05 21:02
+2025-09-25|1810.HK|recomendada,2025-09-25,1810.HK,Xiaomi,recomendada,0.857,59.45,HKD,7276.7,retro,2026-12-05 21:02
+2025-09-26|TTWO|recomendada,2025-09-26,TTWO,Take-Two Interactive,recomendada,0.867,256.12,USD,245652,retro,2026-12-05 21:02
+2025-09-26|MCK|recomendada,2025-09-26,MCK,McKesson,recomendada,0.827,756.906,USD,725971,retro,2026-12-05 21:02
+2025-09-26|BA.L|recomendada,2025-09-26,BA.L,BAE Systems,recomendada,0.813,2011.48,GBP,25729.8,retro,2026-12-05 21:02
+2025-09-26|SONY|recomendada,2025-09-26,SONY,Sony,recomendada,0.803,29.78,USD,28562.9,retro,2026-12-05 21:02
+2025-09-29|CVNA|recomendada,2025-09-29,CVNA,Carvana,recomendada,0.878,78.532,USD,75352.2,retro,2026-12-05 21:02
+2025-09-29|STX|recomendada,2025-09-29,STX,Seagate Technology,recomendada,0.844,227.082,USD,217887,retro,2026-12-05 21:02
+2025-09-30|FOX|recomendada,2025-09-30,FOX,Fox Corporation (Class B),recomendada,0.865,56.7038,USD,54715.8,retro,2026-12-05 21:02
+2025-09-30|FOXA|recomendada,2025-09-30,FOXA,Fox Corporation (Class A),recomendada,0.851,62.4762,USD,60285.7,retro,2026-12-05 21:02
+2025-09-30|WELL|recomendada,2025-09-30,WELL,Welltower,recomendada,0.805,174.952,USD,168818,retro,2026-12-05 21:02
+2025-10-01|ISP.MI|recomendada,2025-10-01,ISP.MI,Intesa Sanpaolo,recomendada,0.812,5.12466,EUR,5781.24,retro,2026-12-05 21:02
+2025-10-01|NVDA|recomendada,2025-10-01,NVDA,Nvidia,recomendada,0.81,186.494,USD,179270,retro,2026-12-05 21:02
+2025-10-02|NEM|recomendada,2025-10-02,NEM,Newmont,recomendada,0.81,85.4036,USD,81949,retro,2026-12-05 21:02
+2025-10-03|BARC.L|recomendada,2025-10-03,BARC.L,Barclays,recomendada,0.798,385.262,GBP,4980.88,retro,2026-12-05 21:02
+2025-10-06|WDC|recomendada,2025-10-06,WDC,Western Digital,recomendada,0.822,124.98,USD,118398,retro,2026-12-05 21:02
+2025-10-06|EXPE|recomendada,2025-10-06,EXPE,Expedia Group,recomendada,0.795,221.742,USD,210064,retro,2026-12-05 21:02
+2025-10-06|7011.T|recomendada,2025-10-06,7011.T,Mitsubishi Heavy,recomendada,0.769,4075.61,JPY,25807.6,retro,2026-12-05 21:02
+2025-10-06|DASH|recomendada,2025-10-06,DASH,DoorDash,recomendada,0.767,281.74,USD,266902,retro,2026-12-05 21:02
+2025-10-07|CIEN|recomendada,2025-10-07,CIEN,Ciena,recomendada,0.852,151.48,USD,145637,retro,2026-12-05 21:02
+2025-10-07|VEEV|recomendada,2025-10-07,VEEV,Veeva Systems,recomendada,0.799,306.22,USD,294409,retro,2026-12-05 21:02
+2025-10-07|GILD|recomendada,2025-10-07,GILD,Gilead Sciences,recomendada,0.766,113.964,USD,109568,retro,2026-12-05 21:02
+2025-10-08|FFIV|recomendada,2025-10-08,FFIV,"F5, Inc.",recomendada,0.866,342.58,USD,328572,retro,2026-12-05 21:02
+2025-10-08|P|recomendada,2025-10-08,P,Everpure,recomendada,0.834,93.14,USD,89331.5,retro,2026-12-05 21:02
+2025-10-08|TSM|recomendada,2025-10-08,TSM,TSMC,recomendada,0.808,301.331,USD,289009,retro,2026-12-05 21:02
+2025-10-08|AIR.PA|recomendada,2025-10-08,AIR.PA,Airbus,recomendada,0.767,201.575,EUR,225322,retro,2026-12-05 21:02
+2025-10-09|FLEX|recomendada,2025-10-09,FLEX,Flex Ltd.,recomendada,0.847,59.63,USD,56676.5,retro,2026-12-05 21:02
+2025-10-09|MO|recomendada,2025-10-09,MO,Altria,recomendada,0.749,61.5569,USD,58507.9,retro,2026-12-05 21:02
+2025-10-10|GS|recomendada,2025-10-10,GS,Goldman Sachs,recomendada,0.756,745.202,USD,708284,retro,2026-12-05 21:02
+2025-10-13|GEV|recomendada,2025-10-13,GEV,GE Vernova,recomendada,0.85,646.403,USD,612163,retro,2026-12-05 21:02
+2025-10-13|6857.T|recomendada,2025-10-13,6857.T,Advantest,recomendada,0.779,17784.9,JPY,110767,retro,2026-12-05 21:02
+2025-10-13|JPM|recomendada,2025-10-13,JPM,JPMorgan Chase,recomendada,0.758,302.151,USD,286146,retro,2026-12-05 21:02
+2025-10-14|C|recomendada,2025-10-14,C,Citigroup,recomendada,0.833,97.2375,USD,93012.5,retro,2026-12-05 21:02
+2025-10-14|WFC|recomendada,2025-10-14,WFC,Wells Fargo,recomendada,0.812,82.2674,USD,78692.9,retro,2026-12-05 21:02
+2025-10-15|UAL|recomendada,2025-10-15,UAL,United Airlines Holdings,recomendada,0.776,104.05,USD,99976.4,retro,2026-12-05 21:02
+2025-10-16|9984.T|recomendada,2025-10-16,9984.T,SoftBank Group,recomendada,0.812,5943.96,JPY,37761.3,retro,2026-12-05 21:02
+2025-10-16|BNY|recomendada,2025-10-16,BNY,BNY Mellon,recomendada,0.78,104.349,USD,100084,retro,2026-12-05 21:02
+2025-10-20|MU|recomendada,2025-10-20,MU,Micron Technology,recomendada,0.8,206.535,USD,198408,retro,2026-12-05 21:02
+2025-10-21|GE|recomendada,2025-10-21,GE,GE Aerospace,recomendada,0.839,304.99,USD,289908,retro,2026-12-05 21:02
+2025-10-21|TEL|recomendada,2025-10-21,TEL,TE Connectivity,recomendada,0.818,224.931,USD,213809,retro,2026-12-05 21:02
+2025-10-21|005930.KS|recomendada,2025-10-21,005930.KS,Samsung Electronics,recomendada,0.799,95073.1,KRW,63653.7,retro,2026-12-05 21:02
+2025-10-21|SAF.PA|recomendada,2025-10-21,SAF.PA,Safran,recomendada,0.772,304.677,EUR,337235,retro,2026-12-05 21:02
+2025-10-22|GOOGL|recomendada,2025-10-22,GOOGL,Alphabet Inc. (Class A),recomendada,0.765,251.037,USD,238724,retro,2026-12-05 21:02
+2025-10-22|COF|recomendada,2025-10-22,COF,Capital One,recomendada,0.765,216.117,USD,205517,retro,2026-12-05 21:02
+2025-10-24|HWM|recomendada,2025-10-24,HWM,Howmet Aerospace,recomendada,0.808,197.96,USD,187456,retro,2026-12-05 21:02
+2025-10-24|NRG|recomendada,2025-10-24,NRG,NRG Energy,recomendada,0.778,167.448,USD,158564,retro,2026-12-05 21:02
+2025-10-28|MFG|recomendada,2025-10-28,MFG,Mizuho,recomendada,0.857,6.71,USD,6306.73,retro,2026-12-05 21:02
+2025-10-28|INTC|recomendada,2025-10-28,INTC,Intel,recomendada,0.849,41.53,USD,39034,retro,2026-12-05 21:02
+2025-10-28|TSLA|recomendada,2025-10-28,TSLA,"Tesla, Inc.",recomendada,0.77,460.55,USD,432871,retro,2026-12-05 21:02
+2025-10-29|LLOY.L|recomendada,2025-10-29,LLOY.L,Lloyds,recomendada,0.831,88.547,GBP,1107.76,retro,2026-12-05 21:02
+2025-10-29|DBK.DE|recomendada,2025-10-29,DBK.DE,Deutsche Bank,recomendada,0.792,29.976,EUR,32922.2,retro,2026-12-05 21:02
+2025-10-30|INGA.AS|recomendada,2025-10-30,INGA.AS,ING,recomendada,0.784,21.0467,EUR,22968.4,retro,2026-12-05 21:02
+2025-10-31|STX|recomendada,2025-10-31,STX,Seagate Technology,recomendada,0.85,254.381,USD,239632,retro,2026-12-05 21:02
+2025-11-03|PLTR|recomendada,2025-11-03,PLTR,Palantir Technologies,recomendada,0.827,207.18,USD,192427,retro,2026-12-05 21:02
+2025-11-03|KLAC|recomendada,2025-11-03,KLAC,KLA Corporation,recomendada,0.808,121.077,USD,112455,retro,2026-12-05 21:02
+2025-11-03|GOOG|recomendada,2025-11-03,GOOG,Alphabet Inc. (Class C),recomendada,0.805,283.38,USD,263201,retro,2026-12-05 21:02
+2025-11-04|HII|recomendada,2025-11-04,HII,Huntington Ingalls Industries,recomendada,0.847,309.272,USD,290261,retro,2026-12-05 21:02
+2025-11-04|FOXA|recomendada,2025-11-04,FOXA,Fox Corporation (Class A),recomendada,0.781,63.9325,USD,60002.6,retro,2026-12-05 21:02
+2025-11-05|LITE|recomendada,2025-11-05,LITE,Lumentum,recomendada,0.959,232.75,USD,220272,retro,2026-12-05 21:02
+2025-11-06|JCI|recomendada,2025-11-06,JCI,Johnson Controls,recomendada,0.863,121.199,USD,114341,retro,2026-12-05 21:02
+2025-11-06|MCK|recomendada,2025-11-06,MCK,McKesson,recomendada,0.801,854.496,USD,806149,retro,2026-12-05 21:02
+2025-11-07|RL|recomendada,2025-11-07,RL,Ralph Lauren Corporation,recomendada,0.812,321.271,USD,302637,retro,2026-12-05 21:02
+2025-11-10|ISP.MI|recomendada,2025-11-10,ISP.MI,Intesa Sanpaolo,recomendada,0.787,5.19307,EUR,5575.15,retro,2026-12-05 21:02
+2025-11-11|IDXX|recomendada,2025-11-11,IDXX,Idexx Laboratories,recomendada,0.788,712.47,USD,667898,retro,2026-12-05 21:02
+2025-11-13|UCG.MI|recomendada,2025-11-13,UCG.MI,UniCredit,recomendada,0.801,61.8967,EUR,66694.8,retro,2026-12-05 21:02
+2025-11-13|SONY|recomendada,2025-11-13,SONY,Sony,recomendada,0.801,29.44,USD,27365.1,retro,2026-12-05 21:02
+2025-11-14|ENEL.MI|recomendada,2025-11-14,ENEL.MI,Enel,recomendada,0.817,8.53544,EUR,9227.25,retro,2026-12-05 21:02
+2025-11-18|COR|recomendada,2025-11-18,COR,Cencora,recomendada,0.777,358.816,USD,331320,retro,2026-12-05 21:02
+2025-11-18|EOAN.DE|recomendada,2025-11-18,EOAN.DE,E.ON,recomendada,0.762,14.9325,EUR,15981.3,retro,2026-12-05 21:02
+2025-11-18|ABBV|recomendada,2025-11-18,ABBV,AbbVie,recomendada,0.76,227.074,USD,209673,retro,2026-12-05 21:02
+2025-11-19|PWR|recomendada,2025-11-19,PWR,Quanta Services,recomendada,0.803,445.122,USD,414809,retro,2026-12-05 21:02
+2025-11-19|GILD|recomendada,2025-11-19,GILD,Gilead Sciences,recomendada,0.771,124.981,USD,116470,retro,2026-12-05 21:02
+2025-11-20|BHARTIARTL.NS|recomendada,2025-11-20,BHARTIARTL.NS,Bharti Airtel,recomendada,0.785,2131.47,INR,22448.8,retro,2026-12-05 21:02
+2025-11-20|AIR.PA|recomendada,2025-11-20,AIR.PA,Airbus,recomendada,0.772,200.692,EUR,215851,retro,2026-12-05 21:02
+2025-11-21|ROK|recomendada,2025-11-21,ROK,Rockwell Automation,recomendada,0.76,373.752,USD,347645,retro,2026-12-05 21:02
+2025-11-24|BAYN.DE|recomendada,2025-11-24,BAYN.DE,Bayer,recomendada,0.882,30.5076,EUR,32950.3,retro,2026-12-05 21:02
+2025-11-24|FIX|recomendada,2025-11-24,FIX,Comfort Systems USA,recomendada,0.833,942.908,USD,884985,retro,2026-12-05 21:02
+2025-11-24|HCA|recomendada,2025-11-24,HCA,HCA Healthcare,recomendada,0.772,497.636,USD,467066,retro,2026-12-05 21:02
+2025-11-25|EL.PA|recomendada,2025-11-25,EL.PA,EssilorLuxottica,recomendada,0.763,301.573,EUR,326792,retro,2026-12-05 21:02
+2025-11-25|TPR|recomendada,2025-11-25,TPR,"Tapestry, Inc.",recomendada,0.761,105.938,USD,99649.5,retro,2026-12-05 21:02
+2025-11-28|2330.TW|recomendada,2025-11-28,2330.TW,TSMC,recomendada,0.75,1422.55,TWD,42106,retro,2026-12-05 21:02
+2025-12-02|AVGO|recomendada,2025-12-02,AVGO,Broadcom,recomendada,0.818,378.754,USD,351976,retro,2026-12-05 21:02
+2025-12-02|INGA.AS|recomendada,2025-12-02,INGA.AS,ING,recomendada,0.779,21.7744,EUR,23488.1,retro,2026-12-05 21:02
+2025-12-02|ASML.AS|recomendada,2025-12-02,ASML.AS,ASML,recomendada,0.776,933.398,EUR,1.00686e+06,retro,2026-12-05 21:02
+2025-12-04|DLTR|recomendada,2025-12-04,DLTR,Dollar Tree,recomendada,0.794,115.87,USD,106421,retro,2026-12-05 21:02
+2025-12-08|FOXA|recomendada,2025-12-08,FOXA,Fox Corporation (Class A),recomendada,0.815,68.5692,USD,63178.3,retro,2026-12-05 21:02
+2025-12-08|C|recomendada,2025-12-08,C,Citigroup,recomendada,0.785,106.713,USD,98323.5,retro,2026-12-05 21:02
+2025-12-08|IBE.MC|recomendada,2025-12-08,IBE.MC,Iberdrola,recomendada,0.776,17.3578,EUR,18616.3,retro,2026-12-05 21:02
+2025-12-11|NEM|recomendada,2025-12-11,NEM,Newmont,recomendada,0.826,98.5248,USD,90970.9,retro,2026-12-05 21:02
+2025-12-11|CVS|recomendada,2025-12-11,CVS,CVS Health,recomendada,0.82,78.4218,USD,72409.2,retro,2026-12-05 21:02
+2025-12-15|RTX|recomendada,2025-12-15,RTX,RTX Corporation,recomendada,0.822,179.476,USD,163278,retro,2026-12-05 21:02
+2025-12-16|GEV|recomendada,2025-12-16,GEV,GE Vernova,recomendada,0.83,684.55,USD,625562,retro,2026-12-05 21:02
+2025-12-16|DG|recomendada,2025-12-16,DG,Dollar General,recomendada,0.81,131.974,USD,120602,retro,2026-12-05 21:02
+2025-12-17|ECHO|recomendada,2025-12-17,ECHO,EchoStar,recomendada,0.832,100.89,USD,92157,retro,2026-12-05 21:02
+2025-12-18|MU|recomendada,2025-12-18,MU,Micron Technology,recomendada,0.828,248.268,USD,227766,retro,2026-12-05 21:02
+2025-12-18|LRCX|recomendada,2025-12-18,LRCX,Lam Research,recomendada,0.775,163.951,USD,150412,retro,2026-12-05 21:02
+2025-12-19|STX|recomendada,2025-12-19,STX,Seagate Technology,recomendada,0.86,294.623,USD,268296,retro,2026-12-05 21:02
+2025-12-22|WDC|recomendada,2025-12-22,WDC,Western Digital,recomendada,0.802,176.479,USD,160621,retro,2026-12-05 21:02
+2025-12-23|STLD|recomendada,2025-12-23,STLD,Steel Dynamics,recomendada,0.833,175.319,USD,159426,retro,2026-12-05 21:02
+2025-12-24|DBK.DE|recomendada,2025-12-24,DBK.DE,Deutsche Bank,recomendada,0.841,32.1275,EUR,34383.8,retro,2026-12-05 21:02
+2025-12-24|CHRW|recomendada,2025-12-24,CHRW,C.H. Robinson,recomendada,0.83,162.416,USD,147364,retro,2026-12-05 21:02
+2025-12-26|005930.KS|recomendada,2025-12-26,005930.KS,Samsung Electronics,recomendada,0.912,114088,KRW,71287,retro,2026-12-05 21:02
+2025-12-29|BNY|recomendada,2025-12-29,BNY,BNY Mellon,recomendada,0.801,115.427,USD,104508,retro,2026-12-05 21:02
+2025-12-30|HSBA.L|recomendada,2025-12-30,HSBA.L,HSBC,recomendada,0.822,1175.08,GBP,14515.1,retro,2026-12-05 21:02
+2025-12-31|NUE|recomendada,2025-12-31,NUE,Nucor,recomendada,0.802,161.773,USD,145586,retro,2026-12-05 21:02
+2025-12-31|ASX|recomendada,2025-12-31,ASX,ASE Technology,recomendada,0.8,15.9397,USD,14344.7,retro,2026-12-05 21:02
+2026-01-02|GS|recomendada,2026-01-02,GS,Goldman Sachs,recomendada,0.856,895.842,USD,805935,retro,2026-12-05 21:02
+2026-01-02|RR.L|recomendada,2026-01-02,RR.L,Rolls-Royce,recomendada,0.854,1196.9,GBP,14508.2,retro,2026-12-05 21:02
+2026-01-02|TSM|recomendada,2026-01-02,TSM,TSMC,recomendada,0.84,317.117,USD,285291,retro,2026-12-05 21:02
+2026-01-07|2308.TW|recomendada,2026-01-07,2308.TW,Delta Electronics,recomendada,0.833,1024.64,TWD,29069.1,retro,2026-12-05 21:02
+2026-01-07|2318.HK|recomendada,2026-01-07,2318.HK,Ping An,recomendada,0.814,67.3519,HKD,7727.62,retro,2026-12-05 21:02
+2026-01-08|IVZ|recomendada,2026-01-08,IVZ,Invesco,recomendada,0.804,27.4326,USD,24547.8,retro,2026-12-05 21:02
+2026-01-08|NMR|recomendada,2026-01-08,NMR,Nomura,recomendada,0.795,8.89,USD,7955.13,retro,2026-12-05 21:02
+2026-01-09|000660.KS|recomendada,2026-01-09,000660.KS,SK Hynix,recomendada,0.862,728245,KRW,450226,retro,2026-12-05 21:02
+2026-01-09|KLAC|recomendada,2026-01-09,KLAC,KLA Corporation,recomendada,0.861,139.272,USD,124856,retro,2026-12-05 21:02
+2026-01-12|APH|recomendada,2026-01-12,APH,Amphenol,recomendada,0.872,72.1908,USD,64584.1,retro,2026-12-05 21:02
+2026-01-12|BIDU|recomendada,2026-01-12,BIDU,Baidu,recomendada,0.832,152.26,USD,136216,retro,2026-12-05 21:02
+2026-01-14|JNJ|recomendada,2026-01-14,JNJ,Johnson & Johnson,recomendada,0.811,214.023,USD,189528,retro,2026-12-05 21:02
+2026-01-15|LLOY.L|recomendada,2026-01-15,LLOY.L,Lloyds,recomendada,0.922,102.162,GBP,1210.37,retro,2026-12-05 21:02
+2026-01-15|MS|recomendada,2026-01-15,MS,Morgan Stanley,recomendada,0.858,186.991,USD,164802,retro,2026-12-05 21:02
+2026-01-16|CASY|recomendada,2026-01-16,CASY,Casey's,recomendada,0.82,638.277,USD,563286,retro,2026-12-05 21:02
+2026-01-20|SHG|recomendada,2026-01-20,SHG,Shinhan Financial,recomendada,0.893,55.64,USD,49368.8,retro,2026-12-05 21:02
+2026-01-20|MNST|recomendada,2026-01-20,MNST,Monster Beverage,recomendada,0.838,40.735,USD,36143.8,retro,2026-12-05 21:02
+2026-01-22|BARC.L|recomendada,2026-01-22,BARC.L,Barclays,recomendada,0.861,485.34,GBP,5694.61,retro,2026-12-05 21:02
+2026-01-22|CVS|recomendada,2026-01-22,CVS,CVS Health,recomendada,0.857,80.8767,USD,70714.5,retro,2026-12-05 21:02
+2026-01-22|ALB|recomendada,2026-01-22,ALB,Albemarle Corporation,recomendada,0.835,186.747,USD,163282,retro,2026-12-05 21:02
+2026-01-27|1299.HK|recomendada,2026-01-27,1299.HK,AIA,recomendada,0.849,84.3843,HKD,9356.97,retro,2026-12-05 21:02
+2026-01-27|FCX|recomendada,2026-01-27,FCX,Freeport-McMoRan,recomendada,0.832,62.4451,USD,53989.4,retro,2026-12-05 21:02
+2026-01-28|GEV|recomendada,2026-01-28,GEV,GE Vernova,recomendada,0.846,710.381,USD,610750,retro,2026-12-05 21:02
+2026-01-28|GM|recomendada,2026-01-28,GM,General Motors,recomendada,0.804,84.1557,USD,72352.9,retro,2026-12-05 21:02
+2026-02-02|CAT|recomendada,2026-02-02,CAT,Caterpillar Inc.,recomendada,0.87,686.687,USD,594623,retro,2026-12-05 21:02
+2026-02-02|TER|recomendada,2026-02-02,TER,Teradyne,recomendada,0.839,249.078,USD,215684,retro,2026-12-05 21:02
+2026-02-03|GLW|recomendada,2026-02-03,GLW,Corning Inc.,recomendada,0.93,111.933,USD,96834.7,retro,2026-12-05 21:02
+2026-02-03|COHR|recomendada,2026-02-03,COHR,Coherent Corp.,recomendada,0.877,229.18,USD,198266,retro,2026-12-05 21:02
+2026-02-05|CAH|recomendada,2026-02-05,CAH,Cardinal Health,recomendada,0.795,225.614,USD,193624,retro,2026-12-05 21:02
+2026-02-05|IX|recomendada,2026-02-05,IX,ORIX,recomendada,0.783,31.25,USD,26819.1,retro,2026-12-05 21:02
+2026-02-06|CIEN|recomendada,2026-02-06,CIEN,Ciena,recomendada,0.878,271.32,USD,235020,retro,2026-12-05 21:02
+2026-02-06|PWR|recomendada,2026-02-06,PWR,Quanta Services,recomendada,0.767,507.846,USD,439901,retro,2026-12-05 21:02
+2026-02-09|HAS|recomendada,2026-02-09,HAS,Hasbro,recomendada,0.873,94.0474,USD,80917.4,retro,2026-12-05 21:02
+2026-02-09|BG|recomendada,2026-02-09,BG,Bunge Global,recomendada,0.808,115.685,USD,99534.2,retro,2026-12-05 21:02
+2026-02-10|7011.T|recomendada,2026-02-10,7011.T,Mitsubishi Heavy,recomendada,0.794,5074.15,JPY,27701.2,retro,2026-12-05 21:02
+2026-02-11|MCHP|recomendada,2026-02-11,MCHP,Microchip Technology,recomendada,0.834,78.7471,USD,67341.3,retro,2026-12-05 21:02
+2026-02-11|CMI|recomendada,2026-02-11,CMI,Cummins,recomendada,0.818,589.721,USD,504306,retro,2026-12-05 21:02
+2026-02-11|NMR|recomendada,2026-02-11,NMR,Nomura,recomendada,0.812,9.42,USD,8055.61,retro,2026-12-05 21:02
+2026-02-11|DD|recomendada,2026-02-11,DD,DuPont,recomendada,0.792,152.109,USD,130078,retro,2026-12-05 21:02
+2026-02-11|2330.TW|recomendada,2026-02-11,2330.TW,TSMC,recomendada,0.79,1898.11,TWD,51564.5,retro,2026-12-05 21:02
+2026-02-11|ADI|recomendada,2026-02-11,ADI,Analog Devices,recomendada,0.763,334.013,USD,285634,retro,2026-12-05 21:02
+2026-02-11|F|recomendada,2026-02-11,F,Ford Motor Company,recomendada,0.76,13.2257,USD,11310.1,retro,2026-12-05 21:02
+2026-02-12|WDC|recomendada,2026-02-12,WDC,Western Digital,recomendada,0.811,283.648,USD,242275,retro,2026-12-05 21:02
+2026-02-12|TPR|recomendada,2026-02-12,TPR,"Tapestry, Inc.",recomendada,0.777,150.714,USD,128731,retro,2026-12-05 21:02
+2026-02-12|8001.T|recomendada,2026-02-12,8001.T,Itochu,recomendada,0.768,2187.35,JPY,12189.7,retro,2026-12-05 21:02
+2026-02-12|ADM|recomendada,2026-02-12,ADM,Archer Daniels Midland,recomendada,0.757,67.5863,USD,57728.2,retro,2026-12-05 21:02
+2026-02-13|HCA|recomendada,2026-02-13,HCA,HCA Healthcare,recomendada,0.762,537.418,USD,460357,retro,2026-12-05 21:02
+2026-02-17|AMAT|recomendada,2026-02-17,AMAT,Applied Materials,recomendada,0.865,357.316,USD,308121,retro,2026-12-05 21:02
+2026-02-17|LITE|recomendada,2026-02-17,LITE,Lumentum,recomendada,0.853,600.42,USD,517754,retro,2026-12-05 21:02
+2026-02-18|KB|recomendada,2026-02-18,KB,KB Financial,recomendada,0.868,113.77,USD,98493,retro,2026-12-05 21:02
+2026-02-19|EOAN.DE|recomendada,2026-02-19,EOAN.DE,E.ON,recomendada,0.797,18.0529,EUR,18336.6,retro,2026-12-05 21:02
+2026-02-20|SNDK|recomendada,2026-02-20,SNDK,Sandisk,recomendada,0.776,81.2462,USD,70279.6,retro,2026-12-05 21:02
+2026-02-23|ENEL.MI|recomendada,2026-02-23,ENEL.MI,Enel,recomendada,0.8,9.45197,EUR,9691.69,retro,2026-12-05 21:02
+2026-02-23|BA.L|recomendada,2026-02-23,BA.L,BAE Systems,recomendada,0.787,2136.6,GBP,25052.2,retro,2026-12-05 21:02
+2026-02-24|FIX|recomendada,2026-02-24,FIX,Comfort Systems USA,recomendada,0.922,1465.22,USD,1.26947e+06,retro,2026-12-05 21:02
+2026-02-24|NRG|recomendada,2026-02-24,NRG,NRG Energy,recomendada,0.785,181.915,USD,157611,retro,2026-12-05 21:02
+2026-02-25|JBL|recomendada,2026-02-25,JBL,Jabil,recomendada,0.824,277.36,USD,238713,retro,2026-12-05 21:02
+2026-02-27|LHX|recomendada,2026-02-27,LHX,L3Harris,recomendada,0.812,358.415,USD,310090,retro,2026-12-05 21:02
+2026-03-02|NEM|recomendada,2026-03-02,NEM,Newmont,recomendada,0.757,127.571,USD,111390,retro,2026-12-05 21:02
+2026-03-03|VLO|recomendada,2026-03-03,VLO,Valero Energy,recomendada,0.759,215.06,USD,189823,retro,2026-12-05 21:02
+2026-03-06|APA|recomendada,2026-03-06,APA,APA Corporation,recomendada,0.9,32.0734,USD,29048,retro,2026-12-05 21:02
+2026-03-06|IBE.MC|recomendada,2026-03-06,IBE.MC,Iberdrola,recomendada,0.783,18.8331,EUR,19799.4,retro,2026-12-05 21:02
+2026-03-09|VRT|recomendada,2026-03-09,VRT,Vertiv,recomendada,0.962,264.026,USD,240498,retro,2026-12-05 21:02
+2026-03-12|MPC|recomendada,2026-03-12,MPC,Marathon Petroleum,recomendada,0.84,227.934,USD,204443,retro,2026-12-05 21:02
+2026-03-12|ULTA|recomendada,2026-03-12,ULTA,Ulta Beauty,recomendada,0.736,624.7,USD,560318,retro,2026-12-05 21:02
+2026-03-16|WDC|recomendada,2026-03-16,WDC,Western Digital,recomendada,0.74,285.892,USD,262080,retro,2026-12-05 21:02
+2026-03-18|8058.T|recomendada,2026-03-18,8058.T,Mitsubishi Corp,recomendada,0.768,5584.67,JPY,31876.3,retro,2026-12-05 21:02
+2026-03-19|MU|recomendada,2026-03-19,MU,Micron Technology,recomendada,0.93,443.945,USD,406268,retro,2026-12-05 21:02
+2026-03-19|ROST|recomendada,2026-03-19,ROST,Ross Stores,recomendada,0.764,209.842,USD,192033,retro,2026-12-05 21:02
+2026-03-19|GLEN.L|recomendada,2026-03-19,GLEN.L,Glencore,recomendada,0.76,518.088,GBP,6289.21,retro,2026-12-05 21:02
+2026-03-20|GEV|recomendada,2026-03-20,GEV,GE Vernova,recomendada,0.775,850.138,USD,775742,retro,2026-12-05 21:02
+2026-03-23|ASML.AS|recomendada,2026-03-23,ASML.AS,ASML,recomendada,0.807,1169.83,EUR,1.25437e+06,retro,2026-12-05 21:02
+2026-03-24|STX|recomendada,2026-03-24,STX,Seagate Technology,recomendada,0.823,423.578,USD,385744,retro,2026-12-05 21:02
+2026-03-24|HAL|recomendada,2026-03-24,HAL,Halliburton,recomendada,0.809,37.5784,USD,34221.9,retro,2026-12-05 21:02
+2026-03-27|ECHO|recomendada,2026-03-27,ECHO,EchoStar,recomendada,0.788,115.21,USD,106919,retro,2026-12-05 21:02
+2026-03-30|ENI.MI|recomendada,2026-03-30,ENI.MI,Eni,recomendada,0.815,23.7312,EUR,25164.4,retro,2026-12-05 21:02
+2026-03-30|1299.HK|recomendada,2026-03-30,1299.HK,AIA,recomendada,0.756,82.9201,HKD,9768.99,retro,2026-12-05 21:02
+2026-04-02|C|recomendada,2026-04-02,C,Citigroup,recomendada,0.751,113.504,USD,103568,retro,2026-12-05 21:02
+2026-04-07|CF|recomendada,2026-04-07,CF,CF Industries,recomendada,0.779,131.917,USD,120832,retro,2026-12-05 21:02
+2026-04-07|DELL|recomendada,2026-04-07,DELL,Dell Technologies,recomendada,0.762,176.605,USD,161765,retro,2026-12-05 21:02
+2026-04-08|WAB|recomendada,2026-04-08,WAB,Wabtec,recomendada,0.841,268.769,USD,246316,retro,2026-12-05 21:02
+2026-04-08|BNY|recomendada,2026-04-08,BNY,BNY Mellon,recomendada,0.826,126.378,USD,115821,retro,2026-12-05 21:02
+2026-04-08|RL|recomendada,2026-04-08,RL,Ralph Lauren Corporation,recomendada,0.813,373.42,USD,342225,retro,2026-12-05 21:02
+2026-04-08|EME|recomendada,2026-04-08,EME,Emcor,recomendada,0.812,787.967,USD,722140,retro,2026-12-05 21:02
+2026-04-09|FLEX|recomendada,2026-04-09,FLEX,Flex Ltd.,recomendada,0.89,75.01,USD,67301.2,retro,2026-12-05 21:02
+2026-04-09|005930.KS|recomendada,2026-04-09,005930.KS,Samsung Electronics,recomendada,0.829,200303,KRW,121628,retro,2026-12-05 21:02
+2026-04-09|ABBN.SW|recomendada,2026-04-09,ABBN.SW,ABB,recomendada,0.817,70.8,CHF,80267.7,retro,2026-12-05 21:02
+2026-04-10|STT|recomendada,2026-04-10,STT,State Street Corporation,recomendada,0.82,137.998,USD,123042,retro,2026-12-05 21:02
+2026-04-13|ERIC-B.ST|recomendada,2026-04-13,ERIC-B.ST,Ericsson,recomendada,0.847,108.951,SEK,10450.9,retro,2026-12-05 21:02
+2026-04-13|TTE.PA|recomendada,2026-04-13,TTE.PA,TotalEnergies,recomendada,0.828,77.7717,EUR,81214.9,retro,2026-12-05 21:02
+2026-04-13|CAT|recomendada,2026-04-13,CAT,Caterpillar Inc.,recomendada,0.821,786.891,USD,703827,retro,2026-12-05 21:02
+2026-04-14|JNJ|recomendada,2026-04-14,JNJ,Johnson & Johnson,recomendada,0.792,236.377,USD,211531,retro,2026-12-05 21:02
+2026-04-15|000660.KS|recomendada,2026-04-15,000660.KS,SK Hynix,recomendada,0.883,1.114e+06,KRW,671868,retro,2026-12-05 21:02
+2026-04-16|TSM|recomendada,2026-04-16,TSM,TSMC,recomendada,0.828,361.531,USD,319937,retro,2026-12-05 21:02
+2026-04-16|8035.T|recomendada,2026-04-16,8035.T,Tokyo Electron,recomendada,0.793,9096.47,JPY,50689.3,retro,2026-12-05 21:02
+2026-04-17|INTC|recomendada,2026-04-17,INTC,Intel,recomendada,0.932,68.5,USD,60699.2,retro,2026-12-05 21:02
+2026-04-17|CMI|recomendada,2026-04-17,CMI,Cummins,recomendada,0.825,619.644,USD,549079,retro,2026-12-05 21:02
+2026-04-20|IBKR|recomendada,2026-04-20,IBKR,Interactive Brokers,recomendada,0.819,80.9405,USD,72062.9,retro,2026-12-05 21:02
+2026-04-21|BE|recomendada,2026-04-21,BE,Bloom Energy,recomendada,0.939,220.91,USD,194670,retro,2026-12-05 21:02
+2026-04-21|ALB|recomendada,2026-04-21,ALB,Albemarle Corporation,recomendada,0.791,197.25,USD,173821,retro,2026-12-05 21:02
+2026-04-21|CFG|recomendada,2026-04-21,CFG,Citizens Financial Group,recomendada,0.784,63.906,USD,56315.2,retro,2026-12-05 21:02
+2026-04-22|NTRS|recomendada,2026-04-22,NTRS,Northern Trust,recomendada,0.813,165.411,USD,147537,retro,2026-12-05 21:02
+2026-04-23|BKR|recomendada,2026-04-23,BKR,Baker Hughes,recomendada,0.783,63.7355,USD,56707.4,retro,2026-12-05 21:02
+2026-04-24|6857.T|recomendada,2026-04-24,6857.T,Advantest,recomendada,0.776,29397.2,JPY,164604,retro,2026-12-05 21:02
+2026-04-27|KLAC|recomendada,2026-04-27,KLAC,KLA Corporation,recomendada,0.839,189.257,USD,169595,retro,2026-12-05 21:02
+2026-04-27|ASX|recomendada,2026-04-27,ASX,ASE Technology,recomendada,0.835,30.5428,USD,27369.7,retro,2026-12-05 21:02
+2026-04-28|SLB|recomendada,2026-04-28,SLB,Schlumberger,recomendada,0.788,54.7463,USD,48918,retro,2026-12-05 21:02
+2026-04-29|GOOGL|recomendada,2026-04-29,GOOGL,Alphabet Inc. (Class A),recomendada,0.805,349.506,USD,311452,retro,2026-12-05 21:02
+2026-04-30|MPWR|recomendada,2026-04-30,MPWR,Monolithic Power Systems,recomendada,0.867,1609.57,USD,1.45581e+06,retro,2026-12-05 21:02
+2026-04-30|ADM|recomendada,2026-04-30,ADM,Archer Daniels Midland,recomendada,0.791,73.0339,USD,66057,retro,2026-12-05 21:02
+2026-05-01|AMD|recomendada,2026-05-01,AMD,Advanced Micro Devices,recomendada,0.897,360.54,USD,324655,retro,2026-12-05 21:02
+2026-05-04|GOOG|recomendada,2026-05-04,GOOG,Alphabet Inc. (Class C),recomendada,0.872,379.166,USD,340965,retro,2026-12-05 21:02
+2026-05-05|LRCX|recomendada,2026-05-05,LRCX,Lam Research,recomendada,0.854,274.875,USD,250609,retro,2026-12-05 21:02
+2026-05-05|BG|recomendada,2026-05-05,BG,Bunge Global,recomendada,0.85,127.852,USD,116565,retro,2026-12-05 21:02
+2026-05-05|VTRS|recomendada,2026-05-05,VTRS,Viatris,recomendada,0.773,15.1987,USD,13856.9,retro,2026-12-05 21:02
+2026-05-06|GNRC|recomendada,2026-05-06,GNRC,Generac,recomendada,0.815,267.42,USD,241967,retro,2026-12-05 21:02
+2026-05-08|ON|recomendada,2026-05-08,ON,ON Semiconductor,recomendada,0.873,103.2,USD,91896.5,retro,2026-12-05 21:02
+2026-05-08|DD|recomendada,2026-05-08,DD,DuPont,recomendada,0.85,147.474,USD,131321,retro,2026-12-05 21:02
+2026-05-08|051910.KS|recomendada,2026-05-08,051910.KS,LG Chem,recomendada,0.849,429500,KRW,262895,retro,2026-12-05 21:02
+2026-05-12|AMAT|recomendada,2026-05-12,AMAT,Applied Materials,recomendada,0.882,429.557,USD,385407,retro,2026-12-05 21:02
+2026-05-13|HWM|recomendada,2026-05-13,HWM,Howmet Aerospace,recomendada,0.864,272.778,USD,249035,retro,2026-12-05 21:02
+2026-05-14|JBHT|recomendada,2026-05-14,JBHT,J.B. Hunt,recomendada,0.845,253.709,USD,224943,retro,2026-12-05 21:02
+2026-05-18|KEYS|recomendada,2026-05-18,KEYS,Keysight Technologies,recomendada,0.777,340.48,USD,305659,retro,2026-12-05 21:02
+2026-05-19|MRVL|recomendada,2026-05-19,MRVL,Marvell Technology,recomendada,0.84,176.188,USD,158657,retro,2026-12-05 21:02
+2026-05-19|EBAY|recomendada,2026-05-19,EBAY,eBay Inc.,recomendada,0.735,113.251,USD,101983,retro,2026-12-05 21:02
+2026-05-20|GS|recomendada,2026-05-20,GS,Goldman Sachs,recomendada,0.775,967.315,USD,875449,retro,2026-12-05 21:02
+2026-05-26|005380.KS|recomendada,2026-05-26,005380.KS,Hyundai Motor,recomendada,0.882,675574,KRW,399920,retro,2026-12-05 21:02
+2026-05-26|ADI|recomendada,2026-05-26,ADI,Analog Devices,recomendada,0.881,417.521,USD,374395,retro,2026-12-05 21:02
+2026-05-26|STLD|recomendada,2026-05-26,STLD,Steel Dynamics,recomendada,0.821,249.326,USD,223573,retro,2026-12-05 21:02
+2026-05-26|NUE|recomendada,2026-05-26,NUE,Nucor,recomendada,0.794,239.133,USD,214433,retro,2026-12-05 21:02
+2026-05-27|ROST|recomendada,2026-05-27,ROST,Ross Stores,recomendada,0.887,232.564,USD,207872,retro,2026-12-05 21:02
+2026-05-27|MS|recomendada,2026-05-27,MS,Morgan Stanley,recomendada,0.799,199.293,USD,178134,retro,2026-12-05 21:02
+2026-05-27|HST|recomendada,2026-05-27,HST,Host Hotels & Resorts,recomendada,0.796,22.4116,USD,20032.2,retro,2026-12-05 21:02
+2026-05-28|FDX|recomendada,2026-05-28,FDX,FedEx,recomendada,0.818,328.976,USD,294114,retro,2026-12-05 21:02
+2026-05-28|BNY|recomendada,2026-05-28,BNY,BNY Mellon,recomendada,0.805,139.396,USD,124624,retro,2026-12-05 21:02
+2026-05-29|GM|recomendada,2026-05-29,GM,General Motors,recomendada,0.795,82.7056,USD,73688.2,retro,2026-12-05 21:02
+2026-06-01|IFX.DE|recomendada,2026-06-01,IFX.DE,Infineon,recomendada,0.863,80.35,EUR,83265.6,retro,2026-12-05 21:02
+2026-06-01|IBKR|recomendada,2026-06-01,IBKR,Interactive Brokers,recomendada,0.826,88.4416,USD,78677.7,retro,2026-12-05 21:02
+2026-06-01|RIO.L|recomendada,2026-06-01,RIO.L,Rio Tinto,recomendada,0.817,8049.32,GBP,96322.1,retro,2026-12-05 21:02
+2026-06-02|2454.TW|recomendada,2026-06-02,2454.TW,MediaTek,recomendada,0.861,4498.12,TWD,128056,retro,2026-12-05 21:02
+2026-06-03|CIEN|recomendada,2026-06-03,CIEN,Ciena,recomendada,0.845,620.37,USD,552005,retro,2026-12-05 21:02
+2026-06-04|ILMN|recomendada,2026-06-04,ILMN,"Illumina, Inc.",recomendada,0.837,168.06,USD,150407,retro,2026-12-05 21:02
+2026-06-04|IX|recomendada,2026-06-04,IX,ORIX,recomendada,0.829,39.76,USD,35583.6,retro,2026-12-05 21:02
+2026-06-04|JBL|recomendada,2026-06-04,JBL,Jabil,recomendada,0.815,373.622,USD,334376,retro,2026-12-05 21:02
+2026-06-10|C|recomendada,2026-06-10,C,Citigroup,recomendada,0.792,131.98,USD,120951,retro,2026-12-05 21:02
+2026-06-10|CVS|recomendada,2026-06-10,CVS,CVS Health,recomendada,0.784,96.7237,USD,88640.5,retro,2026-12-05 21:02
+2026-06-10|8035.T|recomendada,2026-06-10,8035.T,Tokyo Electron,recomendada,0.779,12274.9,JPY,70138.3,retro,2026-12-05 21:02
+2026-06-12|STT|recomendada,2026-06-12,STT,State Street Corporation,recomendada,0.822,165.921,USD,150328,retro,2026-12-05 21:02
+2026-06-12|UMC|recomendada,2026-06-12,UMC,United Microelectronics,recomendada,0.816,21.256,USD,19258.4,retro,2026-12-05 21:02
+2026-06-12|SMFG|recomendada,2026-06-12,SMFG,Sumitomo Mitsui,recomendada,0.813,24.4,USD,22106.9,retro,2026-12-05 21:02
+2026-06-12|NTRS|recomendada,2026-06-12,NTRS,Northern Trust,recomendada,0.81,172.625,USD,156402,retro,2026-12-05 21:02
+2026-06-15|FIX|recomendada,2026-06-15,FIX,Comfort Systems USA,recomendada,0.828,1949.33,USD,1.75266e+06,retro,2026-12-05 21:02
+2026-06-17|MFG|recomendada,2026-06-17,MFG,Mizuho,recomendada,0.867,10.14,USD,8976.54,retro,2026-12-05 21:02
+2026-06-17|UBSG.SW|recomendada,2026-06-17,UBSG.SW,UBS,recomendada,0.807,40,CHF,44647.5,retro,2026-12-05 21:02
+2026-06-22|FLEX|recomendada,2026-06-22,FLEX,Flex Ltd.,recomendada,0.878,155.81,USD,140418,retro,2026-12-05 21:02
+2026-06-22|SAN.MC|recomendada,2026-06-22,SAN.MC,Banco Santander,recomendada,0.822,11.8548,EUR,12246.4,retro,2026-12-05 21:02
+2026-06-22|DAL|recomendada,2026-06-22,DAL,Delta Air Lines,recomendada,0.795,85.468,USD,77024.6,retro,2026-12-05 21:02
+2026-06-22|BBVA.MC|recomendada,2026-06-22,BBVA.MC,BBVA,recomendada,0.794,21.4081,EUR,22115.4,retro,2026-12-05 21:02
+2026-06-23|STX|recomendada,2026-06-23,STX,Seagate Technology,recomendada,0.837,1037.02,USD,939487,retro,2026-12-05 21:02
+2026-06-23|JNJ|recomendada,2026-06-23,JNJ,Johnson & Johnson,recomendada,0.74,236.726,USD,214462,retro,2026-12-05 21:02
+2026-06-24|TER|recomendada,2026-06-24,TER,Teradyne,recomendada,0.837,426.765,USD,389837,retro,2026-12-05 21:02
+2026-06-24|MRNA|recomendada,2026-06-24,MRNA,Moderna,recomendada,0.789,60.42,USD,55191.9,retro,2026-12-05 21:02
+2026-06-25|MRK|recomendada,2026-06-25,MRK,Merck & Co.,recomendada,0.807,124.714,USD,114515,retro,2026-12-05 21:02
+2026-06-26|VLO|recomendada,2026-06-26,VLO,Valero Energy,recomendada,0.824,257.43,USD,236792,retro,2026-12-05 21:02
+2026-06-26|BIIB|recomendada,2026-06-26,BIIB,Biogen,recomendada,0.816,216.03,USD,198711,retro,2026-12-05 21:02
+2026-06-29|WST|recomendada,2026-06-29,WST,West Pharmaceutical Services,recomendada,0.771,354.225,USD,326592,retro,2026-12-05 21:02
+2026-07-01|MPC|recomendada,2026-07-01,MPC,Marathon Petroleum,recomendada,0.79,263.412,USD,242753,retro,2026-12-05 21:02
+2026-07-02|MNST|recomendada,2026-07-02,MNST,Monster Beverage,recomendada,0.743,48.8,USD,45142.9,retro,2026-12-05 21:02
+2026-07-06|HSBA.L|recomendada,2026-07-06,HSBA.L,HSBC,recomendada,0.773,1465.42,GBP,18018.9,retro,2026-12-05 21:02
+2026-07-07|TRGP|recomendada,2026-07-07,TRGP,Targa Resources,recomendada,0.849,271.444,USD,251786,retro,2026-12-05 21:02
+2026-07-07|INCY|recomendada,2026-07-07,INCY,Incyte,recomendada,0.826,118.05,USD,109501,retro,2026-12-05 21:02
+2026-07-07|MUFG|recomendada,2026-07-07,MUFG,Mitsubishi UFJ,recomendada,0.783,21.29,USD,19748.2,retro,2026-12-05 21:02
+2026-07-07|EIX|recomendada,2026-07-07,EIX,Edison International,recomendada,0.757,74.5142,USD,69117.9,retro,2026-12-05 21:02
+2026-07-08|ANET|recomendada,2026-07-08,ANET,Arista Networks,recomendada,0.826,181.05,USD,167741,retro,2026-12-05 21:02
+2026-07-08|AAPL|recomendada,2026-07-08,AAPL,Apple Inc.,recomendada,0.79,312.882,USD,289882,retro,2026-12-05 21:02
+2026-07-09|PSX|recomendada,2026-07-09,PSX,Phillips 66,recomendada,0.815,187.854,USD,175580,retro,2026-12-05 21:02
+2026-07-13|EXPD|recomendada,2026-07-13,EXPD,Expeditors International,recomendada,0.828,174.786,USD,162004,retro,2026-12-05 21:02
+2026-07-16|CHRW|recomendada,2026-07-16,CHRW,C.H. Robinson,recomendada,0.908,203.979,USD,188574,retro,2026-12-05 21:02
+2026-07-16|IVZ|recomendada,2026-07-16,IVZ,Invesco,recomendada,0.887,29.8714,USD,27615.5,retro,2026-12-05 21:02
+2026-07-17|HUM|recomendada,2026-07-17,HUM,Humana,recomendada,0.814,399.152,USD,368869,retro,2026-12-05 21:02
+2026-07-21|UNH|recomendada,2026-07-21,UNH,UnitedHealth Group,recomendada,0.851,433.68,USD,404961,retro,2026-12-05 21:02
+2026-07-22|SAN.MC|recomendada,2026-07-22,SAN.MC,Banco Santander,recomendada,0.818,11.9338,EUR,12713.2,retro,2026-12-05 21:02
+2026-07-23|VTRS|recomendada,2026-07-23,VTRS,Viatris,recomendada,0.789,17.0465,USD,15954.5,retro,2026-12-05 21:02
+2026-07-24|BARC.L|recomendada,2026-07-24,BARC.L,Barclays,recomendada,0.783,525.341,GBP,6587.33,retro,2026-12-05 21:02
+2026-07-27|BNP.PA|recomendada,2026-07-27,BNP.PA,BNP Paribas,recomendada,0.808,104.112,EUR,112228,retro,2026-12-05 21:02
+2026-07-28|PFG|recomendada,2026-07-28,PFG,Principal Financial Group,recomendada,0.826,112.353,USD,105617,retro,2026-12-05 21:02
+2026-07-28|NOVN.SW|recomendada,2026-07-28,NOVN.SW,Novartis,recomendada,0.755,130.4,CHF,149620,retro,2026-12-05 21:02
+2026-07-28|AIZ|recomendada,2026-07-28,AIZ,Assurant,recomendada,0.733,282.208,USD,265287,retro,2026-12-05 21:02
+2026-07-29|GM|recomendada,2026-07-29,GM,General Motors,recomendada,0.812,89.0187,USD,83177.3,retro,2026-12-05 21:02
+2026-07-29|NUE|recomendada,2026-07-29,NUE,Nucor,recomendada,0.804,255.413,USD,238653,retro,2026-12-05 21:02
+2026-07-29|ENI.MI|recomendada,2026-07-29,ENI.MI,Eni,recomendada,0.754,23.0487,EUR,24522.3,retro,2026-12-05 21:02
+2026-07-30|SWK|recomendada,2026-07-30,SWK,Stanley Black & Decker,recomendada,0.879,94.0031,USD,87884.4,retro,2026-12-05 21:02
+2026-07-31|BEN|recomendada,2026-07-31,BEN,Franklin Resources,recomendada,0.835,33.518,USD,31005.8,retro,2026-12-05 21:02
+2026-07-31|FTNT|recomendada,2026-07-31,FTNT,Fortinet,recomendada,0.835,161.95,USD,149812,retro,2026-12-05 21:02
+2026-08-03|BMY|recomendada,2026-08-03,BMY,Bristol Myers Squibb,recomendada,0.82,64.7989,USD,59806.1,retro,2026-12-05 21:02
+2026-08-03|DDOG|recomendada,2026-08-03,DDOG,Datadog,recomendada,0.803,273.6,USD,252519,retro,2026-12-05 21:02
+2026-08-04|IEX|recomendada,2026-08-04,IEX,IDEX Corporation,recomendada,0.829,237.134,USD,219269,retro,2026-12-05 21:02
+2026-08-04|EXPE|recomendada,2026-08-04,EXPE,Expedia Group,recomendada,0.824,310.996,USD,287565,retro,2026-12-05 21:02
+2026-08-05|CNC|recomendada,2026-08-05,CNC,Centene Corporation,recomendada,0.873,66.99,USD,61259.7,retro,2026-12-05 21:02
+2026-08-05|DD|recomendada,2026-08-05,DD,DuPont,recomendada,0.823,146.165,USD,133662,retro,2026-12-05 21:02
+2026-08-06|LLY|recomendada,2026-08-06,LLY,Lilly (Eli),recomendada,0.815,1188.79,USD,1.08598e+06,retro,2026-12-05 21:02
+2026-08-07|PANW|recomendada,2026-08-07,PANW,Palo Alto Networks,recomendada,0.787,363.86,USD,333070,retro,2026-12-05 21:02
+2026-08-10|NTAP|recomendada,2026-08-10,NTAP,NetApp,recomendada,0.834,198.273,USD,180924,retro,2026-12-05 21:02
+2026-08-10|STLD|recomendada,2026-08-10,STLD,Steel Dynamics,recomendada,0.767,267.958,USD,244512,retro,2026-12-05 21:02
+2026-08-11|CAH|recomendada,2026-08-11,CAH,Cardinal Health,recomendada,0.832,239.703,USD,219326,retro,2026-12-05 21:02
+2026-08-11|NTRS|recomendada,2026-08-11,NTRS,Northern Trust,recomendada,0.784,185.933,USD,170127,retro,2026-12-05 21:02
+2026-08-12|IX|recomendada,2026-08-12,IX,ORIX,recomendada,0.818,40.58,USD,37070.6,retro,2026-12-05 21:02
+2026-08-12|FDX|recomendada,2026-08-12,FDX,FedEx,recomendada,0.806,325.492,USD,297344,retro,2026-12-05 21:02
+2026-08-13|CRL|recomendada,2026-08-13,CRL,Charles River Laboratories,recomendada,0.838,281.27,USD,257106,retro,2026-12-05 21:02
+2026-08-13|MRK|recomendada,2026-08-13,MRK,Merck & Co.,recomendada,0.825,134.755,USD,123178,retro,2026-12-05 21:02
+2026-08-14|TWLO|recomendada,2026-08-14,TWLO,Twilio,recomendada,0.799,238.2,USD,217715,retro,2026-12-05 21:02
+2026-08-17|APA|recomendada,2026-08-17,APA,APA Corporation,recomendada,0.814,41.3706,USD,37775.5,retro,2026-12-05 21:02
+2026-08-17|KEYS|recomendada,2026-08-17,KEYS,Keysight Technologies,recomendada,0.793,361.15,USD,329766,retro,2026-12-05 21:02
+2026-08-18|HWM|recomendada,2026-08-18,HWM,Howmet Aerospace,recomendada,0.81,292.446,USD,267527,retro,2026-12-05 21:02
+2026-08-19|GLEN.L|recomendada,2026-08-19,GLEN.L,Glencore,recomendada,0.824,580.039,GBP,7246.78,retro,2026-12-05 21:02
+2026-08-20|FCX|recomendada,2026-08-20,FCX,Freeport-McMoRan,recomendada,0.86,71.0666,USD,65463.7,retro,2026-12-05 21:02
+2026-08-20|WAB|recomendada,2026-08-20,WAB,Wabtec,recomendada,0.818,291.999,USD,268978,retro,2026-12-05 21:02
+2026-08-20|EQNR.OL|recomendada,2026-08-20,EQNR.OL,Equinor,recomendada,0.786,398.074,NOK,39302.5,retro,2026-12-05 21:02
+2026-08-21|ROST|recomendada,2026-08-21,ROST,Ross Stores,recomendada,0.799,238.579,USD,220034,retro,2026-12-05 21:02
+2026-08-21|CF|recomendada,2026-08-21,CF,CF Industries,recomendada,0.785,128.978,USD,118953,retro,2026-12-05 21:02
+2026-08-25|IBKR|recomendada,2026-08-25,IBKR,Interactive Brokers,recomendada,0.86,97.915,USD,89317.1,retro,2026-12-05 21:02
+2026-08-25|TGT|recomendada,2026-08-25,TGT,Target Corporation,recomendada,0.804,162.327,USD,148073,retro,2026-12-05 21:02
+2026-08-25|MNST|recomendada,2026-08-25,MNST,Monster Beverage,recomendada,0.792,48.73,USD,44451,retro,2026-12-05 21:02
+2026-08-27|INVE-B.ST|recomendada,2026-08-27,INVE-B.ST,Investor AB,recomendada,0.8,413.37,SEK,39900.3,retro,2026-12-05 21:02
+2026-09-01|TTE.PA|recomendada,2026-09-01,TTE.PA,TotalEnergies,recomendada,0.822,76.7157,EUR,83245.9,retro,2026-12-05 21:02
+2026-09-02|DELL|recomendada,2026-09-02,DELL,Dell Technologies,recomendada,0.971,491.519,USD,459885,retro,2026-12-05 21:02
+2026-09-02|INGA.AS|recomendada,2026-09-02,INGA.AS,ING,recomendada,0.804,31.31,EUR,33969,retro,2026-12-05 21:02
+2026-09-02|BNY|recomendada,2026-09-02,BNY,BNY Mellon,recomendada,0.794,161.337,USD,150954,retro,2026-12-05 21:02
+2026-09-03|OKTA|recomendada,2026-09-03,OKTA,"Okta, Inc.",recomendada,0.877,170.42,USD,159786,retro,2026-12-05 21:02
+2026-09-08|HPE|recomendada,2026-09-08,HPE,Hewlett Packard Enterprise,recomendada,0.876,55.8886,USD,52193.8,retro,2026-12-05 21:02
+2026-09-08|SMFG|recomendada,2026-09-08,SMFG,Sumitomo Mitsui,recomendada,0.846,26.79,USD,25018.9,retro,2026-12-05 21:02
+2026-09-08|SHG|recomendada,2026-09-08,SHG,Shinhan Financial,recomendada,0.83,83.54,USD,78017.2,retro,2026-12-05 21:02
+2026-09-09|2454.TW|recomendada,2026-09-09,2454.TW,MediaTek,recomendada,0.958,4625,TWD,135733,retro,2026-12-05 21:02
+2026-09-11|BBVA.MC|recomendada,2026-09-11,BBVA.MC,BBVA,recomendada,0.81,25.0106,EUR,27304.3,retro,2026-12-05 21:02
+2026-09-16|VTRS|recomendada,2026-09-16,VTRS,Viatris,recomendada,0.78,16.916,USD,16130.7,retro,2026-12-05 21:02
+2026-09-18|APA|recomendada,2026-09-18,APA,APA Corporation,recomendada,0.834,44.644,USD,42861.3,retro,2026-12-05 21:02
+2026-09-21|CRWD|recomendada,2026-09-21,CRWD,CrowdStrike,recomendada,0.872,249.35,USD,239356,retro,2026-12-05 21:02
+2026-09-22|RVTY|recomendada,2026-09-22,RVTY,Revvity,recomendada,0.812,143.246,USD,135722,retro,2026-12-05 21:02
+2026-09-23|BIIB|recomendada,2026-09-23,BIIB,Biogen,recomendada,0.833,227.53,USD,215414,retro,2026-12-05 21:02
+2026-09-24|STT|recomendada,2026-09-24,STT,State Street Corporation,recomendada,0.826,180.136,USD,173440,retro,2026-12-05 21:02
+2026-09-25|EXPD|recomendada,2026-09-25,EXPD,Expeditors International,recomendada,0.797,186.698,USD,179704,retro,2026-12-05 21:02
+2026-09-28|TWLO|recomendada,2026-09-28,TWLO,Twilio,recomendada,0.912,286.98,USD,275802,retro,2026-12-05 21:02
+2026-09-28|BAYN.DE|recomendada,2026-09-28,BAYN.DE,Bayer,recomendada,0.794,50.8,EUR,55548.9,retro,2026-12-05 21:02
+2026-09-29|ASX|recomendada,2026-09-29,ASX,ASE Technology,recomendada,0.788,45.31,USD,43826.1,retro,2026-12-05 21:02
+2026-09-29|IFF|recomendada,2026-09-29,IFF,International Flavors & Fragrances,recomendada,0.769,85.25,USD,82458.1,retro,2026-12-05 21:02
+2026-10-02|ASML.AS|recomendada,2026-10-02,ASML.AS,ASML,recomendada,0.845,1650.79,EUR,1.82222e+06,retro,2026-12-05 21:02
+2026-10-02|2330.TW|recomendada,2026-10-02,2330.TW,TSMC,recomendada,0.807,2500,TWD,76929.2,retro,2026-12-05 21:02
+2026-10-05|HUM|recomendada,2026-10-05,HUM,Humana,recomendada,0.82,403.214,USD,394750,retro,2026-12-05 21:02
+2026-10-06|NTAP|recomendada,2026-10-06,NTAP,NetApp,recomendada,0.894,227.936,USD,221697,retro,2026-12-05 21:02
+2026-10-07|KEYS|recomendada,2026-10-07,KEYS,Keysight Technologies,recomendada,0.862,381.42,USD,371080,retro,2026-12-05 21:02
+2026-10-07|TRGP|recomendada,2026-10-07,TRGP,Targa Resources,recomendada,0.818,282.824,USD,275156,retro,2026-12-05 21:02
+2026-10-08|MRNA|recomendada,2026-10-08,MRNA,Moderna,recomendada,0.889,197,USD,192430,retro,2026-12-05 21:02
+2026-10-09|6857.T|recomendada,2026-10-09,6857.T,Advantest,recomendada,0.8,41610,JPY,257495,retro,2026-12-05 21:02
+2026-10-15|6098.T|recomendada,2026-10-15,6098.T,Recruit,recomendada,0.771,18380,JPY,114599,retro,2026-12-05 21:02
+2026-10-16|COP|recomendada,2026-10-16,COP,ConocoPhillips,recomendada,0.78,145.552,USD,142800,retro,2026-12-05 21:02
+2026-10-16|TRV|recomendada,2026-10-16,TRV,Travelers Companies (The),recomendada,0.76,389.54,USD,382174,retro,2026-12-05 21:02
+2026-10-19|CAH|recomendada,2026-10-19,CAH,Cardinal Health,recomendada,0.806,252.65,USD,247284,retro,2026-12-05 21:02
+2026-10-20|HST|recomendada,2026-10-20,HST,Host Hotels & Resorts,recomendada,0.733,24.8,USD,24319.4,retro,2026-12-05 21:02
+2026-10-23|NUE|recomendada,2026-10-23,NUE,Nucor,recomendada,0.718,258.11,USD,254318,retro,2026-12-05 21:02
+2026-10-26|TXN|recomendada,2026-10-26,TXN,Texas Instruments,recomendada,0.747,296.672,USD,284684,retro,2026-12-05 21:02
+2026-10-27|ADI|recomendada,2026-10-27,ADI,Analog Devices,recomendada,0.796,425.35,USD,420871,retro,2026-12-05 21:02
+2026-10-28|IEX|recomendada,2026-10-28,IEX,IDEX Corporation,recomendada,0.843,238.54,USD,235153,retro,2026-12-05 21:02
+2026-11-02|MAR|recomendada,2026-11-02,MAR,Marriott International,recomendada,0.795,415.586,USD,412436,retro,2026-12-05 21:02
+2026-11-02|BAYN.DE|recomendada,2026-11-02,BAYN.DE,Bayer,recomendada,0.755,50.02,EUR,55383.6,retro,2026-12-05 21:02
+2026-11-03|RVTY|recomendada,2026-11-03,RVTY,Revvity,recomendada,0.873,163.48,USD,159723,retro,2026-12-05 21:02
+2026-11-04|BDX|recomendada,2026-11-04,BDX,Becton Dickinson,recomendada,0.788,209.19,USD,205297,retro,2026-12-05 21:02
+2026-11-04|FDX|recomendada,2026-11-04,FDX,FedEx,recomendada,0.764,329.4,USD,323270,retro,2026-12-05 21:02
+2026-11-04|CPAY|recomendada,2026-11-04,CPAY,Corpay,recomendada,0.724,418.6,USD,410810,retro,2026-12-05 21:02
+2026-11-05|DB1.DE|recomendada,2026-11-05,DB1.DE,Deutsche Boerse,recomendada,0.78,327.5,EUR,355041,retro,2026-12-05 21:02
+2026-11-05|MO|recomendada,2026-11-05,MO,Altria,recomendada,0.758,77.58,USD,74859.3,retro,2026-12-05 21:02
+2026-11-05|GWW|recomendada,2026-11-05,GWW,W. W. Grainger,recomendada,0.753,1448.88,USD,1.39807e+06,retro,2026-12-05 21:02
+2026-11-06|HUM|recomendada,2026-11-06,HUM,Humana,recomendada,0.823,433.74,USD,424055,retro,2026-12-05 21:02
+2026-11-06|KO|recomendada,2026-11-06,KO,Coca-Cola Company (The),recomendada,0.787,95.1415,USD,93017,retro,2026-12-05 21:02
+2026-11-06|BEN|recomendada,2026-11-06,BEN,Franklin Resources,recomendada,0.759,33.73,USD,32976.8,retro,2026-12-05 21:02
+2026-11-10|KDP|recomendada,2026-11-10,KDP,Keurig Dr Pepper,recomendada,0.813,37.59,USD,36435.2,retro,2026-12-05 21:02
+2026-11-11|WAB|recomendada,2026-11-11,WAB,Wabtec,recomendada,0.796,303.857,USD,298767,retro,2026-12-05 21:02
+2026-11-12|INVE-B.ST|recomendada,2026-11-12,INVE-B.ST,Investor AB,recomendada,0.809,436.05,SEK,43035.4,retro,2026-12-05 21:02
+2026-11-13|ABNB|recomendada,2026-11-13,ABNB,Airbnb,recomendada,0.832,186.78,USD,185699,retro,2026-12-05 21:02
+2026-11-13|EOG|recomendada,2026-11-13,EOG,EOG Resources,recomendada,0.793,158.32,USD,157403,retro,2026-12-05 21:02
+2026-11-17|TGT|recomendada,2026-11-17,TGT,Target Corporation,recomendada,0.801,159.53,USD,159138,retro,2026-12-05 21:02
+2026-11-18|WSM|recomendada,2026-11-18,WSM,"Williams-Sonoma, Inc.",recomendada,0.801,260.09,USD,258483,retro,2026-12-05 21:02
+2026-11-18|UNP|recomendada,2026-11-18,UNP,Union Pacific Corporation,recomendada,0.79,299.485,USD,297634,retro,2026-12-05 21:02
+2026-11-19|MET|recomendada,2026-11-19,MET,MetLife,recomendada,0.768,97.6,USD,98166.1,retro,2026-12-05 21:02
+2026-11-19|LYV|recomendada,2026-11-19,LYV,Live Nation Entertainment,recomendada,0.736,179.16,USD,180199,retro,2026-12-05 21:02
+2026-11-20|SWK|recomendada,2026-11-20,SWK,Stanley Black & Decker,recomendada,0.765,105.807,USD,107384,retro,2026-12-05 21:02
+2026-11-20|COP|recomendada,2026-11-20,COP,ConocoPhillips,recomendada,0.712,136.12,USD,138150,retro,2026-12-05 21:02
+2026-11-23|MSI|recomendada,2026-11-23,MSI,Motorola Solutions,recomendada,0.784,529.87,USD,524690,retro,2026-12-05 21:02
+2026-11-25|BBY|recomendada,2026-11-25,BBY,Best Buy,recomendada,0.794,102.58,USD,105919,retro,2026-12-05 21:02
+2026-11-25|AMGN|recomendada,2026-11-25,AMGN,Amgen,recomendada,0.792,469.24,USD,484514,retro,2026-12-05 21:02
+2026-11-30|GILD|recomendada,2026-11-30,GILD,Gilead Sciences,recomendada,0.769,175.06,USD,176323,retro,2026-12-05 21:02
+2026-12-03|DD|recomendada,2026-12-03,DD,DuPont,recomendada,0.838,160.27,USD,163689,retro,2026-12-05 21:02
+2026-12-04|SJM|recomendada,2026-12-04,SJM,J.M. Smucker Company (The),recomendada,0.845,136.16,USD,140162,vivo,2026-12-05 21:02
+2026-12-04|DGX|recomendada,2026-12-04,DGX,Quest Diagnostics,recomendada,0.843,270.37,USD,278316,vivo,2026-12-05 21:02
+2026-12-04|NDSN|recomendada,2026-12-04,NDSN,Nordson Corporation,recomendada,0.801,336.23,USD,346112,vivo,2026-12-05 21:02
+2026-12-04|KIM|recomendada,2026-12-04,KIM,Kimco Realty,recomendada,0.786,25.38,USD,26125.9,vivo,2026-12-05 21:02
