@@ -583,6 +583,40 @@ ERIC-B.ST,Ericsson,accion,Suecia,,SEK,1,XTB,1
 INVE-B.ST,Investor AB,accion,Suecia,,SEK,1,XTB,1
 EQNR.OL,Equinor,accion,Noruega,,NOK,1,XTB,1
 DNB.OL,DNB Bank,accion,Noruega,,NOK,1,XTB,1
+TSM,TSMC,accion,Taiwan,Asia (ADR),USD,1,XTB|Fintual,1
+UMC,United Microelectronics,accion,Taiwan,Asia (ADR),USD,1,XTB|Fintual,1
+ASX,ASE Technology,accion,Taiwan,Asia (ADR),USD,1,XTB|Fintual,1
+BABA,Alibaba,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+PDD,PDD (Temu),accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+JD,JD.com,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+BIDU,Baidu,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+NTES,NetEase,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+TCOM,Trip.com,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+BEKE,KE Holdings,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+LI,Li Auto,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+NIO,NIO,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+XPEV,XPeng,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+YUMC,Yum China,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+TME,Tencent Music,accion,China,Asia (ADR),USD,1,XTB|Fintual,1
+SONY,Sony,accion,Japon,Asia (ADR),USD,1,XTB|Fintual,1
+TM,Toyota,accion,Japon,Asia (ADR),USD,1,XTB|Fintual,1
+HMC,Honda,accion,Japon,Asia (ADR),USD,1,XTB|Fintual,1
+MUFG,Mitsubishi UFJ,accion,Japon,Asia (ADR),USD,1,XTB|Fintual,1
+SMFG,Sumitomo Mitsui,accion,Japon,Asia (ADR),USD,1,XTB|Fintual,1
+MFG,Mizuho,accion,Japon,Asia (ADR),USD,1,XTB|Fintual,1
+NMR,Nomura,accion,Japon,Asia (ADR),USD,1,XTB|Fintual,1
+IX,ORIX,accion,Japon,Asia (ADR),USD,1,XTB|Fintual,1
+INFY,Infosys,accion,India,Asia (ADR),USD,1,XTB|Fintual,1
+WIT,Wipro,accion,India,Asia (ADR),USD,1,XTB|Fintual,1
+HDB,HDFC Bank,accion,India,Asia (ADR),USD,1,XTB|Fintual,1
+IBN,ICICI Bank,accion,India,Asia (ADR),USD,1,XTB|Fintual,1
+RDY,Dr. Reddy's,accion,India,Asia (ADR),USD,1,XTB|Fintual,1
+KB,KB Financial,accion,Corea del Sur,Asia (ADR),USD,1,XTB|Fintual,1
+SHG,Shinhan Financial,accion,Corea del Sur,Asia (ADR),USD,1,XTB|Fintual,1
+PKX,POSCO,accion,Corea del Sur,Asia (ADR),USD,1,XTB|Fintual,1
+CPNG,Coupang,accion,Corea del Sur,Asia (ADR),USD,1,XTB|Fintual,1
+SE,Sea Limited,accion,Singapur,Asia (ADR),USD,1,XTB|Fintual,1
+GRAB,Grab,accion,Singapur,Asia (ADR),USD,1,XTB|Fintual,1
 SPY,S&P 500,etf,EE.UU.,,USD,1,XTB|Fintual,1
 QQQ,Nasdaq 100,etf,EE.UU.,,USD,1,XTB|Fintual,1
 IWM,Empresas chicas EE.UU.,etf,EE.UU.,,USD,1,XTB|Fintual,1

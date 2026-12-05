@@ -63,6 +63,24 @@ EUROPA = [
     ("EQNR.OL", "Equinor", "Noruega", "NOK", 1), ("DNB.OL", "DNB Bank", "Noruega", "NOK", 1),
 ]
 
+# Empresas asiaticas que cotizan en Nueva York (ADR), en USD y en horario de EE.UU.
+# Es la forma de comprar Asia en XTB y Fintual sin CFD.
+ASIA_ADR = [
+    ("TSM", "TSMC", "Taiwan"), ("UMC", "United Microelectronics", "Taiwan"), ("ASX", "ASE Technology", "Taiwan"),
+    ("BABA", "Alibaba", "China"), ("PDD", "PDD (Temu)", "China"), ("JD", "JD.com", "China"),
+    ("BIDU", "Baidu", "China"), ("NTES", "NetEase", "China"), ("TCOM", "Trip.com", "China"),
+    ("BEKE", "KE Holdings", "China"), ("LI", "Li Auto", "China"), ("NIO", "NIO", "China"),
+    ("XPEV", "XPeng", "China"), ("YUMC", "Yum China", "China"), ("TME", "Tencent Music", "China"),
+    ("SONY", "Sony", "Japon"), ("TM", "Toyota", "Japon"), ("HMC", "Honda", "Japon"),
+    ("MUFG", "Mitsubishi UFJ", "Japon"), ("SMFG", "Sumitomo Mitsui", "Japon"), ("MFG", "Mizuho", "Japon"),
+    ("NMR", "Nomura", "Japon"), ("IX", "ORIX", "Japon"),
+    ("INFY", "Infosys", "India"), ("WIT", "Wipro", "India"), ("HDB", "HDFC Bank", "India"),
+    ("IBN", "ICICI Bank", "India"), ("RDY", "Dr. Reddy's", "India"),
+    ("KB", "KB Financial", "Corea del Sur"), ("SHG", "Shinhan Financial", "Corea del Sur"),
+    ("PKX", "POSCO", "Corea del Sur"), ("CPNG", "Coupang", "Corea del Sur"),
+    ("SE", "Sea Limited", "Singapur"), ("GRAB", "Grab", "Singapur"),
+]
+
 # ETFs que cotizan en EE.UU. (en USD). Sirven de referencia y para el mapa de mercados.
 ETFS = [
     ("SPY", "S&P 500", "EE.UU."), ("QQQ", "Nasdaq 100", "EE.UU."), ("IWM", "Empresas chicas EE.UU.", "EE.UU."),
@@ -91,6 +109,9 @@ def main():
     for t, n, pais, mon, div in EUROPA:
         filas.append({"ticker": t, "nombre": n, "tipo": "accion", "region": pais, "sector": "",
                       "moneda": mon, "divisor": div, "donde": "XTB"})
+    for t, n, pais in ASIA_ADR:
+        filas.append({"ticker": t, "nombre": n, "tipo": "accion", "region": pais, "sector": "Asia (ADR)",
+                      "moneda": "USD", "divisor": 1, "donde": "XTB|Fintual"})
     for t, n, reg in ETFS:
         filas.append({"ticker": t, "nombre": n, "tipo": "etf", "region": reg, "sector": "",
                       "moneda": "USD", "divisor": 1, "donde": "XTB|Fintual"})
