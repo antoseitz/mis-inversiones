@@ -68,7 +68,7 @@
   <div class="barra" id="barra"></div>
   <div id="avisos"></div>
 
-  <h2>Recomendación del mes</h2>
+  <h2>Recomendación: dónde invertir</h2>
   <div id="cartera"></div>
 
   <h2>Señales de corto plazo <span class="sub">(solo para mirar)</span></h2>
@@ -177,16 +177,32 @@ function mercadoDe(t, sector) {
 
 const ESTADO_CLASE = { "mantener": "estado-mantener", "considerar vender": "estado-vender", "plazo cumplido: revisar": "estado-revisar" };
 
+function tablaHoy(L) {
+  return `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th><th>Peso</th>
+    <th title="Subida en 12 meses sin contar el último">Subió 12m</th><th>Bajo máx.</th><th title="Volumen de la última semana vs las 10 anteriores">Vol. sem.</th>
+    <th>Precio al cierre</th><th>Ahora</th></tr></thead><tbody>` +
+    L.map(a => `<tr><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span></td>
+      <td class="izq">${a.mercado}${a.sector && !a.sector.startsWith("Asia") ? `<br><span class="sub">${a.sector}</span>` : ""}</td>
+      <td class="izq">${a.donde.join(", ")}</td><td><b>${pct(a.peso, 0)}</b></td>
+      <td>${pctSigno(a.mom, 0)}</td><td>${pct(a.dist52)}</td><td>${a.volsem == null ? "–" : num(a.volsem, 1) + "x"}</td>
+      <td>${num(a.precio, 2)} ${a.moneda}</td><td class="vivo-h" data-tk="${a.ticker}">–</td></tr>`).join("") + `</tbody></table></div>`;
+}
+
 function pintarCartera(H) {
   const C = H.cartera;
-  if (!C || !C.acciones || !C.acciones.length) { $("#cartera").innerHTML = `<p class="vacio">Todavía no hay recomendación armada.</p>`; return; }
+  if (!C || ((!C.acciones || !C.acciones.length) && (!C.hoy || !C.hoy.length))) { $("#cartera").innerHTML = `<p class="vacio">Todavía no hay recomendación armada.</p>`; return; }
   const R = C.regimen || {}, E = C.evidencia || {}, et = E.todas || {}, ev = E.vivo || {}, ve = E.veredicto || {};
   let html = `<p class="sub">${H.descripciones.recomendada}</p>`;
   html += R.spy_sobre_ma200
     ? `<div class="regimen bien"><b>Mercado en alza</b>: el S&amp;P 500 está sobre su promedio de 200 días (${pctSigno(R.spy_r12)} en 12 meses). Es el contexto en que esta estrategia suele funcionar mejor.</div>`
     : `<div class="regimen mal"><b>Mercado en baja</b>: el S&amp;P 500 está bajo su promedio de 200 días. Históricamente el momentum sufre caídas fuertes cuando el mercado rebota después de bajar: si inviertes, considera un monto menor.</div>`;
+  if (C.hoy && C.hoy.length) {
+    html += `<h3>Para empezar hoy <span class="sub">· con el cierre del ${C.fecha_hoy}</span></h3>
+      <p class="sub">Lo que la regla elige con los datos de hoy. Si vas a invertir ya, esta es la lista. Después de comprar, revisa una vez al mes con el "Estado" de abajo.</p>` + tablaHoy(C.hoy);
+  }
+  html += `<h3>Registrada del mes <span class="sub">· la que se mide para el marcador</span></h3>`;
   html += `<div class="plan">
-    <div><b>Armada el ${C.fecha}</b>hace ${C.dias_desde} días hábiles. Se rearma el primer día hábil de cada mes.</div>
+    <div><b>Armada el ${C.fecha}</b>hace ${C.dias_desde} días hábiles. Se registra el primer día hábil de cada mes para medir la regla sin trampas.</div>
     <div><b>Plazo: ~3 meses (${C.plazo} días hábiles)</b>Revisar una vez al mes. Vender antes si queda en "considerar vender".</div>
     <div><b>Cuánto en cada una</b>La columna "Peso": menos en las más volátiles, ninguna más de 20%. Ej.: con $1.000.000, 15% = $150.000.</div>
     <div><b>Costo</b>~1% ida y vuelta con cuenta en pesos (más impuestos en algunas bolsas de Europa y Asia).</div>
@@ -288,7 +304,7 @@ async function iniciarVivo(H) {
   let url = "";
   try { url = (await (await fetch(`vivo.json?t=${Date.now()}`)).json()).url || ""; } catch (e) {}
   if (!url) return;
-  const cart = H.cartera ? [...(H.cartera.acciones || []), ...(H.cartera.anteriores || [])] : [];
+  const cart = H.cartera ? [...(H.cartera.acciones || []), ...(H.cartera.anteriores || []), ...(H.cartera.hoy || [])] : [];
   const tks = new Set([...H.senales.map(s => s.ticker), ...H.mercados.map(m => m.ticker), ...cart.map(a => a.ticker)]);
   const monedas = new Set(["CLP", ...H.senales.map(s => s.moneda), ...cart.map(a => a.moneda)]);
   monedas.forEach(m => FX[m] && tks.add(FX[m][0]));
@@ -340,6 +356,12 @@ function pintarVivo(H, Q) {
     if (!a || !q) return;
     const fx = aClp(Q, a.moneda);
     if (fx && a.precio_clp) el.innerHTML = pctSigno((q.p / a.divisor) * fx / a.precio_clp - 1) + ` <span class="sub">ahora</span>`;
+  });
+  (H.cartera && H.cartera.hoy || []).forEach(a => {
+    const q = Q[a.ticker];
+    document.querySelectorAll(`.vivo-h[data-tk="${CSS.escape(a.ticker)}"]`).forEach(el => {
+      if (q) el.innerHTML = `${num(q.p / a.divisor, 2)} <span class="sub">(${pctSigno(q.pc ? q.p / q.pc - 1 : null)})</span>`;
+    });
   });
   document.querySelectorAll(".vivo-m").forEach(el => {
     const q = Q[el.dataset.tk];

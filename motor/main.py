@@ -66,6 +66,46 @@ def mapa_mercados(p, instr, f):
     return sorted(filas, key=lambda r: -(r["r3m"] if np.isfinite(r["r3m"]) else -9))
 
 
+def pesos_por_vol(filas):
+    """Cuanto poner en cada una: menos en las mas volatiles (peso ~ 1/volatilidad), tope PESO_MAXIMO."""
+    inv = np.array([1 / x["vol"] if x.get("vol") and x["vol"] > 0 else 0 for x in filas])
+    if inv.sum() <= 0:
+        return
+    w = inv / inv.sum()
+    for _ in range(10):
+        w = np.minimum(w, config.PESO_MAXIMO)
+        w = w / w.sum()
+    for x, wi in zip(filas, w):
+        x["peso"] = float(wi)
+
+
+def seleccion_hoy(cand, p, f, info, grupos):
+    """Lo que la regla elegiria con el cierre de HOY: para empezar a invertir ya, sin esperar al mes."""
+    hoy = p.cierre.index[-1]
+    fila = cand["recomendada"].loc[hoy].dropna().sort_values(ascending=False)
+    elegidas, por_grupo = [], {}
+    for t, sc in fila.items():
+        gr = grupos.get(t, t)
+        if por_grupo.get(gr, 0) >= config.MAX_POR_GRUPO:
+            continue
+        por_grupo[gr] = por_grupo.get(gr, 0) + 1
+        div = float(info.loc[t, "divisor"])
+        sector = info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else ""
+        elegidas.append({
+            "ticker": t, "nombre": info.loc[t, "nombre"], "puntaje": float(sc),
+            "mercado": registro.mercado(t, sector), "sector": sector, "region": info.loc[t, "region"],
+            "donde": str(info.loc[t, "donde"]).split("|"), "moneda": info.loc[t, "moneda"], "divisor": div,
+            "precio": p.cierre.at[hoy, t] / div, "precio_clp": p.cierre.at[hoy, t] * p.a_clp.at[hoy, t],
+            "mom": f["mom"].at[hoy, t] / 100, "dist52": f["dist52"].at[hoy, t] / 100,
+            "volsem": f["volsem"].at[hoy, t], "vol": f["vol90"].at[hoy, t] / 100,
+            "r1s": f["r1s"].at[hoy, t] / 100,
+        })
+        if len(elegidas) >= config.MAX_POR_DIA["recomendada"]:
+            break
+    pesos_por_vol(elegidas)
+    return elegidas
+
+
 def armar_cartera(todas, p, f, info, acciones, marc):
     """La recomendacion del mes vigente y el estado de las de los ultimos ~3 meses."""
     cal, hoy = p.cierre.index, p.cierre.index[-1]
@@ -108,15 +148,7 @@ def armar_cartera(todas, p, f, info, acciones, marc):
 
     ultima = rec["fecha"].max()
     actual = [fila(s) for s in rec[rec["fecha"] == ultima].itertuples(index=False)]
-    # cuanto poner en cada una: menos en las mas volatiles (peso ~ 1/volatilidad), tope 20%
-    inv = np.array([1 / x["vol"] if x["vol"] and x["vol"] > 0 else 0 for x in actual])
-    if inv.sum() > 0:
-        w = inv / inv.sum()
-        for _ in range(5):
-            w = np.minimum(w, config.PESO_MAXIMO)
-            w = w / w.sum()
-        for x, wi in zip(actual, w):
-            x["peso"] = float(wi)
+    pesos_por_vol(actual)
     i_ult = pos.get(ultima, len(cal) - 1)
     previas = rec[(rec["fecha"] < ultima) & rec["fecha"].map(lambda d: len(cal) - 1 - pos.get(d, 0) <= h + 5)]
     st = marc["tipos"].get("recomendada", {}).get(str(h), {})
@@ -214,6 +246,8 @@ def main():
     # ---- 3. archivos para la pagina ----
     marc = registro.marcador(todas, res, instr)
     cartera = armar_cartera(todas, p, f, info, acciones, marc)
+    cartera["hoy"] = seleccion_hoy(cand, p, f, info, grupos)
+    cartera["fecha_hoy"] = cal[-1]
     hoy = cal[-1]
     hoy_s = todas[todas["fecha"] == hoy.strftime("%Y-%m-%d")]
     lista = []
