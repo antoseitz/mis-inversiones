@@ -1,0 +1,6 @@
+# Configuracion para que Cloudflare despliegue el Worker directo desde GitHub.
+# En Cloudflare: "Root directory" = worker
+name = "precios"
+main = "precios.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
