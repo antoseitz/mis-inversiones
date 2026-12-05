@@ -2,644 +2,603 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis inversiones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --tinta: #111; --suave: #555; --linea: #e3e3e3; --fondo: #fff; --panel: #f6f6f4;
-    --bien: #0a7a3d; --mal: #b3261e; --aviso: #8a5a00;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fondo); color: var(--tinta);
-         font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 1060px; margin: 0 auto; padding: 24px 16px 64px; }
-  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  h2 { font-size: 19px; margin: 40px 0 6px; padding-top: 16px; border-top: 2px solid var(--tinta); }
-  h3 { font-size: 15px; margin: 22px 0 6px; }
-  h3 .sub { font-weight: 400; }
-  p { margin: 6px 0; }
-  .sub { color: var(--suave); font-size: 14px; }
-  .barra { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 14px 0 0; font-size: 14px; }
-  .barra b { font-variant-numeric: tabular-nums; }
-  .aviso { background: #fff6e0; border: 1px solid #f0d48a; color: var(--aviso); padding: 10px 12px;
-           border-radius: 6px; margin: 14px 0; font-size: 14px; }
-  .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
-  .tarjeta { border: 1px solid var(--linea); border-radius: 8px; padding: 12px 14px; background: var(--fondo); }
-  .tarjeta .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .tarjeta .tk { font-weight: 700; font-size: 16px; }
-  .tarjeta .nom { color: var(--suave); font-size: 13px; }
-  .chips { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
-  .chip { font-size: 12px; border: 1px solid var(--tinta); border-radius: 10px; padding: 0 7px; }
-  .datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 8px; font-size: 13px; margin: 8px 0; }
-  .datos span { color: var(--suave); display: block; font-size: 11px; }
-  .hist { background: var(--panel); border-radius: 6px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
-  .pos { color: var(--bien); } .neg { color: var(--mal); }
-  .vivo { font-size: 13px; margin: 6px 0 0; padding: 6px 8px; border-left: 3px solid var(--tinta); background: var(--panel); }
-  .vivo:empty { display: none; }
-  .regimen { padding: 10px 12px; border-radius: 6px; margin: 8px 0 12px; font-size: 14px; border: 1px solid var(--linea); }
-  .regimen.bien { background: #eef7f1; border-color: #b9dcc6; } .regimen.mal { background: #fdeeee; border-color: #efc0bd; }
-  .plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0 14px; }
-  .plan div { background: var(--panel); border-radius: 6px; padding: 10px 12px; font-size: 13px; }
-  .plan b { display: block; font-size: 14px; margin-bottom: 2px; }
-  .estado-mantener { color: var(--bien); font-weight: 600; } .estado-vender { color: var(--mal); font-weight: 600; }
-  .estado-revisar { color: var(--aviso); font-weight: 600; }
-  .bases li { margin: 4px 0; font-size: 14px; }
-  .pestanas { display: flex; gap: 4px; border-bottom: 2px solid var(--tinta); margin: 18px 0 0; }
-  .pestanas a { padding: 8px 14px; text-decoration: none; color: var(--suave); font-weight: 600; border-radius: 6px 6px 0 0; }
-  .pestanas a.activa { background: var(--tinta); color: #fff; }
-  #vista-mercado > h2:first-child { border-top: 0; }
-  .formulario { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 8px 0; }
-  .formulario label, .boton { display: flex; flex-direction: column; font-size: 12px; color: var(--suave); gap: 3px; }
-  .formulario input, .formulario select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #bbb; border-radius: 6px; min-width: 150px; color: var(--tinta); background: var(--fondo); }
-  button, .boton { font: inherit; font-size: 14px; padding: 7px 14px; border: 1px solid var(--tinta); border-radius: 6px; background: var(--fondo); color: var(--tinta); cursor: pointer; }
-  .formulario button { background: var(--tinta); color: #fff; }
-  .botones { display: flex; gap: 8px; margin: 24px 0; flex-wrap: wrap; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
-  .kpis div { border: 1px solid var(--linea); border-radius: 8px; padding: 10px 12px; }
-  .kpis span { display: block; font-size: 12px; color: var(--suave); } .kpis b { font-size: 20px; font-variant-numeric: tabular-nums; }
-  .barra-mk { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 6px 0 2px; background: var(--linea); }
-  .kpis b * { font-size: inherit; }
-  .kpis > div > b + span, .kpis > div > b + .pos, .kpis > div > b + .neg { display: inline; font-size: 13px; }
-  td.regla { white-space: normal; min-width: 260px; text-align: left; }
-  .quitar { border: 0; background: none; color: var(--suave); cursor: pointer; font-size: 16px; padding: 0 4px; }
-  .punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--bien); margin-right: 5px; }
-  .punto.off { background: #bbb; }
-  .tabla { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
-  th, td { padding: 6px 8px; border-bottom: 1px solid var(--linea); text-align: right; white-space: nowrap; }
-  th { font-weight: 600; font-size: 12px; color: var(--suave); border-bottom: 1px solid var(--tinta); }
-  th:first-child, td:first-child, td.izq, th.izq { text-align: left; }
-  tr.mejor td { background: #eef7f1; }
-  .vacio { color: var(--suave); font-style: italic; padding: 8px 0; }
-  .selector { display: inline-flex; border: 1px solid var(--tinta); border-radius: 6px; overflow: hidden; margin: 6px 0 10px; }
-  .selector button { border: 0; background: var(--fondo); padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
-  .selector button.activo { background: var(--tinta); color: #fff; }
-  details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; }
-  footer { margin-top: 48px; color: var(--suave); font-size: 13px; }
-  @media (max-width: 520px) { .datos { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 22px; } }
+:root{--bg:#070d18;--panel:#0d1626;--panel2:#111d31;--line:#1d2a42;--line2:#253652;--fg:#e6edf7;--muted:#8fa0bb;--faint:#5d6d88;
+  --up:#22c55e;--down:#ef4444;--warn:#f59e0b;--info:#38bdf8;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--sans:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.45}
+a{color:var(--info)}
+button{font:inherit;cursor:pointer;color:inherit}
+input,select{font:inherit;background:#0a1220;color:var(--fg);border:1px solid var(--line2);border-radius:8px;padding:8px 10px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 16px 48px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0ea5e9,#22c55e);display:grid;place-items:center;font-weight:800;color:#04101f;font-size:13px}
+.brand b{font-size:16px;letter-spacing:.06em}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.status{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--faint);margin-right:5px;vertical-align:1px}
+.dot.on{background:var(--up);box-shadow:0 0 8px var(--up)}
+.ticker{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.mk{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;white-space:nowrap}
+.mk b{font-weight:600}.mk .v{font-family:var(--mono)}
+.tabs{display:flex;gap:2px;margin:12px 0 16px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:20}
+.tab{background:none;border:0;color:var(--muted);padding:12px 14px;font-weight:600;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
+.tab[aria-selected=true]{color:var(--fg);border-bottom-color:var(--info)}
+.tab .n{font-family:var(--mono);font-size:11px;background:var(--panel2);border-radius:6px;padding:1px 6px;margin-left:6px;color:var(--muted)}
+.tab .n:empty{display:none}
+section{display:flex;flex-direction:column;gap:16px}
+h2{margin:0;font-size:18px}h3{margin:0;font-size:15px}
+p{margin:0}
+.sub{color:var(--muted)}.faint{color:var(--faint)}.mono{font-family:var(--mono)}
+.up{color:var(--up)}.down{color:var(--down)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+@media (max-width:520px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{color:var(--muted);font-size:12px}.kpi .v{font-family:var(--mono);font-size:21px;font-weight:600;margin-top:2px}.kpi .s{color:var(--muted);font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;background:var(--panel2);color:var(--muted);border:1px solid var(--line2);white-space:nowrap}
+.chip.good{color:#86efac;border-color:#14532d;background:#052e16}
+.chip.bad{color:#fca5a5;border-color:#7f1d1d;background:#2a0a0a}
+.chip.warn{color:#fcd34d;border-color:#78350f;background:#291704}
+.chip.info{color:#7dd3fc;border-color:#0c4a6e;background:#04223a}
+.btn{background:var(--panel2);border:1px solid var(--line2);color:var(--fg);border-radius:8px;padding:8px 14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;width:fit-content}
+.btn:hover{border-color:var(--info)}.btn.primary{background:#0369a1;border-color:#0284c7}.btn.small{padding:4px 10px;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel .card{background:var(--panel2)}
+.dec{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.panel .dec{background:var(--panel2)}
+.dec .bar{display:flex;align-items:center;gap:10px;padding:9px 14px;font-weight:800;letter-spacing:.04em;font-size:12.5px}
+.dec .bar .sc{margin-left:auto;font-family:var(--mono);font-weight:600;font-size:12px;white-space:nowrap}
+.a-buy{background:#06301a;color:#86efac;border-bottom:1px solid #14532d}
+.a-hold{background:#141f33;color:#c7d2fe;border-bottom:1px solid var(--line2)}
+.a-sell{background:#330a0a;color:#fca5a5;border-bottom:1px solid #7f1d1d}
+.a-wait{background:#2d1a04;color:#fcd34d;border-bottom:1px solid #78350f}
+.a-watch{background:#06263d;color:#7dd3fc;border-bottom:1px solid #0c4a6e}
+.dec .body{padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.tk{font-family:var(--mono);font-weight:600;font-size:15px}
+.precio{font-family:var(--mono);font-size:20px;font-weight:600}
+.met{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;font-size:12.5px}
+.met span{display:block;color:var(--faint);font-size:11px}
+.met b{font-family:var(--mono);font-weight:600}
+@media (max-width:520px){.met{grid-template-columns:repeat(2,1fr)}}
+.note{background:var(--panel2);border:1px dashed var(--line2);border-radius:10px;padding:10px 12px;font-size:13px;color:#c9d4e5}
+.note b{color:var(--fg)}
+.box-bien{background:#052e16;border:1px solid #14532d;color:#bbf7d0;border-radius:10px;padding:10px 12px}
+.box-mal{background:#2a0a0a;border:1px solid #7f1d1d;color:#fecaca;border-radius:10px;padding:10px 12px}
+.box-info{background:#04223a;border:1px solid #0c4a6e;color:#bae6fd;border-radius:10px;padding:10px 12px}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--line2)}
+th:first-child,td:first-child,.izq{text-align:left}
+tr.marca td{background:#0b2440}
+td.mono{font-family:var(--mono)}
+td.regla{white-space:normal;min-width:200px;text-align:left}
+.seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap;width:fit-content}
+.seg button{background:none;border:0;color:var(--muted);padding:6px 12px;border-radius:7px;font-weight:600;font-size:13px}
+.seg button[aria-selected=true]{background:var(--line2);color:var(--fg)}
+details summary{cursor:pointer;font-weight:600}
+.vacio{color:var(--faint);font-style:italic}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.form input,.form select{min-width:150px}
+.quitar{background:none;border:0;color:var(--faint);font-size:15px}
+.quitar:hover{color:var(--down)}
+.modal{position:fixed;inset:0;background:rgba(3,7,14,.75);z-index:50;display:grid;place-items:center;padding:16px}
+.modal .panel{width:min(1100px,100%);max-height:92vh;overflow:auto}
+.tvbox{height:460px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.barra-mk{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+footer{margin-top:36px;color:var(--faint);font-size:12px}
+.bases li{margin:5px 0}
 </style>
 </head>
 <body>
-<main>
-  <h1>Mis inversiones</h1>
-  <p class="sub">Señales diarias sobre acciones de EE.UU., Europa y Asia, medidas en pesos chilenos y descontando lo que cobra la app. Cada señal queda registrada y se revisa si acertó.</p>
-  <div class="barra" id="barra"></div>
-  <div id="avisos"></div>
-  <nav class="pestanas">
-    <a href="#mercado" data-v="mercado" class="activa">Recomendaciones y mercado</a>
-    <a href="#mi-cartera" data-v="mi-cartera">Mi cartera</a>
-    <a href="#modelos" data-v="modelos">Dólar y modelos</a>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">MI</div><div><b>MIS INVERSIONES</b><small>en pesos chilenos · XTB y Fintual</small></div></div>
+    <div class="status"><span id="st-datos">cargando…</span><span id="st-vivo"><span class="dot"></span>precios en vivo: apagado</span></div>
+  </div>
+  <div class="ticker" id="tira"></div>
+  <nav class="tabs" id="tabs">
+    <a class="tab" href="#hoy" data-v="hoy">① Hoy</a>
+    <a class="tab" href="#comprar" data-v="comprar">② Qué comprar <span class="n" id="n-comprar"></span></a>
+    <a class="tab" href="#cartera" data-v="cartera">③ Mi cartera <span class="n" id="n-cartera"></span></a>
+    <a class="tab" href="#dolar" data-v="dolar">④ Dólar y Asia mañana</a>
+    <a class="tab" href="#mercados" data-v="mercados">⑤ Mercados del mundo</a>
+    <a class="tab" href="#acierta" data-v="acierta">⑥ ¿Acierta?</a>
+    <a class="tab" href="#corto" data-v="corto">⑦ Corto plazo</a>
   </nav>
+  <div id="aviso"></div>
 
-  <div id="vista-modelos" hidden>
-    <h2 style="border-top:0">El dólar</h2>
-    <p class="sub">Todo lo que inviertes afuera se mide en pesos: si el dólar baja, pierdes aunque la acción no se mueva. VARX (como en tu curso) con incertidumbre DEPUC, tasa a 10 años y cobre; bandas con GARCH.</p>
-    <div id="mo-dolar"></div>
-    <h2>¿Qué hará Asia mañana? Contagio desde Nueva York</h2>
-    <p class="sub">VARX: el retorno de cada bolsa explicado por lo que hizo Nueva York el día anterior (exógena) y por su propio día anterior. Asia y Europa cierran antes de que abra Nueva York, así que lo de NY de hoy recién se refleja allá mañana.</p>
-    <div id="mo-contagio"></div>
-    <h2>¿Diversifica? Correlaciones que cambian (DCC-GARCH)</h2>
-    <p class="sub">Qué tan juntos se mueven hoy los mercados con EE.UU. Si la correlación es alta, invertir en ese mercado protege poco cuando EE.UU. cae.</p>
-    <div id="mo-dcc"></div>
-    <h2>¿Qué tan agitado está cada mercado? (GARCH)</h2>
-    <p class="sub">Volatilidad que el modelo espera para los próximos ~3 meses, comparada con la normal de ese mercado. La volatilidad sí se puede pronosticar, a diferencia de la dirección.</p>
-    <div id="mo-garch"></div>
-  </div>
-
-  <div id="vista-mi-cartera" hidden>
-    <p class="sub">Anota lo que compraste y la página te dice cuánto vale hoy en pesos, cuánto ganas y qué dice la regla de cada una. <b>Todo queda guardado solo en este navegador</b>: no se sube a GitHub ni a ningún servidor. Para verlo en otro aparato usa "Exportar" e "Importar".</p>
-    <div id="mc-resumen"></div>
-    <div id="mc-tabla"></div>
-    <h3>Agregar una compra</h3>
-    <form id="mc-form" class="formulario">
-      <label>Acción o ETF<input name="ticker" list="mc-lista" placeholder="ej. AAPL, 7203.T, SPY" required autocomplete="off"></label>
-      <label>App<select name="app"><option>XTB</option><option>Fintual</option><option>Otra</option></select></label>
-      <label>Cantidad de acciones<input name="cantidad" type="number" step="any" min="0" placeholder="ej. 0,35" required></label>
-      <label>Pagaste en total (pesos)<input name="pagado" type="number" step="any" min="0" placeholder="ej. 100000" required></label>
-      <label>Fecha de compra<input name="fecha" type="date" required></label>
-      <button type="submit">Agregar</button>
-    </form>
-    <datalist id="mc-lista"></datalist>
-    <h3>Si tienes plata para invertir</h3>
-    <div class="formulario"><label>Monto disponible (pesos)<input id="mc-efectivo" type="number" step="any" min="0" placeholder="ej. 500000"></label></div>
-    <div id="mc-sugerencia"></div>
-    <div class="botones">
-      <button id="mc-exportar" type="button">Exportar</button>
-      <label class="boton">Importar<input id="mc-importar" type="file" accept=".json" hidden></label>
-      <button id="mc-borrar" type="button">Borrar todo</button>
-    </div>
-  </div>
-
-  <div id="vista-mercado">
-
-  <h2>Recomendación: dónde invertir</h2>
-  <div id="cartera"></div>
-
-  <h2>Señales de corto plazo <span class="sub">(solo para mirar)</span></h2>
-  <p class="sub">Olas y pre-olas del día. Ojo: a su plazo corto, después del ~1% de comisión, en promedio <b>no han dejado ganancia</b>. Sirven para seguir el mercado, no como recomendación de compra. Calculadas con el cierre; la compra que se mide es en la apertura del día siguiente.</p>
-  <div id="hoy"></div>
-
-  <h2>¿Acertó? Marcador histórico</h2>
-  <p class="sub">Qué habría pasado si hubieras comprado cada señal y la vendieras después de 5, 10, 20 o 60 días hábiles. Ganancia <b>neta</b>: en pesos y ya restado el costo de comprar y vender (~1% ida y vuelta). La columna "vs S&amp;P 500" compara con haber dejado la plata en el índice esas mismas fechas.</p>
-  <div class="selector" id="sel-origen">
-    <button data-o="todas" class="activo">Todas</button><button data-o="vivo">Solo en vivo</button>
-  </div>
-  <div id="marcador"></div>
-
-  <h2>Mercados del mundo</h2>
-  <p class="sub">ETFs de países y sectores, rentabilidad en pesos (incluye lo que se movió el dólar). Ordenados por los últimos 3 meses.</p>
-  <div class="tabla" id="mercados"></div>
-
-  <h2>Últimas señales cerradas</h2>
-  <p class="sub">Señales cuyo plazo de 20 días ya terminó.</p>
-  <div class="tabla" id="recientes"></div>
-
-  <h2>Cómo leer esto</h2>
-  <div id="ayuda"></div>
-  <details><summary>Cómo se mide, en detalle</summary>
-    <p>La señal usa solo información hasta el cierre del día t. La compra se mide a la apertura de t+1 y la venta al cierre de t+h. Todo se pasa a pesos con el tipo de cambio de cada día, así que si el dólar sube, ganas más aunque la acción no se mueva (y al revés).</p>
-    <p>Costo: con cuenta en pesos, XTB cobra 0,5% al convertir al comprar y 0,5% al vender; Fintual Acciones cerca de 0,45% por lado. Se usa la app más barata en la que se puede comprar esa acción.</p>
-    <p>"Retro" son señales reconstruidas hacia atrás con las mismas reglas, para tener historia desde el primer día. Tienen un sesgo: se usa la lista <i>actual</i> del S&amp;P 500, así que faltan las empresas que quebraron o salieron del índice. "En vivo" son las que se registraron antes de que abriera la bolsa al día siguiente; esas son la prueba honesta. Si un día el proceso falla y se pone al día después, esas señales quedan como "tardía" y no cuentan como en vivo.</p>
-    <p>Las acciones europeas incluyen impuestos a la compra (Reino Unido 0,5%, Francia 0,4%, España 0,2%, Italia 0,1%). Si una acción sale del índice o deja de cotizar, se sigue midiendo con su último precio, para que el marcador no olvide justo las que cayeron.</p>
-    <p>"Compra al cierre" compara con comprar al cierre de t+1 en vez de la apertura: sirve para ver si conviene esperar hasta el final del día para comprar.</p>
-    <p>Esto no es una recomendación de inversión. Es una herramienta para ordenar ideas y ver qué reglas han funcionado.</p>
-  </details>
-
-  </div>
-  <footer id="pie"></footer>
-</main>
+  <section id="v-hoy"></section>
+  <section id="v-comprar" hidden></section>
+  <section id="v-cartera" hidden>
+    <div class="panel"><header><h2>Mi cartera</h2><span class="sub">Se guarda <b>solo en este navegador</b>: no se sube a GitHub ni a ningún servidor. Para verla en otro aparato: Exportar → Importar.</span></header>
+      <div id="mc-resumen"></div></div>
+    <div id="mc-cards" class="grid g3"></div>
+    <div class="panel" id="mc-tabla-p"><header><h3>Detalle y qué dice la regla</h3></header><div id="mc-tabla"></div></div>
+    <div class="panel"><header><h3>Agregar una compra</h3><span class="sub">copia los datos desde XTB o Fintual</span></header>
+      <form id="mc-form" class="form">
+        <label>Acción o ETF<input name="ticker" list="mc-lista" placeholder="ej. AAPL, 7203.T, SPY" required autocomplete="off"></label>
+        <label>App<select name="app"><option>XTB</option><option>Fintual</option><option>Otra</option></select></label>
+        <label>Cantidad de acciones<input name="cantidad" type="number" step="any" min="0" placeholder="ej. 0,35" required></label>
+        <label>Pagaste en total (pesos)<input name="pagado" type="number" step="any" min="0" placeholder="ej. 100000" required></label>
+        <label>Fecha de compra<input name="fecha" type="date" required></label>
+        <button class="btn primary" type="submit">Agregar</button>
+      </form><datalist id="mc-lista"></datalist></div>
+    <div class="panel"><header><h3>Si tienes plata para invertir</h3></header>
+      <div class="form"><label>Monto disponible (pesos)<input id="mc-efectivo" type="number" step="any" min="0" placeholder="ej. 500000"></label></div>
+      <div id="mc-sugerencia"></div></div>
+    <div class="row"><button class="btn" id="mc-exportar" type="button">Exportar</button>
+      <label class="btn">Importar<input id="mc-importar" type="file" accept=".json" hidden></label>
+      <button class="btn" id="mc-borrar" type="button">Borrar todo</button></div>
+  </section>
+  <section id="v-dolar" hidden></section>
+  <section id="v-mercados" hidden></section>
+  <section id="v-acierta" hidden></section>
+  <section id="v-corto" hidden></section>
+  <div id="modal"></div>
+  <footer id="pie">No es una recomendación de inversión: es una herramienta para ordenar ideas con evidencia. Todo en pesos chilenos, descontando la comisión de la app.</footer>
+</div>
 <script>
+"use strict";
 const $ = s => document.querySelector(s);
-const pct = (x, d = 1) => x == null ? "–" : (x * 100).toFixed(d).replace(".", ",") + "%";
-const pctSigno = (x, d = 1) => x == null ? "–" : `<span class="${x >= 0 ? "pos" : "neg"}">${x >= 0 ? "+" : ""}${pct(x, d)}</span>`;
-const num = (x, d = 0) => x == null ? "–" : Number(x).toLocaleString("es-CL", { maximumFractionDigits: d, minimumFractionDigits: d });
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const num = (x, d = 0) => x == null || !isFinite(x) ? "–" : Number(x).toLocaleString("es-CL", { maximumFractionDigits: d, minimumFractionDigits: d });
+const pct = (x, d = 1) => x == null || !isFinite(x) ? "–" : (x * 100).toFixed(d).replace(".", ",") + "%";
+const pctS = (x, d = 1) => x == null || !isFinite(x) ? "–" : `<span class="${x >= 0 ? "up" : "down"}">${x >= 0 ? "+" : ""}${pct(x, d)}</span>`;
+const peso = x => x == null || !isFinite(x) ? "–" : "$" + num(x);
+const pesoS = x => x == null || !isFinite(x) ? "–" : `<span class="${x >= 0 ? "up" : "down"}">${x >= 0 ? "+" : "−"}$${num(Math.abs(x))}</span>`;
 const p100 = x => x == null ? null : x / 100;
-let MARC = null, ORIGEN = "todas", UNI = null, HOY = null, ULT_Q = {};
+const dec = v => v >= 1000 ? 0 : 2;
+const hhmm = ts => ts ? new Date(ts * 1000).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }) : "";
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 
-async function cargar(nombre) {
-  const r = await fetch(`datos/${nombre}?t=${Date.now()}`);
-  if (!r.ok) throw new Error(nombre);
-  return r.json();
+let H = null, M = null, U = null, Mo = null, Q = {}, VIVO = "", ORIGEN = "todas", UNI_COSTO = {};
+const FX = { CLP: ["CLP=X", true], EUR: ["EURUSD=X", false], GBP: ["GBPUSD=X", false], CHF: ["CHF=X", true], SEK: ["SEK=X", true],
+  DKK: ["DKK=X", true], NOK: ["NOK=X", true], JPY: ["JPY=X", true], HKD: ["HKD=X", true], KRW: ["KRW=X", true], TWD: ["TWD=X", true], INR: ["INR=X", true] };
+const TIRA = [["ES=F", "S&P 500 (futuro)"], ["NQ=F", "Nasdaq 100 (futuro)"], ["NIY=F", "Nikkei (futuro)"], ["^VIX", "VIX"],
+  ["CLP=X", "Dólar"], ["HG=F", "Cobre"], ["GC=F", "Oro"], ["^IPSA", "IPSA"]];
+const BOLSAS = [["^GSPC", "EE.UU. · S&P 500"], ["^STOXX50E", "Europa · Euro Stoxx 50"], ["^N225", "Japón · Nikkei"], ["^KS11", "Corea · KOSPI"],
+  ["^TWII", "Taiwán · TAIEX"], ["^HSI", "Hong Kong · Hang Seng"], ["^BSESN", "India · Sensex"], ["^IPSA", "Chile · IPSA"]];
+const ESTADO = { "mantener": "good", "considerar vender": "bad", "plazo cumplido: revisar": "warn", "ETF": "info", "sin datos": "" };
+
+async function cargar(n) { const r = await fetch(`datos/${n}?t=${Date.now()}`); if (!r.ok) throw new Error(n); return r.json(); }
+
+/* ---------------- gráficos ---------------- */
+function spark(v, base, w = 260, hh = 64) {
+  const x = (v || []).filter(a => a != null); if (x.length < 2) return "";
+  const b = base ?? x[0], mn = Math.min(b, ...x), mx = Math.max(b, ...x), r = (mx - mn) || 1;
+  const Y = y => (hh - 4 - (y - mn) / r * (hh - 8)).toFixed(1);
+  const pts = v.map((y, i) => y == null ? null : `${(i / (v.length - 1) * w).toFixed(1)},${Y(y)}`).filter(Boolean).join(" ");
+  const col = x[x.length - 1] >= b ? "#22c55e" : "#ef4444";
+  return `<svg viewBox="0 0 ${w} ${hh}" style="width:100%;height:${hh}px" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${w}" y1="${Y(b)}" y2="${Y(b)}" stroke="#3b4d6b" stroke-dasharray="3 3"/><polyline fill="none" stroke="${col}" stroke-width="1.8" points="${pts}"/></svg>`;
 }
-
-function pintarHoy(H, M) {
-  $("#barra").innerHTML = `
-    <div>Datos al <b>${H.fecha}</b></div>
-    <div>Dólar <b>$${num(H.usdclp, 1)}</b> (${pctSigno(H.usdclp_r1m)} en el mes)</div>
-    <div>S&amp;P 500 en pesos: ${pctSigno(H.spy_clp_r1m)} en el mes</div>
-    <div id="estado-vivo"><span class="punto off"></span>Precios en vivo: apagado</div>`;
-  if (H.sintetico) $("#avisos").innerHTML = `<div class="aviso">Datos de prueba (sintéticos). Todavía no corre con precios reales.</div>`;
-  const porTipo = {};
-  H.senales.forEach(s => (porTipo[s.tipo] ??= []).push(s));
-  let html = "";
-  for (const tipo of Object.keys(H.nombres)) {
-    if (tipo === "recomendada") continue;
-    const lista = porTipo[tipo] || [];
-    html += `<h3>${H.nombres[tipo]} <span class="sub">· ${H.descripciones[tipo]}</span></h3>`;
-    if (!lista.length) { html += `<p class="vacio">Sin señales de este tipo hoy.</p>`; continue; }
-    html += `<div class="tarjetas">` + lista.map(s => tarjeta(s)).join("") + `</div>`;
-  }
-  $("#hoy").innerHTML = html;
+/* TradingView: EE.UU. y Europa se pueden insertar; Asia no (TradingView no lo permite) */
+const TV_EUR = { L: "LSE", DE: "XETR", PA: "EURONEXT", AS: "EURONEXT", MC: "BME", MI: "MIL", SW: "SIX", CO: "OMXCOP", ST: "OMXSTO", OL: "OSL" };
+const TV_ASIA = { T: "TSE", HK: "HKEX", KS: "KRX", TW: "TWSE", NS: "NSE" };
+function tvSimbolo(t) {
+  const m = t.match(/^(.+?)\.([A-Z]+)$/); if (!m) return t.replace("-", ".");
+  return TV_EUR[m[2]] ? `${TV_EUR[m[2]]}:${m[1].replace("-", "_")}` : null;
 }
-
-function tarjeta(s) {
-  const h = s.plazo_sugerido, v = s.veredicto || {};
-  let hist;
-  if (!s.hist_n) hist = `Plazo de esta señal: <b>${h} días</b>. Todavía no hay casos cerrados para evaluarla.`;
-  else {
-    hist = `Plazo de esta señal: <b>${h} días</b>. Antes (${num(s.hist_n)} casos en ${num(s.hist_periodos)} periodos distintos): ${pctSigno(s.hist_media_neta)} neto en promedio, positiva ${pct(s.hist_pct_ganadoras, 0)} de las veces; vs S&amp;P 500 ${pctSigno(s.hist_exceso_spy)}; vs promedio de acciones ${pctSigno(s.hist_exceso_base)}.`;
-    hist += s.vivo_n ? `<br>Solo en vivo (${num(s.vivo_n)} casos, ${num(s.vivo_periodos)} periodos): ${pctSigno(s.vivo_media_neta)} neto; vs S&amp;P 500 ${pctSigno(s.vivo_exceso_spy)}.`
-                     : `<br>Aún sin casos en vivo: lo de arriba es reconstruido hacia atrás.`;
-    const pm = ((MARC && MARC.por_mercado) || {})[s.tipo] || {}, mk = mercadoDe(s.ticker, s.sector), em = pm[mk];
-    if (em && em.n) hist += `<br>Solo en ${mk} (${num(em.n)} casos, ${num(em.periodos)} periodos): ${pctSigno(em.media_neta)} neto, positiva ${pct(em.pct_ganadoras, 0)} de las veces.`;
-    if (!v.suficiente) hist += ` <b>Todavía es poca evidencia.</b>`;
-    else if (!v.le_gana_a_spy) hist += ` <b class="neg">Ojo: a este plazo no le ha ganado al S&amp;P 500.</b>`;
-  }
-  return `<div class="tarjeta">
-    <div class="cab"><span class="tk">${s.ticker}</span><span>${num(s.precio, 2)} ${s.moneda} · $${num(s.precio_clp)}</span></div>
-    <div class="nom">${s.nombre} · ${s.region}${s.sector ? " · " + s.sector : ""}</div>
-    <div class="vivo" data-tk="${s.ticker}"></div>
-    <div class="chips">${s.donde.map(d => `<span class="chip">${d}</span>`).join("")}</div>
-    <div class="datos">
-      <div><span>Hoy</span>${pctSigno(p100(s.r1d))}</div>
-      <div><span>5 días</span>${pctSigno(p100(s.r1s))}</div>
-      <div><span>1 mes</span>${pctSigno(p100(s.r1m))}</div>
-      <div><span>12 meses</span>${pctSigno(p100(s.r12), 0)}</div>
-      <div><span>Vol. vs normal</span>${s.volx == null ? "–" : num(s.volx, 1) + "x"}</div>
-      <div><span>RSI</span>${num(s.rsi)}</div>
-      <div><span>Bajo máx. 1 año</span>${pct(p100(s.dist52))}</div>
-      <div><span>Mov. típico</span>±${pct(s.mov_tipico, 0)}</div>
-    </div>
-    <div class="hist">${hist}</div>
-  </div>`;
+function tvLink(t) {
+  const m = t.match(/^(.+?)\.([A-Z]+)$/);
+  if (m && TV_ASIA[m[2]]) return `https://www.tradingview.com/symbols/${TV_ASIA[m[2]]}-${m[2] === "HK" ? String(+m[1]) : m[1]}/`;
+  const s = tvSimbolo(t); return s ? `https://www.tradingview.com/symbols/${s.replace(":", "-")}/` : null;
 }
-
-function mercadoDe(t, sector) {
-  const m = t.match(/\.([A-Z]+)$/);
-  if (!m) return sector === "Asia (ADR)" ? "Asia (ADR en Nueva York)" : "EE.UU.";
-  return { T: "Japón", HK: "Hong Kong", KS: "Corea", TW: "Taiwán", NS: "India" }[m[1]] || "Europa";
+function montarTV(el, simbolo, extra = {}) {
+  el.innerHTML = '<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>';
+  const sc = document.createElement("script"); sc.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"; sc.async = true;
+  sc.textContent = JSON.stringify({ autosize: true, symbol: simbolo, interval: "D", timezone: "America/Santiago", theme: "dark", style: "1", locale: "es",
+    backgroundColor: "rgba(13,22,38,1)", gridColor: "rgba(29,42,66,.6)", hide_side_toolbar: true, allow_symbol_change: true, withdateranges: true,
+    range: "12M", support_host: "https://www.tradingview.com", ...extra });
+  el.firstChild.appendChild(sc);
 }
-
-const ESTADO_CLASE = { "mantener": "estado-mantener", "considerar vender": "estado-vender", "plazo cumplido: revisar": "estado-revisar" };
-
-function tablaHoy(L) {
-  return `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th><th>Peso</th>
-    <th title="Subida en 12 meses sin contar el último">Subió 12m</th><th>Bajo máx.</th><th title="Volumen de la última semana vs las 10 anteriores">Vol. sem.</th>
-    <th title="Movimiento típico (1 desviación) en 3 meses según GARCH">Rango 3m</th><th>Precio al cierre</th><th>Ahora</th></tr></thead><tbody>` +
-    L.map(a => `<tr><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span>${a.nueva ? ' <span class="chip">nueva</span>' : ""}</td>
-      <td class="izq">${a.mercado}${a.sector && !a.sector.startsWith("Asia") ? `<br><span class="sub">${a.sector}</span>` : ""}</td>
-      <td class="izq">${a.donde.join(", ")}</td><td><b>${pct(a.peso, 0)}</b></td>
-      <td>${pctSigno(a.mom, 0)}</td><td>${pct(a.dist52)}</td><td>${a.volsem == null ? "–" : num(a.volsem, 1) + "x"}</td>
-      <td>±${pct(a.rango_3m, 0)}</td><td>${num(a.precio, 2)} ${a.moneda}</td><td class="vivo-h" data-tk="${a.ticker}">–</td></tr>`).join("") + `</tbody></table></div>`;
+function verGrafico(t, nombre) {
+  const s = tvSimbolo(t), link = tvLink(t);
+  $("#modal").innerHTML = `<div class="modal" id="modal-fondo"><div class="panel"><header><h2><span class="mono">${esc(t)}</span> ${esc(nombre || "")}</h2>
+    <div class="row">${link ? `<a class="btn small" href="${link}" target="_blank" rel="noopener">Abrir en TradingView ↗</a>` : ""}<button class="btn small" id="cerrar">Cerrar ✕</button></div></header>
+    ${s ? `<div class="tvbox" id="tv-modal"></div><span class="faint" style="font-size:12px">Diario, último año. Puedes cambiar el plazo abajo del gráfico.</span>`
+        : `<p class="note">TradingView no permite insertar gráficos de bolsas asiáticas en otras páginas. Usa "Abrir en TradingView" o el mini gráfico de la tarjeta (precios de Yahoo).</p>`}</div></div>`;
+  if (s) montarTV($("#tv-modal"), s);
+  $("#cerrar").onclick = () => $("#modal").innerHTML = "";
+  $("#modal-fondo").onclick = e => { if (e.target.id === "modal-fondo") $("#modal").innerHTML = ""; };
 }
+document.addEventListener("click", e => { const b = e.target.closest("[data-graf]"); if (b) { e.preventDefault(); verGrafico(b.dataset.graf, b.dataset.nom); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").innerHTML = ""; });
 
-function pintarCartera(H) {
-  const C = H.cartera;
-  if (!C || !C.hoy || !C.hoy.length) { $("#cartera").innerHTML = `<p class="vacio">Hoy ninguna acción cumple la regla.</p>`; return; }
-  const R = C.regimen || {}, E = C.evidencia || {}, et = E.todas || {}, ev = E.vivo || {}, ve = E.veredicto || {};
-  let html = `<p class="sub">${H.descripciones.recomendada}</p>`;
-  html += R.spy_sobre_ma200
-    ? `<div class="regimen bien"><b>Mercado en alza</b>: el S&amp;P 500 está sobre su promedio de 200 días (${pctSigno(R.spy_r12)} en 12 meses). Es el contexto en que esta estrategia suele funcionar mejor.</div>`
-    : `<div class="regimen mal"><b>Mercado en baja</b>: el S&amp;P 500 está bajo su promedio de 200 días. Históricamente el momentum sufre caídas fuertes cuando el mercado rebota después de bajar: si inviertes, considera un monto menor.</div>`;
-  html += `<h3>Recomendación de hoy <span class="sub">· con el cierre del ${C.fecha_hoy}</span></h3>
-    <p class="sub">Las 10 que la regla elige hoy (máximo 2 por sector o país). "Nueva" = entró hoy a la lista. Si vas a invertir ahora, reparte según el "Peso".</p>` + tablaHoy(C.hoy);
-  html += `<div class="plan">
-    <div><b>Plazo: ~3 meses (${C.plazo} días hábiles)</b>Lo que compres, revísalo una vez al mes en la pestaña "Mi cartera". No hace falta mirar a diario.</div>
-    <div><b>Cuánto en cada una</b>Columna "Peso": menos en las más volátiles, ninguna más de 20%. Ej.: con $1.000.000, 15% = $150.000.</div>
-    <div><b>Cuándo vender</b>Si queda en "considerar vender" (bajo su promedio de 200 días o perdió fuerza) o al cumplir ~3 meses si ya no está en la lista.</div>
-    <div><b>Costo</b>~1% ida y vuelta con cuenta en pesos (más impuestos en algunas bolsas). Por eso no conviene cambiar seguido.</div>
-  </div>`;
-  const ok = ve.suficiente ? (ve.le_gana_a_spy ? `<b class="pos">a este plazo le ha ganado al S&amp;P 500</b>` : `<b class="neg">a este plazo no le ha ganado al S&amp;P 500</b>`) : `<b>todavía es poca evidencia</b> (pocos periodos distintos)`;
-  html += `<div class="hist">
-    <b>¿Cómo le ha ido a esta regla?</b> Comprando cada acción el día que entró a la lista y vendiendo a los ${C.plazo} días:
-    ${et.n ? `${pctSigno(et.media_neta)} neto en pesos en promedio, positiva ${pct(et.pct_ganadoras, 0)} de las veces; vs S&amp;P 500 ${pctSigno(et.exceso_spy)} (${num(et.n)} casos, ${num(et.periodos)} periodos)` : "todavía sin casos cerrados"}.
-    ${ev.n ? `<br>Solo en vivo: ${pctSigno(ev.media_neta)} neto (${num(ev.n)} casos).` : `<br>Aún sin casos en vivo: lo anterior es reconstruido hacia atrás y tiende a verse mejor que la realidad.`}
-    <br>Veredicto: ${ok}.</div>`;
-  const ant = [...(C.acciones || []), ...(C.anteriores || [])].filter(a => a.fecha !== C.fecha_hoy || !C.hoy.some(x => x.ticker === a.ticker));
-  if (ant.length) {
-    html += `<h3>Recomendadas en los últimos 3 meses <span class="sub">· cómo van y qué dice la regla hoy</span></h3><div class="tabla"><table><thead><tr><th class="izq">Entró</th><th class="izq">Acción</th><th>Días</th><th>Desde entonces (pesos)</th><th class="izq">Estado hoy</th></tr></thead><tbody>` +
-      ant.map(a => `<tr><td class="izq">${a.fecha}</td><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span></td><td>${a.dias}</td>
-        <td class="vivo-c" data-tk="${a.ticker}" data-ref="${a.precio_clp}">${pctSigno(a.desde_senal_clp)}</td><td class="izq ${ESTADO_CLASE[a.estado] || ""}">${a.estado}</td></tr>`).join("") + `</tbody></table></div>`;
-  }
-  html += `<details><summary>En qué se basa (estudios)</summary><ul class="bases">
-    <li><b>Momentum 12 meses sin el último</b> (50% del puntaje): Jegadeesh y Titman (1993), <i>Returns to Buying Winners and Selling Losers</i>. Las que más subieron en 3–12 meses tienden a seguir rindiendo más.</li>
-    <li><b>Se salta el último mes y se descartan las recalentadas</b>: a muy corto plazo lo que sube fuerte tiende a devolver (reversión de corto plazo, Jegadeesh 1990).</li>
-    <li><b>Cerca del máximo de 52 semanas</b> (25%): George y Hwang (2004), <i>The 52-Week High and Momentum Investing</i>.</li>
-    <li><b>Volumen semanal inusualmente alto</b> (25%): Gervais, Kaniel y Mingelgrin (2001), <i>The High-Volume Return Premium</i>.</li>
-    <li><b>Menos peso a Japón</b>: Asness, Moskowitz y Pedersen (2013), <i>Value and Momentum Everywhere</i>: el momentum funciona en casi todos los países, pero ha sido débil en Japón.</li>
-    <li><b>Plazo de ~3 meses</b>: para que el 1% de comisión pese poco frente a la ganancia esperada.</li>
-    <li>Los porcentajes del puntaje se fijaron de antemano y no se ajustaron mirando los resultados.</li></ul></details>`;
-  $("#cartera").innerHTML = html;
-}
-
-function pintarMarcador() {
-  const M = MARC;
-  if (!M || !Object.keys(M.tipos || {}).length) { $("#marcador").innerHTML = `<p class="vacio">Todavía no hay señales con plazo cumplido.</p>`; return; }
-  let html = `<p class="sub">${num(M.n_senales)} señales registradas desde ${M.desde} (${num(M.n_vivo)} en vivo). La fila marcada es el plazo fijo con que se juzga cada señal (se eligió antes de ver resultados). "Periodos" cuenta tramos distintos de tiempo: muchas señales en la misma semana valen casi como un solo dato.</p>`;
-  for (const tipo of Object.keys(M.nombres)) {
-    const t = M.tipos[tipo]; if (!t) continue;
-    html += `<h3>${M.nombres[tipo]}</h3><div class="tabla"><table><thead><tr>
-      <th class="izq">Vender a</th><th>Casos</th><th>Periodos</th><th>Ganancia neta prom.</th><th>Mediana</th><th>% positivas</th>
-      <th>vs S&amp;P 500</th><th>% le gana</th><th>vs promedio acciones</th><th>Compra al cierre</th><th>Peor</th></tr></thead><tbody>`;
-    for (const h of M.horizontes) {
-      const s = (t[h] || {})[ORIGEN] || { n: 0 };
-      const mejor = M.plazo[tipo] === h;
-      if (!s.n) { html += `<tr class="${mejor ? "mejor" : ""}"><td>${h} días</td><td>0</td><td colspan="9" class="izq vacio">sin casos aún</td></tr>`; continue; }
-      const cierreNeto = s.media_cierre == null ? null : s.media_neta + (s.media_cierre - s.media_apertura);
-      html += `<tr class="${mejor ? "mejor" : ""}"><td>${h} días</td><td>${num(s.n)}</td><td>${num(s.periodos)}${s.periodos < M.min_periodos ? " *" : ""}</td>
-        <td>${pctSigno(s.media_neta, 2)}</td><td>${pctSigno(s.mediana_neta, 2)}</td><td>${pct(s.pct_ganadoras, 0)}</td>
-        <td>${pctSigno(s.exceso_spy, 2)}</td><td>${pct(s.pct_gana_a_spy, 0)}</td><td>${pctSigno(s.exceso_base, 2)}</td>
-        <td>${pctSigno(cierreNeto, 2)}</td><td>${pctSigno(s.peor, 0)}</td></tr>`;
-    }
-    html += `</tbody></table></div>`;
-  }
-  html += `<p class="sub">* menos de ${M.min_periodos} periodos distintos: muy poco para sacar conclusiones, aunque haya muchos casos.</p>`;
-  $("#marcador").innerHTML = html;
-}
-
-function pintarMercados(H) {
-  if (!H.mercados.length) { $("#mercados").innerHTML = `<p class="vacio">Sin datos.</p>`; return; }
-  $("#mercados").innerHTML = `<table><thead><tr><th class="izq">Mercado</th><th class="izq">Grupo</th><th>1 mes</th><th>3 meses</th><th>12 meses</th>
-    <th>Ahora (hoy)</th><th>Volatilidad anual</th><th>Bajo su máximo</th><th class="izq">Tendencia</th></tr></thead><tbody>` +
-    H.mercados.map(m => `<tr><td>${m.nombre} <span class="sub">${m.ticker}</span></td><td class="izq">${m.region}</td>
-      <td>${pctSigno(m.r1m)}</td><td>${pctSigno(m.r3m)}</td><td>${pctSigno(m.r12)}</td><td class="vivo-m" data-tk="${m.ticker}">–</td><td>${pct(m.vol, 0)}</td>
-      <td>${pct(m.dist52)}</td><td class="izq">${m.sobre_ma200 ? "sobre su promedio de 200 días" : "bajo su promedio de 200 días"}</td></tr>`).join("") +
-    `</tbody></table>`;
-}
-
-function pintarRecientes(M) {
-  const R = M.recientes || [];
-  if (!R.length) { $("#recientes").innerHTML = `<p class="vacio">Todavía ninguna.</p>`; return; }
-  $("#recientes").innerHTML = `<table><thead><tr><th class="izq">Señal</th><th class="izq">Acción</th><th class="izq">Tipo</th><th class="izq">Vendida</th>
-    <th>Neto en pesos</th><th>S&amp;P 500</th><th>Diferencia</th><th class="izq">Origen</th></tr></thead><tbody>` +
-    R.map(r => `<tr><td>${r.fecha}</td><td class="izq"><b>${r.ticker}</b> <span class="sub">${r.nombre}</span></td><td class="izq">${M.nombres[r.tipo]}</td>
-      <td class="izq">${r.fecha_salida}</td><td>${pctSigno(r.ret_neto)}</td><td>${pctSigno(r.spy)}</td><td>${pctSigno(r.exceso_spy)}</td>
-      <td class="izq">${r.origen}</td></tr>`).join("") + `</tbody></table>`;
-}
-
-function pintarAyuda(H) {
-  $("#ayuda").innerHTML = Object.keys(H.nombres).map(k => `<p><b>${H.nombres[k]}:</b> ${H.descripciones[k]}</p>`).join("") +
-    `<p><b>Plazo:</b> cada tipo de señal se juzga a un plazo fijo, decidido de antemano (olas cortas 5 y 10 días, pre-ola 20, tendencia 60). No se elige "el plazo que mejor salió", porque eso hace que cualquier regla parezca buena.</p>
-     <p><b>Movimiento típico:</b> cuánto suele moverse esa acción (arriba o abajo) en ese plazo, solo por su volatilidad. Sirve para dimensionar el riesgo.</p>`;
-}
-
-document.querySelectorAll("#sel-origen button").forEach(b => b.onclick = () => {
-  ORIGEN = b.dataset.o;
-  document.querySelectorAll("#sel-origen button").forEach(x => x.classList.toggle("activo", x === b));
-  pintarMarcador();
-});
-
-// ---------- Precios en vivo (via el Worker de Cloudflare configurado en vivo.json) ----------
-const FX = { CLP: ["CLP=X", true], EUR: ["EURUSD=X", false], GBP: ["GBPUSD=X", false], CHF: ["CHF=X", true],
-  SEK: ["SEK=X", true], DKK: ["DKK=X", true], NOK: ["NOK=X", true], JPY: ["JPY=X", true], HKD: ["HKD=X", true],
-  KRW: ["KRW=X", true], TWD: ["TWD=X", true], INR: ["INR=X", true] };
-const CADA_SEG = 30;
-
-async function iniciarVivo(H) {
-  let url = "";
-  try { url = (await (await fetch(`vivo.json?t=${Date.now()}`)).json()).url || ""; } catch (e) {}
-  if (!url) return;
-  function lotesActuales() {
-    const cart = H.cartera ? [...(H.cartera.acciones || []), ...(H.cartera.anteriores || []), ...(H.cartera.hoy || [])] : [];
-    const tks = new Set([...H.senales.map(s => s.ticker), ...H.mercados.map(m => m.ticker), ...cart.map(a => a.ticker)]);
-    const monedas = new Set(["CLP", ...H.senales.map(s => s.moneda), ...cart.map(a => a.moneda)]);
-    if (UNI) leerCartera().posiciones.forEach(x => { const u = UNI.i[x.ticker]; if (u) { tks.add(x.ticker); monedas.add(u.m); } });
-    monedas.forEach(m => FX[m] && tks.add(FX[m][0]));
-    const lista = [...tks], lotes = [];
-    for (let i = 0; i < lista.length; i += 40) lotes.push(lista.slice(i, i + 40));
-    return lotes;
-  }
-
-  async function refrescar() {
-    if (document.hidden) return;
-    try {
-      const partes = await Promise.all(lotesActuales().map(l => fetch(`${url}?t=${encodeURIComponent(l.join(","))}`).then(r => r.json())));
-      const Q = Object.assign({}, ...partes.map(p => p.datos));
-      pintarVivo(H, Q); ULT_Q = Q; pintarMiCartera();
-      const hora = new Date().toLocaleTimeString("es-CL");
-      $("#estado-vivo").innerHTML = `<span class="punto"></span>Precios en vivo: <b>${hora}</b> (cada ${CADA_SEG} s; Europa y Asia pueden venir con ~15 min de atraso)`;
-    } catch (e) {
-      $("#estado-vivo").innerHTML = `<span class="punto off"></span>Precios en vivo: sin conexión, reintentando`;
-    }
-  }
-  refrescar();
-  setInterval(refrescar, CADA_SEG * 1000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
-}
-
-function aClp(Q, moneda) {   // pesos por 1 unidad de moneda local
-  const q = t => Q[t] && Q[t].p;
-  const clp = q("CLP=X"); if (!clp) return null;
-  if (moneda === "USD") return clp;
-  const f = FX[moneda]; if (!f || !q(f[0])) return null;
+/* ---------------- precios en vivo ---------------- */
+function aClp(moneda) {
+  const q = t => Q[t] && Q[t].p, clp = q("CLP=X"); if (!clp) return null;
+  if (moneda === "USD") return clp; const f = FX[moneda]; if (!f || !q(f[0])) return null;
   return (f[1] ? 1 / q(f[0]) : q(f[0])) * clp;
 }
-
-function pintarVivo(H, Q) {
-  const hhmm = ts => ts ? new Date(ts * 1000).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }) : "";
-  H.senales.forEach(s => {
-    const q = Q[s.ticker];
-    document.querySelectorAll(`.vivo[data-tk="${CSS.escape(s.ticker)}"]`).forEach(el => {
-      if (!q) { el.innerHTML = ""; return; }
-      const px = q.p / s.divisor, hoy = q.pc ? q.p / q.pc - 1 : null;
-      const fx = aClp(Q, s.moneda), clp = fx ? px * fx : null;
-      const desde = clp && s.precio_clp ? clp / s.precio_clp - 1 : null;
-      el.innerHTML = `<b>Ahora ${num(px, 2)} ${s.moneda}</b> (${pctSigno(hoy)} hoy, ${hhmm(q.ts)})` +
-        (desde != null ? ` · desde la señal, en pesos: ${pctSigno(desde)}` : "");
-    });
-  });
-  const cart = H.cartera ? [...(H.cartera.acciones || []), ...(H.cartera.anteriores || [])] : [];
-  document.querySelectorAll(".vivo-c").forEach(el => {
-    const a = cart.find(x => x.ticker === el.dataset.tk && (!el.dataset.ref || String(x.precio_clp) === el.dataset.ref));
-    const q = Q[el.dataset.tk];
-    if (!a || !q) return;
-    const fx = aClp(Q, a.moneda);
-    if (fx && a.precio_clp) el.innerHTML = pctSigno((q.p / a.divisor) * fx / a.precio_clp - 1) + ` <span class="sub">ahora</span>`;
-  });
-  (H.cartera && H.cartera.hoy || []).forEach(a => {
-    const q = Q[a.ticker];
-    document.querySelectorAll(`.vivo-h[data-tk="${CSS.escape(a.ticker)}"]`).forEach(el => {
-      if (q) el.innerHTML = `${num(q.p / a.divisor, 2)} <span class="sub">(${pctSigno(q.pc ? q.p / q.pc - 1 : null)})</span>`;
-    });
-  });
-  document.querySelectorAll(".vivo-m").forEach(el => {
-    const q = Q[el.dataset.tk];
-    el.innerHTML = q && q.pc ? pctSigno(q.p / q.pc - 1) : "–";
-  });
-}
-
-// ---------- Dólar y modelos ----------
-function graficoDolar(D) {
-  const S = D.serie || []; if (S.length < 10) return "";
-  const W = 760, Hh = 220, pad = 40, fut = 20;
-  const ult = S[S.length - 1].tc, P = D.pronostico.find(x => x.h === 20) || D.pronostico[D.pronostico.length - 1];
-  const vals = S.map(x => x.tc).concat([P.lo80, P.hi80]);
-  const lo = Math.min(...vals) * 0.995, hi = Math.max(...vals) * 1.005, n = S.length + fut;
-  const X = i => pad + (W - pad - 10) * i / (n - 1), Y = v => 10 + (Hh - 40) * (1 - (v - lo) / (hi - lo));
-  const linea = S.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(x.tc).toFixed(1)}`).join("");
-  const i0 = S.length - 1;
-  const abanico = `M${X(i0)},${Y(ult)} L${X(n - 1)},${Y(P.hi80)} L${X(n - 1)},${Y(P.lo80)} Z`;
-  const ticks = [lo, (lo + hi) / 2, hi].map(v => `<text x="${pad - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#555">${num(v)}</text>
-    <line x1="${pad}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/>`).join("");
-  return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Dólar último año y rango esperado">
-    ${ticks}<path d="${abanico}" fill="#111" opacity="0.08"/><path d="${linea}" fill="none" stroke="#111" stroke-width="1.6"/>
-    <line x1="${X(i0)}" x2="${X(n - 1)}" y1="${Y(ult)}" y2="${Y(P.varx)}" stroke="#111" stroke-dasharray="4 3"/>
-    <text x="${pad}" y="${Hh - 8}" font-size="11" fill="#555">${S[0].f}</text>
-    <text x="${X(i0) - 4}" y="${Hh - 8}" font-size="11" fill="#555" text-anchor="end">hoy</text>
-    <text x="${W - 10}" y="${Hh - 8}" font-size="11" fill="#555" text-anchor="end">+20 días</text></svg>`;
-}
-
-function pintarModelos(Mo, H) {
-  if (!Mo) { $("#mo-dolar").innerHTML = `<p class="vacio">Falta correr "Diario" con la versión nueva.</p>`; return; }
-  const E = Mo.errores || {};
-  const D = Mo.dolar;
-  if (D) {
-    const mc = (D.marcador || {}).vivo && Object.keys(D.marcador.vivo).length ? D.marcador.vivo : (D.marcador || {}).todas || {};
-    const fuenteMc = (D.marcador || {}).vivo && Object.keys(D.marcador.vivo).length ? "en vivo" : "reconstruido hacia atrás";
-    const gana = Object.values(mc).some(x => x.ratio != null && x.ratio < 0.98);
-    const ef = D.efectos || {}, gx = D.garch_x, g = D.garch || {};
-    let h = `<div class="kpis"><div><span>Dólar observado (${D.fecha})</span><b>$${num(D.tc, 2)}</b> ${pctSigno(D.r1m)} en el mes</div>` +
-      D.pronostico.map(x => `<div><span>En ${x.h} día${x.h > 1 ? "s" : ""} hábil${x.h > 1 ? "es" : ""} (80% de probabilidad)</span><b>$${num(x.lo80)} – $${num(x.hi80)}</b> centro $${num(x.varx)}</div>`).join("") + `</div>`;
-    h += graficoDolar(D);
-    h += `<div class="hist"><b>¿Le gana el modelo a "el dólar de mañana = el de hoy"?</b> (${fuenteMc})<br>` +
-      Object.entries(mc).map(([hh, x]) => `A ${hh} día(s): error del modelo ${x.ratio == null ? "–" : (x.ratio < 1 ? `<b class="pos">${pct(1 - x.ratio, 0)} menor</b>` : `<b class="neg">${pct(x.ratio - 1, 0)} mayor</b>`)}, más cerca ${pct(x.pct_mas_cerca, 0)} de las veces, acierta si sube o baja ${pct(x.direccion, 0)}, el dólar cayó dentro de la banda ${pct(x.cobertura80, 0)} de las veces (debería ser ~80%). <span class="sub">(${x.n} casos)</span>`).join("<br>") +
-      `<br><b>Lectura:</b> ${gana ? "el modelo aporta algo a algún plazo; aun así, úsalo con cautela." : "el centro del pronóstico no le gana a suponer que el dólar se queda igual (lo normal en tipos de cambio: Meese y Rogoff). Lo útil son las <b>bandas</b> (cuánto podría moverse) y entender <b>qué lo mueve</b>, no apostar a la dirección."}</div>`;
-    h += `<h3>¿Qué mueve al dólar?</h3><ul class="bases">` +
-      (ef.depuc_sube_10 != null ? `<li>Si la <b>incertidumbre (DEPUC)</b> sube 10%, el modelo espera el dólar <b>${ef.depuc_sube_10 >= 0 ? "+" : ""}${num(ef.depuc_sube_10, 1)} pesos</b> en ~10 días.${D.coeficientes && D.coeficientes.D_ldepuc_L5 ? ` <span class="sub">(p = ${num(D.coeficientes.D_ldepuc_L5.p, 3)})</span>` : ""}</li>` : "") +
-      (ef.cobre_baja_10 != null ? `<li>Si el <b>cobre</b> baja 10%, el modelo espera el dólar <b>${ef.cobre_baja_10 >= 0 ? "+" : ""}${num(ef.cobre_baja_10, 1)} pesos</b>.${D.coeficientes && D.coeficientes.D_lcobre_L1 ? ` <span class="sub">(p = ${num(D.coeficientes.D_lcobre_L1.p, 3)})</span>` : ""}</li>` : "") +
-      `<li><b>Volatilidad (GARCH):</b> hoy ${pct(g.vol_hoy, 1)} anual, lo normal es ${pct(g.vol_larga, 1)}. ${g.vol_hoy > g.vol_larga * 1.15 ? "Está <b>más agitado</b> de lo normal." : g.vol_hoy < g.vol_larga * 0.85 ? "Está <b>más tranquilo</b> de lo normal." : "Está en niveles normales."}</li>` +
-      (gx ? `<li><b>GARCH-X:</b> ¿la incertidumbre (DEPUC) explica cuánto se mueve el dólar? ${gx.mejora ? `<b>Sí</b> (p = ${num(gx.p, 3)}): con más incertidumbre, el dólar se vuelve más volátil.` : `No de forma significativa (p = ${num(gx.p, 2)}): la DEPUC ayuda algo a explicar la dirección, pero no el tamaño de los movimientos.`}</li>` : "") +
-      `</ul><p class="sub">Modelo: VARX con ${D.rezagos} rezagos. Endógenas: ${D.variables.endogenas.join(", ")}. Exógenas: ${D.variables.exogenas.join(", ") || "ninguna"}. Fuentes: ${Object.values(D.fuentes).join(" · ")}.</p>`;
-    $("#mo-dolar").innerHTML = h;
-  } else $("#mo-dolar").innerHTML = `<p class="vacio">No se pudo calcular: ${E.dolar || "sin datos"}</p>`;
-
-  const C = Mo.contagio;
-  if (C) {
-    $("#mo-contagio").innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Bolsa</th><th title="Si NY sube 1%, al día siguiente esta bolsa sube b%">Efecto de NY</th><th>¿Significativo?</th>
-      <th title="Promedio del día siguiente cuando NY cayó más de 1,5%">Tras caída fuerte de NY</th><th>Acierta dirección</th><th>Sin modelo</th><th>NY último día</th><th>Esperado mañana</th></tr></thead><tbody>` +
-      Object.values(C).sort((a, b) => b.b - a.b).map(c => `<tr><td class="izq">${c.nombre}</td><td>${num(c.b, 2)}</td><td>${c.p < 0.05 ? "sí" : "no"} <span class="sub">p=${num(c.p, 3)}</span></td>
-        <td>${c.tras_caida_ny == null ? "–" : pctSigno(c.tras_caida_ny / 100, 2)} <span class="sub">(${c.n_caidas})</span></td>
-        <td>${pct(c.acierto_direccion, 0)}</td><td>${pct(c.acierto_base, 0)}</td><td>${pctSigno(c.ny_ultimo / 100, 2)}</td>
-        <td><b>${pctSigno(c.pronostico_manana / 100, 2)}</b></td></tr>`).join("") + `</tbody></table></div>
-      <p class="sub">"Efecto de NY": si Nueva York sube 1%, cuánto sube en promedio esa bolsa al día siguiente. "Acierta dirección" se mide fuera de muestra (el modelo solo usa datos anteriores a cada día) y se compara con "sin modelo" (apostar siempre a la dirección más común). Útil para elegir <b>cuándo entrar</b> a Asia: después de una caída fuerte de NY, Asia suele abrir abajo.</p>`;
-  } else $("#mo-contagio").innerHTML = `<p class="vacio">No se pudo calcular: ${E.contagio || "sin datos"}</p>`;
-
-  const Dc = Mo.dcc;
-  if (Dc) {
-    const nom = {}; (H.mercados || []).forEach(m => nom[m.ticker] = m.nombre);
-    const i0 = Dc.mercados.indexOf("SPY");
-    const filas = Dc.mercados.map((m, i) => ({ m, hoy: Dc.hoy[i0][i], prom: Dc.promedio[i0][i] })).filter(x => x.m !== "SPY").sort((a, b) => a.hoy - b.hoy);
-    const celda = v => `<td style="background:rgba(17,17,17,${Math.max(0, v) * 0.55});color:${v > 0.55 ? "#fff" : "#111"}">${num(v, 2)}</td>`;
-    $("#mo-dcc").innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Mercado</th><th>Correlación con EE.UU. hoy</th><th>Promedio 3 años</th><th class="izq">Lectura</th></tr></thead><tbody>` +
-      filas.map(x => `<tr><td class="izq">${nom[x.m] || x.m} <span class="sub">${x.m}</span></td><td><b>${num(x.hoy, 2)}</b></td><td>${num(x.prom, 2)}</td>
-        <td class="izq">${x.hoy < 0.3 ? "diversifica mucho" : x.hoy < 0.6 ? "diversifica algo" : "se mueve casi igual que EE.UU."}${x.hoy > x.prom + 0.1 ? " · más unido que lo normal" : x.hoy < x.prom - 0.1 ? " · más separado que lo normal" : ""}</td></tr>`).join("") +
-      `</tbody></table></div>
-      <details><summary>Ver todas las correlaciones de hoy</summary><div class="tabla"><table><thead><tr><th></th>${Dc.mercados.map(m => `<th>${m}</th>`).join("")}</tr></thead><tbody>` +
-      Dc.mercados.map((m, i) => `<tr><td class="izq"><b>${m}</b></td>${Dc.hoy[i].map(celda).join("")}</tr>`).join("") + `</tbody></table></div></details>
-      <p class="sub">ETFs en dólares (mismo horario, para que la comparación sea justa). Parámetros DCC: a = ${num(Dc.a, 3)}, b = ${num(Dc.b, 3)}.</p>`;
-  } else $("#mo-dcc").innerHTML = `<p class="vacio">No se pudo calcular: ${E.dcc || "sin datos"}</p>`;
-
-  const G = (H.mercados || []).filter(m => m.vol_3m != null);
-  $("#mo-garch").innerHTML = G.length ? `<div class="tabla"><table><thead><tr><th class="izq">Mercado</th><th>Volatilidad esperada 3 meses</th><th>Normal</th><th class="izq">Estado</th><th>Rango típico 3 meses</th></tr></thead><tbody>` +
-    G.sort((a, b) => a.vol_3m - b.vol_3m).map(m => `<tr><td class="izq">${m.nombre} <span class="sub">${m.ticker}</span></td><td>${pct(m.vol_3m, 0)}</td><td>${pct(m.vol_larga, 0)}</td>
-      <td class="izq">${m.vol_3m > m.vol_larga * 1.15 ? "más agitado que lo normal" : m.vol_3m < m.vol_larga * 0.85 ? "más tranquilo que lo normal" : "normal"}</td>
-      <td>±${pct(m.vol_3m * Math.sqrt(60 / 252), 0)}</td></tr>`).join("") + `</tbody></table></div>
-      <p class="sub">"Rango típico": cuánto suele subir o bajar en 3 meses (una desviación estándar; 2 de cada 3 veces queda dentro). En moneda del ETF (dólares).</p>` : `<p class="vacio">Sin datos.</p>`;
-}
-
-// ---------- Mi cartera (solo en este navegador) ----------
-const CLAVE = "mis-inversiones.cartera.v1";
-function leerCartera() {
-  try { const c = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (c && Array.isArray(c.posiciones)) return c; } catch (e) {}
-  return { posiciones: [] };
-}
-function guardarCartera(c) { try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch (e) {} }
-const peso$ = x => x == null ? "–" : "$" + num(x);
-const pesoSigno = x => x == null ? "–" : `<span class="${x >= 0 ? "pos" : "neg"}">${x >= 0 ? "+" : "−"}$${num(Math.abs(x))}</span>`;
-
-function precioClp(t) {      // pesos por 1 accion: en vivo si hay, si no el ultimo cierre
-  const u = UNI && UNI.i[t]; if (!u) return null;
-  const q = ULT_Q[t], fx = q ? aClp(ULT_Q, u.m) : null;
+function clpAhora(t) {
+  const u = U && U.i[t]; if (!u) return null; const q = Q[t], fx = q ? aClp(u.m) : null;
   return q && fx ? (q.p / u.d) * fx : u.clp;
 }
+function tickersVivos() {
+  const s = new Set([...TIRA.map(x => x[0]), ...BOLSAS.map(x => x[0])]), C = H?.cartera || {};
+  [...(C.hoy || []), ...(C.anteriores || []), ...(C.acciones || []), ...(H?.senales || []), ...(H?.mercados || [])].forEach(a => s.add(a.ticker));
+  const mon = new Set(["CLP"]);
+  [...(C.hoy || []), ...(C.anteriores || []), ...(H?.senales || [])].forEach(a => mon.add(a.moneda));
+  leerCartera().posiciones.forEach(p => { s.add(p.ticker); const u = U?.i[p.ticker]; if (u) mon.add(u.m); });
+  mon.forEach(m => FX[m] && s.add(FX[m][0]));
+  return [...s];
+}
+async function refrescar() {
+  if (!VIVO || document.hidden) return;
+  const L = tickersVivos(), lotes = []; for (let i = 0; i < L.length; i += 40) lotes.push(L.slice(i, i + 40));
+  try {
+    const partes = await Promise.all(lotes.map(l => fetch(`${VIVO}?t=${encodeURIComponent(l.join(","))}`).then(r => r.json())));
+    partes.forEach(p => Object.assign(Q, p.datos || {}));
+    $("#st-vivo").innerHTML = `<span class="dot on"></span>precios en vivo · ${new Date().toLocaleTimeString("es-CL")}`;
+    pintarVivo();
+  } catch (e) { $("#st-vivo").innerHTML = `<span class="dot"></span>precios en vivo: sin conexión, reintentando`; }
+}
+function pintarVivo() {
+  $("#tira").innerHTML = TIRA.map(([t, n]) => { const q = Q[t], d = q && q.pc ? q.p / q.pc - 1 : null;
+    return `<span class="mk"><b>${n}</b> <span class="v">${q ? num(q.p, t === "CLP=X" ? 1 : q.p >= 1000 ? 0 : 2) : "–"}</span> ${pctS(d, 2)}</span>`; }).join("");
+  document.querySelectorAll("[data-lv]").forEach(el => {
+    const t = el.dataset.tk, q = Q[t]; if (!q) return;
+    const k = el.dataset.lv, div = +(el.dataset.div || 1);
+    if (k === "px") el.textContent = num(q.p / div, dec(q.p / div));
+    else if (k === "dia") el.innerHTML = pctS(q.pc ? q.p / q.pc - 1 : null, 2);
+    else if (k === "spark") el.innerHTML = spark(q.v, q.pc, 260, +(el.dataset.h || 64));
+    else if (k === "hora") el.textContent = hhmm(q.ts);
+    else if (k === "desde") { const fx = aClp(el.dataset.mon); if (fx && +el.dataset.ref) el.innerHTML = pctS((q.p / div) * fx / +el.dataset.ref - 1); }
+  });
+  if (U) pintarCarteraDatos();
+  const vx = $("#lectura-vix"); if (vx && Q["^VIX"]) vx.innerHTML = lecturaVix();
+}
+function lecturaVix() {
+  const v = Q["^VIX"], sp = Q["^GSPC"] || Q["ES=F"]; if (!v || !v.pc) return "";
+  const d = v.p / v.pc - 1, dsp = sp && sp.pc ? sp.p / sp.pc - 1 : null, x = (v.v || []).filter(a => a != null);
+  const dir = d >= 0.03 ? "SUBIENDO fuerte" : d >= 0.005 ? "subiendo" : d <= -0.03 ? "BAJANDO fuerte" : d <= -0.005 ? "bajando" : "estable";
+  let t = `El VIX (el "miedo" del mercado) está <b>${dir}</b>: ${num(v.p, 2)} (${pctS(d, 1)} vs el cierre anterior${x.length ? `; rango ${num(Math.min(...x), 2)}–${num(Math.max(...x), 2)}` : ""}). `;
+  if (dsp != null) t += d > 0.005 && dsp < 0 ? "El S&P cae mientras el VIX sube: hay nervios, no es buen momento para entrar apurado." :
+    d < -0.005 && dsp > 0 ? "El S&P sube y el VIX baja: alza con confianza." : d > 0.005 && dsp > 0 ? "Suben los dos: alza frágil." : "Movimiento mixto.";
+  if (v.p >= 30) t += " <b>VIX sobre 30: miedo alto.</b>";
+  return t + ` <span class="faint">(Yahoo, ${hhmm(v.ts)})</span>`;
+}
 
+/* ---------------- ① Hoy ---------------- */
+const TV_OPC = [["CAPITALCOM:VIX", "VIX solo", null], ["CAPITALCOM:VIX", "VIX vs S&P 500", "CAPITALCOM:US500"], ["CAPITALCOM:US500", "S&P 500", null],
+  ["FX_IDC:USDCLP", "Dólar en pesos", null], ["CAPITALCOM:COPPER", "Cobre", null]];
+function tvHoy() {
+  const el = $("#tv-hoy"); if (!el) return; const [s, , cmp] = TV_OPC[load("mi-tv") ?? 1] || TV_OPC[1];
+  montarTV(el, s, { interval: "5", range: "1D", hide_volume: true, style: cmp ? "2" : "1", ...(cmp ? { compareSymbols: [{ symbol: cmp, position: "NewPriceScale" }] } : {}) });
+}
+function renderHoy() {
+  const C = H.cartera || {}, R = C.regimen || {}, hoy = C.hoy || [], nuevas = hoy.filter(a => a.nueva).length;
+  const pos = leerCartera().posiciones, alertas = pos.filter(p => consejo(p, U?.i[p.ticker], diasDesde(p.fecha))[0] !== "mantener");
+  const D = Mo?.dolar, d5 = D?.pronostico?.find(x => x.h === 5);
+  const asia = Mo?.contagio ? Object.values(Mo.contagio).filter(c => /Japón|Taiwán|Corea/.test(c.nombre)) : [];
+  const ny = asia[0]?.ny_ultimo;
+  $("#v-hoy").innerHTML = `
+  <div class="panel"><header><h2>Qué hacer hoy</h2><span class="sub">con el cierre del ${esc(H.fecha)}</span></header>
+    <div class="grid g4">
+      <div class="dec"><div class="bar ${R.spy_sobre_ma200 ? "a-buy" : "a-sell"}">MERCADO ${R.spy_sobre_ma200 ? "EN ALZA" : "EN BAJA"}</div><div class="body">
+        <span>S&amp;P 500 ${R.spy_sobre_ma200 ? "sobre" : "bajo"} su promedio de 200 días · ${pctS(R.spy_r12)} en 12 meses.</span>
+        <span class="sub">${R.spy_sobre_ma200 ? "Contexto en que el momentum suele funcionar." : "El momentum sufre en estos periodos: invierte montos menores."}</span></div></div>
+      <div class="dec"><div class="bar a-buy">QUÉ COMPRAR<span class="sc">${hoy.length} acciones</span></div><div class="body">
+        <span><b>${nuevas}</b> entraron hoy a la lista. Plazo ~3 meses.</span>
+        <span class="sub">${hoy.slice(0, 5).map(a => `<span class="mono">${esc(a.ticker)}</span>`).join(" · ")}${hoy.length > 5 ? " …" : ""}</span>
+        <a class="btn small" href="#comprar">Ver la lista →</a></div></div>
+      <div class="dec"><div class="bar ${alertas.length ? "a-wait" : "a-hold"}">MI CARTERA<span class="sc">${pos.length} posiciones</span></div><div class="body">
+        ${pos.length ? (alertas.length ? `<span><b>${alertas.length}</b> para revisar: ${alertas.slice(0, 4).map(p => `<span class="mono">${esc(p.ticker)}</span>`).join(", ")}</span>` : `<span>Todo en "mantener".</span>`) : `<span>Aún no anotas compras.</span>`}
+        <span class="sub" id="hoy-cartera"></span><a class="btn small" href="#cartera">Ver mi cartera →</a></div></div>
+      <div class="dec"><div class="bar a-watch">DÓLAR Y ASIA</div><div class="body">
+        ${D ? `<span>Dólar $${num(D.tc, 1)} · en 5 días: <b>$${num(d5?.lo80)}–$${num(d5?.hi80)}</b> <span class="faint">(80%)</span></span>` : `<span class="sub">Dólar: sin modelo hoy.</span>`}
+        ${ny != null ? `<span>NY ${pctS(ny / 100, 2)} → próximo día en Asia: ${asia.map(c => `${esc(c.nombre.split(" ")[0])} ${pctS(c.pronostico_manana / 100, 2)}`).join(", ")}</span>` : ""}
+        <a class="btn small" href="#dolar">Ver modelos →</a></div></div>
+    </div>
+    <div class="box-info" id="lectura-vix">${VIVO ? "Cargando lectura del VIX…" : "Precios en vivo apagados."}</div>
+  </div>
+  <div id="hoy-tengo"></div>
+  <div class="panel"><header><h2>⚡ VIX y mercado casi en vivo</h2><span class="sub">TradingView · velas de 5 min · hora Chile</span></header>
+    <div class="seg" id="tv-seg">${TV_OPC.map((x, i) => `<button data-tv="${i}" aria-selected="${i === (load("mi-tv") ?? 1)}">${x[1]}</button>`).join("")}</div>
+    <div class="tvbox" id="tv-hoy"></div>
+    <span class="faint" style="font-size:12px">TradingView no permite insertar el VIX oficial: se usa un CFD que lo sigue de cerca (la dirección es la misma).</span></div>
+  <div class="panel"><header><h2>Bolsas del mundo hoy</h2><span class="sub">última sesión de cada bolsa · línea punteada = cierre anterior</span></header>
+    <div class="grid g4">${BOLSAS.map(([t, n]) => `<div class="card"><div class="row" style="justify-content:space-between"><b>${n}</b><span class="faint mono" data-lv="hora" data-tk="${t}"></span></div>
+      <div class="row" style="justify-content:space-between;align-items:baseline"><span class="precio" data-lv="px" data-tk="${t}">–</span><span class="mono" data-lv="dia" data-tk="${t}"></span></div>
+      <div data-lv="spark" data-tk="${t}" data-h="50"></div></div>`).join("")}</div></div>`;
+  $("#tv-seg").querySelectorAll("[data-tv]").forEach(b => b.onclick = () => { store("mi-tv", +b.dataset.tv); $("#tv-seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); tvHoy(); });
+  tvHoy(); pintarVivo();
+}
+
+/* ---------------- ② Qué comprar ---------------- */
+function tarjetaCompra(a, pm) {
+  const em = pm[a.mercado];
+  return `<div class="dec"><div class="bar a-buy">COMPRAR ${a.nueva ? '<span class="chip good">NUEVA HOY</span>' : ""}<span class="sc">${pct(a.peso, 0)} de tu plata</span></div><div class="body">
+    <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></div>
+      <div class="row">${a.donde.map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join("")}</div></div>
+    <div class="sub" style="font-size:12px">${esc(a.mercado)}${a.sector && !a.sector.startsWith("Asia") ? " · " + esc(a.sector) : ""}</div>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><span><span class="precio" data-lv="px" data-tk="${esc(a.ticker)}" data-div="${a.divisor}">${num(a.precio, dec(a.precio))}</span> <span class="faint">${esc(a.moneda)}</span></span>
+      <span class="mono" data-lv="dia" data-tk="${esc(a.ticker)}"></span></div>
+    <div data-lv="spark" data-tk="${esc(a.ticker)}"></div>
+    <div class="met"><div><span>Subió 12m</span><b>${pctS(a.mom, 0)}</b></div><div><span>Bajo su máx.</span><b>${pct(a.dist52)}</b></div>
+      <div><span>Vol. semana</span><b>${a.volsem == null ? "–" : num(a.volsem, 1) + "x"}</b></div><div><span>Rango 3 meses</span><b>±${pct(a.rango_3m, 0)}</b></div></div>
+    ${em && em.n ? `<span class="faint" style="font-size:12px">Esta regla en ${esc(a.mercado)}: ${pctS(em.media_neta)} neto promedio a 3 meses, positiva ${pct(em.pct_ganadoras, 0)} de las veces (${num(em.n)} casos)</span>` : ""}
+    <div class="row" style="justify-content:space-between"><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈 Ver gráfico</button>
+      <span class="faint" style="font-size:12px">cierre $${num(a.precio_clp)} por acción</span></div></div></div>`;
+}
+function renderComprar() {
+  const C = H.cartera || {}, R = C.regimen || {}, E = C.evidencia || {}, et = E.todas || {}, ev = E.vivo || {}, ve = E.veredicto || {}, pm = E.por_mercado || {};
+  const hoy = C.hoy || [], ant = [...(C.acciones || []), ...(C.anteriores || [])].filter(a => !hoy.some(x => x.ticker === a.ticker));
+  const ok = ve.suficiente ? (ve.le_gana_a_spy ? `<b class="up">le ha ganado al S&amp;P 500</b>` : `<b class="down">no le ha ganado al S&amp;P 500</b>`) : `<b>todavía es poca evidencia</b>`;
+  $("#v-comprar").innerHTML = `
+  <div class="panel"><header><h2>Qué comprar hoy</h2><span class="sub">con el cierre del ${esc(C.fecha_hoy)} · se actualiza cada día hábil</span></header>
+    <p class="sub">${esc(H.descripciones.recomendada)}</p>
+    <div class="${R.spy_sobre_ma200 ? "box-bien" : "box-mal"}">${R.spy_sobre_ma200 ? `<b>Mercado en alza</b>: S&amp;P 500 sobre su promedio de 200 días (${pct(R.spy_r12)} en 12 meses). Buen contexto para esta regla.` : `<b>Mercado en baja</b>: el momentum sufre caídas fuertes cuando el mercado rebota. Si inviertes, monto menor.`}</div>
+    <div class="grid g4">
+      <div class="note"><b>Plazo ~3 meses.</b> Revisa una vez al mes en ③ Mi cartera.</div>
+      <div class="note"><b>Cuánto en cada una:</b> el % de la barra verde (menos en las más volátiles, máx. 20%).</div>
+      <div class="note"><b>Cuándo vender:</b> si en ③ queda en "considerar vender", o a los ~3 meses si salió de la lista.</div>
+      <div class="note"><b>Costo:</b> ~1% ida y vuelta con cuenta en pesos. Por eso no conviene cambiar seguido.</div></div></div>
+  <div class="grid g3">${hoy.map(a => tarjetaCompra(a, pm)).join("") || `<p class="vacio">Hoy ninguna acción cumple la regla.</p>`}</div>
+  <div class="panel"><header><h3>¿Cómo le ha ido a esta regla?</h3><span class="sub">comprando cada acción el día que entró a la lista y vendiendo a los 3 meses</span></header>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Ganancia neta promedio</div><div class="v">${pctS(et.media_neta)}</div><div class="s">en pesos, ya restada la comisión</div></div>
+      <div class="kpi"><div class="l">Veces que terminó en ganancia</div><div class="v">${pct(et.pct_ganadoras, 0)}</div><div class="s">${num(et.n)} casos, ${num(et.periodos)} periodos distintos</div></div>
+      <div class="kpi"><div class="l">vs S&amp;P 500 mismas fechas</div><div class="v">${pctS(et.exceso_spy)}</div><div class="s">${ok}</div></div>
+      <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados: lo anterior es reconstruido y se ve mejor que la realidad"}</div></div></div></div>
+  ${ant.length ? `<div class="panel"><header><h3>Recomendadas en los últimos 3 meses</h3><span class="sub">cómo van en pesos y qué dice la regla hoy</span></header>
+    <div class="tabla"><table><thead><tr><th class="izq">Entró</th><th class="izq">Acción</th><th>Días</th><th>Desde entonces</th><th class="izq">Hoy</th><th></th></tr></thead><tbody>
+    ${ant.map(a => `<tr><td class="mono izq">${esc(a.fecha)}</td><td class="izq"><span class="tk" style="font-size:13px">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></td><td>${a.dias}</td>
+      <td class="mono" data-lv="desde" data-tk="${esc(a.ticker)}" data-ref="${a.precio_clp}" data-mon="${esc(a.moneda)}" data-div="${a.divisor}">${pctS(a.desde_senal_clp)}</td>
+      <td class="izq"><span class="chip ${ESTADO[a.estado] || ""}">${esc(a.estado)}</span></td><td><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈</button></td></tr>`).join("")}
+    </tbody></table></div></div>` : ""}
+  <div class="panel"><details><summary>En qué se basa (estudios)</summary><ul class="bases">
+    <li><b>Momentum 12 meses sin el último</b> (50% del puntaje): Jegadeesh y Titman (1993). Lo que más subió en 3–12 meses tiende a seguir rindiendo más.</li>
+    <li><b>Se salta el último mes y se descartan las recalentadas</b>: a muy corto plazo lo que sube fuerte tiende a devolver (Jegadeesh 1990).</li>
+    <li><b>Cerca del máximo de 52 semanas</b> (25%): George y Hwang (2004).</li>
+    <li><b>Volumen semanal inusualmente alto</b> (25%): Gervais, Kaniel y Mingelgrin (2001).</li>
+    <li><b>Menos peso a Japón</b>: Asness, Moskowitz y Pedersen (2013): el momentum ha sido débil allá.</li>
+    <li><b>Peso por volatilidad GARCH</b>: menos plata en lo que se espera que se mueva más.</li>
+    <li>Los porcentajes del puntaje se fijaron de antemano, sin ajustarlos mirando resultados.</li></ul></details></div>`;
+  pintarVivo();
+}
+
+/* ---------------- ③ Mi cartera ---------------- */
+const CLAVE = "mis-inversiones.cartera.v1";
+function leerCartera() { const c = load(CLAVE); return c && Array.isArray(c.posiciones) ? c : { posiciones: [] }; }
+const diasDesde = f => Math.floor((Date.now() - new Date(f + "T12:00:00")) / 864e5);
 function consejo(x, u, dias) {
-  const plazo = 91;  // ~3 meses calendario
-  if (!u) return ["sin datos", "No está en el universo de la página: no hay precio ni regla para esta."];
-  if (u.k !== "accion") return ["ETF", "Es un ETF (mercado completo): no aplica la regla de momentum. Mantener según tu plan."];
+  if (!u) return ["sin datos", "No está en el universo de la página: sin precio ni regla."];
+  if (u.k !== "accion") return ["ETF", "ETF (mercado completo): la regla de momentum no aplica. Mantener según tu plan."];
   if (u.e === "considerar vender") return ["considerar vender", "Ya no cumple la regla: bajo su promedio de 200 días o perdió fuerza frente a las demás."];
-  if (dias >= plazo && !u.l) return ["plazo cumplido: revisar", "Pasaron ~3 meses y ya no está en la recomendación de hoy: considera cambiarla por una de la lista."];
-  if (dias >= plazo && u.l) return ["mantener", "Pasaron ~3 meses pero sigue en la recomendación de hoy: no vale la pena pagar la comisión de cambiarla."];
+  if (dias >= 91 && !u.l) return ["plazo cumplido: revisar", "Pasaron ~3 meses y ya no está en la lista de hoy: considera cambiarla por una de la lista."];
+  if (dias >= 91) return ["mantener", "Pasaron ~3 meses pero sigue en la lista: no vale la pena pagar la comisión de cambiarla."];
   return ["mantener", u.l ? "Sigue en la recomendación de hoy." : "Sigue cumpliendo la regla."];
 }
-
-function pintarMiCartera() {
-  if (!UNI) return;
-  const C = leerCartera(), hoy = new Date();
-  const costo = app => (UNI.costo[app] != null ? UNI.costo[app] : Math.max(...Object.values(UNI.costo)));
-  let tInv = 0, tVal = 0, tNeto = 0; const porMk = {};
-  const filas = C.posiciones.map(x => {
-    const u = UNI.i[x.ticker], px = precioClp(x.ticker);
-    const valor = px != null ? px * x.cantidad : null;
-    const dias = Math.floor((hoy - new Date(x.fecha + "T12:00:00")) / 864e5);
+function pintarCarteraDatos() {
+  if (!U) return;
+  const C = leerCartera(), costo = app => UNI_COSTO[app] ?? Math.max(...Object.values(UNI_COSTO), 0.005);
+  let tInv = 0, tVal = 0, tNeto = 0, tHoy = 0; const porMk = {};
+  const F = C.posiciones.map(x => {
+    const u = U.i[x.ticker], px = clpAhora(x.ticker), q = Q[x.ticker];
+    const valor = px != null ? px * x.cantidad : null, dias = diasDesde(x.fecha);
     const neto = valor != null ? valor * (1 - costo(x.app)) - x.pagado : null;
-    tInv += x.pagado; tVal += valor != null ? valor : x.pagado; tNeto += neto != null ? neto : 0;
-    const mk = u ? u.mk : "Otro"; porMk[mk] = (porMk[mk] || 0) + (valor != null ? valor : x.pagado);
-    const [estado, texto] = consejo(x, u, dias);
-    return `<tr><td class="izq"><b>${x.ticker}</b> <span class="sub">${u ? u.n : ""}</span></td><td class="izq">${x.app}</td>
-      <td>${num(x.cantidad, 4)}</td><td>${peso$(x.pagado)}</td><td>${peso$(valor)}</td>
-      <td>${pesoSigno(valor != null ? valor - x.pagado : null)} <span class="sub">${valor != null ? pctSigno(valor / x.pagado - 1) : ""}</span></td>
-      <td>${pesoSigno(neto)}</td><td>${dias}</td>
-      <td class="regla"><span class="${ESTADO_CLASE[estado] || ""}">${estado}</span><br><span class="sub">${texto}</span></td>
-      <td><button class="quitar" title="Quitar" data-id="${x.id}">✕</button></td></tr>`;
+    const dHoy = q && q.pc ? q.p / q.pc - 1 : null, pHoy = valor != null && dHoy != null ? valor * dHoy / (1 + dHoy) : null;
+    tInv += x.pagado; tVal += valor ?? x.pagado; tNeto += neto ?? 0; tHoy += pHoy ?? 0;
+    const mk = u ? u.mk : "Otro"; porMk[mk] = (porMk[mk] || 0) + (valor ?? x.pagado);
+    return { x, u, valor, dias, neto, dHoy, pHoy, q, c: consejo(x, u, dias) };
   });
-  if (!C.posiciones.length) {
-    $("#mc-resumen").innerHTML = "";
-    $("#mc-tabla").innerHTML = `<p class="vacio">Todavía no anotaste compras. Agrega la primera abajo.</p>`;
-  } else {
-    const colores = ["#111", "#555", "#888", "#aaa", "#ccc", "#0a7a3d", "#8a5a00", "#b3261e"];
-    const mks = Object.entries(porMk).sort((a, b) => b[1] - a[1]);
-    $("#mc-resumen").innerHTML = `<div class="kpis">
-      <div><span>Invertido</span><b>${peso$(tInv)}</b></div>
-      <div><span>Vale hoy</span><b>${peso$(tVal)}</b></div>
-      <div><span>Ganancia</span><b>${pesoSigno(tVal - tInv)}</b> ${pctSigno(tInv ? tVal / tInv - 1 : null)}</div>
-      <div><span>Si vendieras todo hoy (con comisión)</span><b>${pesoSigno(tNeto)}</b></div></div>
-      <div class="barra-mk">${mks.map(([m, v], k) => `<div style="width:${100 * v / tVal}%;background:${colores[k % colores.length]}" title="${m}"></div>`).join("")}</div>
-      <p class="sub">${mks.map(([m, v], k) => `<span style="color:${colores[k % colores.length]}">■</span> ${m} ${pct(v / tVal, 0)}`).join(" · ")}</p>`;
-    $("#mc-tabla").innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">App</th><th>Cantidad</th><th>Pagaste</th><th>Vale hoy</th>
-      <th>Ganancia</th><th>Si vendes hoy</th><th>Días</th><th class="izq">Qué dice la regla</th><th></th></tr></thead><tbody>${filas.join("")}</tbody></table></div>
-      <p class="sub">"Vale hoy" usa el precio en vivo cuando la bolsa está abierta, o el último cierre. "Si vendes hoy" ya descuenta la comisión de venta de la app.</p>`;
-    document.querySelectorAll(".quitar").forEach(b => b.onclick = () => {
-      const c = leerCartera(); c.posiciones = c.posiciones.filter(p => p.id !== b.dataset.id); guardarCartera(c); pintarMiCartera();
-    });
+  $("#n-cartera").textContent = C.posiciones.length || "";
+  const hc = $("#hoy-cartera"); if (hc) hc.innerHTML = C.posiciones.length ? `Vale ${peso(tVal)} · ${pesoS(tVal - tInv)} (${pctS(tInv ? tVal / tInv - 1 : null)}) · hoy ${pesoS(tHoy)}` : "";
+  const barra = e => e === "mantener" ? "a-hold" : e === "considerar vender" ? "a-sell" : e === "ETF" ? "a-watch" : "a-wait";
+  const cards = F.map(f => `<div class="dec"><div class="bar ${barra(f.c[0])}">${esc(f.c[0].toUpperCase())}<span class="sc">${esc(f.x.app)}</span></div><div class="body">
+      <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(f.x.ticker)}</span> <span class="sub">${esc(f.u?.n || "")}</span></div><span class="faint mono">${f.q ? hhmm(f.q.ts) : ""}</span></div>
+      <div class="row" style="justify-content:space-between;align-items:baseline"><span class="precio">${peso(f.valor)}</span><span class="mono">${pctS(f.dHoy, 2)} <span class="faint" style="font-size:11px">hoy</span></span></div>
+      ${f.q ? spark(f.q.v, f.q.pc) : ""}
+      <div class="row mono" style="justify-content:space-between;font-size:12px"><span>${pesoS(f.pHoy)} hoy</span><span>desde la compra ${pctS(f.valor != null ? f.valor / f.x.pagado - 1 : null)}</span></div>
+      <span class="faint" style="font-size:12px">${esc(f.c[1])}</span></div></div>`).join("");
+  const t = $("#hoy-tengo");
+  if (t) t.innerHTML = C.posiciones.length ? `<div class="panel"><header><h2>📡 Cómo va lo que tengo</h2><span class="sub">verde = sube vs el cierre anterior (línea punteada)</span></header><div class="grid g3">${cards}</div></div>` : "";
+  if (!C.posiciones.length) { $("#mc-resumen").innerHTML = `<p class="vacio">Todavía no anotas compras. Agrega la primera abajo.</p>`; $("#mc-cards").innerHTML = ""; $("#mc-tabla-p").hidden = true; sugerencia(); return; }
+  $("#mc-tabla-p").hidden = false;
+  const col = ["#38bdf8", "#22c55e", "#f59e0b", "#a78bfa", "#ef4444", "#14b8a6", "#e879f9", "#94a3b8"], mks = Object.entries(porMk).sort((a, b) => b[1] - a[1]);
+  $("#mc-resumen").innerHTML = `<div class="kpis">
+      <div class="kpi"><div class="l">Vale ahora</div><div class="v">${peso(tVal)}</div><div class="s">invertiste ${peso(tInv)}</div></div>
+      <div class="kpi"><div class="l">Hoy</div><div class="v">${pesoS(tHoy)}</div><div class="s">última sesión de cada bolsa</div></div>
+      <div class="kpi"><div class="l">Desde la compra</div><div class="v">${pctS(tInv ? tVal / tInv - 1 : null, 2)}</div><div class="s">${pesoS(tVal - tInv)}</div></div>
+      <div class="kpi"><div class="l">Si vendes todo hoy</div><div class="v">${pesoS(tNeto)}</div><div class="s">ya restada la comisión de venta</div></div></div>
+    <div class="barra-mk">${mks.map(([m, v], k) => `<div style="width:${100 * v / tVal}%;background:${col[k % col.length]}" title="${esc(m)}"></div>`).join("")}</div>
+    <span class="sub" style="font-size:12px">${mks.map(([m, v], k) => `<span style="color:${col[k % col.length]}">■</span> ${esc(m)} ${pct(v / tVal, 0)}`).join(" · ")}</span>`;
+  $("#mc-cards").innerHTML = cards;
+  $("#mc-tabla").innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">App</th><th>Cantidad</th><th>Pagaste</th><th>Vale</th><th>Ganancia</th><th>Si vendes</th><th>Días</th><th class="izq">Regla</th><th></th></tr></thead><tbody>
+    ${F.map(f => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(f.x.ticker)}</span></td><td class="izq">${esc(f.x.app)}</td><td class="mono">${num(f.x.cantidad, 4)}</td>
+      <td class="mono">${peso(f.x.pagado)}</td><td class="mono">${peso(f.valor)}</td><td class="mono">${pesoS(f.valor != null ? f.valor - f.x.pagado : null)}</td><td class="mono">${pesoS(f.neto)}</td><td>${f.dias}</td>
+      <td class="regla"><span class="chip ${ESTADO[f.c[0]] || ""}">${esc(f.c[0])}</span></td><td><button class="quitar" title="Quitar" data-id="${esc(f.x.id)}">✕</button></td></tr>`).join("")}</tbody></table></div>`;
+  document.querySelectorAll(".quitar").forEach(b => b.onclick = () => { const c = leerCartera(); c.posiciones = c.posiciones.filter(p => p.id !== b.dataset.id); store(CLAVE, c); pintarCarteraDatos(); });
+  sugerencia();
+}
+function sugerencia() {
+  const el = $("#mc-sugerencia"); if (!el) return;
+  const ef = parseFloat($("#mc-efectivo").value || "0"), lista = H?.cartera?.hoy || [];
+  if (!ef || !lista.length) { el.innerHTML = `<p class="sub">Escribe un monto y te muestro cómo repartirlo según la recomendación de hoy.</p>`; return; }
+  const tengo = new Set(leerCartera().posiciones.map(p => p.ticker)), L = lista.filter(a => !tengo.has(a.ticker)), tot = L.reduce((s, a) => s + (a.peso || 0), 0);
+  if (!L.length) { el.innerHTML = `<p class="sub">Ya tienes todas las de la lista de hoy.</p>`; return; }
+  el.innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Dónde</th><th>Monto</th><th>Aprox. acciones</th></tr></thead><tbody>` +
+    L.map(a => { const m = ef * a.peso / tot, px = clpAhora(a.ticker) || a.precio_clp;
+      return `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></td><td class="izq">${a.donde.map(esc).join(", ")}</td><td class="mono">${peso(m)}</td><td class="mono">${px ? num(m / px, 3) : "–"}</td></tr>`; }).join("") +
+    `</tbody></table></div><p class="sub" style="font-size:12px">Según el peso de la recomendación de hoy, sin las que ya tienes. Con montos chicos (menos de ~$20.000 por acción) conviene elegir menos acciones.</p>`;
+}
+function iniciarCartera() {
+  $("#mc-lista").innerHTML = Object.entries(U.i).map(([t, u]) => `<option value="${esc(t)}">${esc(u.n)} · ${esc(u.mk)}</option>`).join("");
+  const f = $("#mc-form"); f.fecha.valueAsDate = new Date();
+  f.onsubmit = ev => { ev.preventDefault(); const c = leerCartera();
+    c.posiciones.push({ id: String(Date.now()), ticker: f.ticker.value.trim().toUpperCase(), app: f.app.value, cantidad: parseFloat(f.cantidad.value), pagado: parseFloat(f.pagado.value), fecha: f.fecha.value });
+    store(CLAVE, c); f.reset(); f.fecha.valueAsDate = new Date(); pintarCarteraDatos(); refrescar(); };
+  $("#mc-efectivo").oninput = sugerencia;
+  $("#mc-exportar").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(leerCartera(), null, 1)], { type: "application/json" })); a.download = "mi-cartera.json"; a.click(); };
+  $("#mc-importar").onchange = async ev => { try { const c = JSON.parse(await ev.target.files[0].text()); if (Array.isArray(c.posiciones)) { store(CLAVE, c); pintarCarteraDatos(); } } catch (e) {} };
+  $("#mc-borrar").onclick = () => { const b = $("#mc-borrar"); if (!b.dataset.ok) { b.dataset.ok = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; setTimeout(() => { delete b.dataset.ok; b.textContent = "Borrar todo"; }, 4000); return; }
+    store(CLAVE, { posiciones: [] }); delete b.dataset.ok; b.textContent = "Borrar todo"; pintarCarteraDatos(); };
+  pintarCarteraDatos();
+}
+
+/* ---------------- ④ Dólar y Asia mañana ---------------- */
+function graficoDolar(D) {
+  const S = D.serie || []; if (S.length < 10) return "";
+  const W = 900, Hh = 240, pad = 46, fut = 20, P = D.pronostico.find(x => x.h === 20) || D.pronostico[D.pronostico.length - 1], ult = S[S.length - 1].tc;
+  const vals = S.map(x => x.tc).concat([P.lo80, P.hi80]), lo = Math.min(...vals) * 0.995, hi = Math.max(...vals) * 1.005, n = S.length + fut;
+  const X = i => pad + (W - pad - 10) * i / (n - 1), Y = v => 10 + (Hh - 40) * (1 - (v - lo) / (hi - lo)), i0 = S.length - 1;
+  const linea = S.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(x.tc).toFixed(1)}`).join("");
+  const ticks = [lo, (lo + hi) / 2, hi].map(v => `<text x="${pad - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#8fa0bb">${num(v)}</text><line x1="${pad}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d2a42"/>`).join("");
+  return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Dólar último año y rango esperado">${ticks}
+    <path d="M${X(i0)},${Y(ult)} L${X(n - 1)},${Y(P.hi80)} L${X(n - 1)},${Y(P.lo80)} Z" fill="#38bdf8" opacity=".18"/>
+    <path d="${linea}" fill="none" stroke="#e6edf7" stroke-width="1.6"/><line x1="${X(i0)}" x2="${X(n - 1)}" y1="${Y(ult)}" y2="${Y(P.varx)}" stroke="#38bdf8" stroke-dasharray="4 3"/>
+    <text x="${pad}" y="${Hh - 8}" font-size="11" fill="#8fa0bb">${S[0].f}</text><text x="${X(i0) - 4}" y="${Hh - 8}" font-size="11" fill="#8fa0bb" text-anchor="end">hoy</text>
+    <text x="${W - 10}" y="${Hh - 8}" font-size="11" fill="#8fa0bb" text-anchor="end">+20 días</text></svg>`;
+}
+function renderDolar() {
+  const E = Mo?.errores || {}, D = Mo?.dolar, C = Mo?.contagio;
+  let h = `<div class="panel"><header><h2>El dólar</h2><span class="sub">VARX con incertidumbre (DEPUC), tasa a 10 años y cobre · bandas GARCH</span></header>
+    <p class="sub">Todo lo que inviertes afuera se mide en pesos: si el dólar baja, pierdes aunque la acción no se mueva.</p>`;
+  if (D) {
+    const vivo = D.marcador?.vivo && Object.keys(D.marcador.vivo).length, mc = vivo ? D.marcador.vivo : D.marcador?.todas || {};
+    const gana = Object.values(mc).some(x => x.ratio != null && x.ratio < 0.98), ef = D.efectos || {}, gx = D.garch_x, g = D.garch || {};
+    h += `<div class="kpis"><div class="kpi"><div class="l">Dólar observado (${esc(D.fecha)})</div><div class="v">$${num(D.tc, 2)}</div><div class="s">${pctS(D.r1m)} en el mes</div></div>` +
+      D.pronostico.map(x => `<div class="kpi"><div class="l">En ${x.h} día${x.h > 1 ? "s" : ""} hábil${x.h > 1 ? "es" : ""} · 80% de probabilidad</div><div class="v">$${num(x.lo80)}–$${num(x.hi80)}</div><div class="s">centro $${num(x.varx)}</div></div>`).join("") + `</div>
+      ${graficoDolar(D)}
+      <div class="${gana ? "box-bien" : "box-info"}"><b>¿Le gana el modelo a "el dólar de mañana = el de hoy"?</b> <span class="faint">(${vivo ? "en vivo" : "reconstruido hacia atrás"})</span><br>
+      ${Object.entries(mc).map(([hh, x]) => `A ${hh} día(s): error ${x.ratio == null ? "–" : x.ratio < 1 ? `<b class="up">${pct(1 - x.ratio, 0)} menor</b>` : `<b class="down">${pct(x.ratio - 1, 0)} mayor</b>`}, más cerca ${pct(x.pct_mas_cerca, 0)}, dirección ${pct(x.direccion, 0)}, dentro de la banda ${pct(x.cobertura80, 0)} (ideal ~80%) <span class="faint">· ${x.n} casos</span>`).join("<br>")}<br>
+      <b>Lectura:</b> ${gana ? "el modelo aporta algo; úsalo con cautela." : "el centro no le gana a suponer que el dólar se queda igual (lo normal en monedas: Meese y Rogoff). Lo útil son las <b>bandas</b> y entender <b>qué lo mueve</b>."}</div>
+      <div class="grid g2"><div class="note"><b>¿Qué mueve al dólar?</b><ul class="bases">
+        ${ef.depuc_sube_10 != null ? `<li>Si la <b>incertidumbre (DEPUC)</b> sube 10%: dólar <b>${ef.depuc_sube_10 >= 0 ? "+" : ""}${num(ef.depuc_sube_10, 1)} pesos</b> en ~10 días${D.coeficientes?.D_ldepuc_L5 ? ` <span class="faint">(p = ${num(D.coeficientes.D_ldepuc_L5.p, 3)})</span>` : ""}.</li>` : ""}
+        ${ef.cobre_baja_10 != null ? `<li>Si el <b>cobre</b> baja 10%: dólar <b>${ef.cobre_baja_10 >= 0 ? "+" : ""}${num(ef.cobre_baja_10, 1)} pesos</b>${D.coeficientes?.D_lcobre_L1 ? ` <span class="faint">(p = ${num(D.coeficientes.D_lcobre_L1.p, 3)})</span>` : ""}.</li>` : ""}
+        <li><b>Volatilidad (GARCH):</b> hoy ${pct(g.vol_hoy, 1)} anual; normal ${pct(g.vol_larga, 1)}. ${g.vol_hoy > g.vol_larga * 1.15 ? "<b>Más agitado</b> que lo normal." : g.vol_hoy < g.vol_larga * 0.85 ? "<b>Más tranquilo</b> que lo normal." : "Normal."}</li>
+        ${gx ? `<li><b>GARCH-X:</b> ${gx.mejora ? `la DEPUC <b>sí</b> explica cuánto se mueve el dólar (p = ${num(gx.p, 3)}).` : `la DEPUC no explica el tamaño de los movimientos (p = ${num(gx.p, 2)}), solo algo de la dirección.`}</li>` : ""}</ul></div>
+      <div class="note"><b>Modelo</b><br>VARX con ${D.rezagos} rezagos. Endógenas: ${esc(D.variables.endogenas.join(", "))}. Exógenas: ${esc(D.variables.exogenas.join(", ") || "ninguna")}.<br>
+        <span class="faint">Fuentes: ${Object.entries(D.fuentes).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(" · ")}</span></div></div>`;
+  } else h += `<p class="vacio">No se pudo calcular: ${esc(E.dolar || "sin datos")}</p>`;
+  h += `</div><div class="panel"><header><h2>¿Qué hará Asia mañana? Contagio desde Nueva York</h2><span class="sub">VARX: cada bolsa con Nueva York del día anterior como exógena</span></header>`;
+  if (C) h += `<div class="tabla"><table><thead><tr><th class="izq">Bolsa</th><th>Efecto de NY</th><th>¿Significativo?</th><th>Tras caída fuerte de NY</th><th>Acierta dirección</th><th>Sin modelo</th><th>NY último día</th><th>Esperado próximo día</th></tr></thead><tbody>` +
+    Object.values(C).sort((a, b) => b.b - a.b).map(c => `<tr><td class="izq">${esc(c.nombre)}</td><td class="mono">${num(c.b, 2)}</td><td>${c.p < 0.05 ? '<span class="chip good">sí</span>' : '<span class="chip">no</span>'}</td>
+      <td class="mono">${c.tras_caida_ny == null ? "–" : pctS(c.tras_caida_ny / 100, 2)} <span class="faint">(${c.n_caidas})</span></td><td class="mono">${pct(c.acierto_direccion, 0)}</td><td class="mono faint">${pct(c.acierto_base, 0)}</td>
+      <td class="mono">${pctS(c.ny_ultimo / 100, 2)}</td><td class="mono"><b>${pctS(c.pronostico_manana / 100, 2)}</b></td></tr>`).join("") + `</tbody></table></div>
+    <div class="note"><b>Cómo usarlo:</b> "Efecto de NY" = si Nueva York sube 1%, cuánto sube esa bolsa al día siguiente. "Acierta dirección" es fuera de muestra y se compara con "sin modelo". No sirve para ganar solo con esto (el movimiento ocurre en la apertura), sino para <b>elegir cuándo comprar</b>: si NY cayó fuerte, espera a que abra Asia antes de comprar acciones asiáticas.</div>`;
+  else h += `<p class="vacio">No se pudo calcular: ${esc(E.contagio || "sin datos")}</p>`;
+  $("#v-dolar").innerHTML = h + `</div>`;
+}
+
+/* ---------------- ⑤ Mercados del mundo ---------------- */
+function renderMercados() {
+  const Me = H.mercados || [], Dc = Mo?.dcc;
+  let h = `<div class="panel"><header><h2>Mercados del mundo</h2><span class="sub">ETFs de países y sectores · rentabilidad en pesos · ordenados por 3 meses</span></header>
+    <div class="tabla"><table><thead><tr><th class="izq">Mercado</th><th class="izq">Grupo</th><th>Hoy</th><th>1 mes</th><th>3 meses</th><th>12 meses</th><th>Vol. esperada 3m</th><th>Bajo máx.</th><th class="izq">Tendencia</th><th></th></tr></thead><tbody>` +
+    Me.map(m => `<tr><td class="izq">${esc(m.nombre)} <span class="faint mono">${esc(m.ticker)}</span></td><td class="izq sub">${esc(m.region)}</td><td class="mono" data-lv="dia" data-tk="${esc(m.ticker)}">–</td>
+      <td class="mono">${pctS(m.r1m)}</td><td class="mono">${pctS(m.r3m)}</td><td class="mono">${pctS(m.r12)}</td>
+      <td class="mono">${pct(m.vol_3m ?? m.vol, 0)}${m.vol_3m != null && m.vol_larga ? (m.vol_3m > m.vol_larga * 1.15 ? ' <span class="chip warn">agitado</span>' : m.vol_3m < m.vol_larga * 0.85 ? ' <span class="chip info">tranquilo</span>' : "") : ""}</td>
+      <td class="mono">${pct(m.dist52)}</td><td class="izq">${m.sobre_ma200 ? '<span class="chip good">al alza</span>' : '<span class="chip bad">a la baja</span>'}</td>
+      <td><button class="btn small" data-graf="${esc(m.ticker)}" data-nom="${esc(m.nombre)}">📈</button></td></tr>`).join("") + `</tbody></table></div>
+    <p class="sub" style="font-size:12px">"Al alza" = sobre su promedio de 200 días. "Vol. esperada" = GARCH para los próximos ~3 meses; "agitado/tranquilo" compara con su volatilidad normal. Hoy = en vivo, en dólares.</p></div>`;
+  if (Dc) {
+    const i0 = Dc.mercados.indexOf("SPY"), nom = {}; Me.forEach(m => nom[m.ticker] = m.nombre);
+    const F = Dc.mercados.map((m, i) => ({ m, hoy: Dc.hoy[i0][i], prom: Dc.promedio[i0][i] })).filter(x => x.m !== "SPY").sort((a, b) => a.hoy - b.hoy);
+    const celda = v => `<td class="mono" style="background:rgba(56,189,248,${Math.max(0, v) * 0.45})">${num(v, 2)}</td>`;
+    h += `<div class="panel"><header><h2>¿Diversifica? Correlación con EE.UU. (DCC-GARCH)</h2><span class="sub">si es alta, ese mercado protege poco cuando EE.UU. cae</span></header>
+      <div class="grid g4">${F.map(x => `<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(nom[x.m] || x.m)}</b><span class="faint mono">${x.m}</span></div>
+        <div class="row" style="justify-content:space-between;align-items:baseline"><span class="precio">${num(x.hoy, 2)}</span><span class="faint">promedio ${num(x.prom, 2)}</span></div>
+        <div class="barra-mk"><div style="width:${Math.max(0, x.hoy) * 100}%;background:${x.hoy < 0.3 ? "#22c55e" : x.hoy < 0.6 ? "#f59e0b" : "#ef4444"}"></div></div>
+        <span class="sub" style="font-size:12px">${x.hoy < 0.3 ? "diversifica mucho" : x.hoy < 0.6 ? "diversifica algo" : "se mueve casi igual que EE.UU."}${x.hoy > x.prom + 0.1 ? " · más unido que lo normal" : x.hoy < x.prom - 0.1 ? " · más separado que lo normal" : ""}</span></div>`).join("")}</div>
+      <details><summary>Ver todas las correlaciones de hoy</summary><div class="tabla"><table><thead><tr><th></th>${Dc.mercados.map(m => `<th>${m}</th>`).join("")}</tr></thead><tbody>
+        ${Dc.mercados.map((m, i) => `<tr><td class="izq mono"><b>${m}</b></td>${Dc.hoy[i].map(celda).join("")}</tr>`).join("")}</tbody></table></div></details>
+      <span class="faint" style="font-size:12px">ETFs en dólares (mismo horario). DCC: a = ${num(Dc.a, 3)}, b = ${num(Dc.b, 3)}.</span></div>`;
   }
-  pintarSugerencia();
+  $("#v-mercados").innerHTML = h; pintarVivo();
 }
 
-function pintarSugerencia() {
-  const ef = parseFloat($("#mc-efectivo").value || "0");
-  const lista = (HOY && HOY.cartera && HOY.cartera.hoy) || [];
-  if (!ef || !lista.length) { $("#mc-sugerencia").innerHTML = `<p class="sub">Escribe un monto y te muestro cómo repartirlo según la recomendación de hoy.</p>`; return; }
-  const tengo = new Set(leerCartera().posiciones.map(p => p.ticker));
-  const L = lista.filter(a => !tengo.has(a.ticker)), tot = L.reduce((s, a) => s + (a.peso || 0), 0);
-  if (!L.length) { $("#mc-sugerencia").innerHTML = `<p class="sub">Ya tienes todas las de la lista de hoy.</p>`; return; }
-  $("#mc-sugerencia").innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Dónde</th><th>Monto</th><th>Aprox. acciones</th></tr></thead><tbody>` +
-    L.map(a => { const m = ef * a.peso / tot, px = precioClp(a.ticker) || a.precio_clp;
-      return `<tr><td class="izq"><b>${a.ticker}</b> <span class="sub">${a.nombre}</span></td><td class="izq">${a.donde.join(", ")}</td><td>${peso$(m)}</td><td>${px ? num(m / px, 3) : "–"}</td></tr>`; }).join("") +
-    `</tbody></table></div><p class="sub">Reparto según el "Peso" de la recomendación de hoy, sin las que ya tienes. Montos muy chicos (menos de ~$20.000) pierden más en comisiones mínimas: si el monto es poco, mejor elegir menos acciones.</p>`;
+/* ---------------- ⑥ ¿Acierta? ---------------- */
+function renderAcierta() {
+  let h = `<div class="panel"><header><h2>¿Acierta? Marcador histórico</h2><span class="sub">${num(M.n_senales)} señales desde ${esc(M.desde)} · ${num(M.n_vivo)} en vivo</span></header>
+    <p class="sub">Qué habría pasado comprando cada señal y vendiéndola a 5, 10, 20 o 60 días hábiles. <b>Neto</b> = en pesos, ya restada la comisión (~1% ida y vuelta). "vs S&amp;P 500" = contra dejar la plata en el índice esas mismas fechas. La fila marcada es el plazo fijo de cada señal (elegido antes de ver resultados). "Periodos" = tramos de tiempo distintos: muchas señales en la misma semana valen casi como un dato.</p>
+    <div class="seg" id="sel-origen"><button data-o="todas" aria-selected="${ORIGEN === "todas"}">Todas</button><button data-o="vivo" aria-selected="${ORIGEN === "vivo"}">Solo en vivo</button></div>`;
+  for (const tipo of Object.keys(M.nombres)) {
+    const t = M.tipos[tipo]; if (!t) continue;
+    h += `<h3>${esc(M.nombres[tipo])}</h3><div class="tabla"><table><thead><tr><th class="izq">Vender a</th><th>Casos</th><th>Periodos</th><th>Neto prom.</th><th>Mediana</th><th>% positivas</th><th>vs S&amp;P 500</th><th>% le gana</th><th>vs prom. acciones</th><th>Compra al cierre</th><th>Peor</th></tr></thead><tbody>`;
+    for (const hh of M.horizontes) {
+      const s = (t[hh] || {})[ORIGEN] || { n: 0 }, mk = M.plazo[tipo] === hh;
+      if (!s.n) { h += `<tr class="${mk ? "marca" : ""}"><td class="izq">${hh} días</td><td>0</td><td colspan="9" class="izq vacio">sin casos aún</td></tr>`; continue; }
+      const ci = s.media_cierre == null ? null : s.media_neta + (s.media_cierre - s.media_apertura);
+      h += `<tr class="${mk ? "marca" : ""}"><td class="izq">${hh} días</td><td class="mono">${num(s.n)}</td><td class="mono">${num(s.periodos)}${s.periodos < M.min_periodos ? " *" : ""}</td>
+        <td class="mono">${pctS(s.media_neta, 2)}</td><td class="mono">${pctS(s.mediana_neta, 2)}</td><td class="mono">${pct(s.pct_ganadoras, 0)}</td><td class="mono">${pctS(s.exceso_spy, 2)}</td>
+        <td class="mono">${pct(s.pct_gana_a_spy, 0)}</td><td class="mono">${pctS(s.exceso_base, 2)}</td><td class="mono">${pctS(ci, 2)}</td><td class="mono">${pctS(s.peor, 0)}</td></tr>`;
+    }
+    h += `</tbody></table></div>`;
+  }
+  h += `<span class="faint" style="font-size:12px">* menos de ${M.min_periodos} periodos distintos: muy poco para sacar conclusiones.</span></div>`;
+  const R = M.recientes || [];
+  h += `<div class="panel"><header><h3>Últimas señales cerradas (20 días)</h3></header>${R.length ? `<div class="tabla"><table><thead><tr><th class="izq">Señal</th><th class="izq">Acción</th><th class="izq">Tipo</th><th class="izq">Vendida</th><th>Neto en pesos</th><th>S&amp;P 500</th><th>Diferencia</th><th class="izq">Origen</th></tr></thead><tbody>` +
+    R.map(r => `<tr><td class="mono izq">${esc(r.fecha)}</td><td class="izq"><span class="tk" style="font-size:13px">${esc(r.ticker)}</span> <span class="sub">${esc(r.nombre)}</span></td><td class="izq">${esc(M.nombres[r.tipo])}</td><td class="mono izq">${esc(r.fecha_salida)}</td>
+      <td class="mono">${pctS(r.ret_neto)}</td><td class="mono">${pctS(r.spy)}</td><td class="mono">${pctS(r.exceso_spy)}</td><td class="izq"><span class="chip">${esc(r.origen)}</span></td></tr>`).join("") + `</tbody></table></div>` : `<p class="vacio">Todavía ninguna.</p>`}
+    <details><summary>Cómo se mide</summary><div class="sub" style="margin-top:6px;display:flex;flex-direction:column;gap:6px">
+      <span>La señal usa solo información hasta el cierre del día t. La compra se mide a la apertura de t+1 y la venta al cierre de t+h, todo en pesos con el dólar de cada día.</span>
+      <span>Costo: XTB cobra 0,5% al convertir al comprar y 0,5% al vender; Fintual Acciones ~0,45% por lado; más impuestos en algunas bolsas (Londres, París, Hong Kong, Taiwán, India, Corea).</span>
+      <span>"Retro" = reconstruidas hacia atrás con las mismas reglas: usan la lista actual del S&amp;P 500, así que se ven mejor que la realidad. "En vivo" = anotadas antes de que abriera la bolsa al día siguiente: la prueba honesta. "Tardía" = anotadas después (no cuentan como en vivo).</span></div></details></div>`;
+  $("#v-acierta").innerHTML = h;
+  $("#sel-origen").querySelectorAll("button").forEach(b => b.onclick = () => { ORIGEN = b.dataset.o; renderAcierta(); });
 }
 
-function iniciarMiCartera() {
-  $("#mc-lista").innerHTML = Object.entries(UNI.i).map(([t, u]) => `<option value="${t}">${u.n} · ${u.mk}</option>`).join("");
-  $("#mc-form").fecha.valueAsDate = new Date();
-  $("#mc-form").onsubmit = ev => {
-    ev.preventDefault();
-    const f = ev.target, c = leerCartera();
-    c.posiciones.push({ id: String(Date.now()), ticker: f.ticker.value.trim().toUpperCase(), app: f.app.value,
-      cantidad: parseFloat(f.cantidad.value), pagado: parseFloat(f.pagado.value), fecha: f.fecha.value });
-    guardarCartera(c); f.reset(); f.fecha.valueAsDate = new Date(); pintarMiCartera();
-  };
-  $("#mc-efectivo").oninput = pintarSugerencia;
-  $("#mc-exportar").onclick = () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(leerCartera(), null, 1)], { type: "application/json" }));
-    a.download = "mi-cartera.json"; a.click();
-  };
-  $("#mc-importar").onchange = async ev => {
-    try { const c = JSON.parse(await ev.target.files[0].text()); if (Array.isArray(c.posiciones)) { guardarCartera(c); pintarMiCartera(); } } catch (e) {}
-  };
-  $("#mc-borrar").onclick = () => { if (leerCartera().posiciones.length && confirmarBorrado()) { guardarCartera({ posiciones: [] }); pintarMiCartera(); } };
-  pintarMiCartera();
-}
-function confirmarBorrado() {
-  const b = $("#mc-borrar");
-  if (b.dataset.seguro) { delete b.dataset.seguro; b.textContent = "Borrar todo"; return true; }
-  b.dataset.seguro = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; setTimeout(() => { delete b.dataset.seguro; b.textContent = "Borrar todo"; }, 4000);
-  return false;
+/* ---------------- ⑦ Corto plazo ---------------- */
+function renderCorto() {
+  const por = {}; (H.senales || []).forEach(s => (por[s.tipo] ??= []).push(s));
+  let h = `<div class="box-mal"><b>Solo para mirar.</b> Olas y pre-olas del día. A su plazo corto, después del ~1% de comisión, en promedio <b>no han dejado ganancia</b> (ver ⑥). Sirven para seguir qué se está moviendo, no como recomendación de compra.</div>`;
+  for (const tipo of Object.keys(H.nombres)) {
+    if (tipo === "recomendada") continue; const L = por[tipo] || [];
+    h += `<div class="panel"><header><h3>${esc(H.nombres[tipo])}</h3><span class="sub">${esc(H.descripciones[tipo])}</span></header>` +
+      (L.length ? `<div class="grid g3">${L.map(s => `<div class="dec"><div class="bar a-watch">${esc(H.nombres[tipo].toUpperCase())}<span class="sc">plazo ${s.plazo_sugerido} días</span></div><div class="body">
+        <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(s.ticker)}</span> <span class="sub">${esc(s.nombre)}</span></div><div class="row">${s.donde.map(d => `<span class="chip info">${esc(d)}</span>`).join("")}</div></div>
+        <div class="row" style="justify-content:space-between;align-items:baseline"><span><span class="precio" data-lv="px" data-tk="${esc(s.ticker)}" data-div="${s.divisor}">${num(s.precio, dec(s.precio))}</span> <span class="faint">${esc(s.moneda)}</span></span><span class="mono" data-lv="dia" data-tk="${esc(s.ticker)}"></span></div>
+        <div data-lv="spark" data-tk="${esc(s.ticker)}" data-h="50"></div>
+        <div class="met"><div><span>Día señal</span><b>${pctS(p100(s.r1d))}</b></div><div><span>5 días</span><b>${pctS(p100(s.r1s))}</b></div><div><span>Vol. vs normal</span><b>${s.volx == null ? "–" : num(s.volx, 1) + "x"}</b></div><div><span>RSI</span><b>${num(s.rsi)}</b></div></div>
+        ${s.hist_n ? `<span class="faint" style="font-size:12px">Antes: ${pctS(s.hist_media_neta)} neto prom. a ${s.plazo_sugerido} días, positiva ${pct(s.hist_pct_ganadoras, 0)} (${num(s.hist_n)} casos)</span>` : ""}
+        <button class="btn small" data-graf="${esc(s.ticker)}" data-nom="${esc(s.nombre)}">📈 Ver gráfico</button></div></div>`).join("")}</div>` : `<p class="vacio">Sin señales de este tipo hoy.</p>`) + `</div>`;
+  }
+  $("#v-corto").innerHTML = h; pintarVivo();
 }
 
-function mostrarVista() {
-  const v = location.hash === "#mi-cartera" ? "mi-cartera" : location.hash === "#modelos" ? "modelos" : "mercado";
-  $("#vista-mi-cartera").hidden = v !== "mi-cartera";
-  $("#vista-modelos").hidden = v !== "modelos";
-  $("#vista-mercado").hidden = v !== "mercado";
-  document.querySelectorAll(".pestanas a").forEach(a => a.classList.toggle("activa", a.dataset.v === v));
+/* ---------------- navegación ---------------- */
+const RENDER = { hoy: renderHoy, comprar: renderComprar, cartera: () => {}, dolar: renderDolar, mercados: renderMercados, acierta: renderAcierta, corto: renderCorto };
+const hechas = new Set();
+function mostrar() {
+  const v = (location.hash || "#hoy").slice(1), vista = RENDER[v] ? v : "hoy";
+  document.querySelectorAll("section").forEach(s => s.hidden = s.id !== "v-" + vista);
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.v === vista));
+  if (H && !hechas.has(vista)) { hechas.add(vista); try { RENDER[vista](); } catch (e) { console.error(e); } }
+  window.scrollTo({ top: 0 });
 }
-window.addEventListener("hashchange", mostrarVista);
-mostrarVista();
+window.addEventListener("hashchange", mostrar);
 
-Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json").catch(() => null), cargar("modelos.json").catch(() => null)]).then(([H, M, U, Mo]) => {
-  HOY = H; UNI = U;
-  try { pintarModelos(Mo, H); } catch (e) { console.error(e); }
-  if (UNI) iniciarMiCartera(); else $("#mc-tabla").innerHTML = `<p class="vacio">Falta correr "Diario" una vez para tener los precios.</p>`;
-  MARC = M;
-  pintarHoy(H, M); pintarCartera(H); pintarMarcador(); pintarMercados(H); pintarRecientes(M); pintarAyuda(H);
-  iniciarVivo(H);
-  $("#pie").textContent = `Generado ${H.generado_utc} UTC.`;
-}).catch(e => {
-  $("#hoy").innerHTML = `<div class="aviso">Todavía no hay datos. Corre el proceso "Diario" en la pestaña Actions de GitHub.</div>`;
-  console.error(e);
-});
+Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json").catch(() => null), cargar("modelos.json").catch(() => null),
+  fetch(`vivo.json?t=${Date.now()}`).then(r => r.json()).catch(() => ({}))]).then(([h, m, u, mo, v]) => {
+  H = h; M = m; U = u; Mo = mo; VIVO = v.url || ""; UNI_COSTO = (u && u.costo) || h.costos || {};
+  $("#st-datos").innerHTML = `datos al <b class="mono">${esc(H.fecha)}</b> · dólar <b class="mono">$${num(H.usdclp, 1)}</b>`;
+  if (H.sintetico) $("#aviso").innerHTML = `<div class="box-mal" style="margin-bottom:14px">Datos de prueba (sintéticos): todavía no corre con precios reales.</div>`;
+  $("#n-comprar").textContent = (H.cartera?.hoy || []).length || "";
+  if (U) iniciarCartera(); else $("#mc-resumen").innerHTML = `<p class="vacio">Falta correr "Diario" una vez para tener los precios.</p>`;
+  pintarVivo(); mostrar();
+  $("#pie").innerHTML += ` Generado ${esc(H.generado_utc)} UTC.`;
+  refrescar(); setInterval(refrescar, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
+}).catch(e => { $("#v-hoy").innerHTML = `<div class="box-mal">Todavía no hay datos. Corre el proceso "Diario" en la pestaña Actions de GitHub.</div>`; console.error(e); });
 </script>
 </body>
 </html>
