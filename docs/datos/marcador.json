@@ -1,0 +1,1151 @@
+{
+ "fecha": "2026-12-04",
+ "horizontes": [
+  5,
+  10,
+  20,
+  60
+ ],
+ "nombres": {
+  "ola_hoy": "Ola de hoy",
+  "ola_semana": "Ola de la semana",
+  "pre_ola": "Pre-ola",
+  "tendencia": "Tendencia larga"
+ },
+ "n_senales": 11067,
+ "n_vivo": 21,
+ "min_periodos": 20,
+ "desde": "2024-12-17",
+ "tipos": {
+  "ola_hoy": {
+   "5": {
+    "todas": {
+     "n": 3327,
+     "sin_precio": 2,
+     "periodos": 102,
+     "media_neta": -0.006268,
+     "mediana_neta": -0.007755,
+     "pct_ganadoras": 0.432221,
+     "media_spy": 0.002479,
+     "exceso_spy": -0.008747,
+     "pct_gana_a_spy": 0.406673,
+     "exceso_base": -0.00957,
+     "media_apertura": 0.00327,
+     "media_cierre": 0.00355,
+     "peor": -0.30105,
+     "mejor": 0.525776,
+     "t": -5.740413
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "10": {
+    "todas": {
+     "n": 3296,
+     "sin_precio": 2,
+     "periodos": 51,
+     "media_neta": -0.001135,
+     "mediana_neta": -0.005198,
+     "pct_ganadoras": 0.466019,
+     "media_spy": 0.003532,
+     "exceso_spy": -0.004667,
+     "pct_gana_a_spy": 0.442961,
+     "exceso_base": -0.006577,
+     "media_apertura": 0.008455,
+     "media_cierre": 0.008705,
+     "peor": -0.318466,
+     "mejor": 0.800427,
+     "t": -0.726815
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "20": {
+    "todas": {
+     "n": 3256,
+     "sin_precio": 2,
+     "periodos": 26,
+     "media_neta": 0.008871,
+     "mediana_neta": -0.004059,
+     "pct_ganadoras": 0.486179,
+     "media_spy": 0.007994,
+     "exceso_spy": 0.000877,
+     "pct_gana_a_spy": 0.45301,
+     "exceso_base": -0.003426,
+     "media_apertura": 0.018562,
+     "media_cierre": 0.018905,
+     "peor": -0.396554,
+     "mejor": 1.18808,
+     "t": 3.88388
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "60": {
+    "todas": {
+     "n": 2984,
+     "sin_precio": 2,
+     "periodos": 9,
+     "media_neta": 0.050709,
+     "mediana_neta": 0.009408,
+     "pct_ganadoras": 0.521783,
+     "media_spy": 0.03837,
+     "exceso_spy": 0.012339,
+     "pct_gana_a_spy": 0.432306,
+     "exceso_base": 0.008467,
+     "media_apertura": 0.060791,
+     "media_cierre": 0.061027,
+     "peor": -0.559338,
+     "mejor": 3.30823,
+     "t": 9.827713
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   }
+  },
+  "ola_semana": {
+   "5": {
+    "todas": {
+     "n": 2104,
+     "sin_precio": 0,
+     "periodos": 101,
+     "media_neta": -0.008371,
+     "mediana_neta": -0.01112,
+     "pct_ganadoras": 0.420152,
+     "media_spy": 0.000604,
+     "exceso_spy": -0.008975,
+     "pct_gana_a_spy": 0.408745,
+     "exceso_base": -0.010512,
+     "media_apertura": 0.001103,
+     "media_cierre": 0.001014,
+     "peor": -0.302483,
+     "mejor": 0.54076,
+     "t": -5.753226
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "10": {
+    "todas": {
+     "n": 2091,
+     "sin_precio": 0,
+     "periodos": 51,
+     "media_neta": -0.001015,
+     "mediana_neta": -0.007543,
+     "pct_ganadoras": 0.452415,
+     "media_spy": 0.001229,
+     "exceso_spy": -0.002244,
+     "pct_gana_a_spy": 0.451459,
+     "exceso_base": -0.004994,
+     "media_apertura": 0.008531,
+     "media_cierre": 0.008393,
+     "peor": -0.400134,
+     "mejor": 0.800427,
+     "t": -0.484021
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "20": {
+    "todas": {
+     "n": 2050,
+     "sin_precio": 0,
+     "periodos": 26,
+     "media_neta": 0.008757,
+     "mediana_neta": -0.00274,
+     "pct_ganadoras": 0.486829,
+     "media_spy": 0.005876,
+     "exceso_spy": 0.002881,
+     "pct_gana_a_spy": 0.467805,
+     "exceso_base": -0.002821,
+     "media_apertura": 0.018397,
+     "media_cierre": 0.018243,
+     "peor": -0.455302,
+     "mejor": 1.05921,
+     "t": 2.85621
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "60": {
+    "todas": {
+     "n": 1883,
+     "sin_precio": 0,
+     "periodos": 9,
+     "media_neta": 0.058095,
+     "mediana_neta": 0.015088,
+     "pct_ganadoras": 0.531599,
+     "media_spy": 0.035754,
+     "exceso_spy": 0.022341,
+     "pct_gana_a_spy": 0.455656,
+     "exceso_base": 0.018001,
+     "media_apertura": 0.068214,
+     "media_cierre": 0.068091,
+     "peor": -0.517384,
+     "mejor": 3.51555,
+     "t": 8.460972
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   }
+  },
+  "pre_ola": {
+   "5": {
+    "todas": {
+     "n": 4770,
+     "sin_precio": 0,
+     "periodos": 102,
+     "media_neta": -0.006306,
+     "mediana_neta": -0.007631,
+     "pct_ganadoras": 0.41153,
+     "media_spy": 0.002285,
+     "exceso_spy": -0.008591,
+     "pct_gana_a_spy": 0.379455,
+     "exceso_base": -0.009424,
+     "media_apertura": 0.003345,
+     "media_cierre": 0.003141,
+     "peor": -0.259499,
+     "mejor": 0.342045,
+     "t": -10.035084
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "10": {
+    "todas": {
+     "n": 4720,
+     "sin_precio": 0,
+     "periodos": 51,
+     "media_neta": -0.003766,
+     "mediana_neta": -0.004885,
+     "pct_ganadoras": 0.45678,
+     "media_spy": 0.004717,
+     "exceso_spy": -0.008483,
+     "pct_gana_a_spy": 0.42161,
+     "exceso_base": -0.010125,
+     "media_apertura": 0.005912,
+     "media_cierre": 0.005779,
+     "peor": -0.373291,
+     "mejor": 0.673301,
+     "t": -4.225592
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "20": {
+    "todas": {
+     "n": 4620,
+     "sin_precio": 0,
+     "periodos": 26,
+     "media_neta": -0.000185,
+     "mediana_neta": -0.003402,
+     "pct_ganadoras": 0.482468,
+     "media_spy": 0.009721,
+     "exceso_spy": -0.009906,
+     "pct_gana_a_spy": 0.427056,
+     "exceso_base": -0.013155,
+     "media_apertura": 0.009536,
+     "media_cierre": 0.00934,
+     "peor": -0.53235,
+     "mejor": 0.888252,
+     "t": -0.141173
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "60": {
+    "todas": {
+     "n": 4236,
+     "sin_precio": 0,
+     "periodos": 9,
+     "media_neta": 0.018621,
+     "mediana_neta": 0.006954,
+     "pct_ganadoras": 0.525968,
+     "media_spy": 0.039492,
+     "exceso_spy": -0.02087,
+     "pct_gana_a_spy": 0.399906,
+     "exceso_base": -0.024871,
+     "media_apertura": 0.028544,
+     "media_cierre": 0.028373,
+     "peor": -0.50561,
+     "mejor": 2.00777,
+     "t": 7.636757
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   }
+  },
+  "tendencia": {
+   "5": {
+    "todas": {
+     "n": 747,
+     "sin_precio": 0,
+     "periodos": 102,
+     "media_neta": -0.00383,
+     "mediana_neta": -0.003294,
+     "pct_ganadoras": 0.472557,
+     "media_spy": 0.001433,
+     "exceso_spy": -0.005263,
+     "pct_gana_a_spy": 0.445783,
+     "exceso_base": -0.005849,
+     "media_apertura": 0.005841,
+     "media_cierre": 0.006439,
+     "peor": -0.33358,
+     "mejor": 0.418704,
+     "t": -1.291515
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "10": {
+    "todas": {
+     "n": 737,
+     "sin_precio": 0,
+     "periodos": 51,
+     "media_neta": 0.00495,
+     "mediana_neta": -0.00108,
+     "pct_ganadoras": 0.493894,
+     "media_spy": 0.002635,
+     "exceso_spy": 0.002316,
+     "pct_gana_a_spy": 0.459973,
+     "exceso_base": 0.000395,
+     "media_apertura": 0.014716,
+     "media_cierre": 0.015228,
+     "peor": -0.433665,
+     "mejor": 0.558601,
+     "t": 1.237957
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "20": {
+    "todas": {
+     "n": 716,
+     "sin_precio": 0,
+     "periodos": 26,
+     "media_neta": 0.020491,
+     "mediana_neta": 0.007216,
+     "pct_ganadoras": 0.518156,
+     "media_spy": 0.009185,
+     "exceso_spy": 0.011306,
+     "pct_gana_a_spy": 0.47905,
+     "exceso_base": 0.007694,
+     "media_apertura": 0.030414,
+     "media_cierre": 0.03034,
+     "peor": -0.489415,
+     "mejor": 0.948363,
+     "t": 3.281354
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   },
+   "60": {
+    "todas": {
+     "n": 650,
+     "sin_precio": 0,
+     "periodos": 9,
+     "media_neta": 0.095894,
+     "mediana_neta": 0.016814,
+     "pct_ganadoras": 0.535385,
+     "media_spy": 0.033734,
+     "exceso_spy": 0.06216,
+     "pct_gana_a_spy": 0.467692,
+     "exceso_base": 0.058116,
+     "media_apertura": 0.106577,
+     "media_cierre": 0.105703,
+     "peor": -0.566801,
+     "mejor": 2.76546,
+     "t": 6.424782
+    },
+    "vivo": {
+     "n": 0,
+     "sin_precio": 0
+    }
+   }
+  }
+ },
+ "plazo": {
+  "ola_hoy": 5,
+  "ola_semana": 10,
+  "pre_ola": 20,
+  "tendencia": 60
+ },
+ "veredicto": {
+  "ola_hoy": {
+   "fuente": "todas",
+   "suficiente": true,
+   "le_gana_a_spy": false,
+   "le_gana_al_promedio": false
+  },
+  "ola_semana": {
+   "fuente": "todas",
+   "suficiente": true,
+   "le_gana_a_spy": false,
+   "le_gana_al_promedio": false
+  },
+  "pre_ola": {
+   "fuente": "todas",
+   "suficiente": true,
+   "le_gana_a_spy": false,
+   "le_gana_al_promedio": false
+  },
+  "tendencia": {
+   "fuente": "todas",
+   "suficiente": false,
+   "le_gana_a_spy": true,
+   "le_gana_al_promedio": true
+  }
+ },
+ "recientes": [
+  {
+   "fecha": "2026-11-05",
+   "ticker": "7203.T",
+   "nombre": "Toyota",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.022761,
+   "ret_neto": 0.012559,
+   "spy": 0.043244,
+   "exceso_spy": -0.030685
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "035720.KS",
+   "nombre": "Kakao",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.077776,
+   "ret_neto": 0.065424,
+   "spy": 0.043244,
+   "exceso_spy": 0.022181
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "TM",
+   "nombre": "Toyota",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.078826,
+   "ret_neto": 0.069139,
+   "spy": 0.043244,
+   "exceso_spy": 0.025895
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "9988.HK",
+   "nombre": "Alibaba",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": -0.159693,
+   "ret_neto": -0.169739,
+   "spy": 0.043244,
+   "exceso_spy": -0.212982
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "CPAY",
+   "nombre": "Corpay",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.119883,
+   "ret_neto": 0.109827,
+   "spy": 0.043244,
+   "exceso_spy": 0.066583
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "3690.HK",
+   "nombre": "Meituan",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": -0.137355,
+   "ret_neto": -0.147668,
+   "spy": 0.043244,
+   "exceso_spy": -0.190912
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "0700.HK",
+   "nombre": "Tencent",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": -0.16319,
+   "ret_neto": -0.173194,
+   "spy": 0.043244,
+   "exceso_spy": -0.216438
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "035420.KS",
+   "nombre": "Naver",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.007232,
+   "ret_neto": -0.004311,
+   "spy": 0.043244,
+   "exceso_spy": -0.047554
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "7267.T",
+   "nombre": "Honda",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.015193,
+   "ret_neto": 0.005066,
+   "spy": 0.043244,
+   "exceso_spy": -0.038178
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "TPR",
+   "nombre": "Tapestry, Inc.",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.031994,
+   "ret_neto": 0.022727,
+   "spy": 0.043244,
+   "exceso_spy": -0.020517
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "APP",
+   "nombre": "AppLovin",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.146197,
+   "ret_neto": 0.135904,
+   "spy": 0.043244,
+   "exceso_spy": 0.09266
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "1810.HK",
+   "nombre": "Xiaomi",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": -0.183692,
+   "ret_neto": -0.193451,
+   "spy": 0.043244,
+   "exceso_spy": -0.236695
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "3690.HK",
+   "nombre": "Meituan",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": -0.137355,
+   "ret_neto": -0.147668,
+   "spy": 0.043244,
+   "exceso_spy": -0.190912
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "7203.T",
+   "nombre": "Toyota",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.022761,
+   "ret_neto": 0.012559,
+   "spy": 0.043244,
+   "exceso_spy": -0.030685
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "9618.HK",
+   "nombre": "JD.com",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": -0.056876,
+   "ret_neto": -0.068151,
+   "spy": 0.043244,
+   "exceso_spy": -0.111395
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "FSLR",
+   "nombre": "First Solar",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": -0.19624,
+   "ret_neto": -0.203457,
+   "spy": 0.043244,
+   "exceso_spy": -0.246701
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "TPR",
+   "nombre": "Tapestry, Inc.",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.031994,
+   "ret_neto": 0.022727,
+   "spy": 0.043244,
+   "exceso_spy": -0.020517
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "IBN",
+   "nombre": "ICICI Bank",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.179275,
+   "ret_neto": 0.168685,
+   "spy": 0.043244,
+   "exceso_spy": 0.125441
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "TCOM",
+   "nombre": "Trip.com",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": -0.055217,
+   "ret_neto": -0.0637,
+   "spy": 0.043244,
+   "exceso_spy": -0.106944
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "TME",
+   "nombre": "Tencent Music",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.102397,
+   "ret_neto": 0.092497,
+   "spy": 0.043244,
+   "exceso_spy": 0.049254
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "SO",
+   "nombre": "Southern Company",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.107886,
+   "ret_neto": 0.097937,
+   "spy": 0.043244,
+   "exceso_spy": 0.054693
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "COST",
+   "nombre": "Costco",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.144399,
+   "ret_neto": 0.134123,
+   "spy": 0.043244,
+   "exceso_spy": 0.090879
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "DUK",
+   "nombre": "Duke Energy",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.103264,
+   "ret_neto": 0.093357,
+   "spy": 0.043244,
+   "exceso_spy": 0.050113
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "ED",
+   "nombre": "Consolidated Edison",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.07637,
+   "ret_neto": 0.066704,
+   "spy": 0.043244,
+   "exceso_spy": 0.02346
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "ALV.DE",
+   "nombre": "Allianz",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.035008,
+   "ret_neto": 0.024683,
+   "spy": 0.043244,
+   "exceso_spy": -0.01856
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "CAH",
+   "nombre": "Cardinal Health",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.070861,
+   "ret_neto": 0.061245,
+   "spy": 0.043244,
+   "exceso_spy": 0.018001
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "KMB",
+   "nombre": "Kimberly-Clark",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.081806,
+   "ret_neto": 0.072092,
+   "spy": 0.043244,
+   "exceso_spy": 0.028848
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "RACE.MI",
+   "nombre": "Ferrari",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.012357,
+   "ret_neto": 0.001257,
+   "spy": 0.043244,
+   "exceso_spy": -0.041987
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "AAPL",
+   "nombre": "Apple Inc.",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.075912,
+   "ret_neto": 0.066251,
+   "spy": 0.043244,
+   "exceso_spy": 0.023007
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "BALL",
+   "nombre": "Ball Corporation",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.072924,
+   "ret_neto": 0.06329,
+   "spy": 0.043244,
+   "exceso_spy": 0.020046
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "COP",
+   "nombre": "ConocoPhillips",
+   "tipo": "tendencia",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.077083,
+   "ret_neto": 0.067411,
+   "spy": 0.043244,
+   "exceso_spy": 0.024168
+  },
+  {
+   "fecha": "2026-11-05",
+   "ticker": "BEN",
+   "nombre": "Franklin Resources",
+   "tipo": "tendencia",
+   "origen": "retro",
+   "fecha_salida": "2026-12-04",
+   "ret_apertura": 0.10842,
+   "ret_neto": 0.098466,
+   "spy": 0.043244,
+   "exceso_spy": 0.055223
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "XYZ",
+   "nombre": "Block, Inc.",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": -0.063472,
+   "ret_neto": -0.071881,
+   "spy": 0.022097,
+   "exceso_spy": -0.093979
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "SWK",
+   "nombre": "Stanley Black & Decker",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": -0.01218,
+   "ret_neto": -0.021051,
+   "spy": 0.022097,
+   "exceso_spy": -0.043148
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "MOS",
+   "nombre": "Mosaic Company (The)",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.074658,
+   "ret_neto": 0.065008,
+   "spy": 0.022097,
+   "exceso_spy": 0.04291
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "ZBH",
+   "nombre": "Zimmer Biomet",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.01163,
+   "ret_neto": 0.002546,
+   "spy": 0.022097,
+   "exceso_spy": -0.019552
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "CNC",
+   "nombre": "Centene Corporation",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": -0.101556,
+   "ret_neto": -0.109624,
+   "spy": 0.022097,
+   "exceso_spy": -0.131722
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "CPNG",
+   "nombre": "Coupang",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.040975,
+   "ret_neto": 0.031628,
+   "spy": 0.022097,
+   "exceso_spy": 0.00953
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "APP",
+   "nombre": "AppLovin",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.212756,
+   "ret_neto": 0.201866,
+   "spy": 0.022097,
+   "exceso_spy": 0.179768
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "EXPE",
+   "nombre": "Expedia Group",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": -0.066285,
+   "ret_neto": -0.074669,
+   "spy": 0.022097,
+   "exceso_spy": -0.096767
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "UHS",
+   "nombre": "Universal Health Services",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": -0.069153,
+   "ret_neto": -0.077512,
+   "spy": 0.022097,
+   "exceso_spy": -0.09961
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "CDW",
+   "nombre": "CDW Corporation",
+   "tipo": "ola_hoy",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.127698,
+   "ret_neto": 0.117571,
+   "spy": 0.022097,
+   "exceso_spy": 0.095474
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "GRAB",
+   "nombre": "Grab",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": -0.105847,
+   "ret_neto": -0.113876,
+   "spy": 0.022097,
+   "exceso_spy": -0.135974
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "SWK",
+   "nombre": "Stanley Black & Decker",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": -0.01218,
+   "ret_neto": -0.021051,
+   "spy": 0.022097,
+   "exceso_spy": -0.043148
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "TYL",
+   "nombre": "Tyler Technologies",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.02963,
+   "ret_neto": 0.020384,
+   "spy": 0.022097,
+   "exceso_spy": -0.001713
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "XYZ",
+   "nombre": "Block, Inc.",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": -0.063472,
+   "ret_neto": -0.071881,
+   "spy": 0.022097,
+   "exceso_spy": -0.093979
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "CPNG",
+   "nombre": "Coupang",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.040975,
+   "ret_neto": 0.031628,
+   "spy": 0.022097,
+   "exceso_spy": 0.00953
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "BKNG",
+   "nombre": "Booking Holdings",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": -0.089521,
+   "ret_neto": -0.097697,
+   "spy": 0.022097,
+   "exceso_spy": -0.119795
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "ZBH",
+   "nombre": "Zimmer Biomet",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.01163,
+   "ret_neto": 0.002546,
+   "spy": 0.022097,
+   "exceso_spy": -0.019552
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "EXPE",
+   "nombre": "Expedia Group",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": -0.066285,
+   "ret_neto": -0.074669,
+   "spy": 0.022097,
+   "exceso_spy": -0.096767
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "ERIE",
+   "nombre": "Erie Indemnity",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.015614,
+   "ret_neto": 0.006494,
+   "spy": 0.022097,
+   "exceso_spy": -0.015603
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "CLX",
+   "nombre": "Clorox",
+   "tipo": "ola_semana",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.186782,
+   "ret_neto": 0.176125,
+   "spy": 0.022097,
+   "exceso_spy": 0.154028
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "EVRG",
+   "nombre": "Evergy",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.064239,
+   "ret_neto": 0.054683,
+   "spy": 0.022097,
+   "exceso_spy": 0.032585
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "APD",
+   "nombre": "Air Products",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.057241,
+   "ret_neto": 0.047747,
+   "spy": 0.022097,
+   "exceso_spy": 0.02565
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "ETR",
+   "nombre": "Entergy",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.040634,
+   "ret_neto": 0.031289,
+   "spy": 0.022097,
+   "exceso_spy": 0.009192
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "VRSN",
+   "nombre": "Verisign",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.070811,
+   "ret_neto": 0.061195,
+   "spy": 0.022097,
+   "exceso_spy": 0.039098
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "PNW",
+   "nombre": "Pinnacle West Capital",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.045169,
+   "ret_neto": 0.035784,
+   "spy": 0.022097,
+   "exceso_spy": 0.013686
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "CPAY",
+   "nombre": "Corpay",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.079146,
+   "ret_neto": 0.069455,
+   "spy": 0.022097,
+   "exceso_spy": 0.047358
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "MET",
+   "nombre": "MetLife",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.007604,
+   "ret_neto": -0.001444,
+   "spy": 0.022097,
+   "exceso_spy": -0.023542
+  },
+  {
+   "fecha": "2026-11-04",
+   "ticker": "NSC",
+   "nombre": "Norfolk Southern",
+   "tipo": "pre_ola",
+   "origen": "retro",
+   "fecha_salida": "2026-12-03",
+   "ret_apertura": 0.076205,
+   "ret_neto": 0.066541,
+   "spy": 0.022097,
+   "exceso_spy": 0.044443
+  }
+ ]
+}
