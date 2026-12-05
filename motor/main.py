@@ -109,10 +109,16 @@ def main():
         e["cierre_clp"] = [p.cierre.at[d, t] * p.a_clp.at[d, t] for d, t in zip(e["fecha"], e["ticker"])]
         # "vivo" = anotada antes de que abra la bolsa al dia siguiente (se pudo actuar a tiempo).
         # Las de dias atrasados (corrida fallida, feriado de Yahoo) quedan como "tardia".
-        apertura_sig = cal[-1] + pd.offsets.BDay(1) + pd.Timedelta(hours=8)   # Europa abre ~08:00 UTC
-        a_tiempo = sint or pd.Timestamp.now(tz="UTC").tz_localize(None) < apertura_sig
+        def hora_apertura(t):
+            suf = registro.sufijo(t)
+            if suf in config.APERTURA_UTC:
+                return config.APERTURA_UTC[suf]
+            return config.APERTURA_UTC_EUROPA if suf else config.APERTURA_UTC_EEUU
+        manana = cal[-1] + pd.offsets.BDay(1)
+        ahora = pd.Timestamp.now(tz="UTC").tz_localize(None)
+        a_tiempo = np.array([sint or ahora < manana + pd.Timedelta(hours=hora_apertura(t)) for t in e["ticker"]])
         e["origen"] = np.where(e["fecha"] < cal[-1], "retro" if primera_vez else "tardia",
-                               "vivo" if a_tiempo else "tardia")
+                               np.where(a_tiempo, "vivo", "tardia"))
         e["registrado_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
         e["fecha"] = e["fecha"].dt.strftime("%Y-%m-%d")
         e = e[~e["id"].isin(set(prev["id"]))]
@@ -144,6 +150,7 @@ def main():
             "region": info.loc[t, "region"], "sector": info.loc[t, "sector"],
             "donde": info.loc[t, "donde"].split("|"), "moneda": s.moneda,
             "precio": s.cierre_local / float(info.loc[t, "divisor"]), "precio_clp": s.cierre_clp,
+            "divisor": float(info.loc[t, "divisor"]),
             "r1d": f["r1d"].at[hoy, t], "r1s": f["r1s"].at[hoy, t], "r1m": f["r1m"].at[hoy, t],
             "r12": f["r12"].at[hoy, t], "volx": f["volx"].at[hoy, t], "rsi": f["rsi"].at[hoy, t],
             "dist52": f["dist52"].at[hoy, t],

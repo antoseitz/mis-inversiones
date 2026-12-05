@@ -19,6 +19,11 @@ FX_YAHOO = {
     "SEK": ("SEK=X", True),
     "DKK": ("DKK=X", True),
     "NOK": ("NOK=X", True),
+    "JPY": ("JPY=X", True),
+    "HKD": ("HKD=X", True),
+    "KRW": ("KRW=X", True),
+    "TWD": ("TWD=X", True),
+    "INR": ("INR=X", True),
 }
 
 
@@ -159,6 +164,7 @@ def sintetico(instr: pd.DataFrame, dias=780, semilla=7) -> Panel:
     op.iloc[feriados, op.columns.get_indexer(europa)] = np.nan
     fx = {}
     for m, (tk, inv) in FX_YAHOO.items():
-        nivel = {"CLP": 930, "EUR": 1.08, "GBP": 1.27, "CHF": 0.88, "SEK": 10.5, "DKK": 6.9, "NOK": 10.8}[m]
+        nivel = {"CLP": 930, "EUR": 1.08, "GBP": 1.27, "CHF": 0.88, "SEK": 10.5, "DKK": 6.9, "NOK": 10.8,
+                 "JPY": 150, "HKD": 7.8, "KRW": 1380, "TWD": 32, "INR": 84}[m]
         fx[tk] = nivel * np.exp(np.cumsum(rng.normal(0, 0.005, dias)))
     return armar_panel(instr, op, cl, vo, pd.DataFrame(fx, index=cal), "SPY")

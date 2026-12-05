@@ -583,6 +583,52 @@ ERIC-B.ST,Ericsson,accion,Suecia,,SEK,1,XTB,1
 INVE-B.ST,Investor AB,accion,Suecia,,SEK,1,XTB,1
 EQNR.OL,Equinor,accion,Noruega,,NOK,1,XTB,1
 DNB.OL,DNB Bank,accion,Noruega,,NOK,1,XTB,1
+7203.T,Toyota,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+6758.T,Sony,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+8306.T,Mitsubishi UFJ,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+6861.T,Keyence,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+9984.T,SoftBank Group,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+6501.T,Hitachi,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+8035.T,Tokyo Electron,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+9983.T,Fast Retailing (Uniqlo),accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+7974.T,Nintendo,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+6098.T,Recruit,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+4063.T,Shin-Etsu Chemical,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+8058.T,Mitsubishi Corp,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+8001.T,Itochu,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+6367.T,Daikin,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+4568.T,Daiichi Sankyo,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+6857.T,Advantest,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+7011.T,Mitsubishi Heavy,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+9432.T,NTT,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+7267.T,Honda,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+6902.T,Denso,accion,Japon,Asia (bolsa local),JPY,1,XTB?,1
+0700.HK,Tencent,accion,Hong Kong,Asia (bolsa local),HKD,1,XTB?,1
+9988.HK,Alibaba,accion,Hong Kong,Asia (bolsa local),HKD,1,XTB?,1
+3690.HK,Meituan,accion,Hong Kong,Asia (bolsa local),HKD,1,XTB?,1
+1299.HK,AIA,accion,Hong Kong,Asia (bolsa local),HKD,1,XTB?,1
+1810.HK,Xiaomi,accion,Hong Kong,Asia (bolsa local),HKD,1,XTB?,1
+1211.HK,BYD,accion,Hong Kong,Asia (bolsa local),HKD,1,XTB?,1
+0388.HK,Hong Kong Exchanges,accion,Hong Kong,Asia (bolsa local),HKD,1,XTB?,1
+2318.HK,Ping An,accion,Hong Kong,Asia (bolsa local),HKD,1,XTB?,1
+0939.HK,China Construction Bank,accion,Hong Kong,Asia (bolsa local),HKD,1,XTB?,1
+9618.HK,JD.com,accion,Hong Kong,Asia (bolsa local),HKD,1,XTB?,1
+005930.KS,Samsung Electronics,accion,Corea del Sur,Asia (bolsa local),KRW,1,XTB?,1
+000660.KS,SK Hynix,accion,Corea del Sur,Asia (bolsa local),KRW,1,XTB?,1
+035420.KS,Naver,accion,Corea del Sur,Asia (bolsa local),KRW,1,XTB?,1
+005380.KS,Hyundai Motor,accion,Corea del Sur,Asia (bolsa local),KRW,1,XTB?,1
+051910.KS,LG Chem,accion,Corea del Sur,Asia (bolsa local),KRW,1,XTB?,1
+035720.KS,Kakao,accion,Corea del Sur,Asia (bolsa local),KRW,1,XTB?,1
+2330.TW,TSMC,accion,Taiwan,Asia (bolsa local),TWD,1,XTB?,1
+2317.TW,Hon Hai (Foxconn),accion,Taiwan,Asia (bolsa local),TWD,1,XTB?,1
+2454.TW,MediaTek,accion,Taiwan,Asia (bolsa local),TWD,1,XTB?,1
+2308.TW,Delta Electronics,accion,Taiwan,Asia (bolsa local),TWD,1,XTB?,1
+RELIANCE.NS,Reliance Industries,accion,India,Asia (bolsa local),INR,1,XTB?,1
+TCS.NS,Tata Consultancy,accion,India,Asia (bolsa local),INR,1,XTB?,1
+HDFCBANK.NS,HDFC Bank,accion,India,Asia (bolsa local),INR,1,XTB?,1
+INFY.NS,Infosys,accion,India,Asia (bolsa local),INR,1,XTB?,1
+ICICIBANK.NS,ICICI Bank,accion,India,Asia (bolsa local),INR,1,XTB?,1
+BHARTIARTL.NS,Bharti Airtel,accion,India,Asia (bolsa local),INR,1,XTB?,1
 TSM,TSMC,accion,Taiwan,Asia (ADR),USD,1,XTB|Fintual,1
 UMC,United Microelectronics,accion,Taiwan,Asia (ADR),USD,1,XTB|Fintual,1
 ASX,ASE Technology,accion,Taiwan,Asia (ADR),USD,1,XTB|Fintual,1

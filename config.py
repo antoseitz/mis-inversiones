@@ -12,9 +12,18 @@ COSTO_POR_LADO = {
 # ---------------- Que se mide ----------------
 HORIZONTES = [5, 10, 20, 60]        # dias habiles que se mantiene la compra
 
-# Impuestos a la compra de acciones en algunos paises de Europa (se suman al costo de entrada).
-# Reino Unido: stamp duty 0,5%. Francia: 0,4% (empresas grandes). Italia: 0,1%. España: 0,2%.
-IMPUESTO_COMPRA = {"Reino Unido": 0.005, "Francia": 0.004, "Italia": 0.001, "España": 0.002}
+# Impuestos a la transaccion segun la bolsa (sufijo Yahoo). Se cargan completos al comprar,
+# como aproximacion del total ida y vuelta. Los ADR de Nueva York no pagan ninguno de estos.
+# Londres: stamp duty 0,5%. Paris 0,4%. Milan 0,1%. Madrid 0,2%. Hong Kong 0,1% por lado.
+# Taiwan 0,3% al vender. India ~0,1% por lado. Corea ~0,15% al vender.
+IMPUESTO_POR_BOLSA = {".L": 0.005, ".PA": 0.004, ".MI": 0.001, ".MC": 0.002,
+                      ".HK": 0.002, ".TW": 0.003, ".NS": 0.002, ".KS": 0.0015}
+
+# Hora (UTC) en que abre cada bolsa: una senal es "en vivo" si quedo anotada antes de esa hora
+# del dia habil siguiente, es decir, si se podia comprar a tiempo.
+APERTURA_UTC = {".T": 0.0, ".KS": 0.0, ".TW": 1.0, ".HK": 1.5, ".NS": 3.75}
+APERTURA_UTC_EUROPA = 8.0
+APERTURA_UTC_EEUU = 14.5
 
 # Plazo FIJO con que se juzga cada tipo de senal. Se decide de antemano y no se cambia segun los
 # resultados: elegir "el plazo que mejor salio" despues de verlos infla la evidencia.

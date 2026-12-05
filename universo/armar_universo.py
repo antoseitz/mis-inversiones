@@ -81,6 +81,34 @@ ASIA_ADR = [
     ("SE", "Sea Limited", "Singapur"), ("GRAB", "Grab", "Singapur"),
 ]
 
+# Acciones asiaticas en su bolsa local (Tokio, Hong Kong, Seul, Taipei, Bombay).
+# "XTB?": confirmar en la app que sea accion real y no CFD. Mientras, se usa el costo mas alto.
+ASIA_LOCAL = [
+    ("7203.T", "Toyota", "Japon", "JPY"), ("6758.T", "Sony", "Japon", "JPY"),
+    ("8306.T", "Mitsubishi UFJ", "Japon", "JPY"), ("6861.T", "Keyence", "Japon", "JPY"),
+    ("9984.T", "SoftBank Group", "Japon", "JPY"), ("6501.T", "Hitachi", "Japon", "JPY"),
+    ("8035.T", "Tokyo Electron", "Japon", "JPY"), ("9983.T", "Fast Retailing (Uniqlo)", "Japon", "JPY"),
+    ("7974.T", "Nintendo", "Japon", "JPY"), ("6098.T", "Recruit", "Japon", "JPY"),
+    ("4063.T", "Shin-Etsu Chemical", "Japon", "JPY"), ("8058.T", "Mitsubishi Corp", "Japon", "JPY"),
+    ("8001.T", "Itochu", "Japon", "JPY"), ("6367.T", "Daikin", "Japon", "JPY"),
+    ("4568.T", "Daiichi Sankyo", "Japon", "JPY"), ("6857.T", "Advantest", "Japon", "JPY"),
+    ("7011.T", "Mitsubishi Heavy", "Japon", "JPY"), ("9432.T", "NTT", "Japon", "JPY"),
+    ("7267.T", "Honda", "Japon", "JPY"), ("6902.T", "Denso", "Japon", "JPY"),
+    ("0700.HK", "Tencent", "Hong Kong", "HKD"), ("9988.HK", "Alibaba", "Hong Kong", "HKD"),
+    ("3690.HK", "Meituan", "Hong Kong", "HKD"), ("1299.HK", "AIA", "Hong Kong", "HKD"),
+    ("1810.HK", "Xiaomi", "Hong Kong", "HKD"), ("1211.HK", "BYD", "Hong Kong", "HKD"),
+    ("0388.HK", "Hong Kong Exchanges", "Hong Kong", "HKD"), ("2318.HK", "Ping An", "Hong Kong", "HKD"),
+    ("0939.HK", "China Construction Bank", "Hong Kong", "HKD"), ("9618.HK", "JD.com", "Hong Kong", "HKD"),
+    ("005930.KS", "Samsung Electronics", "Corea del Sur", "KRW"), ("000660.KS", "SK Hynix", "Corea del Sur", "KRW"),
+    ("035420.KS", "Naver", "Corea del Sur", "KRW"), ("005380.KS", "Hyundai Motor", "Corea del Sur", "KRW"),
+    ("051910.KS", "LG Chem", "Corea del Sur", "KRW"), ("035720.KS", "Kakao", "Corea del Sur", "KRW"),
+    ("2330.TW", "TSMC", "Taiwan", "TWD"), ("2317.TW", "Hon Hai (Foxconn)", "Taiwan", "TWD"),
+    ("2454.TW", "MediaTek", "Taiwan", "TWD"), ("2308.TW", "Delta Electronics", "Taiwan", "TWD"),
+    ("RELIANCE.NS", "Reliance Industries", "India", "INR"), ("TCS.NS", "Tata Consultancy", "India", "INR"),
+    ("HDFCBANK.NS", "HDFC Bank", "India", "INR"), ("INFY.NS", "Infosys", "India", "INR"),
+    ("ICICIBANK.NS", "ICICI Bank", "India", "INR"), ("BHARTIARTL.NS", "Bharti Airtel", "India", "INR"),
+]
+
 # ETFs que cotizan en EE.UU. (en USD). Sirven de referencia y para el mapa de mercados.
 ETFS = [
     ("SPY", "S&P 500", "EE.UU."), ("QQQ", "Nasdaq 100", "EE.UU."), ("IWM", "Empresas chicas EE.UU.", "EE.UU."),
@@ -109,6 +137,9 @@ def main():
     for t, n, pais, mon, div in EUROPA:
         filas.append({"ticker": t, "nombre": n, "tipo": "accion", "region": pais, "sector": "",
                       "moneda": mon, "divisor": div, "donde": "XTB"})
+    for t, n, pais, mon in ASIA_LOCAL:
+        filas.append({"ticker": t, "nombre": n, "tipo": "accion", "region": pais, "sector": "Asia (bolsa local)",
+                      "moneda": mon, "divisor": 1, "donde": "XTB?"})
     for t, n, pais in ASIA_ADR:
         filas.append({"ticker": t, "nombre": n, "tipo": "accion", "region": pais, "sector": "Asia (ADR)",
                       "moneda": "USD", "divisor": 1, "donde": "XTB|Fintual"})

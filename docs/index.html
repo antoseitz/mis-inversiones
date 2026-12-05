@@ -34,6 +34,10 @@
   .datos span { color: var(--suave); display: block; font-size: 11px; }
   .hist { background: var(--panel); border-radius: 6px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
   .pos { color: var(--bien); } .neg { color: var(--mal); }
+  .vivo { font-size: 13px; margin: 6px 0 0; padding: 6px 8px; border-left: 3px solid var(--tinta); background: var(--panel); }
+  .vivo:empty { display: none; }
+  .punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--bien); margin-right: 5px; }
+  .punto.off { background: #bbb; }
   .tabla { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
   th, td { padding: 6px 8px; border-bottom: 1px solid var(--linea); text-align: right; white-space: nowrap; }
@@ -52,7 +56,7 @@
 <body>
 <main>
   <h1>Mis inversiones</h1>
-  <p class="sub">Señales diarias sobre acciones de EE.UU. y Europa, medidas en pesos chilenos y descontando lo que cobra la app. Cada señal queda registrada y se revisa si acertó.</p>
+  <p class="sub">Señales diarias sobre acciones de EE.UU., Europa y Asia, medidas en pesos chilenos y descontando lo que cobra la app. Cada señal queda registrada y se revisa si acertó.</p>
   <div class="barra" id="barra"></div>
   <div id="avisos"></div>
 
@@ -106,7 +110,8 @@ function pintarHoy(H, M) {
   $("#barra").innerHTML = `
     <div>Datos al <b>${H.fecha}</b></div>
     <div>Dólar <b>$${num(H.usdclp, 1)}</b> (${pctSigno(H.usdclp_r1m)} en el mes)</div>
-    <div>S&amp;P 500 en pesos: ${pctSigno(H.spy_clp_r1m)} en el mes</div>`;
+    <div>S&amp;P 500 en pesos: ${pctSigno(H.spy_clp_r1m)} en el mes</div>
+    <div id="estado-vivo"><span class="punto off"></span>Precios en vivo: apagado</div>`;
   if (H.sintetico) $("#avisos").innerHTML = `<div class="aviso">Datos de prueba (sintéticos). Todavía no corre con precios reales.</div>`;
   const porTipo = {};
   H.senales.forEach(s => (porTipo[s.tipo] ??= []).push(s));
@@ -134,6 +139,7 @@ function tarjeta(s) {
   return `<div class="tarjeta">
     <div class="cab"><span class="tk">${s.ticker}</span><span>${num(s.precio, 2)} ${s.moneda} · $${num(s.precio_clp)}</span></div>
     <div class="nom">${s.nombre} · ${s.region}${s.sector ? " · " + s.sector : ""}</div>
+    <div class="vivo" data-tk="${s.ticker}"></div>
     <div class="chips">${s.donde.map(d => `<span class="chip">${d}</span>`).join("")}</div>
     <div class="datos">
       <div><span>Hoy</span>${pctSigno(p100(s.r1d))}</div>
@@ -177,9 +183,9 @@ function pintarMarcador() {
 function pintarMercados(H) {
   if (!H.mercados.length) { $("#mercados").innerHTML = `<p class="vacio">Sin datos.</p>`; return; }
   $("#mercados").innerHTML = `<table><thead><tr><th class="izq">Mercado</th><th class="izq">Grupo</th><th>1 mes</th><th>3 meses</th><th>12 meses</th>
-    <th>Volatilidad anual</th><th>Bajo su máximo</th><th class="izq">Tendencia</th></tr></thead><tbody>` +
+    <th>Ahora (hoy)</th><th>Volatilidad anual</th><th>Bajo su máximo</th><th class="izq">Tendencia</th></tr></thead><tbody>` +
     H.mercados.map(m => `<tr><td>${m.nombre} <span class="sub">${m.ticker}</span></td><td class="izq">${m.region}</td>
-      <td>${pctSigno(m.r1m)}</td><td>${pctSigno(m.r3m)}</td><td>${pctSigno(m.r12)}</td><td>${pct(m.vol, 0)}</td>
+      <td>${pctSigno(m.r1m)}</td><td>${pctSigno(m.r3m)}</td><td>${pctSigno(m.r12)}</td><td class="vivo-m" data-tk="${m.ticker}">–</td><td>${pct(m.vol, 0)}</td>
       <td>${pct(m.dist52)}</td><td class="izq">${m.sobre_ma200 ? "sobre su promedio de 200 días" : "bajo su promedio de 200 días"}</td></tr>`).join("") +
     `</tbody></table>`;
 }
@@ -206,9 +212,70 @@ document.querySelectorAll("#sel-origen button").forEach(b => b.onclick = () => {
   pintarMarcador();
 });
 
+// ---------- Precios en vivo (via el Worker de Cloudflare configurado en vivo.json) ----------
+const FX = { CLP: ["CLP=X", true], EUR: ["EURUSD=X", false], GBP: ["GBPUSD=X", false], CHF: ["CHF=X", true],
+  SEK: ["SEK=X", true], DKK: ["DKK=X", true], NOK: ["NOK=X", true], JPY: ["JPY=X", true], HKD: ["HKD=X", true],
+  KRW: ["KRW=X", true], TWD: ["TWD=X", true], INR: ["INR=X", true] };
+const CADA_SEG = 30;
+
+async function iniciarVivo(H) {
+  let url = "";
+  try { url = (await (await fetch(`vivo.json?t=${Date.now()}`)).json()).url || ""; } catch (e) {}
+  if (!url) return;
+  const tks = new Set([...H.senales.map(s => s.ticker), ...H.mercados.map(m => m.ticker)]);
+  const monedas = new Set(["CLP", ...H.senales.map(s => s.moneda)]);
+  monedas.forEach(m => FX[m] && tks.add(FX[m][0]));
+  const lista = [...tks], lotes = [];
+  for (let i = 0; i < lista.length; i += 40) lotes.push(lista.slice(i, i + 40));
+
+  async function refrescar() {
+    if (document.hidden) return;
+    try {
+      const partes = await Promise.all(lotes.map(l => fetch(`${url}?t=${encodeURIComponent(l.join(","))}`).then(r => r.json())));
+      const Q = Object.assign({}, ...partes.map(p => p.datos));
+      pintarVivo(H, Q);
+      const hora = new Date().toLocaleTimeString("es-CL");
+      $("#estado-vivo").innerHTML = `<span class="punto"></span>Precios en vivo: <b>${hora}</b> (cada ${CADA_SEG} s; Europa y Asia pueden venir con ~15 min de atraso)`;
+    } catch (e) {
+      $("#estado-vivo").innerHTML = `<span class="punto off"></span>Precios en vivo: sin conexión, reintentando`;
+    }
+  }
+  refrescar();
+  setInterval(refrescar, CADA_SEG * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
+}
+
+function aClp(Q, moneda) {   // pesos por 1 unidad de moneda local
+  const q = t => Q[t] && Q[t].p;
+  const clp = q("CLP=X"); if (!clp) return null;
+  if (moneda === "USD") return clp;
+  const f = FX[moneda]; if (!f || !q(f[0])) return null;
+  return (f[1] ? 1 / q(f[0]) : q(f[0])) * clp;
+}
+
+function pintarVivo(H, Q) {
+  const hhmm = ts => ts ? new Date(ts * 1000).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }) : "";
+  H.senales.forEach(s => {
+    const q = Q[s.ticker];
+    document.querySelectorAll(`.vivo[data-tk="${CSS.escape(s.ticker)}"]`).forEach(el => {
+      if (!q) { el.innerHTML = ""; return; }
+      const px = q.p / s.divisor, hoy = q.pc ? q.p / q.pc - 1 : null;
+      const fx = aClp(Q, s.moneda), clp = fx ? px * fx : null;
+      const desde = clp && s.precio_clp ? clp / s.precio_clp - 1 : null;
+      el.innerHTML = `<b>Ahora ${num(px, 2)} ${s.moneda}</b> (${pctSigno(hoy)} hoy, ${hhmm(q.ts)})` +
+        (desde != null ? ` · desde la señal, en pesos: ${pctSigno(desde)}` : "");
+    });
+  });
+  document.querySelectorAll(".vivo-m").forEach(el => {
+    const q = Q[el.dataset.tk];
+    el.innerHTML = q && q.pc ? pctSigno(q.p / q.pc - 1) : "–";
+  });
+}
+
 Promise.all([cargar("hoy.json"), cargar("marcador.json")]).then(([H, M]) => {
   MARC = M;
   pintarHoy(H, M); pintarMarcador(); pintarMercados(H); pintarRecientes(M); pintarAyuda(H);
+  iniciarVivo(H);
   $("#pie").textContent = `Generado ${H.generado_utc} UTC.`;
 }).catch(e => {
   $("#hoy").innerHTML = `<div class="aviso">Todavía no hay datos. Corre el proceso "Diario" en la pestaña Actions de GitHub.</div>`;

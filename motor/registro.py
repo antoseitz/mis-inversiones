@@ -48,6 +48,10 @@ def agregar(f, filas: pd.DataFrame, cols):
     filas[cols].to_csv(f, mode="a", header=nuevo, index=False, float_format="%.6g")
 
 
+def sufijo(ticker: str) -> str:
+    return "." + ticker.rsplit(".", 1)[1] if "." in ticker else ""
+
+
 def costo_lado(donde: str) -> float:
     apps = [a for a in str(donde).split("|") if a in config.COSTO_POR_LADO]
     return min(config.COSTO_POR_LADO[a] for a in apps) if apps else max(config.COSTO_POR_LADO.values())
@@ -81,7 +85,7 @@ def evaluar(senales: pd.DataFrame, hechos: pd.DataFrame, p, instr, acciones) -> 
     ya = set(zip(hechos["id"], hechos["h"].astype(int))) if len(hechos) else set()
     fut = retornos_futuros(p, acciones)
     donde = instr.set_index("ticker")["donde"].to_dict()
-    region = instr.set_index("ticker")["region"].to_dict()
+
     bm = config.BENCHMARK
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     filas = []
@@ -91,7 +95,7 @@ def evaluar(senales: pd.DataFrame, hechos: pd.DataFrame, p, instr, acciones) -> 
         if i is None:
             continue
         c = costo_lado(donde.get(s.ticker, ""))
-        imp = config.IMPUESTO_COMPRA.get(region.get(s.ticker, ""), 0.0)
+        imp = config.IMPUESTO_POR_BOLSA.get(sufijo(s.ticker), 0.0)
         for h in config.HORIZONTES:
             if (s.id, h) in ya or i + h > len(cal) - 1:
                 continue

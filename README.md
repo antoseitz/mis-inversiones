@@ -2,7 +2,7 @@
 
 Página: https://antoseitz.github.io/mis-inversiones/
 
-Herramienta personal para ordenar ideas de inversión en acciones de EE.UU. y Europa (las que se
+Herramienta personal para ordenar ideas de inversión en acciones de EE.UU., Europa y Asia (las que se
 pueden comprar en XTB y Fintual), medida **en pesos chilenos** y **descontando el costo de la app**.
 
 Cada día hábil, después del cierre de Nueva York, un proceso automático (GitHub Actions):
