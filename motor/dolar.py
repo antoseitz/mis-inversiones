@@ -48,7 +48,8 @@ def _desde_bcch(fuentes):
         cols = {"tc": bcch.serie("F073.TCO.PRE.Z.D", desde)}
         fuentes["tc"] = "BCCh F073.TCO.PRE.Z.D (dólar observado)"
         busquedas = {
-            "depuc": [["incertidumbre", "politica", "economica"], ["incertidumbre", "twitter"], ["depuc"]],
+            # en la BDE se llama "Indice diario de incertidumbre economica" (DEPUC)
+            "depuc": [["indice diario", "incertidumbre"], ["incertidumbre", "economica"], ["incertidumbre", "twitter"], ["depuc"]],
             "tasa10": [["bcp", "10 anos"], ["bonos", "banco central", "pesos", "10"]],
             "cobre": [["precio", "cobre"], ["cobre", "bml"], ["cobre", "londres"]],
         }
