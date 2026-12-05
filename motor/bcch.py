@@ -21,6 +21,17 @@ def hay_credenciales() -> bool:
     return bool(os.environ.get("BCCH_TOKEN") or (os.environ.get("BCCH_USUARIO") and os.environ.get("BCCH_CLAVE")))
 
 
+def tapar(texto: str) -> str:
+    """Borra de un mensaje cualquier forma de las credenciales (tal cual o codificadas en URL)."""
+    for k in ("BCCH_TOKEN", "BCCH_CLAVE", "BCCH_USUARIO"):
+        v = os.environ.get(k)
+        if v:
+            for forma in {v, urllib.parse.quote(v), urllib.parse.quote_plus(v), urllib.parse.quote(v, safe="")}:
+                texto = texto.replace(forma, "***")
+    texto = __import__("re").sub(r"(token|pass|user)=[^&\s]+", r"\1=***", texto)
+    return texto
+
+
 def _get(params: dict) -> dict:
     """Prueba con el token y, si falla, con usuario y clave."""
     errores = []
@@ -52,21 +63,14 @@ def _pedir(url: str) -> dict:
             try:
                 d = json.loads(texto)
             except json.JSONDecodeError:
-                limpio = " ".join(texto.split())[:160]
-                for k in ("BCCH_TOKEN", "BCCH_CLAVE", "BCCH_USUARIO"):
-                    if os.environ.get(k):
-                        limpio = limpio.replace(os.environ[k], "***")
-                raise RuntimeError(f"respuesta no es JSON: {limpio}")
+                raise RuntimeError(f"respuesta no es JSON: {tapar(' '.join(texto.split())[:160])}")
             if str(d.get("Codigo")) != "0":
                 raise RuntimeError(f"BCCh respondio {d.get('Codigo')}: {d.get('Descripcion')}")
             return d
         except Exception as e:      # el mensaje nunca incluye la URL (llevaria la clave)
             ultimo = e
             time.sleep(5 * (intento + 1))
-    msg = str(ultimo)
-    for k in ("BCCH_TOKEN", "BCCH_CLAVE", "BCCH_USUARIO"):
-        if os.environ.get(k):
-            msg = msg.replace(os.environ[k], "***")
+    msg = tapar(str(ultimo))
     raise RuntimeError(f"No se pudo consultar la API del Banco Central: {ultimo.__class__.__name__}: {msg}")
 
 

@@ -4,7 +4,7 @@
 // Solo responde a la pagina de GitHub (ORIGENES) para que nadie mas gaste tu cuota.
 
 const ORIGENES = ["https://antoseitz.github.io"];
-const MAX_TICKERS = 45;   // el plan gratis permite ~50 consultas externas por pedido
+const MAX_TICKERS = 25;   // el plan gratis permite ~50 consultas externas por pedido (y cada ticker puede usar 2)
 
 export default {
   async fetch(req) {
@@ -16,7 +16,7 @@ export default {
       "Cache-Control": "no-store",
     };
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
-    if (origen && !ORIGENES.includes(origen)) return new Response("no autorizado", { status: 403, headers: cors });
+    if (!ORIGENES.includes(origen)) return new Response("no autorizado", { status: 403, headers: cors });
 
     const params = new URL(req.url).searchParams;
     // modo grafico: ?g=7203.T&r=1y&i=1d  -> velas (para dibujar cualquier bolsa, incluida Asia)
@@ -32,6 +32,8 @@ export default {
     const pedidos = (params.get("t") || "")
       .split(",").map(s => s.trim())
       .filter(s => /^[A-Za-z0-9.\-=^]{1,20}$/.test(s))
+      .map(s => s.toUpperCase())
+      .filter((s, i, a) => a.indexOf(s) === i)
       .slice(0, MAX_TICKERS);
 
     const datos = {};

@@ -28,6 +28,7 @@ def indicadores(p) -> dict:
         "rsi": rsi(c),
         "dist52": (c / c.rolling(252, min_periods=200).max() - 1) * 100,
         "sobre_ma200": c > c.rolling(200, min_periods=180).mean(),
+        "ma200": c.rolling(200, min_periods=180).mean(),
         "volx": v / vprev20,
         "volx5": v.rolling(5, min_periods=4).mean() / v.shift(5).rolling(20, min_periods=15).mean(),
         # volumen de la ultima semana vs las 10 semanas anteriores (Gervais, Kaniel y Mingelgrin)
@@ -53,6 +54,7 @@ def candidatos(f: dict, acciones: list) -> dict:
     japon = [c for c in sc.columns if c.endswith(".T")]
     sc[japon] = sc[japon] * config.CASTIGO_JAPON
     out["recomendada"] = sc.where(ok & (rmom >= 0.7))
+    out["lista"] = out["recomendada"]
 
     ok = liq & (g["r1d"] >= 3) & (g["volx"] >= 1.5)
     out["ola_hoy"] = (g["r1d"] * g["volx"].clip(upper=6) ** 0.5 + 0.2 * g["r1s"]).where(ok)
@@ -74,6 +76,23 @@ def candidatos(f: dict, acciones: list) -> dict:
     return out
 
 
+def lista_del_dia(tabla: pd.DataFrame, d, grupos=None, n=None) -> list:
+    """Las n mejores del dia, maximo MAX_POR_GRUPO por sector o pais. Misma funcion para la pagina,
+    el registro y la reconstruccion hacia atras."""
+    n = n or config.MAX_POR_DIA["recomendada"]
+    fila = tabla.loc[d].dropna().sort_values(ascending=False)
+    lista, por_grupo = [], {}
+    for tk, sc in fila.items():
+        gr = (grupos or {}).get(tk, tk)
+        if por_grupo.get(gr, 0) >= config.MAX_POR_GRUPO:
+            continue
+        por_grupo[gr] = por_grupo.get(gr, 0) + 1
+        lista.append((tk, float(sc)))
+        if len(lista) >= n:
+            break
+    return lista
+
+
 def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None) -> list:
     """Recorre las fechas nuevas en orden y elige las mejores de cada tipo, sin repetir una
     accion que ya se senalo hace menos de ENFRIAMIENTO dias (contando las ya registradas)."""
@@ -84,29 +103,28 @@ def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None) -
             i = pos.get(pd.Timestamp(fe))
             if i is not None:
                 ultimo[(tp, tk)] = max(ultimo.get((tp, tk), -10**9), i)
+    # "recomendada" registra solo las que ENTRAN a la lista: hay que saber el ultimo dia que cada
+    # accion estuvo en la lista (no solo el dia que se registro). Se reconstruye recalculando las
+    # listas de los dias anteriores, asi la corrida diaria y la reconstruccion hacia atras coinciden.
+    if "recomendada" in cand and len(fechas_nuevas):
+        i0 = pos[fechas_nuevas[0]]
+        for j in range(max(0, i0 - config.ENFRIAMIENTO["recomendada"] - 1), i0):
+            for tk, _ in lista_del_dia(cand["recomendada"], cal[j], grupos):
+                ultimo[("recomendada", tk)] = max(ultimo.get(("recomendada", tk), -10**9), j)
     elegidas = []
     for d in fechas_nuevas:
         i = pos[d]
         for tipo, tabla in cand.items():
-            fila = tabla.loc[d].dropna().sort_values(ascending=False)
-            if tipo == "recomendada":
-                # la lista del dia: las 10 mejores, maximo MAX_POR_GRUPO por sector o pais.
-                # Se registran solo las que ENTRAN (no registradas en el ultimo ~mes); no se rellena
-                # con otras mas abajo, para que lo registrado sea exactamente lo que se recomendo.
-                lista, por_grupo = [], {}
-                for tk, sc in fila.items():
-                    gr = (grupos or {}).get(tk, tk)
-                    if por_grupo.get(gr, 0) >= config.MAX_POR_GRUPO:
-                        continue
-                    por_grupo[gr] = por_grupo.get(gr, 0) + 1
-                    lista.append((tk, sc))
-                    if len(lista) >= config.MAX_POR_DIA[tipo]:
-                        break
-                for tk, sc in lista:
+            if tipo in ("recomendada", "lista"):
+                # "lista": se registran las 10 del dia, todas. "recomendada": solo las que entran
+                # (no estuvieron en la lista en los ultimos ENFRIAMIENTO dias). No se rellena con
+                # otras mas abajo: lo registrado es exactamente lo que la pagina recomendo.
+                for tk, sc in lista_del_dia(tabla, d, grupos):
                     if i - ultimo.get((tipo, tk), -10**9) >= config.ENFRIAMIENTO[tipo]:
                         elegidas.append({"fecha": d, "ticker": tk, "tipo": tipo, "puntaje": round(float(sc), 3)})
                     ultimo[(tipo, tk)] = i      # mientras siga en la lista, no se vuelve a registrar
                 continue
+            fila = tabla.loc[d].dropna().sort_values(ascending=False)
             n = 0
             for tk, sc in fila.items():
                 if i - ultimo.get((tipo, tk), -10**9) < config.ENFRIAMIENTO[tipo]:

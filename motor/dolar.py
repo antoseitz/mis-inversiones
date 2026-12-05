@@ -18,7 +18,11 @@ warnings.filterwarnings("ignore")
 
 F_REG = registro.RAIZ / "registro" / "dolar.csv"
 COLS = ["fecha", "h", "base", "varx", "lo80", "hi80", "origen", "registrado_utc", "modelo"]
-HS = [1, 5, 20]
+# El dolar observado de un dia es el promedio de las operaciones del dia habil ANTERIOR: cuando
+# corre el proceso, el de mañana ya esta practicamente determinado. Por eso no se mide a 1 dia.
+HS = [5, 20]
+MIN_N_VIVO = 30
+_FUENTE = ""
 Z80 = 1.2816
 
 
@@ -83,8 +87,10 @@ def preparar(d: pd.DataFrame) -> pd.DataFrame:
     if "depuc" in d:
         x["D_ldepuc_L5"] = np.log(d["depuc"].clip(lower=1e-6)).diff().shift(5)
         x["ldepuc"] = np.log(d["depuc"].clip(lower=1e-6))
+        x["D_ldepuc"] = np.log(d["depuc"].clip(lower=1e-6)).diff()
     if "cobre" in d:
         x["D_lcobre_L1"] = np.log(d["cobre"]).diff().shift(1)
+        x["D_lcobre"] = np.log(d["cobre"]).diff()
     return x.dropna()
 
 
@@ -104,12 +110,26 @@ def ajustar(x, p):
     return AutoReg(x["D_tc"].to_numpy(), lags=p, exog=x[exog].to_numpy() if exog else None).fit()
 
 
+def exog_conocidas(x, h):
+    """Valores futuros de las exogenas que YA se conocen por estar rezagadas: la DEPUC entra con 5
+    dias de rezago (los proximos 5 dias usan la DEPUC de los ultimos 5) y el cobre con 1. El resto,
+    que todavia no se conoce, se deja en 0 (sin cambio)."""
+    _, exog = _cols(x)
+    fut = np.zeros((h, len(exog)))
+    if "D_ldepuc_L5" in exog:
+        j = exog.index("D_ldepuc_L5")
+        for k in range(min(5, h)):
+            fut[k, j] = x["D_ldepuc"].iloc[-5 + k]
+    if "D_lcobre_L1" in exog:
+        fut[0, exog.index("D_lcobre_L1")] = x["D_lcobre"].iloc[-1]
+    return fut
+
+
 def pronostico(m, x, p, h, exog_fut=None):
-    """Nivel del dolar para los proximos h dias. Sin datos futuros de las exogenas se asume que
-    no cambian (shock 0), como en la vida real."""
+    """Nivel del dolar para los proximos h dias, usando lo que ya se sabe de las exogenas."""
     endog, exog = _cols(x)
     if exog_fut is None and exog:
-        exog_fut = np.zeros((h, len(exog)))
+        exog_fut = exog_conocidas(x, h)
     if len(endog) >= 2:
         f = m.forecast(x[endog].to_numpy()[-p:], steps=h, exog_future=exog_fut)[:, 0]
     else:
@@ -175,7 +195,7 @@ def leer_reg():
 
 def firma(x):
     endog, exog = _cols(x)
-    return "+".join(endog + exog)
+    return "+".join(endog + exog) + (f"|{_FUENTE}" if _FUENTE else "")
 
 
 def un_pronostico(x, p, fecha, origen):
@@ -197,6 +217,8 @@ def evaluar(reg, x):
     tc = x["tc"].to_numpy()
     filas = []
     for r in reg.itertuples(index=False):
+        if int(r.h) not in HS:
+            continue
         i = pos.get(r.fecha)
         if i is None or i + r.h >= len(tc):
             continue
@@ -215,8 +237,27 @@ def evaluar(reg, x):
             "ratio": rmse(g["e_varx"]) / rmse(g["e_rw"]) if rmse(g["e_rw"]) > 0 else None,
             "pct_mas_cerca": float((g["e_varx"].abs() < g["e_rw"].abs()).mean()),
             "direccion": float(g["dir"].dropna().mean()) if g["dir"].notna().any() else None,
-            "cobertura80": float(g["dentro"].mean())}
+            "cobertura80": float(g["dentro"].mean()),
+            "dm_p": diebold_mariano(g["e_varx"].to_numpy(), g["e_rw"].to_numpy(), h)}
     return out
+
+
+def diebold_mariano(e1, e2, h):
+    """Prueba de Diebold-Mariano (una cola): ¿el error cuadratico del modelo es MENOR que el de la
+    caminata aleatoria? p chico = el modelo es mejor de verdad. Varianza con Newey-West porque los
+    pronosticos se traslapan."""
+    d = np.square(e1) - np.square(e2)
+    n = len(d)
+    if n < 10:
+        return None
+    dc = d - d.mean()
+    L = max(1, int(np.ceil(h / 5)))
+    v = dc @ dc / n
+    for k in range(1, L + 1):
+        v += 2 * (1 - k / (L + 1)) * (dc[k:] @ dc[:-k]) / n
+    if v <= 0:
+        return None
+    return float(stats.norm.cdf(d.mean() / np.sqrt(v / n)))
 
 
 # ---------------------------------------------------------------- todo junto
@@ -224,7 +265,9 @@ ULTIMAS_FUENTES = {}
 
 
 def correr(p_panel=None, local=None, retro_pasos=60):
+    global _FUENTE
     d, fuentes = obtener(p_panel, local)
+    _FUENTE = "BCCh" if "BCCh" in fuentes.get("tc", "") else ("local" if local else "Yahoo")
     ULTIMAS_FUENTES.clear()
     ULTIMAS_FUENTES.update(fuentes)
     x = preparar(d)
@@ -237,8 +280,10 @@ def correr(p_panel=None, local=None, retro_pasos=60):
     reg = reg_todo[reg_todo["modelo"] == firma(x)]   # el marcador es de ESTE modelo (con sus variables)
     nuevas = []
     if reg.empty:   # primera vez de este modelo: pronosticos hacia atras, cada 5 dias, con datos solo hasta ese dia
-        for i in range(len(x) - 1 - 5 * retro_pasos, len(x) - 1, 5):
-            nuevas += un_pronostico(x.iloc[: i + 1], p, x.index[i], "retro")
+        i0 = len(x) - 1 - 5 * retro_pasos
+        p_retro = elegir_p(x.iloc[: i0 + 1])      # rezagos elegidos sin mirar el periodo de prueba
+        for i in range(i0, len(x) - 1, 5):
+            nuevas += un_pronostico(x.iloc[: i + 1], p_retro, x.index[i], "retro")
     ult = x.index[-1]
     if reg.empty or ult.strftime("%Y-%m-%d") > str(reg["fecha"].max()):
         nuevas += un_pronostico(x, p, ult, "vivo")
@@ -265,14 +310,15 @@ def correr(p_panel=None, local=None, retro_pasos=60):
     efectos = {}
     if exog and len(endog) >= 2:
         H = 10
-        base_f = pronostico(m, x, p, H)
+        conocidas = exog_conocidas(x, H)
+        base_f = pronostico(m, x, p, H, conocidas)
         for k, (col, shock, nombre) in enumerate([("D_ldepuc_L5", np.log(1.10), "depuc_sube_10"),
                                                   ("D_lcobre_L1", np.log(0.90), "cobre_baja_10")]):
             if col not in exog:
                 continue
             j = exog.index(col)
-            ef = np.zeros((H, len(exog)))
-            ef[5 if col == "D_ldepuc_L5" else 1, j] = shock
+            ef = conocidas.copy()       # shock mañana: la DEPUC entra 5 dias despues, el cobre 1
+            ef[5 if col == "D_ldepuc_L5" else 1, j] += shock
             efectos[nombre] = float(pronostico(m, x, p, H, ef)[-1] - base_f[-1])
     coefs = {}
     try:

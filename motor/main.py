@@ -92,17 +92,25 @@ def pesos_por_vol(filas):
 
 
 def estado_accion(t, f, hoy, rango_mom):
-    """La regla para lo que ya tienes: mantener mientras siga sobre su promedio de 200 dias y con
-    momentum en la mitad superior del universo."""
-    if t not in f["sobre_ma200"]:
-        return "sin seguimiento"
-    return "mantener" if bool(f["sobre_ma200"].at[hoy, t]) and rango_mom.get(t, 0) >= 0.5 else "considerar vender"
+    """La regla para lo que ya tienes: mantener mientras siga sobre su promedio de 200 dias y su
+    momentum no caiga al 35% mas bajo. Sin datos suficientes: 'sin datos' (nunca 'vender' por defecto)."""
+    if t not in f["ma200"] or not np.isfinite(f["ma200"].at[hoy, t]) or not np.isfinite(rango_mom.get(t, np.nan)):
+        return "sin datos"
+    if not bool(f["sobre_ma200"].at[hoy, t]) or rango_mom[t] < config.UMBRAL_VENTA_MOMENTUM:
+        return "considerar vender"
+    return "mantener"
+
+
+def rango_momentum(f, info):
+    """Percentil del momentum 12-1 entre TODAS las acciones (tambien las que salieron del indice)."""
+    todas = [t for t in f["mom"].columns if info.loc[t, "tipo"] == "accion"]
+    return f["mom"][todas].iloc[-1].rank(pct=True)
 
 
 def estado_universo(p, f, info, acciones, lista_hoy):
     """Datos compactos de cada instrumento, para la pestaña 'Mi cartera' (calculada en el navegador)."""
     hoy = p.cierre.index[-1]
-    rango_mom = f["mom"][acciones].iloc[-1].rank(pct=True)
+    rango_mom = rango_momentum(f, info)
     en_lista = {x["ticker"] for x in lista_hoy}
     out = {}
     for t in p.cierre.columns:
@@ -123,13 +131,8 @@ def estado_universo(p, f, info, acciones, lista_hoy):
 def seleccion_hoy(cand, p, f, info, grupos):
     """Lo que la regla elegiria con el cierre de HOY: para empezar a invertir ya, sin esperar al mes."""
     hoy = p.cierre.index[-1]
-    fila = cand["recomendada"].loc[hoy].dropna().sort_values(ascending=False)
-    elegidas, por_grupo = [], {}
-    for t, sc in fila.items():
-        gr = grupos.get(t, t)
-        if por_grupo.get(gr, 0) >= config.MAX_POR_GRUPO:
-            continue
-        por_grupo[gr] = por_grupo.get(gr, 0) + 1
+    elegidas = []
+    for t, sc in senales.lista_del_dia(cand["recomendada"], hoy, grupos):
         div = float(info.loc[t, "divisor"])
         sector = info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else ""
         elegidas.append({
@@ -142,8 +145,6 @@ def seleccion_hoy(cand, p, f, info, grupos):
             "rango_3m": (vol_pron(t, f, hoy) or 0) * np.sqrt(60 / 252),
             "r1s": f["r1s"].at[hoy, t] / 100,
         })
-        if len(elegidas) >= config.MAX_POR_DIA["recomendada"]:
-            break
     pesos_por_vol(elegidas)
     return elegidas
 
@@ -160,7 +161,7 @@ def armar_cartera(todas, p, f, info, acciones, marc):
     if rec.empty:
         return {"fecha": None, "acciones": [], "anteriores": [], "regimen": regimen}
     pos = {d.strftime("%Y-%m-%d"): i for i, d in enumerate(cal)}
-    rango_mom = f["mom"][acciones].iloc[-1].rank(pct=True)
+    rango_mom = rango_momentum(f, info)
     h = config.PLAZO["recomendada"]
 
     def fila(s):
@@ -168,14 +169,18 @@ def armar_cartera(todas, p, f, info, acciones, marc):
         i0 = pos.get(s.fecha, len(cal) - 1)
         dias = len(cal) - 1 - i0
         ahora_clp = p.cierre.at[hoy, t] * p.a_clp.at[hoy, t] if t in p.cierre else np.nan
+        # referencia con el precio AJUSTADO de ese dia (si hubo split, el guardado ya no sirve)
+        fe = pd.Timestamp(s.fecha)
+        ref = (p.cierre.at[fe, t] * p.a_clp.at[fe, t]) if (t in p.cierre and fe in p.cierre.index) else s.cierre_clp
+        ref = ref if np.isfinite(ref) and ref > 0 else s.cierre_clp
         estado = "plazo cumplido: revisar" if dias >= h else estado_accion(t, f, hoy, rango_mom)
         return {"ticker": t, "nombre": s.nombre, "fecha": s.fecha, "dias": dias,
                 "mercado": registro.mercado(t, info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else ""),
                 "sector": info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else "",
                 "region": info.loc[t, "region"], "donde": str(info.loc[t, "donde"]).split("|"),
                 "moneda": s.moneda, "divisor": float(info.loc[t, "divisor"]),
-                "precio": s.cierre_local / float(info.loc[t, "divisor"]), "precio_clp": s.cierre_clp,
-                "desde_senal_clp": ahora_clp / s.cierre_clp - 1 if s.cierre_clp else None,
+                "precio": s.cierre_local / float(info.loc[t, "divisor"]), "precio_clp": ref,
+                "desde_senal_clp": ahora_clp / ref - 1 if ref else None,
                 "estado": estado, "puntaje": s.puntaje,
                 "mom": f["mom"].at[hoy, t] / 100 if t in p.cierre else None,
                 "dist52": f["dist52"].at[hoy, t] / 100 if t in p.cierre else None,
@@ -194,7 +199,11 @@ def armar_cartera(todas, p, f, info, acciones, marc):
             "regimen": regimen, "plazo": h,
             "evidencia": {"todas": st.get("todas", {}), "vivo": st.get("vivo", {}),
                           "veredicto": marc["veredicto"].get("recomendada", {}),
-                          "por_mercado": marc["por_mercado"].get("recomendada", {})}}
+                          "por_mercado": marc["por_mercado"].get("recomendada", {})},
+            "evidencia_lista": {"todas": marc["tipos"].get("lista", {}).get(str(h), {}).get("todas", {}),
+                                "vivo": marc["tipos"].get("lista", {}).get(str(h), {}).get("vivo", {}),
+                                "veredicto": marc["veredicto"].get("lista", {}),
+                                "por_mercado": marc["por_mercado"].get("lista", {})}}
 
 
 def correr_modelos(p, sint):
@@ -367,7 +376,7 @@ def main():
         "spy_clp_r1m": spy_clp.iloc[-1] / spy_clp.iloc[-22] - 1,
         "costos": config.COSTO_POR_LADO,
         "nombres": config.NOMBRES_SENAL, "descripciones": config.DESCRIPCION_SENAL,
-        "senales": sorted([x for x in lista if x["tipo"] != "recomendada"],
+        "senales": sorted([x for x in lista if x["tipo"] not in ("recomendada", "lista")],
                           key=lambda r: (list(config.NOMBRES_SENAL).index(r["tipo"]), -r["puntaje"])),
         "cartera": cartera,
         "mercados": mapa_mercados(p, instr, f),

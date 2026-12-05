@@ -283,10 +283,10 @@ function tickersVivos() {
 }
 async function refrescar() {
   if (!VIVO || document.hidden) return;
-  const L = tickersVivos(), lotes = []; for (let i = 0; i < L.length; i += 40) lotes.push(L.slice(i, i + 40));
+  const L = tickersVivos(), lotes = []; for (let i = 0; i < L.length; i += 25) lotes.push(L.slice(i, i + 25));
   try {
     const partes = await Promise.all(lotes.map(l => fetch(`${VIVO}?t=${encodeURIComponent(l.join(","))}`).then(r => r.json())));
-    partes.forEach(p => Object.assign(Q, p.datos || {}));
+    partes.forEach(p => Object.entries(p.datos || {}).forEach(([t, q]) => { if (q && q.p != null) Q[t] = q; }));   // un dato fallido no borra el bueno
     $("#st-vivo").innerHTML = `<span class="dot on"></span>precios en vivo · ${new Date().toLocaleTimeString("es-CL")}`;
     pintarVivo();
   } catch (e) { $("#st-vivo").innerHTML = `<span class="dot"></span>precios en vivo: sin conexión, reintentando`; }
@@ -366,7 +366,7 @@ function renderHoy() {
 /* ---------------- ② Qué comprar ---------------- */
 function tarjetaCompra(a, pm) {
   const em = pm[a.mercado];
-  return `<div class="dec"><div class="bar a-buy">COMPRAR ${a.nueva ? '<span class="chip good">NUEVA HOY</span>' : ""}<span class="sc">${pct(a.peso, 0)} de tu plata</span></div><div class="body">
+  return `<div class="dec"><div class="bar a-buy">${a.nueva ? 'COMPRAR <span class="chip good">ENTRÓ HOY</span>' : "EN LA LISTA"}<span class="sc">${pct(a.peso, 0)} de tu plata</span></div><div class="body">
     <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></div>
       <div class="row">${a.donde.map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join("")}</div></div>
     <div class="sub" style="font-size:12px">${esc(a.mercado)}${a.sector && !a.sector.startsWith("Asia") ? " · " + esc(a.sector) : ""}</div>
@@ -380,7 +380,8 @@ function tarjetaCompra(a, pm) {
       <span class="faint" style="font-size:12px">cierre $${num(a.precio_clp)} por acción</span></div></div></div>`;
 }
 function renderComprar() {
-  const C = H.cartera || {}, R = C.regimen || {}, E = C.evidencia || {}, et = E.todas || {}, ev = E.vivo || {}, ve = E.veredicto || {}, pm = E.por_mercado || {};
+  const C = H.cartera || {}, R = C.regimen || {}, E = C.evidencia_lista || C.evidencia || {}, et = E.todas || {}, ev = E.vivo || {}, ve = E.veredicto || {}, pm = E.por_mercado || {};
+  const En = C.evidencia || {}, en = En.todas || {};
   const hoy = C.hoy || [], ant = [...(C.acciones || []), ...(C.anteriores || [])].filter(a => !hoy.some(x => x.ticker === a.ticker));
   const ok = ve.suficiente ? (ve.le_gana_a_spy ? `<b class="up">le ha ganado al S&amp;P 500</b>` : `<b class="down">no le ha ganado al S&amp;P 500</b>`) : `<b>todavía es poca evidencia</b>`;
   $("#v-comprar").innerHTML = `
@@ -393,12 +394,13 @@ function renderComprar() {
       <div class="note"><b>Cuándo vender:</b> si en ③ queda en "considerar vender", o a los ~3 meses si salió de la lista.</div>
       <div class="note"><b>Costo:</b> ~1% ida y vuelta con cuenta en pesos. Por eso no conviene cambiar seguido.</div></div></div>
   <div class="grid g3">${hoy.map(a => tarjetaCompra(a, pm)).join("") || `<p class="vacio">Hoy ninguna acción cumple la regla.</p>`}</div>
-  <div class="panel"><header><h3>¿Cómo le ha ido a esta regla?</h3><span class="sub">comprando cada acción el día que entró a la lista y vendiendo a los 3 meses</span></header>
+  <div class="panel"><header><h3>¿Cómo le ha ido a esta regla?</h3><span class="sub">comprando la lista completa de cualquier día y vendiendo a los ~3 meses</span></header>
     <div class="kpis">
       <div class="kpi"><div class="l">Ganancia neta promedio</div><div class="v">${pctS(et.media_neta)}</div><div class="s">en pesos, ya restada la comisión</div></div>
       <div class="kpi"><div class="l">Veces que terminó en ganancia</div><div class="v">${pct(et.pct_ganadoras, 0)}</div><div class="s">${num(et.n)} casos, ${num(et.periodos)} periodos distintos</div></div>
       <div class="kpi"><div class="l">vs S&amp;P 500 mismas fechas</div><div class="v">${pctS(et.exceso_spy)}</div><div class="s">${ok}</div></div>
-      <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados: lo anterior es reconstruido y se ve mejor que la realidad"}</div></div></div></div>
+      <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados: lo anterior es reconstruido y se ve mejor que la realidad"}</div></div></div>
+    ${en.n ? `<span class="faint" style="font-size:12px">Solo las que <b>entraron</b> a la lista ese día: ${pctS(en.media_neta)} neto promedio, positiva ${pct(en.pct_ganadoras, 0)} (${num(en.n)} casos, ${num(en.periodos)} periodos). "Periodos" = tramos de 3 meses distintos: pocos periodos = poca evidencia, aunque haya muchos casos.</span>` : ""}</div>
   ${ant.length ? `<div class="panel"><header><h3>Recomendadas en los últimos 3 meses</h3><span class="sub">cómo van en pesos y qué dice la regla hoy</span></header>
     <div class="tabla"><table><thead><tr><th class="izq">Entró</th><th class="izq">Acción</th><th>Días</th><th>Desde entonces</th><th class="izq">Hoy</th><th></th></tr></thead><tbody>
     ${ant.map(a => `<tr><td class="mono izq">${esc(a.fecha)}</td><td class="izq"><span class="tk" style="font-size:13px">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></td><td>${a.dias}</td>
@@ -423,7 +425,8 @@ const diasDesde = f => Math.floor((Date.now() - new Date(f + "T12:00:00")) / 864
 function consejo(x, u, dias) {
   if (!u) return ["sin datos", "No está en el universo de la página: sin precio ni regla."];
   if (u.k !== "accion") return ["ETF", "ETF (mercado completo): la regla de momentum no aplica. Mantener según tu plan."];
-  if (u.e === "considerar vender") return ["considerar vender", "Ya no cumple la regla: bajo su promedio de 200 días o perdió fuerza frente a las demás."];
+  if (u.e === "sin datos") return ["sin datos", "Le falta historia de precios para aplicar la regla (por ejemplo, salió a bolsa hace poco)."];
+  if (u.e === "considerar vender") return ["considerar vender", "Ya no cumple la regla: cayó bajo su promedio de 200 días o su fuerza quedó en el 35% más bajo."];
   if (dias >= 91 && !u.l) return ["plazo cumplido: revisar", "Pasaron ~3 meses y ya no está en la lista de hoy: considera cambiarla por una de la lista."];
   if (dias >= 91) return ["mantener", "Pasaron ~3 meses pero sigue en la lista: no vale la pena pagar la comisión de cambiarla."];
   return ["mantener", u.l ? "Sigue en la recomendación de hoy." : "Sigue cumpliendo la regla."];
@@ -474,12 +477,17 @@ function sugerencia() {
   const el = $("#mc-sugerencia"); if (!el) return;
   const ef = parseFloat($("#mc-efectivo").value || "0"), lista = H?.cartera?.hoy || [];
   if (!ef || !lista.length) { el.innerHTML = `<p class="sub">Escribe un monto y te muestro cómo repartirlo según la recomendación de hoy.</p>`; return; }
-  const tengo = new Set(leerCartera().posiciones.map(p => p.ticker)), L = lista.filter(a => !tengo.has(a.ticker)), tot = L.reduce((s, a) => s + (a.peso || 0), 0);
+  const tengo = new Set(leerCartera().posiciones.map(p => p.ticker)), L = lista.filter(a => !tengo.has(a.ticker));
   if (!L.length) { el.innerHTML = `<p class="sub">Ya tienes todas las de la lista de hoy.</p>`; return; }
+  // repartir de nuevo sin pasar el 20% por acción (si quedan pocas, sobra plata: mejor no forzarla)
+  let w = L.map(a => a.peso || 0), s0 = w.reduce((x, y) => x + y, 0); w = w.map(x => x / s0);
+  for (let k = 0; k < 10; k++) { w = w.map(x => Math.min(x, 0.2)); const s1 = w.reduce((x, y) => x + y, 0); if (s1 >= 0.999 || L.length * 0.2 < 1) break; w = w.map(x => x / s1); }
+  const tot = 1, sobra = Math.max(0, 1 - w.reduce((x, y) => x + y, 0));
+  L.forEach((a, i) => a._w = w[i]);
   el.innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Dónde</th><th>Monto</th><th>Aprox. acciones</th></tr></thead><tbody>` +
-    L.map(a => { const m = ef * a.peso / tot, px = clpAhora(a.ticker) || a.precio_clp;
+    L.map(a => { const m = ef * a._w / tot, px = clpAhora(a.ticker) || a.precio_clp;
       return `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></td><td class="izq">${a.donde.map(esc).join(", ")}</td><td class="mono">${peso(m)}</td><td class="mono">${px ? num(m / px, 3) : "–"}</td></tr>`; }).join("") +
-    `</tbody></table></div><p class="sub" style="font-size:12px">Según el peso de la recomendación de hoy, sin las que ya tienes. Con montos chicos (menos de ~$20.000 por acción) conviene elegir menos acciones.</p>`;
+    `</tbody></table></div><p class="sub" style="font-size:12px">Según el peso de la recomendación de hoy, sin las que ya tienes, máximo 20% por acción.${sobra > 0.001 ? ` <b>Quedan ${peso(ef * sobra)} sin asignar</b> para no concentrar demasiado en pocas acciones.` : ""} Con montos chicos (menos de ~$20.000 por acción) conviene elegir menos acciones.</p>`;
 }
 function iniciarCartera() {
   $("#mc-lista").innerHTML = Object.entries(U.i).map(([t, u]) => `<option value="${esc(t)}">${esc(u.n)} · ${esc(u.mk)}</option>`).join("");
@@ -514,19 +522,22 @@ function renderDolar() {
   let h = `<div class="panel"><header><h2>El dólar</h2><span class="sub">VARX con incertidumbre (DEPUC), tasa a 10 años y cobre · bandas GARCH</span></header>
     <p class="sub">Todo lo que inviertes afuera se mide en pesos: si el dólar baja, pierdes aunque la acción no se mueva.</p>`;
   if (D) {
-    const vivo = D.marcador?.vivo && Object.keys(D.marcador.vivo).length, mc = vivo ? D.marcador.vivo : D.marcador?.todas || {};
-    const gana = Object.values(mc).some(x => x.ratio != null && x.ratio < 0.98), ef = D.efectos || {}, gx = D.garch_x, g = D.garch || {};
+    const V = D.marcador?.vivo || {}, vivo = Object.keys(V).length && Object.values(V).every(x => x.n >= 30), mc = vivo ? V : D.marcador?.todas || {};
+    // "le gana" solo con muestra suficiente y prueba de Diebold-Mariano (p < 0,10)
+    const gana = Object.values(mc).some(x => x.n >= 30 && x.ratio < 1 && x.dm_p != null && x.dm_p < 0.10), ef = D.efectos || {}, gx = D.garch_x, g = D.garch || {};
+    const sig = k => D.coeficientes?.[k] ? (D.coeficientes[k].p < 0.10 ? ` <span class="faint">(p = ${num(D.coeficientes[k].p, 3)})</span>` : ` <span class="faint">(p = ${num(D.coeficientes[k].p, 2)}: no significativo, tómalo con cautela)</span>`) : "";
     h += `<div class="kpis"><div class="kpi"><div class="l">Dólar observado (${esc(D.fecha)})</div><div class="v">$${num(D.tc, 2)}</div><div class="s">${pctS(D.r1m)} en el mes</div></div>` +
       D.pronostico.map(x => `<div class="kpi"><div class="l">En ${x.h} día${x.h > 1 ? "s" : ""} hábil${x.h > 1 ? "es" : ""} · 80% de probabilidad</div><div class="v">$${num(x.lo80)}–$${num(x.hi80)}</div><div class="s">centro $${num(x.varx)}</div></div>`).join("") + `</div>
       ${graficoDolar(D)}
       <div class="${gana ? "box-bien" : "box-info"}"><b>¿Le gana el modelo a "el dólar de mañana = el de hoy"?</b> <span class="faint">(${vivo ? "en vivo" : "reconstruido hacia atrás"})</span><br>
-      ${Object.entries(mc).map(([hh, x]) => `A ${hh} día(s): error ${x.ratio == null ? "–" : x.ratio < 1 ? `<b class="up">${pct(1 - x.ratio, 0)} menor</b>` : `<b class="down">${pct(x.ratio - 1, 0)} mayor</b>`}, más cerca ${pct(x.pct_mas_cerca, 0)}, dirección ${pct(x.direccion, 0)}, dentro de la banda ${pct(x.cobertura80, 0)} (ideal ~80%) <span class="faint">· ${x.n} casos</span>`).join("<br>")}<br>
-      <b>Lectura:</b> ${gana ? "el modelo aporta algo; úsalo con cautela." : "el centro no le gana a suponer que el dólar se queda igual (lo normal en monedas: Meese y Rogoff). Lo útil son las <b>bandas</b> y entender <b>qué lo mueve</b>."}</div>
+      ${Object.entries(mc).map(([hh, x]) => `A ${hh} día(s): error ${x.ratio == null ? "–" : x.ratio < 1 ? `<b class="up">${pct(1 - x.ratio, 0)} menor</b>` : `<b class="down">${pct(x.ratio - 1, 0)} mayor</b>`}${x.dm_p != null ? ` <span class="faint">(Diebold-Mariano p = ${num(x.dm_p, 2)})</span>` : ""}, más cerca ${pct(x.pct_mas_cerca, 0)}, dirección ${pct(x.direccion, 0)}, dentro de la banda ${pct(x.cobertura80, 0)} (ideal ~80%) <span class="faint">· ${x.n} casos</span>`).join("<br>")}<br>
+      <b>Lectura:</b> ${gana ? "el modelo le gana de forma significativa a algún plazo; úsalo igual con cautela." : "el centro no le gana de forma significativa a suponer que el dólar se queda igual (lo normal en monedas: Meese y Rogoff). Lo útil son las <b>bandas</b> y entender <b>qué lo mueve</b>."}
+      <br><span class="faint">El dólar observado de un día es el promedio de las operaciones del día hábil anterior, por eso se pronostica desde 5 días. La cinta de arriba muestra el dólar spot (en vivo), que puede diferir.</span></div>
       <div class="grid g2"><div class="note"><b>¿Qué mueve al dólar?</b><ul class="bases">
-        ${ef.depuc_sube_10 != null ? `<li>Si la <b>incertidumbre (DEPUC)</b> sube 10%: dólar <b>${ef.depuc_sube_10 >= 0 ? "+" : ""}${num(ef.depuc_sube_10, 1)} pesos</b> en ~10 días${D.coeficientes?.D_ldepuc_L5 ? ` <span class="faint">(p = ${num(D.coeficientes.D_ldepuc_L5.p, 3)})</span>` : ""}.</li>` : ""}
-        ${ef.cobre_baja_10 != null ? `<li>Si el <b>cobre</b> baja 10%: dólar <b>${ef.cobre_baja_10 >= 0 ? "+" : ""}${num(ef.cobre_baja_10, 1)} pesos</b>${D.coeficientes?.D_lcobre_L1 ? ` <span class="faint">(p = ${num(D.coeficientes.D_lcobre_L1.p, 3)})</span>` : ""}.</li>` : ""}
+        ${ef.depuc_sube_10 != null ? `<li>Si la <b>incertidumbre (DEPUC)</b> sube 10%: dólar <b>${ef.depuc_sube_10 >= 0 ? "+" : ""}${num(ef.depuc_sube_10, 1)} pesos</b> en ~10 días${sig("D_ldepuc_L5")}.</li>` : ""}
+        ${ef.cobre_baja_10 != null ? `<li>Si el <b>cobre</b> baja 10%: dólar <b>${ef.cobre_baja_10 >= 0 ? "+" : ""}${num(ef.cobre_baja_10, 1)} pesos</b>${sig("D_lcobre_L1")}.</li>` : ""}
         <li><b>Volatilidad (GARCH):</b> hoy ${pct(g.vol_hoy, 1)} anual; normal ${pct(g.vol_larga, 1)}. ${g.vol_hoy > g.vol_larga * 1.15 ? "<b>Más agitado</b> que lo normal." : g.vol_hoy < g.vol_larga * 0.85 ? "<b>Más tranquilo</b> que lo normal." : "Normal."}</li>
-        ${gx ? `<li><b>GARCH-X:</b> ${gx.mejora ? `la DEPUC <b>sí</b> explica cuánto se mueve el dólar (p = ${num(gx.p, 3)}).` : `la DEPUC no explica el tamaño de los movimientos (p = ${num(gx.p, 2)}), solo algo de la dirección.`}</li>` : ""}</ul></div>
+        ${gx ? `<li><b>GARCH-X:</b> ${gx.mejora ? `la DEPUC ayuda a explicar cuánto se mueve el dólar (p = ${num(gx.p, 3)})${gx.p > 0.02 ? ", aunque justo en el límite: puede cambiar con más datos" : ""}.` : `la DEPUC no explica el tamaño de los movimientos (p = ${num(gx.p, 2)}).`}</li>` : ""}</ul></div>
       <div class="note"><b>Modelo</b><br>VARX con ${D.rezagos} rezagos. Endógenas: ${esc(D.variables.endogenas.join(", "))}. Exógenas: ${esc(D.variables.exogenas.join(", ") || "ninguna")}.<br>
         <span class="faint">Fuentes: ${Object.entries(D.fuentes).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(" · ")}</span></div></div>`;
   } else h += `<p class="vacio">No se pudo calcular: ${esc(E.dolar || "sin datos")}</p>`;
