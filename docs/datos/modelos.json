@@ -5,17 +5,19 @@
   "tc": 1026.1,
   "fuentes": {
    "tc": "BCCh F073.TCO.PRE.Z.D (dólar observado)",
+   "depuc": "BCCh F029.IDIE.IND.TOT.D (Índice de Diario de Incertidumbre Económica)",
    "tasa10": "BCCh F022.BCLP.TIS.AN10.NO.Z.D (Tasa de interés mercado secundario de los bonos licitados por el BCCh (BCP) a 10 años)",
    "cobre": "BCCh F019.PPB.PRE.100.D (Precio del cobre refinado BML (dólares/libra) | Diario )"
   },
   "rezagos": 2,
-  "modelo": "D_tc+D_tasa+D_lcobre_L1",
+  "modelo": "D_tc+D_tasa+D_ldepuc_L5+D_lcobre_L1",
   "variables": {
    "endogenas": [
     "D_tc",
     "D_tasa"
    ],
    "exogenas": [
+    "D_ldepuc_L5",
     "D_lcobre_L1"
    ]
   },
@@ -23,44 +25,56 @@
   "pronostico": [
    {
     "h": 1,
-    "varx": 1027.194279,
-    "lo80": 1017.739722,
-    "hi80": 1036.736667
+    "varx": 1027.197334,
+    "lo80": 1017.740512,
+    "hi80": 1036.742029
    },
    {
     "h": 5,
-    "varx": 1027.920672,
-    "lo80": 1006.78078,
-    "hi80": 1049.504449
+    "varx": 1027.899174,
+    "lo80": 1006.752981,
+    "hi80": 1049.489529
    },
    {
     "h": 20,
-    "varx": 1030.662152,
-    "lo80": 988.036007,
-    "hi80": 1075.127288
+    "varx": 1030.552203,
+    "lo80": 987.907705,
+    "hi80": 1075.037514
    }
   ],
   "garch": {
-   "vol_hoy": 0.118129,
-   "vol_larga": 0.128284,
-   "alfa": 0.065427,
-   "beta": 0.91446
+   "vol_hoy": 0.118174,
+   "vol_larga": 0.128269,
+   "alfa": 0.065754,
+   "beta": 0.913709
   },
-  "garch_x": null,
+  "garch_x": {
+   "gamma": 0.008836,
+   "alfa": 0.05523,
+   "beta": 0.922739,
+   "lr": 2.758713,
+   "p": 0.048363,
+   "mejora": true
+  },
   "efectos": {
-   "cobre_baja_10": 1.43543
+   "depuc_sube_10": 0.778715,
+   "cobre_baja_10": 1.392916
   },
   "coeficientes": {
+   "D_ldepuc_L5": {
+    "coef": 7.075295,
+    "p": 0.215396
+   },
    "D_lcobre_L1": {
-    "coef": -11.776519,
-    "p": 0.332963
+    "coef": -11.449461,
+    "p": 0.347481
    },
    "L1.D_tc": {
-    "coef": 0.172276,
+    "coef": 0.173055,
     "p": 0.0
    },
    "L1.D_tasa": {
-    "coef": 13.506958,
+    "coef": 13.529914,
     "p": 0.0
    }
   },
@@ -68,27 +82,27 @@
    "retro": {
     "1": {
      "n": 60,
-     "rmse_varx": 5.443101,
+     "rmse_varx": 5.442465,
      "rmse_rw": 5.544781,
-     "ratio": 0.981662,
+     "ratio": 0.981547,
      "pct_mas_cerca": 0.55,
      "direccion": 0.616667,
      "cobertura80": 0.85
     },
     "5": {
      "n": 60,
-     "rmse_varx": 13.754051,
+     "rmse_varx": 13.753809,
      "rmse_rw": 13.896092,
-     "ratio": 0.989778,
-     "pct_mas_cerca": 0.566667,
-     "direccion": 0.583333,
+     "ratio": 0.989761,
+     "pct_mas_cerca": 0.533333,
+     "direccion": 0.55,
      "cobertura80": 0.833333
     },
     "20": {
      "n": 57,
-     "rmse_varx": 26.740096,
+     "rmse_varx": 26.743656,
      "rmse_rw": 27.034516,
-     "ratio": 0.989109,
+     "ratio": 0.989241,
      "pct_mas_cerca": 0.526316,
      "direccion": 0.54386,
      "cobertura80": 0.807018
@@ -97,27 +111,27 @@
    "todas": {
     "1": {
      "n": 60,
-     "rmse_varx": 5.443101,
+     "rmse_varx": 5.442465,
      "rmse_rw": 5.544781,
-     "ratio": 0.981662,
+     "ratio": 0.981547,
      "pct_mas_cerca": 0.55,
      "direccion": 0.616667,
      "cobertura80": 0.85
     },
     "5": {
      "n": 60,
-     "rmse_varx": 13.754051,
+     "rmse_varx": 13.753809,
      "rmse_rw": 13.896092,
-     "ratio": 0.989778,
-     "pct_mas_cerca": 0.566667,
-     "direccion": 0.583333,
+     "ratio": 0.989761,
+     "pct_mas_cerca": 0.533333,
+     "direccion": 0.55,
      "cobertura80": 0.833333
     },
     "20": {
      "n": 57,
-     "rmse_varx": 26.740096,
+     "rmse_varx": 26.743656,
      "rmse_rw": 27.034516,
-     "ratio": 0.989109,
+     "ratio": 0.989241,
      "pct_mas_cerca": 0.526316,
      "direccion": 0.54386,
      "cobertura80": 0.807018
