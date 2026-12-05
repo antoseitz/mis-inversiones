@@ -98,8 +98,9 @@ def ajustar(x, p):
     from statsmodels.tsa.ar_model import AutoReg
     endog, exog = _cols(x)
     if len(endog) >= 2:
-        return VAR(x[endog], exog=x[exog] if exog else None).fit(p)
-    return AutoReg(x["D_tc"], lags=p, exog=x[exog] if exog else None).fit()
+        return VAR(x[endog].to_numpy(), exog=x[exog].to_numpy() if exog else None).fit(p)
+    # sin indice de fechas: con fechas irregulares (feriados) statsmodels no sabe pronosticar
+    return AutoReg(x["D_tc"].to_numpy(), lags=p, exog=x[exog].to_numpy() if exog else None).fit()
 
 
 def pronostico(m, x, p, h, exog_fut=None):
@@ -120,7 +121,7 @@ def elegir_p(x):
     endog, exog = _cols(x)
     if len(endog) < 2:
         return 5
-    sel = VAR(x[endog], exog=x[exog] if exog else None).select_order(10)
+    sel = VAR(x[endog].to_numpy(), exog=x[exog].to_numpy() if exog else None).select_order(10)
     return int(min(max(sel.aic, 1), 8))
 
 
@@ -213,8 +214,13 @@ def evaluar(reg, x):
 
 
 # ---------------------------------------------------------------- todo junto
+ULTIMAS_FUENTES = {}
+
+
 def correr(p_panel=None, local=None, retro_pasos=60):
     d, fuentes = obtener(p_panel, local)
+    ULTIMAS_FUENTES.clear()
+    ULTIMAS_FUENTES.update(fuentes)
     x = preparar(d)
     endog, exog = _cols(x)
     p = elegir_p(x)
@@ -256,12 +262,17 @@ def correr(p_panel=None, local=None, retro_pasos=60):
             efectos[nombre] = float(pronostico(m, x, p, H, ef)[-1] - base_f[-1])
     coefs = {}
     try:
-        par, pv = (m.params["D_tc"], m.pvalues["D_tc"]) if len(endog) >= 2 else (m.params, m.pvalues)
-        for k in par.index:
+        if len(endog) >= 2:   # VAR de statsmodels: const, exogenas, L1.y1, L1.y2, ..., Lp.yk
+            par, pv = np.asarray(m.params)[:, 0], np.asarray(m.pvalues)[:, 0]
+            nombres = ["const"] + exog + [f"L{l}.{e}" for l in range(1, p + 1) for e in endog]
+        else:
+            par, pv = np.asarray(m.params), np.asarray(m.pvalues)
+            nombres = ["const"] + [f"L{l}.D_tc" for l in range(1, p + 1)] + exog
+        for k, c, pp in zip(nombres, par, pv):
             if k in exog or k.startswith("L1."):
-                coefs[k] = {"coef": float(par[k]), "p": float(pv[k])}
-    except Exception:
-        pass
+                coefs[k] = {"coef": float(c), "p": float(pp)}
+    except Exception as ex:
+        print(f"  coeficientes: {ex}")
     gx = None
     if "ldepuc" in x:
         z = x["ldepuc"].reindex(r.index).ffill()

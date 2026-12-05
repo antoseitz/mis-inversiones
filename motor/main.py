@@ -205,7 +205,10 @@ def correr_modelos(p, sint):
         local = RAIZ.parent / "dolar" / "datos" / "base_con_depuc.dta"
         out["dolar"] = dolar.correr(p, local=local if sint and local.exists() else None)
     except Exception as ex:
+        import traceback
+        traceback.print_exc()
         out["errores"]["dolar"] = f"{ex.__class__.__name__}: {ex}"
+        out["errores"]["dolar_fuentes"] = dict(dolar.ULTIMAS_FUENTES)
     try:
         idx = (modelos.sintetico_indices(p.cierre.index) if sint
                else datos._bajar(list(modelos.INDICES), "5y", lote=20)["Close"])
