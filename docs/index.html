@@ -439,6 +439,15 @@ function avisoShock() {
 }
 
 /* ---------------- ② Qué comprar ---------------- */
+function porQue(a) {
+  const r = [];
+  if (a.mom != null) r.push(`subió ${pct(a.mom, 0)} en los últimos 12 meses (sin contar el último), de lo más fuerte de su mercado`);
+  if (a.dist52 != null) r.push(a.dist52 >= -0.03 ? "está prácticamente en su máximo del año" : `está a ${pct(-a.dist52, 0)} de su máximo del año`);
+  if (a.volsem != null && a.volsem >= 1.3) r.push(`esta semana se transó ${num(a.volsem, 1)} veces lo normal (interés creciente)`);
+  if (a.rsi != null) r.push(a.rsi >= 70 ? `RSI ${num(a.rsi)}: viene subiendo rápido, puede corregir antes de seguir` : `RSI ${num(a.rsi)}: sin sobrecalentamiento`);
+  if (a.rango_3m != null) r.push(`en 3 meses suele moverse ±${pct(a.rango_3m, 0)} (por eso pesa ${pct(a.peso, 0)})`);
+  return "Por qué: " + r.join("; ") + ".";
+}
 function tarjetaCompra(a, pm) {
   const em = pm[a.mercado];
   return `<div class="dec"><div class="bar a-buy">${a._mk ? `MEJOR EN ${esc(a.mercado.toUpperCase())}` : a.nueva ? 'COMPRAR <span class="chip good">ENTRÓ HOY</span>' : "EN LA LISTA"}<span class="sc">${pct(a.peso, 0)} ${a._mk ? "del monto" : "de tu plata"}</span></div><div class="body">
@@ -452,6 +461,7 @@ function tarjetaCompra(a, pm) {
       <div><span>Vol. semana</span><b>${a.volsem == null ? "–" : num(a.volsem, 1) + "x"}</b></div><div><span>Rango 3 meses</span><b>±${pct(a.rango_3m, 0)}</b></div>
       <div><span>RSI (14 días)</span><b>${num(a.rsi)}</b></div><div><span>Volumen al cierre</span><b>${volTxt(a.volx)}</b></div>
       <div><span>Volumen hoy</span><b data-lv="volhoy" data-tk="${esc(a.ticker)}" data-prom="${a.vol_prom || 0}">–</b></div><div><span>Movimiento hoy</span><b data-lv="dia" data-tk="${esc(a.ticker)}">–</b></div></div>
+    <div class="note" style="font-size:12.5px">${porQue(a)}</div>
     <div class="row">${rsiChip(a.rsi)}${resChip(a.resultados)}${a.volx >= 2 ? '<span class="chip warn" title="Se transó más del doble de lo normal: algo pasó (noticia, resultados…)">volumen inusual</span>' : ""}</div>
     ${em && em.n ? `<span class="faint" style="font-size:12px">Esta regla en ${esc(a.mercado)}: ${pctS(em.media_neta)} neto promedio a 3 meses, positiva ${pct(em.pct_ganadoras, 0)} de las veces (${num(em.n)} casos)</span>` : ""}
     <div class="row" style="justify-content:space-between"><div class="row"><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈 Gráfico</button>
@@ -465,10 +475,25 @@ const HORARIO = {  // hora de Chile en verano (UTC-3)
   "India": "Bombay abre 00:45 y cierra 07:00." };
 const ORDEN_MK = ["EE.UU.", "Europa", "Japón", "Corea", "Taiwán", "Hong Kong", "India", "Asia (ADR en Nueva York)"];
 let MK_SEL = load("mi-mk") || "general";
+const CIERRE_CL = { "EE.UU.": "17:30", "Asia (ADR en Nueva York)": "17:30", "Europa": "13:00", "Japón": "03:00", "Corea": "03:00", "Taiwán": "02:00", "Hong Kong": "04:30", "India": "06:30" };
+const APERTURA_CL = { "EE.UU.": "11:30", "Asia (ADR en Nueva York)": "11:30", "Europa": "05:00", "Japón": "21:00", "Corea": "21:00", "Taiwán": "22:00", "Hong Kong": "22:30", "India": "00:45" };
+const VER_CLASE = { favorable: "a-buy", neutral: "a-hold", desfavorable: "a-sell" };
+function cuandoComprar(mk, est) {
+  const d = est?.dif_cierre_vs_apertura, asia = /Japón|Corea|Taiwán|Hong Kong|India/.test(mk);
+  let t = `<b>Cuándo comprar:</b> ${esc(HORARIO[mk] || "")} `;
+  t += `Los estudios (Lou, Polk y Skouras 2019) muestran que en acciones con momentum la ganancia se produce sobre todo <b>de noche</b>, entre el cierre y la apertura, y casi nada durante el día. Por eso conviene comprar <b>cerca del cierre</b> (~${CIERRE_CL[mk]} hora de Chile), no en la apertura.`;
+  if (d != null) t += ` En los datos de esta regla en ${esc(mk)}, comprar al cierre del día siguiente en vez de en la apertura cambió el resultado en ${pctS(d, 2)} en promedio${Math.abs(d) < 0.002 ? " (casi nada)" : ""}.`;
+  if (asia) t += ` Como en Asia el cierre es de madrugada, una alternativa práctica es dejar la orden puesta en la noche para la apertura (${APERTURA_CL[mk]}); evita igual los primeros minutos si puedes.`;
+  else t += ` Evita los primeros 30 minutos después de la apertura (${APERTURA_CL[mk]}): son los más volátiles y con precios de compra/venta más separados.`;
+  return t;
+}
 function renderMercadoSel(C) {
-  const L = (C.por_mercado || {})[MK_SEL] || [], e = ((C.evidencia_mercado || {})[MK_SEL] || {}).todas || {};
-  return `<div class="panel"><header><h2>Las mejores de ${esc(MK_SEL)}</h2><span class="sub">misma regla, solo dentro de este mercado</span></header>
-    <div class="box-info"><b>Cuándo comprar:</b> ${esc(HORARIO[MK_SEL] || "")} La lista sale a las 19:30 con el cierre del día, así que está lista antes de la próxima apertura${/Japón|Corea|Taiwán|Hong Kong|India/.test(MK_SEL) ? " (para Asia, esa misma noche)" : ""}.</div>
+  const L = (C.por_mercado || {})[MK_SEL] || [], e = ((C.evidencia_mercado || {})[MK_SEL] || {}).todas || {}, est = (C.estado_mercados || {})[MK_SEL];
+  return `<div class="panel"><header><h2>${esc(MK_SEL)}</h2><span class="sub">¿conviene este mercado ahora? y las 3 mejores acciones según la regla</span></header>
+    ${est ? `<div class="dec"><div class="bar ${VER_CLASE[est.veredicto]}">MERCADO ${est.veredicto.toUpperCase()}<span class="sc">${est.puntos} de 3 puntos</span></div><div class="body">
+      <ul class="bases" style="margin:0;padding-left:18px">${est.razones.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+      <span class="faint" style="font-size:12px">${est.veredicto === "favorable" ? "Buen momento para invertir en este mercado según su tendencia." : est.veredicto === "neutral" ? "Señales mixtas: si inviertes aquí, con un monto moderado." : "Tendencia en contra: mejor esperar o poner poco. Los mercados en baja suelen seguir bajando un tiempo (Moskowitz, Ooi y Pedersen 2012)."}</span></div></div>` : ""}
+    <div class="box-info">${cuandoComprar(MK_SEL, est)}</div>
     <div class="kpis">
       <div class="kpi"><div class="l">Ganancia neta promedio a ~3 meses</div><div class="v">${pctS(e.media_neta)}</div><div class="s">en pesos, con comisión e impuestos</div></div>
       <div class="kpi"><div class="l">Veces en ganancia</div><div class="v">${pct(e.pct_ganadoras, 0)}</div><div class="s">${num(e.n)} casos, ${num(e.periodos)} periodos distintos</div></div>
@@ -501,6 +526,12 @@ function renderComprar() {
       <div class="note"><b>Costo:</b> ~1% ida y vuelta con cuenta en pesos. Por eso no conviene cambiar seguido.</div></div>
     <span class="faint" style="font-size:12px">¿Quieres invertir en un mercado puntual (Europa, Japón, Corea…)? Elígelo arriba: te muestra las 3 mejores de ese mercado y a qué hora abre.</span></div>
   <div class="grid g3">${hoy.map(a => tarjetaCompra(a, pm)).join("") || `<p class="vacio">Hoy ninguna acción cumple la regla.</p>`}</div>
+  <div class="panel"><header><h2>Mercado por mercado</h2><span class="sub">si prefieres invertir en un país puntual · pulsa uno para ver sus 3 mejores</span></header>
+    <div class="grid g4">${ORDEN_MK.filter(m => (C.estado_mercados || {})[m]).map(m => { const est = C.estado_mercados[m], top = (C.por_mercado[m] || [])[0];
+      return `<div class="dec" style="cursor:pointer" data-irmk="${esc(m)}"><div class="bar ${VER_CLASE[est.veredicto]}">${esc(m.replace(" (ADR en Nueva York)", " en NY").toUpperCase())}<span class="sc">${est.veredicto}</span></div><div class="body">
+        <span style="font-size:12.5px">${esc(est.razones[0] || "")}</span>
+        ${top ? `<span class="sub" style="font-size:12px">Mejor acción: <span class="mono">${esc(top.ticker)}</span> ${esc(top.nombre)}</span>` : ""}
+        <span class="faint" style="font-size:12px">Comprar ~${CIERRE_CL[m]} (cerca del cierre)</span></div></div>`; }).join("")}</div></div>
   <div class="panel"><header><h3>¿Cómo le ha ido a esta regla?</h3><span class="sub">comprando la lista completa de cualquier día y vendiendo a los ~3 meses</span></header>
     <div class="kpis">
       <div class="kpi"><div class="l">Ganancia neta promedio</div><div class="v">${pctS(et.media_neta)}</div><div class="s">en pesos, ya restada la comisión</div></div>
@@ -523,6 +554,7 @@ function renderComprar() {
     <li><b>Peso por volatilidad GARCH</b>: menos plata en lo que se espera que se mueva más.</li>
     <li>Los porcentajes del puntaje se fijaron de antemano, sin ajustarlos mirando resultados.</li></ul></details></div>`;
   $("#sel-mk").querySelectorAll("button").forEach(b => b.onclick = () => { MK_SEL = b.dataset.mk; store("mi-mk", MK_SEL); renderComprar(); });
+  document.querySelectorAll("[data-irmk]").forEach(b => b.onclick = () => { MK_SEL = b.dataset.irmk; store("mi-mk", MK_SEL); renderComprar(); window.scrollTo({ top: 0 }); });
   pintarVivo();
 }
 
@@ -626,6 +658,24 @@ function graficoDolar(D) {
     <text x="${pad}" y="${Hh - 8}" font-size="11" fill="#8fa0bb">${S[0].f}</text><text x="${X(i0) - 4}" y="${Hh - 8}" font-size="11" fill="#8fa0bb" text-anchor="end">hoy</text>
     <text x="${W - 10}" y="${Hh - 8}" font-size="11" fill="#8fa0bb" text-anchor="end">+20 días</text></svg>`;
 }
+function graficoPerfil(P) {
+  const L = P.lags, W = 640, Hh = 160, pad = 30, mx = Math.max(...L.map(l => Math.abs(l.efecto)), 0.1);
+  const X = k => pad + (W - pad - 10) * (k + 0.5) / L.length, Y = v => Hh / 2 - (Hh / 2 - 18) * v / mx, bw = (W - pad - 10) / L.length * 0.7;
+  const barras = L.map(l => `<rect x="${X(l.k) - bw / 2}" y="${Math.min(Y(0), Y(l.efecto))}" width="${bw}" height="${Math.abs(Y(l.efecto) - Y(0))}" fill="${l.p < 0.05 ? (l.efecto > 0 ? "#ef4444" : "#22c55e") : "#3b4d6b"}"><title>${l.k} días: ${num(l.efecto, 2)} pesos (p=${num(l.p, 3)})</title></rect>`).join("");
+  const T = P.tramos, f = t => `${t.desde === t.hasta ? `día ${t.desde}` : `días ${t.desde}–${t.hasta}`}: <b>${t.efecto >= 0 ? "+" : ""}${num(t.efecto, 2)} pesos</b> <span class="faint">(p=${num(t.p, 3)})</span>`;
+  const total = T[T.length - 1];
+  return `<div class="note"><b>¿Cuántos días después de que sube la incertidumbre (DEPUC) se mueve el dólar?</b>
+    <svg viewBox="0 0 ${W} ${Hh}" width="100%" style="margin-top:6px"><line x1="${pad}" x2="${W - 10}" y1="${Y(0)}" y2="${Y(0)}" stroke="#3b4d6b"/>${barras}
+      ${[0, 5, 10, 15, 20, 25, 30].map(k => `<text x="${X(k)}" y="${Hh - 2}" font-size="10" fill="#8fa0bb" text-anchor="middle">${k}</text>`).join("")}</svg>
+    <span style="font-size:12.5px">Efecto en el dólar (pesos) de un alza de 10% en la DEPUC, según cuántos días hábiles después. Barras de color = significativas (p &lt; 0,05).<br>
+    ${T.slice(0, -1).map(f).join(" · ")}<br>
+    <b>Lectura:</b> ${(() => { const sig = L.filter(l => l.p < 0.05 && l.efecto > 0).sort((a, b) => b.efecto - a.efecto)[0];
+      const vuelve = T.find(t => t.desde >= 6 && t.efecto < 0 && t.p < 0.1);
+      return sig ? `el efecto más claro aparece a los <b>${sig.k} días hábiles</b>${sig.k === 5 ? " (una semana), como en el modelo del curso" : ""}` +
+        (vuelve ? `, pero entre los días ${vuelve.desde} y ${vuelve.hasta} se devuelve` : "") +
+        `. Sumando todo el mes: ${f(total)}. ${total.p > 0.1 ? "La incertidumbre mueve el dólar por unos días, pero no de forma permanente." : "El efecto se mantiene en el mes."}`
+        : `ningún día muestra un efecto claro; sumando el mes: ${f(total)}.`; })()}</span></div>`;
+}
 function renderDolar() {
   const E = Mo?.errores || {}, D = Mo?.dolar, C = Mo?.contagio;
   let h = `<div class="panel"><header><h2>El dólar</h2><span class="sub">VARX con incertidumbre (DEPUC), tasa a 10 años y cobre · bandas GARCH</span></header>
@@ -647,6 +697,7 @@ function renderDolar() {
         ${ef.cobre_baja_10 != null ? `<li>Si el <b>cobre</b> baja 10%: dólar <b>${ef.cobre_baja_10 >= 0 ? "+" : ""}${num(ef.cobre_baja_10, 1)} pesos</b>${sig("D_lcobre_L1")}.</li>` : ""}
         <li><b>Volatilidad (GARCH):</b> hoy ${pct(g.vol_hoy, 1)} anual; normal ${pct(g.vol_larga, 1)}. ${g.vol_hoy > g.vol_larga * 1.15 ? "<b>Más agitado</b> que lo normal." : g.vol_hoy < g.vol_larga * 0.85 ? "<b>Más tranquilo</b> que lo normal." : "Normal."}</li>
         ${gx ? `<li><b>GARCH-X:</b> ${gx.mejora ? `la DEPUC ayuda a explicar cuánto se mueve el dólar (p = ${num(gx.p, 3)})${gx.p > 0.02 ? ", aunque justo en el límite: puede cambiar con más datos" : ""}.` : `la DEPUC no explica el tamaño de los movimientos (p = ${num(gx.p, 2)}).`}</li>` : ""}</ul></div>
+      ${D.perfil_depuc ? graficoPerfil(D.perfil_depuc) : ""}
       <div class="note"><b>Modelo</b><br>VARX con ${D.rezagos} rezagos. Endógenas: ${esc(D.variables.endogenas.join(", "))}. Exógenas: ${esc(D.variables.exogenas.join(", ") || "ninguna")}.<br>
         <span class="faint">Fuentes: ${Object.entries(D.fuentes).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(" · ")}</span></div></div>`;
   } else h += `<p class="vacio">No se pudo calcular: ${esc(E.dolar || "sin datos")}</p>`;

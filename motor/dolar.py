@@ -343,8 +343,15 @@ def correr(p_panel=None, local=None, retro_pasos=60):
         except Exception as ex:
             print(f"  GARCH-X: {ex}")
 
+    perfil = None
+    if "D_ldepuc" in x:
+        try:
+            perfil = perfil_depuc(x)
+        except Exception as ex:
+            print(f"  perfil DEPUC: {ex}")
     tc = x["tc"]
     return {
+        "perfil_depuc": perfil,
         "fecha": ult, "tc": float(tc.iloc[-1]), "fuentes": fuentes, "rezagos": p, "modelo": firma(x),
         "variables": {"endogenas": endog, "exogenas": exog},
         "r1m": float(tc.iloc[-1] / tc.iloc[-22] - 1) if len(tc) > 22 else None,
@@ -356,3 +363,27 @@ def correr(p_panel=None, local=None, retro_pasos=60):
         "marcador": evaluar(reg, x),
         "serie": [{"f": i.strftime("%Y-%m-%d"), "tc": float(v)} for i, v in tc.iloc[-260:].items()],
     }
+
+
+def perfil_depuc(x, max_lag=30):
+    """¿Cuantos dias despues de que sube la incertidumbre (DEPUC) se mueve el dolar?
+    Regresion del cambio diario del dolar sobre la DEPUC rezagada 0..30 dias (todas juntas), con 5
+    rezagos del dolar y de la tasa como control y errores robustos (Newey-West)."""
+    import statsmodels.api as sm
+    cols = {f"tc{l}": x["D_tc"].shift(l) for l in range(1, 6)}
+    if "D_tasa" in x:
+        cols.update({f"ta{l}": x["D_tasa"].shift(l) for l in range(1, 6)})
+    cols.update({f"d{k}": x["D_ldepuc"].shift(k) for k in range(0, max_lag + 1)})
+    dd = pd.concat([x["D_tc"], pd.DataFrame(cols)], axis=1).dropna()
+    m = sm.OLS(dd["D_tc"], sm.add_constant(dd.drop(columns="D_tc"))).fit(cov_type="HAC", cov_kwds={"maxlags": 5})
+    lags = [{"k": k, "efecto": float(m.params[f"d{k}"] * np.log(1.10)), "p": float(m.pvalues[f"d{k}"])}
+            for k in range(0, max_lag + 1)]
+
+    def suma(a, b):
+        R = np.zeros((1, len(m.params)))
+        for k in range(a, b + 1):
+            R[0, list(m.params.index).index(f"d{k}")] = 1
+        t = m.t_test(R)
+        return {"desde": a, "hasta": b, "efecto": float(np.ravel(t.effect)[0] * np.log(1.10)), "p": float(np.ravel(t.pvalue)[0])}
+    tramos = [suma(0, 0), suma(1, 4), suma(5, 5), suma(6, 10), suma(11, 20), suma(21, max_lag), suma(0, max_lag)]
+    return {"lags": lags, "tramos": tramos, "n": int(len(dd))}

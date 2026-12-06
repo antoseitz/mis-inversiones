@@ -220,6 +220,49 @@ def armar_cartera(todas, p, f, info, acciones, marc):
                                 "por_mercado": marc["por_mercado"].get("lista", {})}}
 
 
+ETF_MERCADO = {"EE.UU.": "SPY", "Europa": "VGK", "Japón": "EWJ", "Corea": "EWY", "Taiwán": "EWT",
+               "Hong Kong": "FXI", "India": "INDA", "Asia (ADR en Nueva York)": "VWO"}
+
+
+def estado_mercados(cartera, mercados_tabla, uni, marc):
+    """Veredicto simple por mercado, con reglas fijas (tendencia del mercado completo = 'time-series
+    momentum', Moskowitz, Ooi y Pedersen 2012) y sus razones en palabras."""
+    filas = {m["ticker"]: m for m in mercados_tabla}
+    pm = marc["por_mercado"].get("mercado", {})
+    out = {}
+    for mk in cartera.get("por_mercado", {}):
+        etf = filas.get(ETF_MERCADO.get(mk, ""), {})
+        acc = [u for u in uni.values() if u["k"] == "accion" and u["mk"] == mk and u["e"] in ("mantener", "considerar vender")]
+        amplitud = sum(u["e"] == "mantener" for u in acc) / len(acc) if acc else None
+        pts, razones = 0, []
+        if etf:
+            if etf.get("sobre_ma200"):
+                pts += 1; razones.append(f"el mercado ({etf['nombre']}) está sobre su promedio de 200 días: tendencia al alza")
+            else:
+                razones.append(f"el mercado ({etf['nombre']}) está bajo su promedio de 200 días: tendencia a la baja")
+            r12 = etf.get("r12")
+            if r12 is not None and np.isfinite(r12):
+                if r12 > 0:
+                    pts += 1
+                razones.append(f"en 12 meses {'subió' if r12 > 0 else 'bajó'} {abs(r12) * 100:.0f}% medido en pesos")
+            v3, vl = etf.get("vol_3m"), etf.get("vol_larga")
+            if v3 and vl and np.isfinite(v3) and np.isfinite(vl):
+                if v3 > 1.25 * vl:
+                    pts -= 1; razones.append("está más agitado que lo normal (GARCH): más riesgo de corto plazo")
+                elif v3 < 0.85 * vl:
+                    razones.append("está más tranquilo que lo normal (GARCH)")
+        if amplitud is not None:
+            if amplitud >= 0.5:
+                pts += 1
+            razones.append(f"{amplitud * 100:.0f}% de sus acciones cumplen la regla (sobre su promedio y con fuerza)")
+        st = pm.get(mk, {})
+        dif = (st.get("media_cierre") - st.get("media_apertura")) if st.get("n") and st.get("media_cierre") is not None else None
+        out[mk] = {"veredicto": "favorable" if pts >= 3 else "neutral" if pts == 2 else "desfavorable", "puntos": pts,
+                   "razones": razones, "etf": etf.get("ticker"), "amplitud": amplitud,
+                   "dif_cierre_vs_apertura": dif}
+    return out
+
+
 def correr_modelos(p, sint):
     """Dolar (VARX + GARCH/GARCH-X), contagio desde Nueva York (VARX) y correlaciones (DCC).
     Si algo falla, la pagina igual se publica: el error queda anotado."""
@@ -232,6 +275,7 @@ def correr_modelos(p, sint):
         traceback.print_exc()
         out["errores"]["dolar"] = f"{ex.__class__.__name__}: {ex}"
         out["errores"]["dolar_fuentes"] = dict(dolar.ULTIMAS_FUENTES)
+    idx = None
     try:
         idx = modelos.sintetico_indices(p.cierre.index) if sint else pd.DataFrame()
         for intento in range(3):         # tras bajar 5.000 acciones Yahoo a veces corta: reintentar
@@ -239,12 +283,24 @@ def correr_modelos(p, sint):
                 break
             import time
             time.sleep(30 * (intento + 1))
-            idx = datos._bajar(list(modelos.INDICES), "5y", lote=20)["Close"]
+            try:
+                idx = datos._bajar(list(modelos.INDICES), "5y", lote=20)["Close"]
+            except Exception as ex:
+                print(f"  indices: {ex.__class__.__name__}")
         idx.index = pd.to_datetime(idx.index).tz_localize(None) if getattr(idx.index, "tz", None) else pd.to_datetime(idx.index)
         out["contagio"] = modelos.contagio(idx)
         out["shock"] = modelos.estudio_shock(idx["^GSPC"])
+        out["contagio_fuente"] = "indices oficiales (Yahoo)"
     except Exception as ex:
-        out["errores"]["contagio"] = f"{ex.__class__.__name__}: {ex}"
+        # respaldo: indices armados con el promedio de las acciones de cada bolsa que ya bajamos
+        print(f"  contagio con indices fallo ({ex.__class__.__name__}); uso el promedio de las acciones de cada bolsa")
+        try:
+            idx2 = modelos.indices_desde_panel(p)
+            out["contagio"] = modelos.contagio(idx2)
+            out["shock"] = modelos.estudio_shock(idx2["^GSPC"])
+            out["contagio_fuente"] = "promedio de las acciones de cada bolsa (respaldo)"
+        except Exception as ex2:
+            out["errores"]["contagio"] = f"{ex2.__class__.__name__}: {ex2}"
     try:
         cols = [c for c in modelos.ETF_DCC if c in p.cierre]
         out["dcc"] = modelos.dcc(p.cierre[cols])
@@ -367,6 +423,8 @@ def main():
     nuevas_hoy = set(todas.loc[(todas["tipo"] == "recomendada") & (todas["fecha"] == cal[-1].strftime("%Y-%m-%d")), "ticker"])
     for x in cartera["hoy"]:
         x["nueva"] = x["ticker"] in nuevas_hoy
+    cartera["estado_mercados"] = estado_mercados(cartera, mapa_mercados(p, instr, f),
+                                                 estado_universo(p, f, info, acciones, cartera["hoy"]), marc)
     guardar("universo.json", {"fecha": cal[-1], "usdclp": p.usdclp.iloc[-1], "plazo": config.PLAZO["recomendada"],
                               "costo": config.COSTO_POR_LADO, "i": estado_universo(p, f, info, acciones, cartera["hoy"])},
             compacto=True)

@@ -175,3 +175,24 @@ def estudio_shock(sp: pd.Series, umbral=-0.02) -> dict:
                        "pct_sube": float((tras > 0).mean()) if len(tras) else None,
                        "normal": float(fut.dropna().mean())}
     return out
+
+
+GRUPOS_BOLSA = {"^N225": (".T",), "^KS11": (".KS", ".KQ"), "^TWII": (".TW",), "^HSI": (".HK",),
+                "^BSESN": (".NS", ".BO"), "^STOXX50E": (".DE", ".PA", ".AS", ".MC", ".MI"), "^IPSA": (".SN",)}
+
+
+def indices_desde_panel(p) -> pd.DataFrame:
+    """Respaldo si Yahoo no entrega los indices: el promedio diario de las acciones de cada bolsa
+    (solo dias en que esa bolsa opero), y el SPY como Nueva York."""
+    cl = p.cierre_bruto
+    r = np.log(cl).diff()
+    out = {"^GSPC": cl["SPY"]} if "SPY" in cl else {}
+    for nombre, sufs in GRUPOS_BOLSA.items():
+        cols = [c for c in cl.columns if c.endswith(sufs)]
+        if len(cols) < 5:
+            continue
+        m = r[cols].mean(axis=1, skipna=True)
+        abiertos = cl[cols].notna().mean(axis=1) > 0.5          # feriado local: ese dia no cuenta
+        m = m.where(abiertos)
+        out[nombre] = np.exp(m.fillna(0).cumsum()).where(abiertos)
+    return pd.DataFrame(out)
