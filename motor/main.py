@@ -263,6 +263,19 @@ def estado_mercados(cartera, mercados_tabla, uni, marc):
     return out
 
 
+def calendario(dias=45):
+    """Eventos importantes de los proximos dias (universo/calendario.csv, editable a mano)."""
+    f = RAIZ / "universo" / "calendario.csv"
+    if not f.exists():
+        return []
+    c = pd.read_csv(f)
+    c["fecha"] = pd.to_datetime(c["fecha"])
+    hoy = pd.Timestamp.today().normalize()
+    c = c[(c["fecha"] >= hoy - pd.Timedelta(days=1)) & (c["fecha"] <= hoy + pd.Timedelta(days=dias))].sort_values("fecha")
+    return [{"fecha": r.fecha.strftime("%Y-%m-%d"), "evento": r.evento, "alcance": r.alcance,
+             "importancia": r.importancia, "nota": r.nota if isinstance(r.nota, str) else ""} for r in c.itertuples()]
+
+
 def correr_modelos(p, sint):
     """Dolar (VARX + GARCH/GARCH-X), contagio desde Nueva York (VARX) y correlaciones (DCC).
     Si algo falla, la pagina igual se publica: el error queda anotado."""
@@ -410,6 +423,16 @@ def main():
     marc = registro.marcador(todas, res, instr)
     cartera = armar_cartera(todas, p, f, info, acciones, marc)
     cartera["hoy"] = seleccion_hoy(cand, p, f, info, grupos)
+    # corto plazo: las 5 mejores de hoy (misma funcion de seleccion, sin limite por grupo)
+    fila_c = cand["corto"].loc[cal[-1]].dropna().sort_values(ascending=False).head(config.MAX_POR_DIA["corto"])
+    cartera["corto"] = seleccion_hoy(cand, p, f, info, grupos, list(fila_c.items()))
+    for a in cartera["corto"]:
+        a["peso"] = 1.0 / max(len(cartera["corto"]), 1)
+    hc = config.PLAZO["corto"]
+    cartera["evidencia_corto"] = {"todas": marc["tipos"].get("corto", {}).get(str(hc), {}).get("todas", {}),
+                                  "vivo": marc["tipos"].get("corto", {}).get(str(hc), {}).get("vivo", {}),
+                                  "veredicto": marc["veredicto"].get("corto", {}),
+                                  "por_mercado": marc["por_mercado"].get("corto", {})}
     cartera["por_mercado"] = {mk: seleccion_hoy(cand, p, f, info, grupos, l)
                               for mk, l in senales.por_mercado_del_dia(cand["mercado"], cal[-1], mercados).items()}
     cartera["evidencia_mercado"] = {mk: {"todas": marc["por_mercado"].get("mercado", {}).get(mk, {})}
@@ -469,8 +492,9 @@ def main():
         "spy_clp_r1m": spy_clp.iloc[-1] / spy_clp.iloc[-22] - 1,
         "costos": config.COSTO_POR_LADO,
         "nombres": config.NOMBRES_SENAL, "descripciones": config.DESCRIPCION_SENAL,
-        "senales": sorted([x for x in lista if x["tipo"] not in ("recomendada", "lista", "mercado")],
+        "senales": sorted([x for x in lista if x["tipo"] not in ("recomendada", "lista", "mercado", "corto")],
                           key=lambda r: (list(config.NOMBRES_SENAL).index(r["tipo"]), -r["puntaje"])),
+        "calendario": calendario(),
         "cartera": cartera,
         "mercados": mapa_mercados(p, instr, f),
     })

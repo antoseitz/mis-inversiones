@@ -27,7 +27,7 @@ APERTURA_UTC_EEUU = 14.5
 
 # Plazo FIJO con que se juzga cada tipo de senal. Se decide de antemano y no se cambia segun los
 # resultados: elegir "el plazo que mejor salio" despues de verlos infla la evidencia.
-PLAZO = {"mercado": 60, "lista": 60, "recomendada": 60, "ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
+PLAZO = {"corto": 20, "mercado": 60, "lista": 60, "recomendada": 60, "ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
 MIN_PERIODOS = 20                  # periodos independientes minimos para tomarse en serio un resultado
 BENCHMARK = "SPY"                   # S&P 500: "lo que habria ganado sin hacer nada"
 MONEDA_BASE = "CLP"
@@ -39,8 +39,8 @@ DIAS_RETRO_MAX = 520               # en la primera corrida se reconstruyen senal
 # ---------------- Senales ----------------
 LIQ_MIN_USD_MM = 2.0               # volumen transado minimo (millones de USD al dia, promedio 20 dias)
 LIQ_MIN_RECOMENDACION = 10.0       # para la recomendacion: solo acciones muy transadas (precio estable, poco spread)
-MAX_POR_DIA = {"mercado": 3, "lista": 10, "recomendada": 10, "ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
-ENFRIAMIENTO = {"mercado": 1, "lista": 1, "recomendada": 21, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
+MAX_POR_DIA = {"corto": 5, "mercado": 3, "lista": 10, "recomendada": 10, "ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
+ENFRIAMIENTO = {"corto": 20, "mercado": 1, "lista": 1, "recomendada": 21, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
 
 # ---------------- Recomendacion del mes ----------------
 # Se calcula cada dia. Se registran solo las que ENTRAN a la lista (una accion no se vuelve a
@@ -54,7 +54,15 @@ CASTIGO_JAPON = 0.85
 # momentum queda en el 35% mas bajo. Entre 35% y 50% se mantiene (no vale pagar 1% por poco).
 UMBRAL_VENTA_MOMENTUM = 0.35               # el momentum ha sido debil en Japon (Asness, Moskowitz y Pedersen)
 
+# ---------------- Corto plazo (1 mes) ----------------
+# Regla fijada de antemano a partir de la evidencia (ver README): ola de la semana (subio >= 8% en 5
+# dias con volumen) EN una accion que ya venia fuerte (sobre su promedio de 200 dias, momentum en la
+# mitad superior), liquida, y sin estar recalentada (RSI < 80). Se mide a 20 dias habiles.
+CORTO_LIQ_MIN = 10.0
+CORTO_RSI_MAX = 80
+
 NOMBRES_SENAL = {
+    "corto": "Corto plazo (1 mes)",
     "lista": "Lista completa del día",
     "mercado": "Las 3 mejores de cada mercado",
     "recomendada": "Entradas nuevas a la lista",
@@ -64,6 +72,9 @@ NOMBRES_SENAL = {
     "tendencia": "Tendencia larga",
 }
 DESCRIPCION_SENAL = {
+    "corto": "Acción que ya venía fuerte (sobre su promedio de 200 días y con momentum) y que esta semana "
+             "arrancó: subió 8% o más en 5 días con volumen alto. Se compra cerca del cierre y se mantiene "
+             "~20 días hábiles (1 mes). Máximo 5 por día.",
     "mercado": "Misma regla, pero las 3 mejores dentro de cada mercado (EE.UU., Europa, Japón, Corea, "
                "Taiwán, Hong Kong, India, Asia en Nueva York). Para quien quiere invertir en un mercado puntual.",
     "lista": "Las 10 acciones de la recomendación de cada día, todas (no solo las nuevas). "

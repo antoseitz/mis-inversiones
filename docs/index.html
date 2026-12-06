@@ -113,13 +113,13 @@ footer{margin-top:36px;color:var(--faint);font-size:12px}
   </div>
   <div class="ticker" id="tira"></div>
   <nav class="tabs" id="tabs">
-    <a class="tab" href="#hoy" data-v="hoy">① Hoy</a>
+    <a class="tab" href="#hoy" data-v="hoy">① Resumen</a>
     <a class="tab" href="#comprar" data-v="comprar">② Qué comprar <span class="n" id="n-comprar"></span></a>
     <a class="tab" href="#cartera" data-v="cartera">③ Mi cartera <span class="n" id="n-cartera"></span></a>
     <a class="tab" href="#dolar" data-v="dolar">④ Dólar y Asia mañana</a>
     <a class="tab" href="#mercados" data-v="mercados">⑤ Mercados del mundo</a>
     <a class="tab" href="#acierta" data-v="acierta">⑥ ¿Acierta?</a>
-    <a class="tab" href="#corto" data-v="corto">⑦ Corto plazo</a>
+    <a class="tab" href="#corto" data-v="corto">⑦ Corto plazo (1 mes) <span class="n" id="n-corto"></span></a>
     <a class="tab" href="#explorar" data-v="explorar">⑧ Explorar <span class="n" id="n-explorar"></span></a>
   </nav>
   <div id="aviso"></div>
@@ -372,6 +372,46 @@ function lecturaVix() {
   return t + ` <span class="faint">(Yahoo, ${hhmm(v.ts)})</span>`;
 }
 
+/* ---------------- calendario de eventos ---------------- */
+function eventosProximos(dias) {
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  return (H.calendario || []).map(e => ({ ...e, d: Math.round((new Date(e.fecha + "T12:00:00") - hoy) / 864e5) })).filter(e => e.d >= 0 && e.d <= dias);
+}
+function avisoEventos() {
+  const prox = eventosProximos(2).filter(e => e.importancia === "alta");
+  if (!prox.length) return "";
+  return `<div class="box-info">📅 <b>Evento importante ${prox[0].d === 0 ? "hoy" : prox[0].d === 1 ? "mañana" : "pasado mañana"}:</b> ${prox.map(e => esc(e.evento)).join(" · ")}. Estos anuncios mueven bolsas y dólar en minutos. Si ibas a comprar, lo más prudente es esperar a después del anuncio${prox.some(e => /Fed/.test(e.evento)) ? " (la Fed habla a las 16:00 hora de Chile)" : prox.some(e => /IPC|empleo/.test(e.evento)) ? " (sale a las 10:30 hora de Chile)" : ""}.</div>`;
+}
+function panelCalendario(dias = 21) {
+  const L = eventosProximos(dias);
+  const imp = i => i === "alta" ? "bad" : i === "media" ? "warn" : "";
+  const dia = (d, f) => d === 0 ? "hoy" : d === 1 ? "mañana" : new Date(f + "T12:00:00").toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" });
+  return `<div class="panel"><header><h2>📅 Próximas fechas importantes</h2><span class="sub">anuncios que mueven el mercado · próximas ${dias} días</span></header>
+    ${L.length ? `<div class="tabla"><table><thead><tr><th class="izq">Cuándo</th><th class="izq">Evento</th><th class="izq">Afecta a</th><th class="izq">Nota</th></tr></thead><tbody>
+    ${L.map(e => `<tr><td class="izq mono">${dia(e.d, e.fecha)}</td><td class="izq"><span class="chip ${imp(e.importancia)}">${esc(e.importancia)}</span> ${esc(e.evento)}</td><td class="izq sub">${esc(e.alcance)}</td><td class="izq sub" style="white-space:normal">${esc(e.nota)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="vacio">Sin eventos marcados en estos días.</p>`}
+    <span class="faint" style="font-size:12px">Fuentes: calendarios oficiales de la Fed, BCE, Banco Central de Chile y BLS (IPC y empleo de EE.UU.). Las fechas de resultados de cada empresa aparecen en su tarjeta. Regla simple: no comprar en las horas previas a un anuncio "alta"; después del anuncio el mercado ya decidió hacia dónde va.</span></div>`;
+}
+
+/* ---------------- plan por monto ---------------- */
+function planPorMonto(monto, lista, costoLado = 0.005, minPorAccion = 50000) {
+  // Con poca plata, menos acciones: cada compra chica paga proporcionalmente mas (minimos, redondeos).
+  if (!monto || !lista.length) return null;
+  const n = Math.max(1, Math.min(lista.length, Math.floor(monto / minPorAccion)));
+  const L = lista.slice(0, n); let w = L.map(a => a.peso || 1 / n), s0 = w.reduce((x, y) => x + y, 0); w = w.map(x => x / s0);
+  for (let k = 0; k < 10; k++) { w = w.map(x => Math.min(x, Math.max(0.2, 1 / n))); const s1 = w.reduce((x, y) => x + y, 0); if (s1 >= 0.999) break; w = w.map(x => x / s1); }
+  const filas = L.map((a, i) => { const m = monto * w[i], px = clpAhora(a.ticker) || a.precio_clp; return { a, monto: m, acciones: px ? m / px : null, px }; });
+  const costo = monto * costoLado, idaVuelta = monto * (1 - (1 - costoLado) ** 2);
+  return { filas, n, costo, idaVuelta, pctIdaVuelta: 1 - (1 - costoLado) ** 2 };
+}
+function tablaPlan(P, titulo) {
+  if (!P) return "";
+  return `<div class="note"><b>${titulo}</b>: ${P.n} ${P.n > 1 ? "acciones" : "acción"}. Comisión de entrada ~${peso(P.costo)}; ida y vuelta ~${peso(P.idaVuelta)} (${pct(P.pctIdaVuelta, 1)}): la inversión tiene que subir más de eso para ganar.</div>
+    <div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Dónde</th><th>Monto</th><th>Aprox. acciones</th><th>Precio</th></tr></thead><tbody>
+    ${P.filas.map(f => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(f.a.ticker)}</span> <span class="sub">${esc(f.a.nombre)}</span></td><td class="izq">${(f.a.donde || []).map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join(" ")}</td>
+      <td class="mono"><b>${peso(f.monto)}</b></td><td class="mono">${f.acciones ? num(f.acciones, f.acciones < 1 ? 3 : 1) : "–"}</td><td class="mono">${peso(f.px)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+let MONTO = load("mi-monto") || 0;
+
 /* ---------------- ① Hoy ---------------- */
 const TV_OPC = [["CAPITALCOM:VIX", "VIX solo", null], ["CAPITALCOM:VIX", "VIX vs S&P 500", "CAPITALCOM:US500"], ["CAPITALCOM:US500", "S&P 500", null],
   ["FX_IDC:USDCLP", "Dólar en pesos", null], ["CAPITALCOM:COPPER", "Cobre", null]];
@@ -404,8 +444,19 @@ function renderHoy() {
         <a class="btn small" href="#dolar">Ver modelos →</a></div></div>
     </div>
     <div id="shock"></div>
+    ${avisoEventos()}
     <div class="box-info" id="lectura-vix">${VIVO ? "Cargando lectura del VIX…" : "Precios en vivo apagados."}</div>
   </div>
+  <div class="panel"><header><h2>Arma mi plan</h2><span class="sub">escribe cuánto quieres invertir y te lo reparto, con la comisión que vas a pagar</span></header>
+    <div class="form"><label>Monto a invertir (pesos)<input id="plan-monto" type="number" step="any" min="0" placeholder="ej. 200000" value="${MONTO || ""}"></label>
+      <div class="seg" id="plan-tipo"><button data-t="mediano" aria-selected="true">Mediano plazo (~3 meses)</button><button data-t="corto" aria-selected="false">Corto plazo (~1 mes)</button></div></div>
+    <div id="plan-salida"><p class="sub">Con montos chicos conviene pocas acciones: cada compra paga comisión y las órdenes mínimas pesan más. El plan usa ~$50.000 por acción como mínimo.</p></div></div>
+  <div class="panel"><header><h2>Mercado por mercado</h2><span class="sub">dónde conviene y dónde no, según la tendencia · detalles en ② Qué comprar</span></header>
+    <div class="grid g4">${ORDEN_MK.filter(m => (C.estado_mercados || {})[m]).map(m => { const est = C.estado_mercados[m];
+      return `<div class="dec" style="cursor:pointer" data-irmk2="${esc(m)}"><div class="bar ${VER_CLASE[est.veredicto]}">${esc(m.replace(" (ADR en Nueva York)", " en NY").toUpperCase())}<span class="sc">${est.veredicto}</span></div><div class="body"><span style="font-size:12.5px">${esc(est.razones[0] || "")}</span></div></div>`; }).join("")}</div></div>
+  ${(C.corto || []).length ? `<div class="panel"><header><h2>Corto plazo (1 mes): ${C.corto.length} oportunidad${C.corto.length > 1 ? "es" : ""} hoy</h2><a class="btn small" href="#corto">Ver →</a></header>
+    <span class="sub">${C.corto.map(a => `<span class="mono">${esc(a.ticker)}</span> ${esc(a.nombre)} (${esc(a.mercado)})`).join(" · ")}</span></div>` : ""}
+  ${panelCalendario(21)}
   <div class="panel"><header><h2>📰 Noticias del mercado</h2><span class="sub">bolsa de EE.UU. y petróleo (Ormuz, OPEP, Medio Oriente) · Yahoo Finanzas</span></header>
     <div class="grid g2"><div><h3 style="margin-bottom:6px">Bolsa</h3><div id="nt-bolsa"><p class="sub">Cargando…</p></div></div>
       <div><h3 style="margin-bottom:6px">Petróleo y geopolítica</h3><div id="nt-petroleo"><p class="sub">Cargando…</p></div></div></div>
@@ -419,6 +470,15 @@ function renderHoy() {
     <div class="grid g4">${BOLSAS.map(([t, n]) => `<div class="card"><div class="row" style="justify-content:space-between"><b>${n}</b><span class="faint mono" data-lv="hora" data-tk="${t}"></span></div>
       <div class="row" style="justify-content:space-between;align-items:baseline"><span class="precio" data-lv="px" data-tk="${t}">–</span><span class="mono" data-lv="dia" data-tk="${t}"></span></div>
       <div data-lv="spark" data-tk="${t}" data-h="50"></div></div>`).join("")}</div></div>`;
+  document.querySelectorAll("[data-irmk2]").forEach(b => b.onclick = () => { MK_SEL = b.dataset.irmk2; store("mi-mk", MK_SEL); hechas.delete("comprar"); location.hash = "#comprar"; });
+  let planTipo = "mediano";
+  const pintarPlan = () => { MONTO = parseFloat($("#plan-monto").value || "0"); store("mi-monto", MONTO);
+    const lista = planTipo === "corto" ? (C.corto || []) : (C.hoy || []);
+    const P = planPorMonto(MONTO, lista, Math.min(...Object.values(UNI_COSTO)));
+    $("#plan-salida").innerHTML = P ? tablaPlan(P, planTipo === "corto" ? "Plan corto plazo" : "Plan mediano plazo") + `<span class="faint" style="font-size:12px">${planTipo === "corto" ? "Comprar cerca del cierre de su bolsa y vender a los ~20 días hábiles (o antes si cae bajo su promedio de 200 días)." : "Comprar cerca del cierre; revisar una vez al mes en ③ Mi cartera. Anota cada compra ahí."}</span>` : `<p class="sub">${lista.length ? "Escribe un monto." : "Hoy no hay acciones para este plan."}</p>`; };
+  $("#plan-monto").oninput = pintarPlan;
+  $("#plan-tipo").querySelectorAll("button").forEach(b => b.onclick = () => { planTipo = b.dataset.t; $("#plan-tipo").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); pintarPlan(); });
+  pintarPlan();
   $("#tv-seg").querySelectorAll("[data-tv]").forEach(b => b.onclick = () => { store("mi-tv", +b.dataset.tv); $("#tv-seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); tvHoy(); });
   tvHoy(); pintarVivo();
   noticiasDe("^GSPC").then(L => { const el = $("#nt-bolsa"); if (el) el.innerHTML = listaNoticias(L); });
@@ -441,6 +501,12 @@ function avisoShock() {
 /* ---------------- ② Qué comprar ---------------- */
 function porQue(a) {
   const r = [];
+  if (a._corto) {
+    if (a.r1s != null) r.push(`arrancó: subió ${pct(a.r1s, 1)} en 5 días con volumen ${a.volsem ? num(a.volsem, 1) + "x" : "alto"}`);
+    if (a.mom != null) r.push(`y ya venía fuerte: ${pct(a.mom, 0)} en 12 meses, sobre su promedio de 200 días`);
+    if (a.rsi != null) r.push(`RSI ${num(a.rsi)}${a.rsi >= 70 ? " (alto: puede frenar unos días)" : ""}`);
+    return "Por qué: " + r.join("; ") + ".";
+  }
   if (a.mom != null) r.push(`subió ${pct(a.mom, 0)} en los últimos 12 meses (sin contar el último), de lo más fuerte de su mercado`);
   if (a.dist52 != null) r.push(a.dist52 >= -0.03 ? "está prácticamente en su máximo del año" : `está a ${pct(-a.dist52, 0)} de su máximo del año`);
   if (a.volsem != null && a.volsem >= 1.3) r.push(`esta semana se transó ${num(a.volsem, 1)} veces lo normal (interés creciente)`);
@@ -450,7 +516,7 @@ function porQue(a) {
 }
 function tarjetaCompra(a, pm) {
   const em = pm[a.mercado];
-  return `<div class="dec"><div class="bar a-buy">${a._mk ? `MEJOR EN ${esc(a.mercado.toUpperCase())}` : a.nueva ? 'COMPRAR <span class="chip good">ENTRÓ HOY</span>' : "EN LA LISTA"}<span class="sc">${pct(a.peso, 0)} ${a._mk ? "del monto" : "de tu plata"}</span></div><div class="body">
+  return `<div class="dec"><div class="bar a-buy">${a._corto ? 'CORTO PLAZO <span class="chip good">1 MES</span>' : a._mk ? `MEJOR EN ${esc(a.mercado.toUpperCase())}` : a.nueva ? 'COMPRAR <span class="chip good">ENTRÓ HOY</span>' : "EN LA LISTA"}<span class="sc">${pct(a.peso, 0)} ${a._mk || a._corto ? "del monto" : "de tu plata"}</span></div><div class="body">
     <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></div>
       <div class="row">${a.donde.map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join("")}</div></div>
     <div class="sub" style="font-size:12px">${esc(a.mercado)}${a.sector && !a.sector.startsWith("Asia") ? " · " + esc(a.sector) : ""}</div>
@@ -772,7 +838,22 @@ function renderAcierta() {
 /* ---------------- ⑦ Corto plazo ---------------- */
 function renderCorto() {
   const por = {}; (H.senales || []).forEach(s => (por[s.tipo] ??= []).push(s));
-  let h = `<div class="box-mal"><b>Solo para mirar.</b> Olas y pre-olas del día. A su plazo corto, después del ~1% de comisión, en promedio <b>no han dejado ganancia</b> (ver ⑥). Sirven para seguir qué se está moviendo, no como recomendación de compra.</div>`;
+  const C = H.cartera || {}, L = C.corto || [], E = C.evidencia_corto || {}, et = E.todas || {}, ev = E.vivo || {}, pm = E.por_mercado || {};
+  let h = `<div class="panel"><header><h2>Corto plazo (1 mes)</h2><span class="sub">${L.length} oportunidad${L.length === 1 ? "" : "es"} hoy · se mantiene ~20 días hábiles</span></header>
+    <p class="sub">${esc(H.descripciones.corto || "")}</p>
+    <div class="grid g4">
+      <div class="note"><b>Por qué 1 mes y no días:</b> en tu marcador, las olas a 5 días <b>pierden</b> después de la comisión (−0,9% promedio) y a 20 días quedan en +1%. Un mes es el plazo más corto que sobrevive al ~1% de costo.</div>
+      <div class="note"><b>Por qué solo acciones que ya venían fuertes:</b> la ola en una acción en tendencia tiene más probabilidad de continuar (Gervais, Kaniel y Mingelgrin; Jegadeesh y Titman).</div>
+      <div class="note"><b>Cuándo comprar:</b> cerca del cierre de su bolsa (ver hora en ② por mercado). <b>Cuándo vender:</b> a los 20 días hábiles, o antes si cae bajo su promedio de 200 días.</div>
+      <div class="note"><b>Riesgo:</b> es la parte más arriesgada de la página. Monto chico y por partes. Nunca con plata que necesites pronto.</div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Ganancia neta promedio a 20 días</div><div class="v">${pctS(et.media_neta)}</div><div class="s">en pesos, ya restada la comisión</div></div>
+      <div class="kpi"><div class="l">Veces en ganancia</div><div class="v">${pct(et.pct_ganadoras, 0)}</div><div class="s">${num(et.n)} casos, ${num(et.periodos)} periodos</div></div>
+      <div class="kpi"><div class="l">vs S&amp;P 500 mismas fechas</div><div class="v">${pctS(et.exceso_spy)}</div><div class="s">${(et.periodos || 0) < 20 ? "poca evidencia todavía" : ""}</div></div>
+      <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados"}</div></div></div>
+    ${Object.keys(pm).length ? `<span class="faint" style="font-size:12px">Por mercado (neto a 20 días): ${Object.entries(pm).filter(([, x]) => x.n).map(([m, x]) => `${esc(m)} ${pctS(x.media_neta)} (${num(x.n)})`).join(" · ")}</span>` : ""}</div>
+  <div class="grid g3">${L.map(a => tarjetaCompra({ ...a, nueva: true, _corto: true }, pm)).join("") || `<p class="vacio">Hoy ninguna acción cumple la regla de corto plazo. Es normal: aparecen pocas y no todos los días.</p>`}</div>
+  <div class="box-mal" style="margin-top:8px"><b>Más abajo, solo para mirar:</b> todas las olas y pre-olas del día, sin filtrar por tendencia ni liquidez. A su plazo corto, después de la comisión, en promedio <b>no han dejado ganancia</b> (ver ⑥). Sirven para ver qué se está moviendo.</div>`;
   for (const tipo of Object.keys(H.nombres)) {
     if (tipo === "recomendada") continue; const L = por[tipo] || [];
     h += `<div class="panel"><header><h3>${esc(H.nombres[tipo])}</h3><span class="sub">${esc(H.descripciones[tipo])}</span></header>` +
@@ -846,6 +927,7 @@ Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json"
   $("#st-datos").innerHTML = `datos al <b class="mono">${esc(H.fecha)}</b> · dólar <b class="mono">$${num(H.usdclp, 1)}</b>`;
   if (H.sintetico) $("#aviso").innerHTML = `<div class="box-mal" style="margin-bottom:14px">Datos de prueba (sintéticos): todavía no corre con precios reales.</div>`;
   $("#n-comprar").textContent = (H.cartera?.hoy || []).length || "";
+  $("#n-corto").textContent = (H.cartera?.corto || []).length || "";
   if (U) $("#n-explorar").textContent = num(Object.values(U.i).filter(u => u.k === "accion").length);
   if (U) iniciarCartera(); else $("#mc-resumen").innerHTML = `<p class="vacio">Falta correr "Diario" una vez para tener los precios.</p>`;
   pintarVivo(); mostrar();

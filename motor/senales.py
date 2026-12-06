@@ -56,6 +56,12 @@ def candidatos(f: dict, acciones: list) -> dict:
     sc[japon] = sc[japon] * config.CASTIGO_JAPON
     out["recomendada"] = sc.where(ok & (rmom >= 0.7))
     out["lista"] = out["recomendada"]
+
+    # Corto plazo: ola de la semana + tendencia ya formada + liquidez + no recalentada
+    rk_all = g["mom"].rank(axis=1, pct=True)
+    ok_c = ((g["liq"] >= config.CORTO_LIQ_MIN) & g["sobre_ma200"] & (rk_all >= 0.5)
+            & (g["r1s"] >= 8) & (g["volx5"] >= 1.3) & (g["r1d"] >= -2) & (g["rsi"] < config.CORTO_RSI_MAX))
+    out["corto"] = (g["r1s"] * g["volx5"].clip(upper=4) ** 0.5 + 10 * rk_all).where(ok_c)
     out["mercado"] = sc.where(ok & (rmom >= 0.7))
 
     ok = liq & (g["r1d"] >= 3) & (g["volx"] >= 1.5)
