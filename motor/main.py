@@ -233,8 +233,13 @@ def correr_modelos(p, sint):
         out["errores"]["dolar"] = f"{ex.__class__.__name__}: {ex}"
         out["errores"]["dolar_fuentes"] = dict(dolar.ULTIMAS_FUENTES)
     try:
-        idx = (modelos.sintetico_indices(p.cierre.index) if sint
-               else datos._bajar(list(modelos.INDICES), "5y", lote=20)["Close"])
+        idx = modelos.sintetico_indices(p.cierre.index) if sint else pd.DataFrame()
+        for intento in range(3):         # tras bajar 5.000 acciones Yahoo a veces corta: reintentar
+            if sint or ("^GSPC" in idx and idx["^GSPC"].notna().sum() > 300):
+                break
+            import time
+            time.sleep(30 * (intento + 1))
+            idx = datos._bajar(list(modelos.INDICES), "5y", lote=20)["Close"]
         idx.index = pd.to_datetime(idx.index).tz_localize(None) if getattr(idx.index, "tz", None) else pd.to_datetime(idx.index)
         out["contagio"] = modelos.contagio(idx)
         out["shock"] = modelos.estudio_shock(idx["^GSPC"])

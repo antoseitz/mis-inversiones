@@ -59,12 +59,27 @@ def contagio(idx: pd.DataFrame, origen="^GSPC") -> dict:
     import statsmodels.api as sm
     out = {}
     us = np.log(idx[origen].dropna()).diff().dropna() * 100
+    if len(us) < 300:
+        raise ValueError(f"sin datos suficientes de {origen} ({len(us)} dias)")
     for t in idx.columns:
         if t == origen:
             continue
+        try:
+            r = _contagio_uno(idx, t, us)
+        except Exception as e:
+            print(f"  contagio {t}: {e.__class__.__name__}")
+            continue
+        if r:
+            out[t] = r
+    return out
+
+
+def _contagio_uno(idx, t, us):
+    import statsmodels.api as sm
+    if True:
         y = np.log(idx[t].dropna()).diff().dropna() * 100
         if len(y) < 300:
-            continue
+            return None
         # NY del dia habil anterior (Asia y Europa cierran antes de que abra NY ese mismo dia)
         prev = us.reindex(us.index.union(y.index)).shift(1).ffill(limit=3).reindex(y.index)
         d = pd.DataFrame({"y": y, "y1": y.shift(1), "us": prev}).dropna()
@@ -83,7 +98,7 @@ def contagio(idx: pd.DataFrame, origen="^GSPC") -> dict:
             err_0.append((yv[:i].mean() - yv[i]) ** 2)
         caidas = d.loc[d["us"] <= -1.5, "y"]
         ult_us = float(us.iloc[-1])
-        out[t] = {
+        return {
             "nombre": INDICES.get(t, t), "b": float(m.params["us"]), "p": float(m.pvalues["us"]),
             "a": float(m.params["y1"]), "r2": float(m.rsquared), "n": int(len(d)),
             "acierto_direccion": float(np.mean(aciertos)), "acierto_base": float(np.mean(base)),
@@ -93,7 +108,6 @@ def contagio(idx: pd.DataFrame, origen="^GSPC") -> dict:
             "pronostico_manana": float(m.params["const"] + m.params["y1"] * d["y"].iloc[-1] + m.params["us"] * ult_us),
             "ny_ultimo": ult_us, "fecha_ny": us.index[-1].strftime("%Y-%m-%d"),
         }
-    return out
 
 
 # ------------------------------------------------------------------ 3. DCC-GARCH
