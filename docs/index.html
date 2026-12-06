@@ -718,16 +718,21 @@ function iniciarCartera() {
 /* ---------------- ④ Dólar y Asia mañana ---------------- */
 function graficoDolar(D) {
   const S = D.serie || []; if (S.length < 10) return "";
-  const W = 900, Hh = 240, pad = 46, fut = 20, P = D.pronostico.find(x => x.h === 20) || D.pronostico[D.pronostico.length - 1], ult = S[S.length - 1].tc;
+  const W = 900, Hh = 240, pad = 46, padR = 110, fut = 20, P = D.pronostico.find(x => x.h === 20) || D.pronostico[D.pronostico.length - 1], ult = S[S.length - 1].tc;
   const vals = S.map(x => x.tc).concat([P.lo80, P.hi80]), lo = Math.min(...vals) * 0.995, hi = Math.max(...vals) * 1.005, n = S.length + fut;
-  const X = i => pad + (W - pad - 10) * i / (n - 1), Y = v => 10 + (Hh - 40) * (1 - (v - lo) / (hi - lo)), i0 = S.length - 1;
+  const X = i => pad + (W - pad - padR) * i / (n - 1), Y = v => 10 + (Hh - 40) * (1 - (v - lo) / (hi - lo)), i0 = S.length - 1;
   const linea = S.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(x.tc).toFixed(1)}`).join("");
-  const ticks = [lo, (lo + hi) / 2, hi].map(v => `<text x="${pad - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#8fa0bb">${num(v)}</text><line x1="${pad}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d2a42"/>`).join("");
+  const ticks = [lo, (lo + hi) / 2, hi].map(v => `<text x="${pad - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#8fa0bb">${num(v)}</text><line x1="${pad}" x2="${W - padR}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d2a42"/>`).join("");
   return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Dólar último año y rango esperado">${ticks}
     <path d="M${X(i0)},${Y(ult)} L${X(n - 1)},${Y(P.hi80)} L${X(n - 1)},${Y(P.lo80)} Z" fill="#38bdf8" opacity=".18"/>
     <path d="${linea}" fill="none" stroke="#e6edf7" stroke-width="1.6"/><line x1="${X(i0)}" x2="${X(n - 1)}" y1="${Y(ult)}" y2="${Y(P.varx)}" stroke="#38bdf8" stroke-dasharray="4 3"/>
+    <text x="${X(n - 1) + 6}" y="${Y(P.hi80) + 4}" font-size="11" fill="#7dd3fc">techo $${num(P.hi80)}</text>
+    <text x="${X(n - 1) + 6}" y="${Y(P.lo80) + 4}" font-size="11" fill="#7dd3fc">piso $${num(P.lo80)}</text>
+    <text x="${X(n - 1) + 6}" y="${Y(P.varx) + 4}" font-size="11" fill="#e6edf7" font-weight="600">centro $${num(P.varx)}</text>
+    <circle cx="${X(i0)}" cy="${Y(ult)}" r="3" fill="#e6edf7"/><text x="${X(i0) - 8}" y="${Y(ult) + 14}" font-size="11" fill="#e6edf7" text-anchor="end">hoy $${num(ult)}</text>
     <text x="${pad}" y="${Hh - 8}" font-size="11" fill="#8fa0bb">${S[0].f}</text><text x="${X(i0) - 4}" y="${Hh - 8}" font-size="11" fill="#8fa0bb" text-anchor="end">hoy</text>
-    <text x="${W - 10}" y="${Hh - 8}" font-size="11" fill="#8fa0bb" text-anchor="end">+20 días</text></svg>`;
+    <text x="${X(n - 1)}" y="${Hh - 8}" font-size="11" fill="#8fa0bb" text-anchor="middle">+20 días</text></svg>
+    <span class="faint" style="font-size:12px">Línea blanca: dólar observado del último año. Línea punteada: el camino que proyecta el modelo. Abanico celeste: donde debería estar el dólar en 20 días hábiles con 80% de probabilidad (8 de cada 10 veces).</span>`;
 }
 function graficoPerfil(P) {
   const L = P.lags, W = 640, Hh = 160, pad = 30, mx = Math.max(...L.map(l => Math.abs(l.efecto)), 0.1);
@@ -747,6 +752,25 @@ function graficoPerfil(P) {
         `. Sumando todo el mes: ${f(total)}. ${total.p > 0.1 ? "La incertidumbre mueve el dólar por unos días, pero no de forma permanente." : "El efecto se mantiene en el mes."}`
         : `ningún día muestra un efecto claro; sumando el mes: ${f(total)}.`; })()}</span></div>`;
 }
+function veredictoDolar(D) {
+  const P = D.pronostico.find(x => x.h === 20) || D.pronostico[D.pronostico.length - 1], P5 = D.pronostico.find(x => x.h === 5);
+  const sd = Math.log(P.hi80 / P.varx) / 1.2816, dir = Math.log(P.varx / D.tc);
+  const cdf = z => 0.5 * (1 + Math.tanh(0.7978845608 * (z + 0.044715 * z ** 3)));   // aprox. de la normal
+  const pSube = cdf(dir / sd), mov = P.varx / D.tc - 1;
+  const sesgo = Math.abs(mov) < 0.005 ? "plano" : mov > 0 ? "al alza" : "a la baja";
+  const I = D.impulsos || {}, emp = I.empuje_exogenas_20d, ine = I.empuje_inercia_20d;
+  const drivers = ["depuc", "tasa10", "cobre"].filter(k => I[k]).map(k => { const v = I[k];
+    const txt = k === "tasa10" ? `${v.cambio >= 0 ? "+" : ""}${num(v.cambio * 100, 0)} puntos base` : `${v.cambio >= 0 ? "+" : ""}${pct(v.cambio, 1)}`;
+    const empuja = k === "cobre" ? (v.cambio < 0 ? "empuja el dólar al alza" : "empuja el dólar a la baja") : (v.cambio > 0 ? "empuja el dólar al alza" : "empuja el dólar a la baja");
+    return `${v.nombre}: ${txt} en la semana → ${Math.abs(v.cambio) < (k === "tasa10" ? 0.0005 : 0.01) ? "casi sin efecto" : empuja}`; });
+  const monto = 1000000, pesoBaja = monto * (P.lo80 / D.tc - 1), pesoSube = monto * (P.hi80 / D.tc - 1);
+  return `<div class="dec"><div class="bar ${sesgo === "al alza" ? "a-buy" : sesgo === "a la baja" ? "a-sell" : "a-hold"}">DÓLAR EN 20 DÍAS: ${sesgo.toUpperCase()}<span class="sc">centro $${num(P.varx)} (${pctS(mov, 1)})</span></div><div class="body">
+    <span style="font-size:15px"><b>Probabilidad de que el dólar esté más alto que hoy en 20 días hábiles: ${pct(pSube, 0)}</b>${Math.abs(pSube - 0.5) < 0.1 ? " (es casi una moneda al aire: el modelo no ve una dirección clara)" : pSube > 0.5 ? " (sesgo al alza, pero lejos de ser seguro)" : " (sesgo a la baja, pero lejos de ser seguro)"}.</span>
+    <span>Lo más probable (8 de cada 10 veces): entre <b>$${num(P.lo80)}</b> y <b>$${num(P.hi80)}</b>. En 5 días: $${num(P5?.lo80)}–$${num(P5?.hi80)}.</span>
+    <span><b>Qué significa para tu plata:</b> por cada $1.000.000 que tengas en acciones de afuera, el dólar solo podría sumarte hasta <b class="up">+$${num(pesoSube)}</b> o restarte hasta <b class="down">−$${num(Math.abs(pesoBaja))}</b> en un mes, aunque la acción no se mueva. ${mov < -0.003 ? "Como el sesgo es a la baja, compra de a poco (en varios días) en vez de todo hoy." : mov > 0.003 ? "Como el sesgo es al alza, comprar antes que después te favorece un poco." : "Sin sesgo claro: compra cuando te convenga por la acción, no por el dólar."}</span>
+    ${drivers.length ? `<span><b>Qué lo está moviendo esta semana:</b><ul class="razones">${drivers.map(d => `<li>${esc(d)}</li>`).join("")}${emp != null ? `<li>Sumando las variables externas, el modelo les atribuye <b>${emp >= 0 ? "+" : ""}${num(emp, 1)} pesos</b> en 20 días${ine != null ? `; la inercia propia del dólar y la tasa, <b>${ine >= 0 ? "+" : ""}${num(ine, 1)} pesos</b>` : ""}.</li>` : ""}</ul></span>` : ""}
+    <span class="faint" style="font-size:12px">Importante: en monedas, ningún modelo acierta la dirección de forma confiable (abajo está el marcador contra "se queda igual"). Lo que sí es confiable es el <b>rango</b>: te dice cuánto riesgo cambiario estás tomando.</span></div></div>`;
+}
 function renderDolar() {
   const E = Mo?.errores || {}, D = Mo?.dolar, C = Mo?.contagio;
   let h = `<div class="panel"><header><h2>El dólar</h2><span class="sub">VARX con incertidumbre (DEPUC), tasa a 10 años y cobre · bandas GARCH</span></header>
@@ -756,6 +780,7 @@ function renderDolar() {
     // "le gana" solo con muestra suficiente y prueba de Diebold-Mariano (p < 0,10)
     const gana = Object.values(mc).some(x => x.n >= 30 && x.ratio < 1 && x.dm_p != null && x.dm_p < 0.10), ef = D.efectos || {}, gx = D.garch_x, g = D.garch || {};
     const sig = k => D.coeficientes?.[k] ? (D.coeficientes[k].p < 0.10 ? ` <span class="faint">(p = ${num(D.coeficientes[k].p, 3)})</span>` : ` <span class="faint">(p = ${num(D.coeficientes[k].p, 2)}: no significativo, tómalo con cautela)</span>`) : "";
+    h += veredictoDolar(D);
     h += `<div class="kpis"><div class="kpi"><div class="l">Dólar observado (${esc(D.fecha)})</div><div class="v">$${num(D.tc, 2)}</div><div class="s">${pctS(D.r1m)} en el mes</div></div>` +
       D.pronostico.map(x => `<div class="kpi"><div class="l">En ${x.h} día${x.h > 1 ? "s" : ""} hábil${x.h > 1 ? "es" : ""} · 80% de probabilidad</div><div class="v">$${num(x.lo80)}–$${num(x.hi80)}</div><div class="s">centro $${num(x.varx)}</div></div>`).join("") + `</div>
       ${graficoDolar(D)}

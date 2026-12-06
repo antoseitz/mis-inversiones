@@ -355,6 +355,7 @@ def correr(p_panel=None, local=None, retro_pasos=60):
         "fecha": ult, "tc": float(tc.iloc[-1]), "fuentes": fuentes, "rezagos": p, "modelo": firma(x),
         "variables": {"endogenas": endog, "exogenas": exog},
         "r1m": float(tc.iloc[-1] / tc.iloc[-22] - 1) if len(tc) > 22 else None,
+        "impulsos": impulsos(d, x, m, p),
         "pronostico": [{"h": h, "varx": float(niv[h - 1]),
                         "lo80": float(niv[h - 1] * np.exp(-Z80 * sd[h - 1])),
                         "hi80": float(niv[h - 1] * np.exp(Z80 * sd[h - 1]))} for h in HS],
@@ -387,3 +388,28 @@ def perfil_depuc(x, max_lag=30):
         return {"desde": a, "hasta": b, "efecto": float(np.ravel(t.effect)[0] * np.log(1.10)), "p": float(np.ravel(t.pvalue)[0])}
     tramos = [suma(0, 0), suma(1, 4), suma(5, 5), suma(6, 10), suma(11, 20), suma(21, max_lag), suma(0, max_lag)]
     return {"lags": lags, "tramos": tramos, "n": int(len(dd))}
+
+
+def impulsos(d, x, m, p):
+    """Que paso en la ultima semana con cada variable y hacia donde empuja al dolar segun el modelo
+    (diferencia entre el pronostico a 20 dias con las exogenas conocidas y con exogenas en cero)."""
+    out = {}
+    try:
+        n = len(d)
+        for var, nombre in (("depuc", "incertidumbre (DEPUC)"), ("tasa10", "tasa a 10 años"), ("cobre", "cobre")):
+            if var in d and n > 6:
+                a, b = float(d[var].iloc[-6]), float(d[var].iloc[-1])
+                out[var] = {"nombre": nombre, "antes": a, "ahora": b,
+                            "cambio": (b / a - 1) if var != "tasa10" else (b - a)}
+        _, exog = _cols(x)
+        if exog:
+            H = 20
+            con = pronostico(m, x, p, H, exog_conocidas(x, H))[-1]
+            sin = pronostico(m, x, p, H, np.zeros((H, len(exog))))[-1]
+            out["empuje_exogenas_20d"] = float(con - sin)
+        # tendencia propia: lo que aporta la inercia del dolar y la tasa (pronostico con exogenas 0 menos nivel actual)
+        H = 20
+        out["empuje_inercia_20d"] = float(pronostico(m, x, p, H, np.zeros((H, len(exog))) if exog else None)[-1] - x["tc"].iloc[-1])
+    except Exception as e:
+        out["error"] = e.__class__.__name__
+    return out
