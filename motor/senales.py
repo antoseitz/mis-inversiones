@@ -55,6 +55,7 @@ def candidatos(f: dict, acciones: list) -> dict:
     sc[japon] = sc[japon] * config.CASTIGO_JAPON
     out["recomendada"] = sc.where(ok & (rmom >= 0.7))
     out["lista"] = out["recomendada"]
+    out["mercado"] = sc.where(ok & (rmom >= 0.7))
 
     ok = liq & (g["r1d"] >= 3) & (g["volx"] >= 1.5)
     out["ola_hoy"] = (g["r1d"] * g["volx"].clip(upper=6) ** 0.5 + 0.2 * g["r1s"]).where(ok)
@@ -93,7 +94,20 @@ def lista_del_dia(tabla: pd.DataFrame, d, grupos=None, n=None) -> list:
     return lista
 
 
-def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None) -> list:
+def por_mercado_del_dia(tabla: pd.DataFrame, d, mercados: dict, n=None) -> dict:
+    """Las n mejores de cada mercado ese dia."""
+    n = n or config.MAX_POR_DIA["mercado"]
+    fila = tabla.loc[d].dropna().sort_values(ascending=False)
+    out = {}
+    for tk, sc in fila.items():
+        mk = mercados.get(tk)
+        if mk is None or len(out.setdefault(mk, [])) >= n:
+            continue
+        out[mk].append((tk, float(sc)))
+    return out
+
+
+def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None, mercados=None) -> list:
     """Recorre las fechas nuevas en orden y elige las mejores de cada tipo, sin repetir una
     accion que ya se senalo hace menos de ENFRIAMIENTO dias (contando las ya registradas)."""
     pos = {d: i for i, d in enumerate(cal)}
@@ -115,6 +129,11 @@ def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None) -
     for d in fechas_nuevas:
         i = pos[d]
         for tipo, tabla in cand.items():
+            if tipo == "mercado":
+                for lista in por_mercado_del_dia(tabla, d, mercados or {}).values():
+                    for tk, sc in lista:
+                        elegidas.append({"fecha": d, "ticker": tk, "tipo": tipo, "puntaje": round(sc, 3)})
+                continue
             if tipo in ("recomendada", "lista"):
                 # "lista": se registran las 10 del dia, todas. "recomendada": solo las que entran
                 # (no estuvieron en la lista en los ultimos ENFRIAMIENTO dias). No se rellena con

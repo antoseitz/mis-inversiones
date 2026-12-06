@@ -366,7 +366,7 @@ function renderHoy() {
 /* ---------------- ② Qué comprar ---------------- */
 function tarjetaCompra(a, pm) {
   const em = pm[a.mercado];
-  return `<div class="dec"><div class="bar a-buy">${a.nueva ? 'COMPRAR <span class="chip good">ENTRÓ HOY</span>' : "EN LA LISTA"}<span class="sc">${pct(a.peso, 0)} de tu plata</span></div><div class="body">
+  return `<div class="dec"><div class="bar a-buy">${a._mk ? `MEJOR EN ${esc(a.mercado.toUpperCase())}` : a.nueva ? 'COMPRAR <span class="chip good">ENTRÓ HOY</span>' : "EN LA LISTA"}<span class="sc">${pct(a.peso, 0)} ${a._mk ? "del monto" : "de tu plata"}</span></div><div class="body">
     <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></div>
       <div class="row">${a.donde.map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join("")}</div></div>
     <div class="sub" style="font-size:12px">${esc(a.mercado)}${a.sector && !a.sector.startsWith("Asia") ? " · " + esc(a.sector) : ""}</div>
@@ -379,12 +379,39 @@ function tarjetaCompra(a, pm) {
     <div class="row" style="justify-content:space-between"><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈 Ver gráfico</button>
       <span class="faint" style="font-size:12px">cierre $${num(a.precio_clp)} por acción</span></div></div></div>`;
 }
+const HORARIO = {  // hora de Chile en verano (UTC-3)
+  "EE.UU.": "Nueva York abre 11:30 y cierra 18:00.", "Asia (ADR en Nueva York)": "Se transan en Nueva York: 11:30 a 18:00.",
+  "Europa": "Europa abre 05:00 y cierra 13:30 (Londres, Frankfurt, París).", "Japón": "Tokio abre 21:00 y cierra 03:30 (de madrugada).",
+  "Corea": "Seúl abre 21:00 y cierra 03:30.", "Taiwán": "Taipéi abre 22:00 y cierra 02:30.", "Hong Kong": "Hong Kong abre 22:30 y cierra 05:00.",
+  "India": "Bombay abre 00:45 y cierra 07:00." };
+const ORDEN_MK = ["EE.UU.", "Europa", "Japón", "Corea", "Taiwán", "Hong Kong", "India", "Asia (ADR en Nueva York)"];
+let MK_SEL = load("mi-mk") || "general";
+function renderMercadoSel(C) {
+  const L = (C.por_mercado || {})[MK_SEL] || [], e = ((C.evidencia_mercado || {})[MK_SEL] || {}).todas || {};
+  return `<div class="panel"><header><h2>Las mejores de ${esc(MK_SEL)}</h2><span class="sub">misma regla, solo dentro de este mercado</span></header>
+    <div class="box-info"><b>Cuándo comprar:</b> ${esc(HORARIO[MK_SEL] || "")} La lista sale a las 19:30 con el cierre del día, así que está lista antes de la próxima apertura${/Japón|Corea|Taiwán|Hong Kong|India/.test(MK_SEL) ? " (para Asia, esa misma noche)" : ""}.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Ganancia neta promedio a ~3 meses</div><div class="v">${pctS(e.media_neta)}</div><div class="s">en pesos, con comisión e impuestos</div></div>
+      <div class="kpi"><div class="l">Veces en ganancia</div><div class="v">${pct(e.pct_ganadoras, 0)}</div><div class="s">${num(e.n)} casos, ${num(e.periodos)} periodos distintos</div></div>
+      <div class="kpi"><div class="l">vs S&amp;P 500</div><div class="v">${pctS(e.exceso_spy)}</div><div class="s">${(e.periodos || 0) < 20 ? "poca evidencia todavía" : ""}</div></div>
+      <div class="kpi"><div class="l">vs promedio de acciones</div><div class="v">${pctS(e.exceso_base)}</div><div class="s">reconstruido hacia atrás</div></div></div>
+    ${MK_SEL === "Japón" ? `<span class="faint" style="font-size:12px">Ojo: en Japón el momentum ha sido históricamente débil (Asness, Moskowitz y Pedersen).</span>` : ""}</div>
+    <div class="grid g3">${L.map(a => tarjetaCompra({ ...a, nueva: false, _mk: true }, {})).join("") || `<p class="vacio">Hoy ninguna acción de ${esc(MK_SEL)} cumple la regla (por ejemplo, ese mercado está bajo su promedio de 200 días).</p>`}</div>`;
+}
 function renderComprar() {
   const C = H.cartera || {}, R = C.regimen || {}, E = C.evidencia_lista || C.evidencia || {}, et = E.todas || {}, ev = E.vivo || {}, ve = E.veredicto || {}, pm = E.por_mercado || {};
   const En = C.evidencia || {}, en = En.todas || {};
   const hoy = C.hoy || [], ant = [...(C.acciones || []), ...(C.anteriores || [])].filter(a => !hoy.some(x => x.ticker === a.ticker));
   const ok = ve.suficiente ? (ve.le_gana_a_spy ? `<b class="up">le ha ganado al S&amp;P 500</b>` : `<b class="down">no le ha ganado al S&amp;P 500</b>`) : `<b>todavía es poca evidencia</b>`;
-  $("#v-comprar").innerHTML = `
+  const mks = ORDEN_MK.filter(m => (C.por_mercado || {})[m]);
+  if (MK_SEL !== "general" && !mks.includes(MK_SEL)) MK_SEL = "general";
+  const selector = `<div class="seg" id="sel-mk"><button data-mk="general" aria-selected="${MK_SEL === "general"}">Lista general</button>${mks.map(m => `<button data-mk="${esc(m)}" aria-selected="${MK_SEL === m}">${esc(m.replace(" (ADR en Nueva York)", " en NY"))}</button>`).join("")}</div>`;
+  if (MK_SEL !== "general") {
+    $("#v-comprar").innerHTML = selector + renderMercadoSel(C);
+    $("#sel-mk").querySelectorAll("button").forEach(b => b.onclick = () => { MK_SEL = b.dataset.mk; store("mi-mk", MK_SEL); renderComprar(); });
+    pintarVivo(); return;
+  }
+  $("#v-comprar").innerHTML = selector + `
   <div class="panel"><header><h2>Qué comprar hoy</h2><span class="sub">con el cierre del ${esc(C.fecha_hoy)} · se actualiza cada día hábil</span></header>
     <p class="sub">${esc(H.descripciones.recomendada)}</p>
     <div class="${R.spy_sobre_ma200 ? "box-bien" : "box-mal"}">${R.spy_sobre_ma200 ? `<b>Mercado en alza</b>: S&amp;P 500 sobre su promedio de 200 días (${pct(R.spy_r12)} en 12 meses). Buen contexto para esta regla.` : `<b>Mercado en baja</b>: el momentum sufre caídas fuertes cuando el mercado rebota. Si inviertes, monto menor.`}</div>
@@ -392,7 +419,8 @@ function renderComprar() {
       <div class="note"><b>Plazo ~3 meses.</b> Revisa una vez al mes en ③ Mi cartera.</div>
       <div class="note"><b>Cuánto en cada una:</b> el % de la barra verde (menos en las más volátiles, máx. 20%).</div>
       <div class="note"><b>Cuándo vender:</b> si en ③ queda en "considerar vender", o a los ~3 meses si salió de la lista.</div>
-      <div class="note"><b>Costo:</b> ~1% ida y vuelta con cuenta en pesos. Por eso no conviene cambiar seguido.</div></div></div>
+      <div class="note"><b>Costo:</b> ~1% ida y vuelta con cuenta en pesos. Por eso no conviene cambiar seguido.</div></div>
+    <span class="faint" style="font-size:12px">¿Quieres invertir en un mercado puntual (Europa, Japón, Corea…)? Elígelo arriba: te muestra las 3 mejores de ese mercado y a qué hora abre.</span></div>
   <div class="grid g3">${hoy.map(a => tarjetaCompra(a, pm)).join("") || `<p class="vacio">Hoy ninguna acción cumple la regla.</p>`}</div>
   <div class="panel"><header><h3>¿Cómo le ha ido a esta regla?</h3><span class="sub">comprando la lista completa de cualquier día y vendiendo a los ~3 meses</span></header>
     <div class="kpis">
@@ -415,6 +443,7 @@ function renderComprar() {
     <li><b>Menos peso a Japón</b>: Asness, Moskowitz y Pedersen (2013): el momentum ha sido débil allá.</li>
     <li><b>Peso por volatilidad GARCH</b>: menos plata en lo que se espera que se mueva más.</li>
     <li>Los porcentajes del puntaje se fijaron de antemano, sin ajustarlos mirando resultados.</li></ul></details></div>`;
+  $("#sel-mk").querySelectorAll("button").forEach(b => b.onclick = () => { MK_SEL = b.dataset.mk; store("mi-mk", MK_SEL); renderComprar(); });
   pintarVivo();
 }
 

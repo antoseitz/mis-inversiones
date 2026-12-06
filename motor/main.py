@@ -128,11 +128,11 @@ def estado_universo(p, f, info, acciones, lista_hoy):
     return out
 
 
-def seleccion_hoy(cand, p, f, info, grupos):
+def seleccion_hoy(cand, p, f, info, grupos, lista=None):
     """Lo que la regla elegiria con el cierre de HOY: para empezar a invertir ya, sin esperar al mes."""
     hoy = p.cierre.index[-1]
     elegidas = []
-    for t, sc in senales.lista_del_dia(cand["recomendada"], hoy, grupos):
+    for t, sc in (lista if lista is not None else senales.lista_del_dia(cand["recomendada"], hoy, grupos)):
         div = float(info.loc[t, "divisor"])
         sector = info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else ""
         elegidas.append({
@@ -277,14 +277,16 @@ def main():
     grupos = {t: (info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) and info.loc[t, "sector"]
                   and not str(info.loc[t, "sector"]).startswith("Asia") else info.loc[t, "region"])
               for t in acciones}
-    elegidas = pd.DataFrame(senales.elegir(cand, nuevas_f, prev, cal, grupos))
+    mercados = {t: registro.mercado(t, info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else "")
+                for t in acciones}
+    elegidas = pd.DataFrame(senales.elegir(cand, nuevas_f, prev, cal, grupos, mercados))
     elegidas["_retro"] = False
     # tipos de senal nuevos (agregados despues): se reconstruye su historia hacia atras como "retro"
     if len(prev):
         nuevos_tipos = [t for t in cand if t not in set(prev["tipo"])]
         if nuevos_tipos:
             atras = [d for d in cal[desde:] if d <= ult]
-            extra = pd.DataFrame(senales.elegir({t: cand[t] for t in nuevos_tipos}, atras, prev, cal, grupos))
+            extra = pd.DataFrame(senales.elegir({t: cand[t] for t in nuevos_tipos}, atras, prev, cal, grupos, mercados))
             if len(extra):
                 extra["_retro"] = extra["fecha"] < cal[-1]
                 elegidas = pd.concat([extra, elegidas], ignore_index=True)
@@ -329,6 +331,10 @@ def main():
     marc = registro.marcador(todas, res, instr)
     cartera = armar_cartera(todas, p, f, info, acciones, marc)
     cartera["hoy"] = seleccion_hoy(cand, p, f, info, grupos)
+    cartera["por_mercado"] = {mk: seleccion_hoy(cand, p, f, info, grupos, l)
+                              for mk, l in senales.por_mercado_del_dia(cand["mercado"], cal[-1], mercados).items()}
+    cartera["evidencia_mercado"] = {mk: {"todas": marc["por_mercado"].get("mercado", {}).get(mk, {})}
+                                    for mk in cartera["por_mercado"]}
     cartera["fecha_hoy"] = cal[-1]
     nuevas_hoy = set(todas.loc[(todas["tipo"] == "recomendada") & (todas["fecha"] == cal[-1].strftime("%Y-%m-%d")), "ticker"])
     for x in cartera["hoy"]:
@@ -376,7 +382,7 @@ def main():
         "spy_clp_r1m": spy_clp.iloc[-1] / spy_clp.iloc[-22] - 1,
         "costos": config.COSTO_POR_LADO,
         "nombres": config.NOMBRES_SENAL, "descripciones": config.DESCRIPCION_SENAL,
-        "senales": sorted([x for x in lista if x["tipo"] not in ("recomendada", "lista")],
+        "senales": sorted([x for x in lista if x["tipo"] not in ("recomendada", "lista", "mercado")],
                           key=lambda r: (list(config.NOMBRES_SENAL).index(r["tipo"]), -r["puntaje"])),
         "cartera": cartera,
         "mercados": mapa_mercados(p, instr, f),
