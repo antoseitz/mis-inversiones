@@ -1,7 +1,5 @@
 {
- "errores": {
-  "contagio": "ValueError: zero-size array to reduction operation maximum which has no identity"
- },
+ "errores": {},
  "dolar": {
   "fecha": "2026-12-04",
   "tc": 1026.1,
@@ -1162,6 +1160,123 @@
     "tc": 1026.1
    }
   ]
+ },
+ "contagio": {
+  "^BSESN": {
+   "nombre": "India (Sensex)",
+   "b": 0.247058,
+   "p": 0.0,
+   "a": -0.065985,
+   "r2": 0.085007,
+   "n": 1231,
+   "acierto_direccion": 0.537338,
+   "acierto_base": 0.496753,
+   "mejora_error": 0.013538,
+   "tras_caida_ny": -0.631601,
+   "n_caidas": 85,
+   "pronostico_manana": -0.372952,
+   "ny_ultimo": -1.481491,
+   "fecha_ny": "2026-12-04"
+  },
+  "^HSI": {
+   "nombre": "Hong Kong (Hang Seng)",
+   "b": 0.425023,
+   "p": 0.0,
+   "a": -0.013898,
+   "r2": 0.083554,
+   "n": 1227,
+   "acierto_direccion": 0.584691,
+   "acierto_base": 0.485342,
+   "mejora_error": 0.061407,
+   "tras_caida_ny": -0.86778,
+   "n_caidas": 84,
+   "pronostico_manana": -0.635526,
+   "ny_ultimo": -1.481491,
+   "fecha_ny": "2026-12-04"
+  },
+  "^KS11": {
+   "nombre": "Corea (KOSPI)",
+   "b": 0.651074,
+   "p": 0.0,
+   "a": -0.105567,
+   "r2": 0.131937,
+   "n": 1219,
+   "acierto_direccion": 0.627869,
+   "acierto_base": 0.545902,
+   "mejora_error": 0.107758,
+   "tras_caida_ny": -1.38572,
+   "n_caidas": 83,
+   "pronostico_manana": -0.391552,
+   "ny_ultimo": -1.481491,
+   "fecha_ny": "2026-12-04"
+  },
+  "^N225": {
+   "nombre": "Japón (Nikkei)",
+   "b": 0.701355,
+   "p": 0.0,
+   "a": -0.136664,
+   "r2": 0.251418,
+   "n": 1219,
+   "acierto_direccion": 0.631148,
+   "acierto_base": 0.536066,
+   "mejora_error": 0.208311,
+   "tras_caida_ny": -1.580974,
+   "n_caidas": 80,
+   "pronostico_manana": -0.624184,
+   "ny_ultimo": -1.481491,
+   "fecha_ny": "2026-12-04"
+  },
+  "^STOXX50E": {
+   "nombre": "Europa (Euro Stoxx 50)",
+   "b": 0.319351,
+   "p": 0.0,
+   "a": -0.188015,
+   "r2": 0.08051,
+   "n": 1255,
+   "acierto_direccion": 0.541401,
+   "acierto_base": 0.519108,
+   "mejora_error": 0.093138,
+   "tras_caida_ny": -0.710953,
+   "n_caidas": 85,
+   "pronostico_manana": -0.391218,
+   "ny_ultimo": -1.481491,
+   "fecha_ny": "2026-12-04"
+  },
+  "^TWII": {
+   "nombre": "Taiwán (TAIEX)",
+   "b": 0.676318,
+   "p": 0.0,
+   "a": -0.040919,
+   "r2": 0.244685,
+   "n": 1210,
+   "acierto_direccion": 0.687603,
+   "acierto_base": 0.553719,
+   "mejora_error": 0.230595,
+   "tras_caida_ny": -1.421427,
+   "n_caidas": 78,
+   "pronostico_manana": -0.858616,
+   "ny_ultimo": -1.481491,
+   "fecha_ny": "2026-12-04"
+  }
+ },
+ "shock": {
+  "umbral": -0.02,
+  "n": 40,
+  "1": {
+   "tras_caida": -0.00058,
+   "pct_sube": 0.45,
+   "normal": 0.000429
+  },
+  "5": {
+   "tras_caida": 0.00659,
+   "pct_sube": 0.625,
+   "normal": 0.002092
+  },
+  "20": {
+   "tras_caida": 0.01842,
+   "pct_sube": 0.684211,
+   "normal": 0.008207
+  }
  },
  "dcc": {
   "a": 0.015907,
