@@ -956,13 +956,22 @@ function enTendencia(t) {
   const R = H.redes; if (!R) return false;
   return !!(R.reddit?.[t] && R.reddit[t].rank <= 60) || (R.stocktwits || []).includes(t) || Object.values(R.yahoo || {}).some(L => L.includes(t));
 }
+const BBG_SUF = { JP: ".T", JT: ".T", HK: ".HK", KS: ".KS", KQ: ".KQ", TT: ".TW", IN: ".NS", IS: ".NS", LN: ".L", GR: ".DE", GY: ".DE", FP: ".PA", NA: ".AS",
+  SM: ".MC", IM: ".MI", SW: ".SW", SE: ".SW", SS: ".ST", DC: ".CO", NO: ".OL", FH: ".HE", BB: ".BR", PL: ".LS", AV: ".VI", ID: ".IR", PW: ".WA",
+  CN: ".TO", BZ: ".SA", MM: ".MX", CI: ".SN", AU: ".AX", SP: ".SI", C1: ".SS", C2: ".SZ", US: "", UN: "", UW: "", UQ: "" };
+function normalizarBusqueda(q) {
+  q = (q || "").trim().toLowerCase().replace(/\s+equity$/, "");
+  const m = q.match(/^([a-z0-9/.]+)\s+([a-z0-9]{2})$/i);    // formato Bloomberg: "9532 jp"
+  if (m && BBG_SUF[m[2].toUpperCase()] != null) { let sym = m[1].toUpperCase().replace("/", "-"); if (m[2].toUpperCase() === "HK" && /^\d+$/.test(sym)) sym = sym.padStart(4, "0"); return (sym + BBG_SUF[m[2].toUpperCase()]).toLowerCase(); }
+  return q;
+}
 function renderExplorar() {
   if (!U) { $("#v-explorar").innerHTML = `<p class="vacio">Falta correr "Diario" para tener los datos.</p>`; return; }
   const todos = Object.entries(U.i).filter(([, u]) => u.k === "accion");
   const mks = [...new Set(todos.map(([, u]) => u.mk))].sort((a, b) => todos.filter(x => x[1].mk === b).length - todos.filter(x => x[1].mk === a).length);
   $("#v-explorar").innerHTML = `<div class="panel"><header><h2>Explorar</h2><span class="sub">${num(todos.length)} acciones de ${mks.length} mercados · datos al cierre del ${esc(U.fecha)}</span></header>
     <div class="form">
-      <label>Buscar<input id="ex-q" placeholder="nombre o ticker (ej. toyota, 2330)" value="${esc(EX.q)}"></label>
+      <label>Buscar<input id="ex-q" placeholder="nombre, ticker o código Bloomberg (toyota, 2330.TW, 9532 JP)" value="${esc(EX.q)}" style="min-width:300px"></label>
       <label>Mercado<select id="ex-mk"><option value="">Todos</option>${mks.map(m => `<option ${m === EX.mk ? "selected" : ""}>${esc(m)}</option>`).join("")}</select></label>
       <label>Ordenar por<select id="ex-ord">${Object.entries(ORDENES).map(([k, v]) => `<option value="${k}" ${k === EX.ord ? "selected" : ""}>${v[0]}</option>`).join("")}</select></label>
       <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="ex-solo" ${EX.solo ? "checked" : ""} style="min-width:0"> Solo las que puedo comprar (XTB / Fintual)</label>
@@ -972,14 +981,15 @@ function renderExplorar() {
   tablaExplorar(todos);
 }
 function tablaExplorar(todos) {
-  const q = EX.q.trim().toLowerCase(), [, dir] = ORDENES[EX.ord] || ORDENES.mo, campo = EX.ord === "rsb" ? "rs" : EX.ord === "tend" ? "mo" : EX.ord;
+  const q = normalizarBusqueda(EX.q), [, dir] = ORDENES[EX.ord] || ORDENES.mo, campo = EX.ord === "rsb" ? "rs" : EX.ord === "tend" ? "mo" : EX.ord;
   let L = todos.filter(([t, u]) => (!EX.mk || u.mk === EX.mk) && (!EX.solo || u.w) && (!q || t.toLowerCase().includes(q) || (u.n || "").toLowerCase().includes(q)));
+  if (q && !L.length) { EX._sinResultado = EX.q; } else EX._sinResultado = "";
   L = L.filter(([, u]) => u[campo] != null).sort((a, b) => dir * (a[1][campo] - b[1][campo]));
   if (EX.ord === "tend") L = L.filter(([t]) => enTendencia(t)).concat(L.filter(([t]) => !enTendencia(t)));
   const por = 100, pags = Math.max(1, Math.ceil(L.length / por)); EX.pag = Math.min(EX.pag, pags - 1);
   const V = L.slice(EX.pag * por, EX.pag * por + por);
   const est = e => e ? `<span class="chip ${ESTADO[e] || ""}">${esc(e === "considerar vender" ? "débil" : e === "mantener" ? "fuerte" : e)}</span>` : "";
-  $("#ex-tabla").innerHTML = `<p class="sub" style="font-size:12px">${num(L.length)} resultados. "Fuerte" = sobre su promedio de 200 días y con momentum fuera del 35% más bajo (la misma regla de ③).</p>
+  $("#ex-tabla").innerHTML = `${EX._sinResultado ? `<div class="box-info">No encuentro "<b>${esc(EX._sinResultado)}</b>". Puede que no esté en el universo o que la casilla "Solo las que puedo comprar" la esté ocultando. Para agregarla: en GitHub, edita <span class="mono">universo/extra.txt</span> y escribe el código en una línea (ej. <span class="mono">9532 JP</span> o <span class="mono">9532.T</span>); entra en la próxima corrida de "Diario".</div>` : ""}<p class="sub" style="font-size:12px">${num(L.length)} resultados. "Fuerte" = sobre su promedio de 200 días y con momentum fuera del 35% más bajo (la misma regla de ③).</p>
     <div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th><th>Precio</th><th>Último día</th><th>5 días</th><th>1 mes</th><th>12 meses</th>
       <th>RSI</th><th>Volumen</th><th>Bajo máx.</th><th class="izq">Regla</th><th></th></tr></thead><tbody>
     ${V.map(([t, u]) => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(t)}</span> <span class="sub">${esc((u.n || "").slice(0, 28))}</span>${u.l ? ' <span class="chip good">en la lista</span>' : ""}${enTendencia(t) ? ' <span class="chip warn" title="Aparece en Reddit, StockTwits o entre las más buscadas de Yahoo">🔥</span>' : ""}</td>

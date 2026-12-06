@@ -192,21 +192,53 @@ def leer_wiki():
         if not f.exists():
             continue
         for r in csv.DictReader(open(f, encoding="utf-8")):
-            sym = r["simbolo"].split(":")[-1].strip().upper()
+            import re
+            sym = re.sub(r"\[.*?\]", "", r["simbolo"].split(":")[-1]).strip().upper()   # quita notas [35]
             if not sym or sym == "NAN" or " " in sym:
                 continue
+            if sym.endswith(suf) and suf:                                 # ya venia con sufijo Yahoo
+                sym = sym[: -len(suf)]
             if suf == "":
                 sym = sym.replace(".", "-")
             elif suf == ".L":
                 sym = sym.rstrip(".").replace(".", "-")         # BT.A -> BT-A (como en Yahoo)
+            elif suf in (".ST", ".CO", ".OL", ".HE"):
+                sym = sym.replace(" ", "-").replace(".", "-")   # ERIC B -> ERIC-B
             else:
-                sym = sym.replace(".", "-") if suf in (".ST", ".CO", ".OL", ".HE") else sym
                 sym = sym.split(".")[0]                              # algunos vienen con sufijo propio
             t = sym + suf
             region = "EE.UU." if suf == "" else PAIS.get(suf, "")
             filas.append({"ticker": t, "nombre": r["nombre"][:60], "tipo": "accion", "region": region,
                           "sector": r.get("sector", "") if suf == "" else "", "moneda": mon, "divisor": div,
                           "donde": donde_por_sufijo(suf)})
+    return filas
+
+
+def leer_extra():
+    """universo/extra.txt: una accion por linea, en formato Bloomberg ('9532 JP') o Yahoo ('9532.T'),
+    opcionalmente '| nombre'. Para agregar a mano lo que falte."""
+    f = AQUI / "extra.txt"
+    filas = []
+    if not f.exists():
+        return filas
+    for linea in open(f, encoding="utf-8"):
+        linea = linea.strip()
+        if not linea or linea.startswith("#"):
+            continue
+        cod, _, nombre = linea.partition("|")
+        cod = cod.strip().upper()
+        if " " in cod:
+            y = a_yahoo(cod)
+            if not y:
+                continue
+            t, suf, mon, div = y
+        else:
+            t = cod
+            suf = "." + t.rsplit(".", 1)[1] if "." in t else ""
+            mon, div = next(((m, d) for s_, m, d in BBG2YF.values() if s_ == suf), ("USD", 1))
+        filas.append({"ticker": t, "nombre": (nombre.strip() or t)[:60], "tipo": "accion",
+                      "region": "EE.UU." if suf == "" else PAIS.get(suf, ""), "sector": "",
+                      "moneda": mon, "divisor": div, "donde": donde_por_sufijo(suf)})
     return filas
 
 
@@ -366,6 +398,7 @@ def main():
     for t, n, reg in ETFS:
         filas.append({"ticker": t, "nombre": n, "tipo": "etf", "region": reg, "sector": "",
                       "moneda": "USD", "divisor": 1, "donde": "XTB|Fintual"})
+    filas += leer_extra()    # agregadas a mano en universo/extra.txt (primero: no se pisan)
     filas += leer_yahoo()    # buscador de Yahoo: las mas grandes de cada pais
     filas += leer_wiki()     # S&P 400/600 e indices europeos (respaldo; las curadas van primero y no se pisan)
     filas += leer_wls()      # lista del torneo: Asia y emergentes

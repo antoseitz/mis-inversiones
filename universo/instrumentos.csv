@@ -3610,7 +3610,7 @@ TRU,TransUnion,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 TTC,Toro,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 TTEK,Tetra Tech,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 TTMI,TTM Technologies,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
-TXCP[35],Texas Capital Bancshares,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
+TXCP,Texas Capital Bancshares,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
 TXNM,TXNM Energy,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
 TXRH,Texas Roadhouse,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 UBSI,United Bankshares,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
@@ -4590,36 +4590,12 @@ STMPA.PA,STMicroelectronics,accion,Francia,,EUR,1,XTB,1
 MTS.MC,ArcelorMittal,accion,España,,EUR,1,XTB,1
 STMMI.MI,STMicroelectronics,accion,Italia,,EUR,1,XTB,1
 TEN.MI,Tenaris,accion,Italia,,EUR,1,XTB,1
-ABB-ST.ST,ABB Ltd,accion,Suecia,,SEK,1,XTB,1
-ADDT-B-ST.ST,Addtech B,accion,Suecia,,SEK,1,XTB,1
-ALFA-ST.ST,Alfa Laval,accion,Suecia,,SEK,1,XTB,1
-ASSA-B-ST.ST,Assa Abloy B,accion,Suecia,,SEK,1,XTB,1
-AZN-ST.ST,AstraZeneca,accion,Suecia,,SEK,1,XTB,1
-ATCO-A-ST.ST,Atlas Copco A,accion,Suecia,,SEK,1,XTB,1
-BOL-ST.ST,Boliden,accion,Suecia,,SEK,1,XTB,1
-EPI-A-ST.ST,Epiroc A,accion,Suecia,,SEK,1,XTB,1
-EQT-ST.ST,EQT,accion,Suecia,,SEK,1,XTB,1
-ERIC-B-ST.ST,Ericsson B,accion,Suecia,,SEK,1,XTB,1
-ESSITY-B-ST.ST,Essity B,accion,Suecia,,SEK,1,XTB,1
-EVO-ST.ST,Evolution,accion,Suecia,,SEK,1,XTB,1
-SHB-A-ST.ST,Handelsbanken A,accion,Suecia,,SEK,1,XTB,1
-HM-B-ST.ST,Hennes & Mauritz B,accion,Suecia,,SEK,1,XTB,1
-HEXA-B-ST.ST,Hexagon B,accion,Suecia,,SEK,1,XTB,1
-INDU-C-ST.ST,Industrivärden C,accion,Suecia,,SEK,1,XTB,1
-INVE-B-ST.ST,Investor B,accion,Suecia,,SEK,1,XTB,1
-LIFCO-B-ST.ST,Lifco B,accion,Suecia,,SEK,1,XTB,1
-NIBE-B-ST.ST,Nibe Industrier B,accion,Suecia,,SEK,1,XTB,1
-NDA-SE-ST.ST,Nordea Bank Abp,accion,Suecia,,SEK,1,XTB,1
-SAAB-B-ST.ST,Saab B,accion,Suecia,,SEK,1,XTB,1
-SAND-ST.ST,Sandvik,accion,Suecia,,SEK,1,XTB,1
-SCA-B-ST.ST,SCA B,accion,Suecia,,SEK,1,XTB,1
-SEB-A-ST.ST,SEB A,accion,Suecia,,SEK,1,XTB,1
-SKA-B-ST.ST,Skanska B,accion,Suecia,,SEK,1,XTB,1
-SKF-B-ST.ST,SKF B,accion,Suecia,,SEK,1,XTB,1
-SWED-A-ST.ST,Swedbank A,accion,Suecia,,SEK,1,XTB,1
-TEL2-B-ST.ST,Tele2 B,accion,Suecia,,SEK,1,XTB,1
-TELIA-ST.ST,Telia Company,accion,Suecia,,SEK,1,XTB,1
-VOLV-B-ST.ST,Volvo B,accion,Suecia,,SEK,1,XTB,1
+ABB.ST,ABB Ltd,accion,Suecia,,SEK,1,XTB,1
+AZN.ST,AstraZeneca,accion,Suecia,,SEK,1,XTB,1
+EQT.ST,EQT,accion,Suecia,,SEK,1,XTB,1
+EVO.ST,Evolution,accion,Suecia,,SEK,1,XTB,1
+HEXA-B.ST,Hexagon B,accion,Suecia,,SEK,1,XTB,1
+NDA-SE.ST,Nordea Bank Abp,accion,Suecia,,SEK,1,XTB,1
 BBCA.JK,Bank Central Asi,accion,Indonesia,,IDR,1,,1
 036930.KS,Jusung Engineeri,accion,Corea del Sur,,KRW,1,XTB?,1
 GOTO.JK,Goto Gojek Tokop,accion,Indonesia,,IDR,1,,1
@@ -6226,7 +6202,6 @@ EMA.TO,Emera Inc,accion,Canadá,,CAD,1,,1
 000032.SZ,Shenz Sed Ind-A,accion,China,,CNY,1,,1
 300919.SZ,Cngr Advanced -A,accion,China,,CNY,1,,1
 4044.T,Central Glass Co,accion,Japón,,JPY,1,XTB?,1
-HEXA-B.ST,Hexagon Ab-B,accion,Suecia,,SEK,1,XTB,1
 5234.TW,Daxin Materials,accion,Taiwán,,TWD,1,XTB?,1
 TELI-A.ST,Telia Co Ab,accion,Suecia,,SEK,1,XTB,1
 9119.T,Iino Kaiun Kaish,accion,Japón,,JPY,1,XTB?,1

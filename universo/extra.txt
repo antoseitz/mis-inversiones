@@ -1,0 +1,5 @@
+# Acciones agregadas a mano (una por linea). Formato Bloomberg ("9532 JP") o Yahoo ("9532.T"),
+# y opcionalmente "| nombre". Se incorporan en la proxima corrida de "Diario".
+# Ejemplos:
+# 9532 JP | Osaka Gas
+# NVDA
