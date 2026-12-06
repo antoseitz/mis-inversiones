@@ -144,6 +144,9 @@ def seleccion_hoy(cand, p, f, info, grupos, lista=None):
             "volsem": f["volsem"].at[hoy, t], "vol": vol_pron(t, f, hoy),
             "rango_3m": (vol_pron(t, f, hoy) or 0) * np.sqrt(60 / 252),
             "r1s": f["r1s"].at[hoy, t] / 100,
+            "rsi": f["rsi"].at[hoy, t], "volx": f["volx"].at[hoy, t],
+            # volumen diario promedio (20 dias), para comparar en vivo el volumen de hoy
+            "vol_prom": float(p.volumen[t].iloc[-21:-1].mean()) if t in p.volumen else None,
         })
     pesos_por_vol(elegidas)
     return elegidas
@@ -223,6 +226,7 @@ def correr_modelos(p, sint):
                else datos._bajar(list(modelos.INDICES), "5y", lote=20)["Close"])
         idx.index = pd.to_datetime(idx.index).tz_localize(None) if getattr(idx.index, "tz", None) else pd.to_datetime(idx.index)
         out["contagio"] = modelos.contagio(idx)
+        out["shock"] = modelos.estudio_shock(idx["^GSPC"])
     except Exception as ex:
         out["errores"]["contagio"] = f"{ex.__class__.__name__}: {ex}"
     try:
@@ -336,6 +340,11 @@ def main():
     cartera["evidencia_mercado"] = {mk: {"todas": marc["por_mercado"].get("mercado", {}).get(mk, {})}
                                     for mk in cartera["por_mercado"]}
     cartera["fecha_hoy"] = cal[-1]
+    # proximas fechas de resultados de las empresas recomendadas (la "noticia" mas predecible)
+    todos = cartera["hoy"] + [a for v in cartera["por_mercado"].values() for a in v] + cartera.get("acciones", []) + cartera.get("anteriores", [])
+    fechas_res = {} if sint else datos.proximos_resultados(sorted({a["ticker"] for a in todos}))
+    for a in todos:
+        a["resultados"] = fechas_res.get(a["ticker"])
     nuevas_hoy = set(todas.loc[(todas["tipo"] == "recomendada") & (todas["fecha"] == cal[-1].strftime("%Y-%m-%d")), "ticker"])
     for x in cartera["hoy"]:
         x["nueva"] = x["ticker"] in nuevas_hoy

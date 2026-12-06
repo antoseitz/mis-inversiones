@@ -146,3 +146,18 @@ def sintetico_indices(cal, semilla=3):
         r = np.r_[0, b * us[:-1]] + rng.normal(0.0002, 0.012, n)
         data[t] = 1000 * np.exp(np.cumsum(r))
     return pd.DataFrame(data, index=cal)
+
+
+def estudio_shock(sp: pd.Series, umbral=-0.02) -> dict:
+    """¿Conviene esperar despues de un dia de caida fuerte? Compara lo que hizo el S&P 500 en los
+    dias siguientes a caidas de 2% o mas contra un dia cualquiera (ultimos ~5 años)."""
+    sp = sp.dropna()
+    r = sp.pct_change()
+    out = {"umbral": umbral, "n": int((r <= umbral).sum())}
+    for h in (1, 5, 20):
+        fut = sp.shift(-h) / sp - 1
+        tras = fut[r <= umbral].dropna()
+        out[str(h)] = {"tras_caida": float(tras.mean()) if len(tras) else None,
+                       "pct_sube": float((tras > 0).mean()) if len(tras) else None,
+                       "normal": float(fut.dropna().mean())}
+    return out

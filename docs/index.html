@@ -179,6 +179,40 @@ const ESTADO = { "mantener": "good", "considerar vender": "bad", "plazo cumplido
 
 async function cargar(n) { const r = await fetch(`datos/${n}?t=${Date.now()}`); if (!r.ok) throw new Error(n); return r.json(); }
 
+/* ---------------- RSI, volumen, resultados, noticias ---------------- */
+const rsiChip = r => r == null || !isFinite(r) ? "" : r >= 70 ? `<span class="chip warn" title="RSI sobre 70: subió mucho y rápido; puede corregir">RSI ${num(r)} · sobrecomprada</span>`
+  : r <= 30 ? `<span class="chip info" title="RSI bajo 30: cayó mucho y rápido">RSI ${num(r)} · sobrevendida</span>` : `<span class="chip" title="RSI entre 30 y 70: normal">RSI ${num(r)}</span>`;
+function resChip(f) {
+  if (!f) return ""; const d = Math.round((new Date(f + "T12:00:00") - Date.now()) / 864e5);
+  if (d < 0 || d > 45) return "";
+  return `<span class="chip ${d <= 7 ? "bad" : "warn"}" title="Ese día la acción puede moverse ±5–10%">📅 resultados ${d === 0 ? "hoy" : d === 1 ? "mañana" : `en ${d} días`}</span>`;
+}
+const volTxt = x => x == null || !isFinite(x) ? "–" : `<span class="${x >= 2 ? "down" : ""}">${num(x, 1)}x</span>`;
+const hace = ts => { const m = Math.round((Date.now() / 1000 - ts) / 60); return m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
+async function noticiasDe(q) {
+  if (!VIVO) return null;
+  try { const r = await fetch(`${VIVO}?n=${encodeURIComponent(q)}`); return r.ok ? r.json() : null; } catch (e) { return null; }
+}
+const listaNoticias = L => !L ? `<p class="vacio">No se pudieron cargar noticias (hacen falta los precios en vivo).</p>` : !L.length ? `<p class="vacio">Sin noticias recientes.</p>` :
+  `<ul class="bases" style="padding-left:18px">${L.map(n => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.titulo)}</a> <span class="faint">· ${esc(n.fuente || "")} · ${n.ts ? hace(n.ts) : ""}</span></li>`).join("")}</ul>`;
+async function verNoticias(t, nombre) {
+  $("#modal").innerHTML = `<div class="modal" id="modal-fondo"><div class="panel"><header><h2>📰 <span class="mono">${esc(t)}</span> ${esc(nombre || "")}</h2><button class="btn small" id="cerrar">Cerrar ✕</button></header>
+    <div id="nt-cuerpo"><p class="sub">Cargando…</p></div><span class="faint" style="font-size:12px">Titulares de Yahoo Finanzas (en inglés). Cuando lees una noticia, el precio normalmente ya reaccionó: úsalas para entender por qué se mueve, no para comprar o vender apurado.</span></div></div>`;
+  $("#cerrar").onclick = () => $("#modal").innerHTML = "";
+  $("#modal-fondo").onclick = e => { if (e.target.id === "modal-fondo") $("#modal").innerHTML = ""; };
+  $("#nt-cuerpo").innerHTML = listaNoticias(await noticiasDe(t));
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-not]"); if (b) { e.preventDefault(); verNoticias(b.dataset.not, b.dataset.nom); } });
+function rsiSerie(c, n = 14) {
+  const out = Array(c.length).fill(null); let g = 0, l = 0;
+  for (let i = 1; i < c.length; i++) {
+    const d = c[i] - c[i - 1], up = Math.max(d, 0), dn = Math.max(-d, 0);
+    if (i <= n) { g += up / n; l += dn / n; if (i === n) out[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l); }
+    else { g = (g * (n - 1) + up) / n; l = (l * (n - 1) + dn) / n; out[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l); }
+  }
+  return out;
+}
+
 /* ---------------- gráficos ---------------- */
 function spark(v, base, w = 260, hh = 64) {
   const x = (v || []).filter(a => a != null); if (x.length < 2) return "";
@@ -205,7 +239,7 @@ function montarTV(el, simbolo, extra = {}) {
   const sc = document.createElement("script"); sc.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"; sc.async = true;
   sc.textContent = JSON.stringify({ autosize: true, symbol: simbolo, interval: "D", timezone: "America/Santiago", theme: "dark", style: "1", locale: "es",
     backgroundColor: "rgba(13,22,38,1)", gridColor: "rgba(29,42,66,.6)", hide_side_toolbar: true, allow_symbol_change: true, withdateranges: true,
-    range: "12M", support_host: "https://www.tradingview.com", ...extra });
+    range: "12M", support_host: "https://www.tradingview.com", studies: ["RSI@tv-basicstudies", "Volume@tv-basicstudies"], ...extra });
   el.firstChild.appendChild(sc);
 }
 /* Gráfico propio: velas de Yahoo (vía el Worker) dibujadas con Lightweight Charts, la librería
@@ -222,7 +256,9 @@ const RANGOS_G = [["1d", "5m", "1 día"], ["5d", "15m", "5 días"], ["1mo", "60m
 async function graficoPropio(el, t, k = 4) {
   if (!VIVO) { el.innerHTML = `<p class="note">Para el gráfico propio hacen falta los precios en vivo (Worker de Cloudflare).</p>`; return; }
   el.innerHTML = `<div class="row" style="justify-content:space-between"><div class="seg" id="g-rango">${RANGOS_G.map((r, i) => `<button data-k="${i}" aria-selected="${i === k}">${r[2]}</button>`).join("")}</div>
-    <span class="faint" style="font-size:12px" id="g-info">cargando…</span></div><div class="tvbox" id="g-lienzo" style="margin-top:10px"></div>`;
+    <span class="faint" style="font-size:12px" id="g-info">cargando…</span></div><div class="tvbox" id="g-lienzo" style="margin-top:10px;height:400px"></div>
+    <div style="height:120px;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px" id="g-rsi"></div>
+    <span class="faint" style="font-size:12px">Barras de abajo = volumen (naranja: más del doble de lo normal). Panel inferior = RSI de 14 períodos (sobre 70 sobrecomprada, bajo 30 sobrevendida).</span>`;
   el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => graficoPropio(el, t, +b.dataset.k));
   try {
     const [L, d] = await Promise.all([cargarLWC(), fetch(`${VIVO}?g=${encodeURIComponent(t)}&r=${RANGOS_G[k][0]}&i=${RANGOS_G[k][1]}`).then(r => r.json())]);
@@ -235,6 +271,21 @@ async function graficoPropio(el, t, k = 4) {
       timeScale: { timeVisible: !diario, secondsVisible: false, borderColor: "#253652" }, rightPriceScale: { borderColor: "#253652" } });
     const se = ch.addCandlestickSeries({ upColor: "#22c55e", downColor: "#ef4444", borderVisible: false, wickUpColor: "#22c55e", wickDownColor: "#ef4444" });
     se.setData(datos);
+    // volumen: naranja si es mas del doble del promedio de los 20 periodos anteriores
+    const vs = ch.addHistogramSeries({ priceScaleId: "vol", priceFormat: { type: "volume" } });
+    vs.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+    se.priceScale().applyOptions({ scaleMargins: { top: 0.05, bottom: 0.25 } });
+    const vv = d.t.map((x, i) => ({ time: diario ? x : x + off, v: d.v ? d.v[i] : null, c: d.c[i], o: d.o[i] })).filter(x => x.c != null && x.o != null);
+    vs.setData(vv.map((x, i) => { const prev = vv.slice(Math.max(0, i - 20), i).map(y => y.v || 0), pm = prev.length ? prev.reduce((a, b) => a + b, 0) / prev.length : 0;
+      return { time: x.time, value: x.v || 0, color: pm && x.v > 2 * pm ? "#f59e0b" : x.c >= x.o ? "rgba(34,197,94,.45)" : "rgba(239,68,68,.45)" }; }));
+    const cr = L.createChart($("#g-rsi"), { autoSize: true, layout: { background: { color: "#0d1626" }, textColor: "#8fa0bb" },
+      grid: { vertLines: { visible: false }, horzLines: { color: "rgba(29,42,66,.6)" } }, timeScale: { visible: false }, rightPriceScale: { borderColor: "#253652" } });
+    const rs = cr.addLineSeries({ color: "#a78bfa", lineWidth: 1.5, priceLineVisible: false });
+    const rv = rsiSerie(datos.map(x => x.close));
+    rs.setData(datos.map((x, i) => rv[i] == null ? { time: x.time } : { time: x.time, value: rv[i] }));   // mismos puntos que el precio: quedan alineados
+    rs.createPriceLine({ price: 70, color: "#f59e0b", lineStyle: 2, title: "70" }); rs.createPriceLine({ price: 30, color: "#38bdf8", lineStyle: 2, title: "30" });
+    cr.priceScale("right").applyOptions({ autoScale: false, scaleMargins: { top: 0.1, bottom: 0.1 } });
+    ch.timeScale().subscribeVisibleLogicalRangeChange(r => { if (r) cr.timeScale().setVisibleLogicalRange(r); });
     if (k === 0 && d.pc) se.createPriceLine({ price: d.pc, color: "#3b4d6b", lineStyle: 2, title: "cierre anterior" });
     ch.timeScale().fitContent();
     const u = datos[datos.length - 1], p0 = k === 0 && d.pc ? d.pc : datos[0].open;
@@ -301,10 +352,12 @@ function pintarVivo() {
     else if (k === "dia") el.innerHTML = pctS(q.pc ? q.p / q.pc - 1 : null, 2);
     else if (k === "spark") el.innerHTML = spark(q.v, q.pc, 260, +(el.dataset.h || 64));
     else if (k === "hora") el.textContent = hhmm(q.ts);
+    else if (k === "volhoy") { const pr = +el.dataset.prom; if (q.vol != null && pr > 0) el.innerHTML = volTxt(q.vol / pr); }
     else if (k === "desde") { const fx = aClp(el.dataset.mon); if (fx && +el.dataset.ref) el.innerHTML = pctS((q.p / div) * fx / +el.dataset.ref - 1); }
   });
   if (U) pintarCarteraDatos();
   const vx = $("#lectura-vix"); if (vx && Q["^VIX"]) vx.innerHTML = lecturaVix();
+  const sh = $("#shock"); if (sh) sh.innerHTML = avisoShock();
 }
 function lecturaVix() {
   const v = Q["^VIX"], sp = Q["^GSPC"] || Q["ES=F"]; if (!v || !v.pc) return "";
@@ -322,7 +375,7 @@ const TV_OPC = [["CAPITALCOM:VIX", "VIX solo", null], ["CAPITALCOM:VIX", "VIX vs
   ["FX_IDC:USDCLP", "Dólar en pesos", null], ["CAPITALCOM:COPPER", "Cobre", null]];
 function tvHoy() {
   const el = $("#tv-hoy"); if (!el) return; const [s, , cmp] = TV_OPC[load("mi-tv") ?? 1] || TV_OPC[1];
-  montarTV(el, s, { interval: "5", range: "1D", hide_volume: true, style: cmp ? "2" : "1", ...(cmp ? { compareSymbols: [{ symbol: cmp, position: "NewPriceScale" }] } : {}) });
+  montarTV(el, s, { interval: "5", range: "1D", hide_volume: true, studies: [], style: cmp ? "2" : "1", ...(cmp ? { compareSymbols: [{ symbol: cmp, position: "NewPriceScale" }] } : {}) });
 }
 function renderHoy() {
   const C = H.cartera || {}, R = C.regimen || {}, hoy = C.hoy || [], nuevas = hoy.filter(a => a.nueva).length;
@@ -348,8 +401,13 @@ function renderHoy() {
         ${ny != null ? `<span>NY ${pctS(ny / 100, 2)} → próximo día en Asia: ${asia.map(c => `${esc(c.nombre.split(" ")[0])} ${pctS(c.pronostico_manana / 100, 2)}`).join(", ")}</span>` : ""}
         <a class="btn small" href="#dolar">Ver modelos →</a></div></div>
     </div>
+    <div id="shock"></div>
     <div class="box-info" id="lectura-vix">${VIVO ? "Cargando lectura del VIX…" : "Precios en vivo apagados."}</div>
   </div>
+  <div class="panel"><header><h2>📰 Noticias del mercado</h2><span class="sub">bolsa de EE.UU. y petróleo (Ormuz, OPEP, Medio Oriente) · Yahoo Finanzas</span></header>
+    <div class="grid g2"><div><h3 style="margin-bottom:6px">Bolsa</h3><div id="nt-bolsa"><p class="sub">Cargando…</p></div></div>
+      <div><h3 style="margin-bottom:6px">Petróleo y geopolítica</h3><div id="nt-petroleo"><p class="sub">Cargando…</p></div></div></div>
+    <span class="faint" style="font-size:12px">Cuando lees un titular, el precio normalmente ya reaccionó. Sirven para entender por qué se mueve el mercado; la reacción la ves en la cinta de arriba y en el aviso de "día agitado".</span></div>
   <div id="hoy-tengo"></div>
   <div class="panel"><header><h2>⚡ VIX y mercado casi en vivo</h2><span class="sub">TradingView · velas de 5 min · hora Chile</span></header>
     <div class="seg" id="tv-seg">${TV_OPC.map((x, i) => `<button data-tv="${i}" aria-selected="${i === (load("mi-tv") ?? 1)}">${x[1]}</button>`).join("")}</div>
@@ -361,6 +419,21 @@ function renderHoy() {
       <div data-lv="spark" data-tk="${t}" data-h="50"></div></div>`).join("")}</div></div>`;
   $("#tv-seg").querySelectorAll("[data-tv]").forEach(b => b.onclick = () => { store("mi-tv", +b.dataset.tv); $("#tv-seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); tvHoy(); });
   tvHoy(); pintarVivo();
+  noticiasDe("^GSPC").then(L => { const el = $("#nt-bolsa"); if (el) el.innerHTML = listaNoticias(L); });
+  noticiasDe("CL=F").then(L => { const el = $("#nt-petroleo"); if (el) el.innerHTML = listaNoticias(L); });
+}
+function avisoShock() {
+  const vx = Q["^VIX"], es = Q["ES=F"], nq = Q["NQ=F"], ni = Q["NIY=F"], ch = q => q && q.pc ? q.p / q.pc - 1 : null;
+  const motivos = [];
+  if (ch(vx) != null && ch(vx) >= 0.15) motivos.push(`el VIX sube ${pct(ch(vx), 0)}`);
+  if (vx && vx.p >= 30) motivos.push(`el VIX está en ${num(vx.p, 1)} (miedo alto)`);
+  if (ch(es) != null && ch(es) <= -0.015) motivos.push(`el S&P 500 cae ${pct(ch(es), 1)}`);
+  if (ch(nq) != null && ch(nq) <= -0.02) motivos.push(`el Nasdaq cae ${pct(ch(nq), 1)}`);
+  if (ch(ni) != null && ch(ni) <= -0.02) motivos.push(`el Nikkei cae ${pct(ch(ni), 1)}`);
+  if (!motivos.length) return "";
+  const S = Mo?.shock, h5 = S?.["5"], h20 = S?.["20"];
+  return `<div class="box-mal"><b>⚠ Día agitado:</b> ${motivos.join(", ")}. Probablemente hay una noticia fuerte (revisa abajo). Si ibas a comprar, no hay apuro: puedes esperar a que se calme o comprar cerca del cierre.
+    ${h5 ? `<br><span style="font-size:12px">En los últimos años, después de caídas del S&amp;P 500 de 2% o más (${S.n} veces), en los 5 días siguientes subió en promedio ${pct(h5.tras_caida, 1)} (un período normal: ${pct(h5.normal, 1)}), y a 20 días ${pct(h20.tras_caida, 1)} (normal ${pct(h20.normal, 1)}). Es decir: tras un shock, el mercado no suele seguir cayendo en promedio, pero los días siguientes son más inciertos.</span>` : ""}</div>`;
 }
 
 /* ---------------- ② Qué comprar ---------------- */
@@ -374,9 +447,13 @@ function tarjetaCompra(a, pm) {
       <span class="mono" data-lv="dia" data-tk="${esc(a.ticker)}"></span></div>
     <div data-lv="spark" data-tk="${esc(a.ticker)}"></div>
     <div class="met"><div><span>Subió 12m</span><b>${pctS(a.mom, 0)}</b></div><div><span>Bajo su máx.</span><b>${pct(a.dist52)}</b></div>
-      <div><span>Vol. semana</span><b>${a.volsem == null ? "–" : num(a.volsem, 1) + "x"}</b></div><div><span>Rango 3 meses</span><b>±${pct(a.rango_3m, 0)}</b></div></div>
+      <div><span>Vol. semana</span><b>${a.volsem == null ? "–" : num(a.volsem, 1) + "x"}</b></div><div><span>Rango 3 meses</span><b>±${pct(a.rango_3m, 0)}</b></div>
+      <div><span>RSI (14 días)</span><b>${num(a.rsi)}</b></div><div><span>Volumen al cierre</span><b>${volTxt(a.volx)}</b></div>
+      <div><span>Volumen hoy</span><b data-lv="volhoy" data-tk="${esc(a.ticker)}" data-prom="${a.vol_prom || 0}">–</b></div><div><span>Movimiento hoy</span><b data-lv="dia" data-tk="${esc(a.ticker)}">–</b></div></div>
+    <div class="row">${rsiChip(a.rsi)}${resChip(a.resultados)}${a.volx >= 2 ? '<span class="chip warn" title="Se transó más del doble de lo normal: algo pasó (noticia, resultados…)">volumen inusual</span>' : ""}</div>
     ${em && em.n ? `<span class="faint" style="font-size:12px">Esta regla en ${esc(a.mercado)}: ${pctS(em.media_neta)} neto promedio a 3 meses, positiva ${pct(em.pct_ganadoras, 0)} de las veces (${num(em.n)} casos)</span>` : ""}
-    <div class="row" style="justify-content:space-between"><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈 Ver gráfico</button>
+    <div class="row" style="justify-content:space-between"><div class="row"><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈 Gráfico</button>
+      <button class="btn small" data-not="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📰 Noticias</button></div>
       <span class="faint" style="font-size:12px">cierre $${num(a.precio_clp)} por acción</span></div></div></div>`;
 }
 const HORARIO = {  // hora de Chile en verano (UTC-3)
@@ -481,7 +558,8 @@ function pintarCarteraDatos() {
       <div class="row" style="justify-content:space-between;align-items:baseline"><span class="precio">${peso(f.valor)}</span><span class="mono">${pctS(f.dHoy, 2)} <span class="faint" style="font-size:11px">hoy</span></span></div>
       ${f.q ? spark(f.q.v, f.q.pc) : ""}
       <div class="row mono" style="justify-content:space-between;font-size:12px"><span>${pesoS(f.pHoy)} hoy</span><span>desde la compra ${pctS(f.valor != null ? f.valor / f.x.pagado - 1 : null)}</span></div>
-      <span class="faint" style="font-size:12px">${esc(f.c[1])}</span></div></div>`).join("");
+      <span class="faint" style="font-size:12px">${esc(f.c[1])}</span>
+      <div class="row"><button class="btn small" data-graf="${esc(f.x.ticker)}" data-nom="${esc(f.u?.n || "")}">📈 Gráfico</button><button class="btn small" data-not="${esc(f.x.ticker)}" data-nom="${esc(f.u?.n || "")}">📰 Noticias</button></div></div></div>`).join("");
   const t = $("#hoy-tengo");
   if (t) t.innerHTML = C.posiciones.length ? `<div class="panel"><header><h2>📡 Cómo va lo que tengo</h2><span class="sub">verde = sube vs el cierre anterior (línea punteada)</span></header><div class="grid g3">${cards}</div></div>` : "";
   if (!C.posiciones.length) { $("#mc-resumen").innerHTML = `<p class="vacio">Todavía no anotas compras. Agrega la primera abajo.</p>`; $("#mc-cards").innerHTML = ""; $("#mc-tabla-p").hidden = true; sugerencia(); return; }
@@ -651,7 +729,7 @@ function renderCorto() {
         <div data-lv="spark" data-tk="${esc(s.ticker)}" data-h="50"></div>
         <div class="met"><div><span>Día señal</span><b>${pctS(p100(s.r1d))}</b></div><div><span>5 días</span><b>${pctS(p100(s.r1s))}</b></div><div><span>Vol. vs normal</span><b>${s.volx == null ? "–" : num(s.volx, 1) + "x"}</b></div><div><span>RSI</span><b>${num(s.rsi)}</b></div></div>
         ${s.hist_n ? `<span class="faint" style="font-size:12px">Antes: ${pctS(s.hist_media_neta)} neto prom. a ${s.plazo_sugerido} días, positiva ${pct(s.hist_pct_ganadoras, 0)} (${num(s.hist_n)} casos)</span>` : ""}
-        <button class="btn small" data-graf="${esc(s.ticker)}" data-nom="${esc(s.nombre)}">📈 Ver gráfico</button></div></div>`).join("")}</div>` : `<p class="vacio">Sin señales de este tipo hoy.</p>`) + `</div>`;
+        <div class="row"><button class="btn small" data-graf="${esc(s.ticker)}" data-nom="${esc(s.nombre)}">📈 Gráfico</button><button class="btn small" data-not="${esc(s.ticker)}" data-nom="${esc(s.nombre)}">📰 Noticias</button></div></div></div>`).join("")}</div>` : `<p class="vacio">Sin señales de este tipo hoy.</p>`) + `</div>`;
   }
   $("#v-corto").innerHTML = h; pintarVivo();
 }

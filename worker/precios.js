@@ -20,6 +20,13 @@ export default {
 
     const params = new URL(req.url).searchParams;
     // modo grafico: ?g=7203.T&r=1y&i=1d  -> velas (para dibujar cualquier bolsa, incluida Asia)
+    // modo noticias: ?n=AAPL  -> titulares recientes (Yahoo)
+    const nt = params.get("n");
+    if (nt && /^[A-Za-z0-9.\-=^ ]{1,30}$/.test(nt)) {
+      return new Response(JSON.stringify(await noticias(nt)), {
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
     const g = params.get("g");
     if (g && /^[A-Za-z0-9.\-=^]{1,20}$/.test(g)) {
       const r = RANGOS[params.get("r")] ? params.get("r") : "1y";
@@ -46,6 +53,21 @@ export default {
 
 // rango -> intervalos permitidos (el primero es el por defecto)
 const RANGOS = { "1d": ["5m", "15m"], "5d": ["15m", "60m"], "1mo": ["60m", "1d"], "6mo": ["1d"], "1y": ["1d"], "5y": ["1wk"] };
+
+async function noticias(q) {
+  for (const host of ["query1", "query2"]) {
+    try {
+      const resp = await fetch(
+        `https://${host}.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(q)}&quotesCount=0&newsCount=8`,
+        { headers: { "User-Agent": "Mozilla/5.0", "Accept": "application/json" } });
+      if (!resp.ok) continue;
+      const n = (await resp.json())?.news || [];
+      return n.map(x => ({ titulo: x.title, fuente: x.publisher, link: x.link, ts: x.providerPublishTime }))
+              .filter(x => x.titulo && /^https:\/\//.test(x.link || ""));
+    } catch (e) { /* probar el otro servidor */ }
+  }
+  return [];
+}
 
 async function velas(t, r, i) {
   for (const host of ["query1", "query2"]) {
@@ -82,6 +104,7 @@ async function cotizar(t) {
         pc: m.chartPreviousClose ?? m.previousClose ?? null,  // cierre anterior
         ts: m.regularMarketTime,                              // hora del ultimo precio (segundos UNIX)
         cur: m.currency,
+        vol: m.regularMarketVolume ?? null,                   // volumen transado hoy (hasta ahora)
         v: c.map(x => x == null ? null : +x.toFixed(dec)),
       };
     } catch (e) { /* probar el otro servidor */ }

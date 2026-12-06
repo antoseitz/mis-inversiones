@@ -168,3 +168,22 @@ def sintetico(instr: pd.DataFrame, dias=780, semilla=7) -> Panel:
                  "JPY": 150, "HKD": 7.8, "KRW": 1380, "TWD": 32, "INR": 84}[m]
         fx[tk] = nivel * np.exp(np.cumsum(rng.normal(0, 0.005, dias)))
     return armar_panel(instr, op, cl, vo, pd.DataFrame(fx, index=cal), "SPY")
+
+
+def proximos_resultados(tickers, dias=45):
+    """Proxima fecha de publicacion de resultados de cada empresa (Yahoo). Las empresas pueden
+    moverse mucho ese dia (±5-10%). Solo para unas pocas decenas de acciones."""
+    import yfinance as yf
+    hoy = pd.Timestamp.today().normalize()
+    out = {}
+    for t in tickers:
+        try:
+            cal = yf.Ticker(t).calendar or {}
+            fechas = cal.get("Earnings Date") if isinstance(cal, dict) else None
+            fechas = [pd.Timestamp(x) for x in (fechas or [])]
+            fut = [x for x in fechas if hoy <= x <= hoy + pd.Timedelta(days=dias)]
+            if fut:
+                out[t] = min(fut).strftime("%Y-%m-%d")
+        except Exception:
+            continue
+    return out
