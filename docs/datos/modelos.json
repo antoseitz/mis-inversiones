@@ -226,11 +226,33 @@
    ]
   },
   "r1m": 0.0568,
+  "impulsos": {
+   "depuc": {
+    "nombre": "incertidumbre (DEPUC)",
+    "antes": 161.146622,
+    "ahora": 161.146622,
+    "cambio": 0.0
+   },
+   "tasa10": {
+    "nombre": "tasa a 10 años",
+    "antes": 6.03,
+    "ahora": 6.06,
+    "cambio": 0.03
+   },
+   "cobre": {
+    "nombre": "cobre",
+    "antes": 5.2693,
+    "ahora": 5.5905,
+    "cambio": 0.060957
+   },
+   "empuje_exogenas_20d": -0.074624,
+   "empuje_inercia_20d": 4.397397
+  },
   "pronostico": [
    {
     "h": 5,
     "varx": 1027.810165,
-    "lo80": 1006.664427,
+    "lo80": 1006.664428,
     "hi80": 1049.400084
    },
    {
@@ -1382,6 +1404,22 @@
    "ny_ultimo": -1.481491,
    "fecha_ny": "2026-12-04"
   },
+  "^HSI": {
+   "nombre": "Hong Kong (Hang Seng)",
+   "b": 0.425023,
+   "p": 0.0,
+   "a": -0.013898,
+   "r2": 0.083554,
+   "n": 1227,
+   "acierto_direccion": 0.584691,
+   "acierto_base": 0.485342,
+   "mejora_error": 0.061407,
+   "tras_caida_ny": -0.86778,
+   "n_caidas": 84,
+   "pronostico_manana": -0.635526,
+   "ny_ultimo": -1.481491,
+   "fecha_ny": "2026-12-04"
+  },
   "^KS11": {
    "nombre": "Corea (KOSPI)",
    "b": 0.651074,
@@ -1411,6 +1449,38 @@
    "tras_caida_ny": -1.580974,
    "n_caidas": 80,
    "pronostico_manana": -0.624184,
+   "ny_ultimo": -1.481491,
+   "fecha_ny": "2026-12-04"
+  },
+  "^STOXX50E": {
+   "nombre": "Europa (Euro Stoxx 50)",
+   "b": 0.319351,
+   "p": 0.0,
+   "a": -0.188015,
+   "r2": 0.08051,
+   "n": 1255,
+   "acierto_direccion": 0.541401,
+   "acierto_base": 0.519108,
+   "mejora_error": 0.093138,
+   "tras_caida_ny": -0.710953,
+   "n_caidas": 85,
+   "pronostico_manana": -0.391218,
+   "ny_ultimo": -1.481491,
+   "fecha_ny": "2026-12-04"
+  },
+  "^TWII": {
+   "nombre": "Taiwán (TAIEX)",
+   "b": 0.676318,
+   "p": 0.0,
+   "a": -0.040919,
+   "r2": 0.244685,
+   "n": 1210,
+   "acierto_direccion": 0.687603,
+   "acierto_base": 0.553719,
+   "mejora_error": 0.230595,
+   "tras_caida_ny": -1.421427,
+   "n_caidas": 78,
+   "pronostico_manana": -0.858616,
    "ny_ultimo": -1.481491,
    "fecha_ny": "2026-12-04"
   }

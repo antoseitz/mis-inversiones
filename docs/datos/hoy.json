@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-04",
- "generado_utc": "2026-12-06 13:49",
+ "generado_utc": "2026-12-06 21:35",
  "sintetico": false,
  "usdclp": 1029.390015,
  "usdclp_r1m": 0.04891,
@@ -10,6 +10,7 @@
   "Fintual": 0.0045
  },
  "nombres": {
+  "corto": "Corto plazo (1 mes)",
   "lista": "Lista completa del día",
   "mercado": "Las 3 mejores de cada mercado",
   "recomendada": "Entradas nuevas a la lista",
@@ -19,6 +20,7 @@
   "tendencia": "Tendencia larga"
  },
  "descripciones": {
+  "corto": "Acción que ya venía fuerte (sobre su promedio de 200 días y con momentum) y que esta semana arrancó: subió 8% o más en 5 días con volumen alto. Se compra cerca del cierre y se mantiene ~20 días hábiles (1 mes). Máximo 5 por día.",
   "mercado": "Misma regla, pero las 3 mejores dentro de cada mercado (EE.UU., Europa, Japón, Corea, Taiwán, Hong Kong, India, Asia en Nueva York). Para quien quiere invertir en un mercado puntual.",
   "lista": "Las 10 acciones de la recomendación de cada día, todas (no solo las nuevas). Mide lo que pasa si compras la lista de cualquier día y la mantienes ~3 meses.",
   "recomendada": "Acciones que más subieron en 12 meses sin contar el último (momentum), cerca de su máximo del año y con volumen semanal inusualmente alto. Sobre su promedio de 200 días. Se descartan las que subieron demasiado en la última semana (tienden a devolver). Pensada para mantener ~3 meses y revisar una vez al mes.",
@@ -66,6 +68,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": -0.053663,
+   "relS": 6.724315,
+   "relM": 5.033091,
+   "redes": null,
    "mov_tipico": 0.104998
   },
   {
@@ -107,6 +124,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.011531,
+   "relS": 9.41221,
+   "relM": 14.715387,
+   "redes": null,
    "mov_tipico": 0.096535
   },
   {
@@ -147,6 +179,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.381672,
+   "relS": 25.860389,
+   "relM": 3.452987,
+   "redes": null,
    "mov_tipico": 0.143749
   },
   {
@@ -187,6 +234,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.238119,
+   "relS": 22.727617,
+   "relM": -8.955587,
+   "redes": null,
    "mov_tipico": 0.139207
   },
   {
@@ -227,6 +289,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.273288,
+   "relS": 23.664419,
+   "relM": 6.322695,
+   "redes": null,
    "mov_tipico": 0.148166
   },
   {
@@ -268,6 +345,29 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.321951,
+   "relS": 27.829055,
+   "relM": 42.812598,
+   "redes": {
+    "reddit": {
+     "m": 1,
+     "m24": 1,
+     "rank": 156
+    },
+    "nivel": "poco",
+    "sube": false
+   },
    "mov_tipico": 0.087202
   },
   {
@@ -308,6 +408,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.45241,
+   "relS": 22.191674,
+   "relM": 3.572318,
+   "redes": null,
    "mov_tipico": 0.158257
   },
   {
@@ -348,6 +463,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": -0.095447,
+   "relS": 6.902829,
+   "relM": 20.970197,
+   "redes": null,
    "mov_tipico": 0.092075
   },
   {
@@ -388,6 +518,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.288325,
+   "relS": 17.243913,
+   "relM": 6.912941,
+   "redes": null,
    "mov_tipico": 0.131245
   },
   {
@@ -428,6 +573,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": -0.147393,
+   "relS": 4.158439,
+   "relM": 14.159359,
+   "redes": null,
    "mov_tipico": 0.075995
   },
   {
@@ -468,6 +628,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.517696,
+   "relS": 32.625144,
+   "relM": 16.645795,
+   "redes": null,
    "mov_tipico": 0.220322
   },
   {
@@ -508,6 +683,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.350439,
+   "relS": 37.407396,
+   "relM": -18.195498,
+   "redes": null,
    "mov_tipico": 0.259733
   },
   {
@@ -548,6 +738,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.400986,
+   "relS": 32.043885,
+   "relM": -15.873934,
+   "redes": null,
    "mov_tipico": 0.258028
   },
   {
@@ -589,6 +794,23 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.529265,
+   "relS": 29.420733,
+   "relM": 49.10137,
+   "redes": {
+    "stocktwits": true
+   },
    "mov_tipico": 0.18342
   },
   {
@@ -629,6 +851,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.166935,
+   "relS": 24.389359,
+   "relM": 40.341234,
+   "redes": null,
    "mov_tipico": 0.126861
   },
   {
@@ -670,6 +907,29 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.319172,
+   "relS": 27.257832,
+   "relM": 39.118708,
+   "redes": {
+    "reddit": {
+     "m": 2,
+     "m24": 1,
+     "rank": 90
+    },
+    "nivel": "poco",
+    "sube": true
+   },
    "mov_tipico": 0.156277
   },
   {
@@ -710,6 +970,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.381672,
+   "relS": 25.860389,
+   "relM": 3.452987,
+   "redes": null,
    "mov_tipico": 0.203291
   },
   {
@@ -751,6 +1026,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.364499,
+   "relS": 22.655764,
+   "relM": 25.122366,
+   "redes": null,
    "mov_tipico": 0.145602
   },
   {
@@ -791,6 +1081,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.238119,
+   "relS": 22.727617,
+   "relM": -8.955587,
+   "redes": null,
    "mov_tipico": 0.196868
   },
   {
@@ -832,6 +1137,21 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.28415,
+   "relS": 19.457006,
+   "relM": 32.573389,
+   "redes": null,
    "mov_tipico": 0.125566
   },
   {
@@ -872,6 +1192,25 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": 5.2,
+   "razones": [
+    "Posible próxima ola (todavía no sube): a 0% de su máximo de 52 semanas; volumen de la semana 2.0× lo normal sin haber subido fuerte (alguien está comprando); hoy volumen 1.9× con precio casi quieto (+1.8%); tendencia de fondo positiva (mes +5%, 3 meses +13%); RSI 68: con fuerza y sin sobrecalentar",
+    "Va por su cuenta (correlación -0.17 con el mercado): no depende de que suba todo",
+    "Le gana al mercado esta semana: +0.8% de diferencia"
+   ],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": -0.168834,
+   "relS": 0.825618,
+   "relM": 6.484748,
+   "redes": null,
    "mov_tipico": 0.046975
   },
   {
@@ -912,6 +1251,25 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": 5.2,
+   "razones": [
+    "Posible próxima ola (todavía no sube): a 2% de su máximo de 52 semanas; volumen de la semana 1.7× lo normal sin haber subido fuerte (alguien está comprando); hoy volumen 1.8× con precio casi quieto (+2.5%); tendencia de fondo positiva (mes +9%, 3 meses +8%); RSI 64: con fuerza y sin sobrecalentar",
+    "Va por su cuenta (correlación 0.16 con el mercado): no depende de que suba todo",
+    "Le gana al mercado esta semana: +3.4% de diferencia"
+   ],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.15744,
+   "relS": 3.382944,
+   "relM": 7.671045,
+   "redes": null,
    "mov_tipico": 0.062707
   },
   {
@@ -952,6 +1310,25 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": 5.2,
+   "razones": [
+    "Posible próxima ola (todavía no sube): a 1% de su máximo de 52 semanas; volumen de la semana 1.6× lo normal sin haber subido fuerte (alguien está comprando); hoy volumen 1.8× con precio casi quieto (+0.4%); tendencia de fondo positiva (mes +5%, 3 meses +6%); RSI 61: con fuerza y sin sobrecalentar",
+    "Va por su cuenta (correlación -0.01 con el mercado): no depende de que suba todo",
+    "Le gana al mercado esta semana: +0.2% de diferencia"
+   ],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": -0.007397,
+   "relS": 0.217567,
+   "relM": 8.627041,
+   "redes": null,
    "mov_tipico": 0.101176
   },
   {
@@ -993,6 +1370,24 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": 5.2,
+   "razones": [
+    "Posible próxima ola (todavía no sube): a 0% de su máximo de 52 semanas; volumen de la semana 1.5× lo normal sin haber subido fuerte (alguien está comprando); hoy volumen 2.0× con precio casi quieto (+2.0%); tendencia de fondo positiva (mes +5%, 3 meses +10%); RSI 68: con fuerza y sin sobrecalentar",
+    "Le gana al mercado esta semana: +6.8% de diferencia"
+   ],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.498751,
+   "relS": 6.790443,
+   "relM": 9.670284,
+   "redes": null,
    "mov_tipico": 0.087417
   },
   {
@@ -1034,6 +1429,25 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": 5.1,
+   "razones": [
+    "Posible próxima ola (todavía no sube): a 0% de su máximo de 52 semanas; volumen de la semana 1.4× lo normal sin haber subido fuerte (alguien está comprando); hoy volumen 1.7× con precio casi quieto (+0.1%); tendencia de fondo positiva (mes +1%, 3 meses +1%); RSI 64: con fuerza y sin sobrecalentar",
+    "Va por su cuenta (correlación 0.19 con el mercado): no depende de que suba todo",
+    "Le gana al mercado esta semana: +0.7% de diferencia"
+   ],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.18912,
+   "relS": 0.682765,
+   "relM": 5.991715,
+   "redes": null,
    "mov_tipico": 0.009729
   },
   {
@@ -1074,6 +1488,24 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": 5.1,
+   "razones": [
+    "Posible próxima ola (todavía no sube): a 2% de su máximo de 52 semanas; volumen de la semana 1.3× lo normal sin haber subido fuerte (alguien está comprando); hoy volumen 1.5× con precio casi quieto (+1.0%); tendencia de fondo positiva (mes +3%, 3 meses +6%); RSI 59: con fuerza y sin sobrecalentar",
+    "Va por su cuenta (correlación -0.07 con el mercado): no depende de que suba todo"
+   ],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": -0.071587,
+   "relS": -1.689155,
+   "relM": 4.520092,
+   "redes": null,
    "mov_tipico": 0.052563
   },
   {
@@ -1114,6 +1546,25 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": 4.8,
+   "razones": [
+    "Posible próxima ola (todavía no sube): a 6% de su máximo de 52 semanas; volumen de la semana 6.2× lo normal sin haber subido fuerte (alguien está comprando); hoy volumen 2.8× con precio casi quieto (+1.3%); tendencia de fondo positiva (mes +5%, 3 meses +10%); RSI 59: con fuerza y sin sobrecalentar",
+    "Va por su cuenta (correlación 0.28 con el mercado): no depende de que suba todo",
+    "Le gana al mercado esta semana: +4.8% de diferencia"
+   ],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.278958,
+   "relS": 4.77818,
+   "relM": 6.459123,
+   "redes": null,
    "mov_tipico": 0.128424
   },
   {
@@ -1154,6 +1605,24 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": 4.7,
+   "razones": [
+    "Posible próxima ola (todavía no sube): a 0% de su máximo de 52 semanas; volumen de la semana 1.9× lo normal sin haber subido fuerte (alguien está comprando); tendencia de fondo positiva (mes +5%, 3 meses +16%); RSI 68: con fuerza y sin sobrecalentar; volatilidad comprimida (suele preceder un movimiento)",
+    "Va por su cuenta (correlación 0.19 con el mercado): no depende de que suba todo"
+   ],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.186871,
+   "relS": -0.081315,
+   "relM": 5.858222,
+   "redes": null,
    "mov_tipico": 0.042421
   },
   {
@@ -1174,7 +1643,7 @@
    "r1d": 0.149248,
    "r1s": 2.23463,
    "r1m": 7.395261,
-   "r12": 82.212335,
+   "r12": 82.212303,
    "volx": 1.883739,
    "rsi": 68.06499,
    "dist52": 0.0,
@@ -1195,6 +1664,24 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": 4.7,
+   "razones": [
+    "Posible próxima ola (todavía no sube): a 0% de su máximo de 52 semanas; volumen de la semana 1.7× lo normal sin haber subido fuerte (alguien está comprando); hoy volumen 1.9× con precio casi quieto (+0.1%); tendencia de fondo positiva (mes +7%, 3 meses +31%)",
+    "Le gana al mercado esta semana: +2.3% de diferencia"
+   ],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.529222,
+   "relS": 2.267581,
+   "relM": 12.446053,
+   "redes": null,
    "mov_tipico": 0.080341
   },
   {
@@ -1235,6 +1722,25 @@
     "le_gana_a_spy": false,
     "le_gana_al_promedio": false
    },
+   "pts": 4.7,
+   "razones": [
+    "Posible próxima ola (todavía no sube): a 3% de su máximo de 52 semanas; volumen de la semana 1.6× lo normal sin haber subido fuerte (alguien está comprando); hoy volumen 1.5× con precio casi quieto (+1.8%); RSI 56: con fuerza y sin sobrecalentar; volatilidad comprimida (suele preceder un movimiento)",
+    "Va por su cuenta (correlación -0.17 con el mercado): no depende de que suba todo",
+    "Le gana al mercado esta semana: +0.2% de diferencia"
+   ],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": -0.168645,
+   "relS": 0.15214,
+   "relM": 1.145716,
+   "redes": null,
    "mov_tipico": 0.044026
   },
   {
@@ -1275,6 +1781,21 @@
     "le_gana_a_spy": true,
     "le_gana_al_promedio": true
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.520873,
+   "relS": 40.897911,
+   "relM": 0.264307,
+   "redes": null,
    "mov_tipico": 0.652404
   },
   {
@@ -1295,7 +1816,7 @@
    "r1d": 1.203168,
    "r1s": 3.727573,
    "r1m": -4.893939,
-   "r12": 154.933138,
+   "r12": 154.933155,
    "volx": 0.721301,
    "rsi": 51.665733,
    "dist52": -14.094903,
@@ -1316,6 +1837,21 @@
     "le_gana_a_spy": true,
     "le_gana_al_promedio": true
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.436734,
+   "relS": 3.760524,
+   "relM": 0.156853,
+   "redes": null,
    "mov_tipico": 0.1932
   },
   {
@@ -1357,6 +1893,21 @@
     "le_gana_a_spy": true,
     "le_gana_al_promedio": true
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.570069,
+   "relS": 10.012998,
+   "relM": 16.739985,
+   "redes": null,
    "mov_tipico": 0.217518
   },
   {
@@ -1398,6 +1949,21 @@
     "le_gana_a_spy": true,
     "le_gana_al_promedio": true
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.313906,
+   "relS": 2.074702,
+   "relM": 7.316292,
+   "redes": null,
    "mov_tipico": 0.129991
   },
   {
@@ -1438,6 +2004,21 @@
     "le_gana_a_spy": true,
     "le_gana_al_promedio": true
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.446076,
+   "relS": 12.19477,
+   "relM": 2.149078,
+   "redes": null,
    "mov_tipico": 0.370024
   },
   {
@@ -1479,6 +2060,21 @@
     "le_gana_a_spy": true,
     "le_gana_al_promedio": true
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.347029,
+   "relS": 1.32031,
+   "relM": 1.552718,
+   "redes": null,
    "mov_tipico": 0.124478
   },
   {
@@ -1520,6 +2116,21 @@
     "le_gana_a_spy": true,
     "le_gana_al_promedio": true
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.080028,
+   "relS": 4.59382,
+   "relM": 1.12367,
+   "redes": null,
    "mov_tipico": 0.200602
   },
   {
@@ -1561,6 +2172,21 @@
     "le_gana_a_spy": true,
     "le_gana_al_promedio": true
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.108382,
+   "relS": 8.226882,
+   "relM": 2.954949,
+   "redes": null,
    "mov_tipico": 0.189475
   },
   {
@@ -1602,6 +2228,21 @@
     "le_gana_a_spy": true,
     "le_gana_al_promedio": true
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.5136,
+   "relS": 3.352264,
+   "relM": 4.60034,
+   "redes": null,
    "mov_tipico": 0.129793
   },
   {
@@ -1643,7 +2284,115 @@
     "le_gana_a_spy": true,
     "le_gana_al_promedio": true
    },
+   "pts": null,
+   "razones": [],
+   "alertas": [],
+   "fund": {
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
+    "resultados": null
+   },
+   "corr": 0.253864,
+   "relS": 7.681409,
+   "relM": 5.165397,
+   "redes": null,
    "mov_tipico": 0.198991
+  }
+ ],
+ "calendario": [
+  {
+   "fecha": "2026-12-08",
+   "evento": "Fed: reunión (día 1)",
+   "alcance": "EE.UU.",
+   "importancia": "media",
+   "nota": "Decisión y proyecciones el 9 de diciembre"
+  },
+  {
+   "fecha": "2026-12-09",
+   "evento": "Fed: decisión de tasas + proyecciones",
+   "alcance": "Mundo",
+   "importancia": "alta",
+   "nota": "Suele mover todo: bolsas y dólar. Evita comprar el mismo día antes de las 16:00 Chile"
+  },
+  {
+   "fecha": "2026-12-10",
+   "evento": "EE.UU.: inflación (IPC noviembre)",
+   "alcance": "Mundo",
+   "importancia": "alta",
+   "nota": "8:30 Nueva York = 10:30 Chile"
+  },
+  {
+   "fecha": "2026-12-15",
+   "evento": "Chile: Reunión de Política Monetaria (RPM)",
+   "alcance": "Chile",
+   "importancia": "alta",
+   "nota": "Mueve el dólar y el IPSA"
+  },
+  {
+   "fecha": "2026-12-16",
+   "evento": "Chile: IPoM diciembre",
+   "alcance": "Chile",
+   "importancia": "media",
+   "nota": ""
+  },
+  {
+   "fecha": "2026-12-17",
+   "evento": "BCE: decisión de tasas",
+   "alcance": "Europa",
+   "importancia": "alta",
+   "nota": ""
+  },
+  {
+   "fecha": "2026-12-18",
+   "evento": "EE.UU.: vencimiento trimestral de opciones (cuádruple hora bruja)",
+   "alcance": "EE.UU.",
+   "importancia": "media",
+   "nota": "Día de mucho volumen y movimientos raros al cierre"
+  },
+  {
+   "fecha": "2026-12-24",
+   "evento": "EE.UU.: bolsa cierra a mediodía (Nochebuena)",
+   "alcance": "EE.UU.",
+   "importancia": "baja",
+   "nota": ""
+  },
+  {
+   "fecha": "2026-12-25",
+   "evento": "Navidad: bolsas cerradas en EE.UU. y Europa",
+   "alcance": "Mundo",
+   "importancia": "baja",
+   "nota": ""
+  },
+  {
+   "fecha": "2026-12-31",
+   "evento": "Japón: bolsa cerrada (fin de año)",
+   "alcance": "Japón",
+   "importancia": "baja",
+   "nota": "Tokio cierra del 31 dic al 3 ene"
+  },
+  {
+   "fecha": "2027-01-01",
+   "evento": "Año Nuevo: bolsas cerradas",
+   "alcance": "Mundo",
+   "importancia": "baja",
+   "nota": ""
+  },
+  {
+   "fecha": "2027-01-08",
+   "evento": "EE.UU.: empleo (diciembre)",
+   "alcance": "Mundo",
+   "importancia": "alta",
+   "nota": "10:30 Chile"
+  },
+  {
+   "fecha": "2027-01-13",
+   "evento": "EE.UU.: inflación (IPC diciembre)",
+   "alcance": "Mundo",
+   "importancia": "alta",
+   "nota": "10:30 Chile"
   }
  ],
  "cartera": {
@@ -1724,7 +2473,7 @@
     "mom": 0.526526,
     "dist52": -0.013358,
     "volsem": 4.416072,
-    "vol": 0.420855,
+    "vol": 0.420854,
     "resultados": null
    },
    {
@@ -1918,7 +2667,7 @@
     "mom": 0.68158,
     "dist52": -0.032713,
     "volsem": 1.755932,
-    "vol": 0.255955,
+    "vol": 0.255957,
     "resultados": null
    },
    {
@@ -1967,7 +2716,7 @@
     "mom": 0.426252,
     "dist52": -0.032203,
     "volsem": 1.093557,
-    "vol": 0.247469,
+    "vol": 0.24747,
     "resultados": null
    },
    {
@@ -2165,7 +2914,7 @@
     "mom": 0.471698,
     "dist52": 0.0,
     "volsem": 1.413189,
-    "vol": 0.221601,
+    "vol": 0.221603,
     "resultados": null
    },
    {
@@ -2311,7 +3060,7 @@
     "mom": 0.499053,
     "dist52": -0.067825,
     "volsem": 0.669706,
-    "vol": 0.503226,
+    "vol": 0.503224,
     "resultados": null
    },
    {
@@ -2410,7 +3159,7 @@
     "mom": 1.195371,
     "dist52": -0.013918,
     "volsem": 1.139556,
-    "vol": 0.662584,
+    "vol": 0.662576,
     "resultados": null
    },
    {
@@ -2750,7 +3499,7 @@
     "desde_senal_clp": 0.064743,
     "estado": "mantener",
     "puntaje": 0.874,
-    "mom": 0.696652,
+    "mom": 0.696651,
     "dist52": 0.0,
     "volsem": 1.734612,
     "vol": 0.23906,
@@ -2851,7 +3600,7 @@
     "mom": 1.040335,
     "dist52": -0.070718,
     "volsem": 0.74713,
-    "vol": 0.380759,
+    "vol": 0.38076,
     "resultados": null
    },
    {
@@ -2974,7 +3723,7 @@
     "mom": 0.958516,
     "dist52": -0.141297,
     "volsem": 0.990748,
-    "vol": 0.538752,
+    "vol": 0.538732,
     "resultados": null
    },
    {
@@ -3072,7 +3821,7 @@
     "mom": 0.949699,
     "dist52": 0.0,
     "volsem": 0.888775,
-    "vol": 0.43377,
+    "vol": 0.433834,
     "resultados": null
    },
    {
@@ -3097,7 +3846,7 @@
     "mom": 0.418311,
     "dist52": -0.000193,
     "volsem": 1.09221,
-    "vol": 0.259602,
+    "vol": 0.252555,
     "resultados": null
    },
    {
@@ -3220,7 +3969,7 @@
     "mom": 0.700655,
     "dist52": -0.170815,
     "volsem": 2.678178,
-    "vol": 0.498275,
+    "vol": 0.498276,
     "resultados": null
    },
    {
@@ -3344,7 +4093,7 @@
     "mom": 1.413801,
     "dist52": -0.09596,
     "volsem": 0.796003,
-    "vol": 0.394587,
+    "vol": 0.394591,
     "resultados": null
    },
    {
@@ -3488,7 +4237,7 @@
     "desde_senal_clp": 0.082654,
     "estado": "mantener",
     "puntaje": 0.876,
-    "mom": 0.652452,
+    "mom": 0.652453,
     "dist52": -0.009207,
     "volsem": 1.606648,
     "vol": 0.347474,
@@ -3640,7 +4389,7 @@
     "mom": 0.55561,
     "dist52": 0.0,
     "volsem": 0.74525,
-    "vol": 0.473074,
+    "vol": 0.473072,
     "resultados": null
    },
    {
@@ -3664,7 +4413,7 @@
     "mom": 0.737194,
     "dist52": -0.191868,
     "volsem": 1.733911,
-    "vol": 0.328568,
+    "vol": 0.328567,
     "resultados": null
    },
    {
@@ -4057,7 +4806,7 @@
     "mom": 1.2908,
     "dist52": -0.370814,
     "volsem": 1.106948,
-    "vol": 0.549619,
+    "vol": 0.549618,
     "resultados": null
    },
    {
@@ -4278,7 +5027,7 @@
     "mom": 1.860395,
     "dist52": -0.263061,
     "volsem": 1.037952,
-    "vol": 0.609605,
+    "vol": 0.609606,
     "resultados": null
    },
    {
@@ -4473,7 +5222,7 @@
     "mom": 0.503773,
     "dist52": -0.092809,
     "volsem": 1.155832,
-    "vol": 0.400891,
+    "vol": 0.400895,
     "resultados": null
    },
    {
@@ -4522,7 +5271,7 @@
     "mom": 1.407538,
     "dist52": -0.289423,
     "volsem": 1.298373,
-    "vol": 0.615306,
+    "vol": 0.615305,
     "resultados": null
    },
    {
@@ -4622,7 +5371,7 @@
     "mom": 0.298945,
     "dist52": -0.307661,
     "volsem": 1.04654,
-    "vol": 0.463405,
+    "vol": 0.463404,
     "resultados": null
    },
    {
@@ -4639,14 +5388,14 @@
     "moneda": "INR",
     "divisor": 1.0,
     "precio": 90.39,
-    "precio_clp": 894.314,
-    "desde_senal_clp": null,
-    "estado": "sin datos",
+    "precio_clp": 894.314076,
+    "desde_senal_clp": -0.096887,
+    "estado": "mantener",
     "puntaje": 0.867,
-    "mom": null,
-    "dist52": null,
-    "volsem": null,
-    "vol": null,
+    "mom": 1.083197,
+    "dist52": -0.225302,
+    "volsem": 0.725262,
+    "vol": 0.495026,
     "resultados": null
    },
    {
@@ -4720,7 +5469,7 @@
     "mom": 0.428669,
     "dist52": -0.147218,
     "volsem": 0.7854,
-    "vol": 0.719811,
+    "vol": 0.719817,
     "resultados": null
    },
    {
@@ -4939,7 +5688,7 @@
     "mom": 2.770007,
     "dist52": -0.348148,
     "volsem": 0.839846,
-    "vol": 1.165733,
+    "vol": 1.165732,
     "resultados": null
    },
    {
@@ -5014,7 +5763,7 @@
     "mom": 0.584224,
     "dist52": -0.165094,
     "volsem": 0.696175,
-    "vol": 0.347042,
+    "vol": 0.347043,
     "resultados": null
    },
    {
@@ -5185,7 +5934,7 @@
     "mom": 5.129789,
     "dist52": -0.260766,
     "volsem": 1.620731,
-    "vol": 1.015659,
+    "vol": 1.01566,
     "resultados": null
    },
    {
@@ -5255,7 +6004,7 @@
     "desde_senal_clp": -0.132641,
     "estado": "plazo cumplido: revisar",
     "puntaje": 0.888,
-    "mom": 0.517469,
+    "mom": 0.517468,
     "dist52": -0.15492,
     "volsem": 1.055129,
     "vol": 0.418642,
@@ -5418,6 +6167,7 @@
     "n": 1280,
     "sin_precio": 3,
     "periodos": 9,
+    "pct_ola_5d": null,
     "media_neta": 0.057348,
     "mediana_neta": 0.015594,
     "pct_ganadoras": 0.524219,
@@ -5446,6 +6196,7 @@
      "n": 15,
      "sin_precio": 0,
      "periodos": 7,
+     "pct_ola_5d": null,
      "media_neta": 0.003653,
      "mediana_neta": -0.025679,
      "pct_ganadoras": 0.4,
@@ -5463,6 +6214,7 @@
      "n": 170,
      "sin_precio": 1,
      "periodos": 8,
+     "pct_ola_5d": null,
      "media_neta": 0.138461,
      "mediana_neta": 0.086038,
      "pct_ganadoras": 0.582353,
@@ -5480,6 +6232,7 @@
      "n": 544,
      "sin_precio": 0,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.03277,
      "mediana_neta": -0.004714,
      "pct_ganadoras": 0.492647,
@@ -5497,6 +6250,7 @@
      "n": 226,
      "sin_precio": 0,
      "periodos": 8,
+     "pct_ola_5d": null,
      "media_neta": 0.042706,
      "mediana_neta": 0.023172,
      "pct_ganadoras": 0.570796,
@@ -5514,6 +6268,7 @@
      "n": 110,
      "sin_precio": 0,
      "periodos": 8,
+     "pct_ola_5d": null,
      "media_neta": 0.028198,
      "mediana_neta": -0.009037,
      "pct_ganadoras": 0.490909,
@@ -5531,6 +6286,7 @@
      "n": 68,
      "sin_precio": 0,
      "periodos": 8,
+     "pct_ola_5d": null,
      "media_neta": 0.019542,
      "mediana_neta": -0.023624,
      "pct_ganadoras": 0.441176,
@@ -5548,6 +6304,7 @@
      "n": 1,
      "sin_precio": 0,
      "periodos": 1,
+     "pct_ola_5d": null,
      "media_neta": -0.22216,
      "mediana_neta": -0.22216,
      "pct_ganadoras": 0.0,
@@ -5565,6 +6322,7 @@
      "n": 146,
      "sin_precio": 2,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.124147,
      "mediana_neta": 0.060457,
      "pct_ganadoras": 0.582192,
@@ -5585,6 +6343,7 @@
     "n": 4326,
     "sin_precio": 4,
     "periodos": 9,
+    "pct_ola_5d": null,
     "media_neta": 0.053118,
     "mediana_neta": 0.024328,
     "pct_ganadoras": 0.542765,
@@ -5613,6 +6372,7 @@
      "n": 33,
      "sin_precio": 0,
      "periodos": 7,
+     "pct_ola_5d": null,
      "media_neta": -0.028387,
      "mediana_neta": -0.00085,
      "pct_ganadoras": 0.454545,
@@ -5630,6 +6390,7 @@
      "n": 414,
      "sin_precio": 1,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.139056,
      "mediana_neta": 0.097344,
      "pct_ganadoras": 0.603865,
@@ -5647,6 +6408,7 @@
      "n": 1971,
      "sin_precio": 0,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.035163,
      "mediana_neta": 0.017228,
      "pct_ganadoras": 0.526636,
@@ -5664,6 +6426,7 @@
      "n": 960,
      "sin_precio": 0,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.051569,
      "mediana_neta": 0.030407,
      "pct_ganadoras": 0.58125,
@@ -5681,6 +6444,7 @@
      "n": 363,
      "sin_precio": 0,
      "periodos": 8,
+     "pct_ola_5d": null,
      "media_neta": 0.028859,
      "mediana_neta": 0.001636,
      "pct_ganadoras": 0.504132,
@@ -5698,6 +6462,7 @@
      "n": 253,
      "sin_precio": 0,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.029674,
      "mediana_neta": 0.001195,
      "pct_ganadoras": 0.501976,
@@ -5715,6 +6480,7 @@
      "n": 2,
      "sin_precio": 0,
      "periodos": 1,
+     "pct_ola_5d": null,
      "media_neta": -0.304036,
      "mediana_neta": -0.304036,
      "pct_ganadoras": 0.0,
@@ -5732,6 +6498,7 @@
      "n": 330,
      "sin_precio": 3,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.112019,
      "mediana_neta": 0.043725,
      "pct_ganadoras": 0.536364,
@@ -5751,7 +6518,7 @@
    {
     "ticker": "VSTS",
     "nombre": "Vestis",
-    "puntaje": 0.973668,
+    "puntaje": 0.973608,
     "mercado": "EE.UU.",
     "sector": "Industrials",
     "region": "EE.UU.",
@@ -5779,7 +6546,7 @@
    {
     "ticker": "LOTB.BR",
     "nombre": "Lotus Bakeries NV",
-    "puntaje": 0.957223,
+    "puntaje": 0.95719,
     "mercado": "Europa",
     "sector": "",
     "region": "Bélgica",
@@ -5806,7 +6573,7 @@
    {
     "ticker": "OGN",
     "nombre": "Organon & Co.",
-    "puntaje": 0.952644,
+    "puntaje": 0.952411,
     "mercado": "EE.UU.",
     "sector": "Health Care",
     "region": "EE.UU.",
@@ -5834,7 +6601,7 @@
    {
     "ticker": "ORNBV.HE",
     "nombre": "Orion Oyj",
-    "puntaje": 0.952019,
+    "puntaje": 0.951995,
     "mercado": "Europa",
     "sector": "",
     "region": "Finlandia",
@@ -5861,7 +6628,7 @@
    {
     "ticker": "APLE",
     "nombre": "Apple Hospitality REIT, Inc.",
-    "puntaje": 0.938281,
+    "puntaje": 0.938071,
     "mercado": "EE.UU.",
     "sector": "Real Estate",
     "region": "EE.UU.",
@@ -5873,7 +6640,7 @@
     "divisor": 1.0,
     "precio": 20.129999,
     "precio_clp": 20721.620131,
-    "mom": 0.696652,
+    "mom": 0.696651,
     "dist52": 0.0,
     "volsem": 1.734612,
     "vol": 0.23906,
@@ -5889,7 +6656,7 @@
    {
     "ticker": "LFST",
     "nombre": "Lifestance Health",
-    "puntaje": 0.931515,
+    "puntaje": 0.931214,
     "mercado": "EE.UU.",
     "sector": "Health Care",
     "region": "EE.UU.",
@@ -5917,7 +6684,7 @@
    {
     "ticker": "RPRX",
     "nombre": "Royalty Pharma plc",
-    "puntaje": 0.914134,
+    "puntaje": 0.913965,
     "mercado": "EE.UU.",
     "sector": "",
     "region": "EE.UU.",
@@ -5945,7 +6712,7 @@
    {
     "ticker": "ROIV",
     "nombre": "Roivant Sciences Ltd.",
-    "puntaje": 0.900396,
+    "puntaje": 0.900249,
     "mercado": "EE.UU.",
     "sector": "",
     "region": "EE.UU.",
@@ -5973,7 +6740,7 @@
    {
     "ticker": "SOBI.ST",
     "nombre": "Swedish Orphan Biovitrum AB (publ)",
-    "puntaje": 0.896649,
+    "puntaje": 0.896717,
     "mercado": "Europa",
     "sector": "",
     "region": "Suecia",
@@ -6000,7 +6767,7 @@
    {
     "ticker": "SIGN.SW",
     "nombre": "SIG Group AG",
-    "puntaje": 0.879371,
+    "puntaje": 0.87926,
     "mercado": "Europa",
     "sector": "",
     "region": "Suiza",
@@ -6025,12 +6792,316 @@
     "nueva": false
    }
   ],
+  "corto": [
+   {
+    "ticker": "4576.TW",
+    "nombre": "Hmc",
+    "puntaje": 80.322947,
+    "mercado": "Taiwán",
+    "sector": "",
+    "region": "Taiwán",
+    "donde": [
+     "XTB?"
+    ],
+    "moneda": "TWD",
+    "divisor": 1.0,
+    "precio": 237.0,
+    "precio_clp": 7411.308065,
+    "mom": 0.863143,
+    "dist52": -0.16396,
+    "volsem": 4.046888,
+    "vol": 0.914953,
+    "rango_3m": 0.446451,
+    "r1s": 0.362069,
+    "rsi": 64.145452,
+    "volx": 5.49588,
+    "vol_prom": 2190725.55,
+    "peso": 0.2
+   },
+   {
+    "ticker": "6213.TW",
+    "nombre": "ITEQ Corporation",
+    "puntaje": 68.749013,
+    "mercado": "Taiwán",
+    "sector": "",
+    "region": "Taiwán",
+    "donde": [
+     "XTB?"
+    ],
+    "moneda": "TWD",
+    "divisor": 1.0,
+    "precio": 586.0,
+    "precio_clp": 18325.00644,
+    "mom": 4.714268,
+    "dist52": -0.315421,
+    "volsem": 2.122576,
+    "vol": 0.803708,
+    "rango_3m": 0.392169,
+    "r1s": 0.408654,
+    "rsi": 56.823583,
+    "volx": 2.781024,
+    "vol_prom": 17744212.6,
+    "peso": 0.2
+   },
+   {
+    "ticker": "2464.TW",
+    "nombre": "Mirle Automation Corporation",
+    "puntaje": 66.862147,
+    "mercado": "Taiwán",
+    "sector": "",
+    "region": "Taiwán",
+    "donde": [
+     "XTB?"
+    ],
+    "moneda": "TWD",
+    "divisor": 1.0,
+    "precio": 179.0,
+    "precio_clp": 5597.570227,
+    "mom": 1.766584,
+    "dist52": -0.193694,
+    "volsem": 2.159084,
+    "vol": 0.84111,
+    "rango_3m": 0.41042,
+    "r1s": 0.325926,
+    "rsi": 61.045614,
+    "volx": 4.896014,
+    "vol_prom": 6752294.65,
+    "peso": 0.2
+   },
+   {
+    "ticker": "LSCC",
+    "nombre": "Lattice Semiconductor Corporation",
+    "puntaje": 62.221246,
+    "mercado": "EE.UU.",
+    "sector": "",
+    "region": "EE.UU.",
+    "donde": [
+     "XTB",
+     "Fintual"
+    ],
+    "moneda": "USD",
+    "divisor": 1.0,
+    "precio": 144.029999,
+    "precio_clp": 148263.042553,
+    "mom": 0.427526,
+    "dist52": -0.07239,
+    "volsem": 2.44744,
+    "vol": 0.766946,
+    "rango_3m": 0.374231,
+    "r1s": 0.389983,
+    "rsi": 67.287014,
+    "volx": 2.603197,
+    "vol_prom": 3008800.0,
+    "peso": 0.2
+   },
+   {
+    "ticker": "3605.TW",
+    "nombre": "Aces Elec",
+    "puntaje": 56.702594,
+    "mercado": "Taiwán",
+    "sector": "",
+    "region": "Taiwán",
+    "donde": [
+     "XTB?"
+    ],
+    "moneda": "TWD",
+    "divisor": 1.0,
+    "precio": 123.5,
+    "precio_clp": 3862.010743,
+    "mom": 1.596777,
+    "dist52": -0.339572,
+    "volsem": 0.951712,
+    "vol": 0.790067,
+    "rango_3m": 0.385513,
+    "r1s": 0.373749,
+    "rsi": 51.802761,
+    "volx": 3.885532,
+    "vol_prom": 8332386.95,
+    "peso": 0.2
+   }
+  ],
+  "evidencia_corto": {
+   "todas": {
+    "n": 2305,
+    "sin_precio": 3,
+    "periodos": 26,
+    "pct_ola_5d": null,
+    "media_neta": 0.01392,
+    "mediana_neta": -0.013376,
+    "pct_ganadoras": 0.46898,
+    "media_spy": 0.010449,
+    "exceso_spy": 0.003471,
+    "pct_gana_a_spy": 0.441215,
+    "exceso_base": -0.01319,
+    "media_apertura": 0.024901,
+    "media_cierre": 0.02685,
+    "peor": -0.677539,
+    "mejor": 1.71168,
+    "t": 3.13105
+   },
+   "vivo": {
+    "n": 0,
+    "sin_precio": 0
+   },
+   "veredicto": {
+    "fuente": "todas",
+    "suficiente": true,
+    "le_gana_a_spy": true,
+    "le_gana_al_promedio": false
+   },
+   "por_mercado": {
+    "Asia (ADR en Nueva York)": {
+     "n": 22,
+     "sin_precio": 0,
+     "periodos": 11,
+     "pct_ola_5d": null,
+     "media_neta": -0.01878,
+     "mediana_neta": -0.04243,
+     "pct_ganadoras": 0.318182,
+     "media_spy": 0.003145,
+     "exceso_spy": -0.021925,
+     "pct_gana_a_spy": 0.318182,
+     "exceso_base": -0.056288,
+     "media_apertura": -0.00989,
+     "media_cierre": -0.007045,
+     "peor": -0.29401,
+     "mejor": 0.321538,
+     "t": -0.604051
+    },
+    "Corea": {
+     "n": 504,
+     "sin_precio": 1,
+     "periodos": 26,
+     "pct_ola_5d": null,
+     "media_neta": 0.021198,
+     "mediana_neta": -0.03349,
+     "pct_ganadoras": 0.428571,
+     "media_spy": 0.010407,
+     "exceso_spy": 0.010791,
+     "pct_gana_a_spy": 0.424603,
+     "exceso_base": -0.005366,
+     "media_apertura": 0.0324,
+     "media_cierre": 0.036398,
+     "peor": -0.677539,
+     "mejor": 1.71168,
+     "t": 1.714272
+    },
+    "EE.UU.": {
+     "n": 688,
+     "sin_precio": 0,
+     "periodos": 26,
+     "pct_ola_5d": null,
+     "media_neta": 0.001392,
+     "mediana_neta": -0.009341,
+     "pct_ganadoras": 0.479651,
+     "media_spy": 0.008996,
+     "exceso_spy": -0.007604,
+     "pct_gana_a_spy": 0.446221,
+     "exceso_base": -0.029744,
+     "media_apertura": 0.010466,
+     "media_cierre": 0.010373,
+     "peor": -0.547093,
+     "mejor": 1.08657,
+     "t": 0.199623
+    },
+    "Europa": {
+     "n": 110,
+     "sin_precio": 0,
+     "periodos": 23,
+     "pct_ola_5d": null,
+     "media_neta": 0.008455,
+     "mediana_neta": 0.001682,
+     "pct_ganadoras": 0.509091,
+     "media_spy": 0.003929,
+     "exceso_spy": 0.004526,
+     "pct_gana_a_spy": 0.481818,
+     "exceso_base": -0.006168,
+     "media_apertura": 0.020366,
+     "media_cierre": 0.01741,
+     "peor": -0.33949,
+     "mejor": 0.664847,
+     "t": 0.592357
+    },
+    "Hong Kong": {
+     "n": 208,
+     "sin_precio": 0,
+     "periodos": 25,
+     "pct_ola_5d": null,
+     "media_neta": 0.028773,
+     "mediana_neta": 0.008114,
+     "pct_ganadoras": 0.519231,
+     "media_spy": 0.006403,
+     "exceso_spy": 0.02237,
+     "pct_gana_a_spy": 0.509615,
+     "exceso_base": 0.002955,
+     "media_apertura": 0.041221,
+     "media_cierre": 0.042761,
+     "peor": -0.620211,
+     "mejor": 0.825742,
+     "t": 2.290028
+    },
+    "India": {
+     "n": 118,
+     "sin_precio": 0,
+     "periodos": 25,
+     "pct_ola_5d": null,
+     "media_neta": -0.005952,
+     "mediana_neta": -0.006166,
+     "pct_ganadoras": 0.483051,
+     "media_spy": 0.013247,
+     "exceso_spy": -0.019199,
+     "pct_gana_a_spy": 0.372881,
+     "exceso_base": -0.044587,
+     "media_apertura": 0.006075,
+     "media_cierre": 0.008596,
+     "peor": -0.415889,
+     "mejor": 0.458001,
+     "t": -0.477324
+    },
+    "Japón": {
+     "n": 285,
+     "sin_precio": 0,
+     "periodos": 26,
+     "pct_ola_5d": null,
+     "media_neta": 0.009882,
+     "mediana_neta": -0.016029,
+     "pct_ganadoras": 0.445614,
+     "media_spy": 0.0115,
+     "exceso_spy": -0.001618,
+     "pct_gana_a_spy": 0.424561,
+     "exceso_base": -0.016085,
+     "media_apertura": 0.020057,
+     "media_cierre": 0.019489,
+     "peor": -0.534252,
+     "mejor": 1.18028,
+     "t": 0.845873
+    },
+    "Taiwán": {
+     "n": 370,
+     "sin_precio": 2,
+     "periodos": 24,
+     "pct_ola_5d": null,
+     "media_neta": 0.031971,
+     "mediana_neta": -0.006771,
+     "pct_ganadoras": 0.486486,
+     "media_spy": 0.016153,
+     "exceso_spy": 0.015818,
+     "pct_gana_a_spy": 0.445946,
+     "exceso_base": 0.010576,
+     "media_apertura": 0.045505,
+     "media_cierre": 0.051853,
+     "peor": -0.546308,
+     "mejor": 1.03927,
+     "t": 2.643764
+    }
+   }
+  },
   "por_mercado": {
    "EE.UU.": [
     {
      "ticker": "VSTS",
      "nombre": "Vestis",
-     "puntaje": 0.973668,
+     "puntaje": 0.973608,
      "mercado": "EE.UU.",
      "sector": "Industrials",
      "region": "EE.UU.",
@@ -6057,7 +7128,7 @@
     {
      "ticker": "OGN",
      "nombre": "Organon & Co.",
-     "puntaje": 0.952644,
+     "puntaje": 0.952411,
      "mercado": "EE.UU.",
      "sector": "Health Care",
      "region": "EE.UU.",
@@ -6084,7 +7155,7 @@
     {
      "ticker": "APLE",
      "nombre": "Apple Hospitality REIT, Inc.",
-     "puntaje": 0.938281,
+     "puntaje": 0.938071,
      "mercado": "EE.UU.",
      "sector": "Real Estate",
      "region": "EE.UU.",
@@ -6096,7 +7167,7 @@
      "divisor": 1.0,
      "precio": 20.129999,
      "precio_clp": 20721.620131,
-     "mom": 0.696652,
+     "mom": 0.696651,
      "dist52": 0.0,
      "volsem": 1.734612,
      "vol": 0.23906,
@@ -6113,7 +7184,7 @@
     {
      "ticker": "LOTB.BR",
      "nombre": "Lotus Bakeries NV",
-     "puntaje": 0.957223,
+     "puntaje": 0.95719,
      "mercado": "Europa",
      "sector": "",
      "region": "Bélgica",
@@ -6139,7 +7210,7 @@
     {
      "ticker": "ORNBV.HE",
      "nombre": "Orion Oyj",
-     "puntaje": 0.952019,
+     "puntaje": 0.951995,
      "mercado": "Europa",
      "sector": "",
      "region": "Finlandia",
@@ -6165,7 +7236,7 @@
     {
      "ticker": "SOBI.ST",
      "nombre": "Swedish Orphan Biovitrum AB (publ)",
-     "puntaje": 0.896649,
+     "puntaje": 0.896717,
      "mercado": "Europa",
      "sector": "",
      "region": "Suecia",
@@ -6193,7 +7264,7 @@
     {
      "ticker": "BOSCHLTD.NS",
      "nombre": "Bosch Limited",
-     "puntaje": 0.866674,
+     "puntaje": 0.867207,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -6219,7 +7290,7 @@
     {
      "ticker": "LENSKART.NS",
      "nombre": "Lenskart Solutions Limited",
-     "puntaje": 0.850125,
+     "puntaje": 0.849751,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -6233,8 +7304,8 @@
      "mom": 0.68158,
      "dist52": -0.032713,
      "volsem": 1.755932,
-     "vol": 0.255955,
-     "rango_3m": 0.124893,
+     "vol": 0.255957,
+     "rango_3m": 0.124894,
      "r1s": 0.002297,
      "rsi": 53.652388,
      "volx": 0.698178,
@@ -6244,8 +7315,8 @@
     },
     {
      "ticker": "MCX.NS",
-     "nombre": "Multi Commodity Exchange of India Limited",
-     "puntaje": 0.848564,
+     "nombre": "Mcx India Ltd",
+     "puntaje": 0.848296,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -6273,7 +7344,7 @@
     {
      "ticker": "2603.TW",
      "nombre": "Evergreen Marine Corporation (Taiwan) Ltd.",
-     "puntaje": 0.842631,
+     "puntaje": 0.842685,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -6299,7 +7370,7 @@
     {
      "ticker": "2885.TW",
      "nombre": "Yuanta Financial Holding Co., Ltd.",
-     "puntaje": 0.707744,
+     "puntaje": 0.70719,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -6325,7 +7396,7 @@
     {
      "ticker": "2892.TW",
      "nombre": "First Financial Holding Co., Ltd.",
-     "puntaje": 0.701499,
+     "puntaje": 0.701372,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -6339,7 +7410,7 @@
      "mom": 0.600362,
      "dist52": -0.147982,
      "volsem": 3.320424,
-     "vol": 0.22444,
+     "vol": 0.224441,
      "rango_3m": 0.109516,
      "r1s": 0.064426,
      "rsi": 43.153106,
@@ -6353,7 +7424,7 @@
     {
      "ticker": "9110.T",
      "nombre": "NS United Kaiun Kaisha, Ltd.",
-     "puntaje": 0.816825,
+     "puntaje": 0.816791,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -6379,7 +7450,7 @@
     {
      "ticker": "9831.T",
      "nombre": "Yamada Holdings Co., Ltd.",
-     "puntaje": 0.773121,
+     "puntaje": 0.772984,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -6405,7 +7476,7 @@
     {
      "ticker": "6532.T",
      "nombre": "Baycurrent, Inc.",
-     "puntaje": 0.745342,
+     "puntaje": 0.745251,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -6433,7 +7504,7 @@
     {
      "ticker": "1038.HK",
      "nombre": "CK Infrastructure Holdings Limited",
-     "puntaje": 0.806619,
+     "puntaje": 0.807149,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -6459,7 +7530,7 @@
     {
      "ticker": "0669.HK",
      "nombre": "Techtronic Industries Company Limited",
-     "puntaje": 0.80204,
+     "puntaje": 0.801538,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -6485,7 +7556,7 @@
     {
      "ticker": "0019.HK",
      "nombre": "Swire Pacific Limited",
-     "puntaje": 0.785803,
+     "puntaje": 0.785744,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -6513,7 +7584,7 @@
     {
      "ticker": "192820.KS",
      "nombre": "Cosmax, Inc.",
-     "puntaje": 0.77373,
+     "puntaje": 0.773275,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -6539,7 +7610,7 @@
     {
      "ticker": "053800.KQ",
      "nombre": "AhnLab, Inc.",
-     "puntaje": 0.747294,
+     "puntaje": 0.747298,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -6565,7 +7636,7 @@
     {
      "ticker": "089860.KS",
      "nombre": "LOTTE rental co.,ltd.",
-     "puntaje": 0.66632,
+     "puntaje": 0.666043,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -6593,7 +7664,7 @@
     {
      "ticker": "MFG",
      "nombre": "Mizuho",
-     "puntaje": 0.552248,
+     "puntaje": 0.552785,
      "mercado": "Asia (ADR en Nueva York)",
      "sector": "Asia (ADR)",
      "region": "Japon",
@@ -6625,6 +7696,7 @@
      "n": 1299,
      "sin_precio": 0,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.048201,
      "mediana_neta": 0.02471,
      "pct_ganadoras": 0.538106,
@@ -6644,6 +7716,7 @@
      "n": 1299,
      "sin_precio": 0,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.047521,
      "mediana_neta": 0.02289,
      "pct_ganadoras": 0.552733,
@@ -6663,6 +7736,7 @@
      "n": 1284,
      "sin_precio": 0,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.02396,
      "mediana_neta": -0.011263,
      "pct_ganadoras": 0.476636,
@@ -6682,6 +7756,7 @@
      "n": 1155,
      "sin_precio": 12,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.152944,
      "mediana_neta": 0.095137,
      "pct_ganadoras": 0.635498,
@@ -6701,6 +7776,7 @@
      "n": 1239,
      "sin_precio": 0,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.073793,
      "mediana_neta": 0.046743,
      "pct_ganadoras": 0.591606,
@@ -6720,6 +7796,7 @@
      "n": 1244,
      "sin_precio": 0,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.026029,
      "mediana_neta": 0.005436,
      "pct_ganadoras": 0.514469,
@@ -6739,6 +7816,7 @@
      "n": 1205,
      "sin_precio": 3,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.143477,
      "mediana_neta": 0.070588,
      "pct_ganadoras": 0.59751,
@@ -6758,6 +7836,7 @@
      "n": 1186,
      "sin_precio": 0,
      "periodos": 9,
+     "pct_ola_5d": null,
      "media_neta": 0.033119,
      "mediana_neta": 0.032078,
      "pct_ganadoras": 0.590219,
@@ -6781,10 +7860,10 @@
     "razones": [
      "el mercado (S&P 500) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses subió 20% medido en pesos",
-     "43% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "44% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "SPY",
-    "amplitud": 0.433273,
+    "amplitud": 0.435224,
     "dif_cierre_vs_apertura": -0.000947
    },
    "Europa": {
@@ -6793,10 +7872,10 @@
     "razones": [
      "el mercado (Europa) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses subió 21% medido en pesos",
-     "54% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "55% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "VGK",
-    "amplitud": 0.541206,
+    "amplitud": 0.546304,
     "dif_cierre_vs_apertura": -0.00032
    },
    "India": {
@@ -6808,7 +7887,7 @@
      "38% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "INDA",
-    "amplitud": 0.376682,
+    "amplitud": 0.376623,
     "dif_cierre_vs_apertura": 0.001043
    },
    "Taiwán": {
@@ -6818,10 +7897,10 @@
      "el mercado (Taiwan) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses subió 62% medido en pesos",
      "está más agitado que lo normal (GARCH): más riesgo de corto plazo",
-     "31% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "32% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "EWT",
-    "amplitud": 0.314394,
+    "amplitud": 0.318841,
     "dif_cierre_vs_apertura": 0.001865
    },
    "Japón": {
@@ -6830,10 +7909,10 @@
     "razones": [
      "el mercado (Japon) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses subió 28% medido en pesos",
-     "41% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "40% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "EWJ",
-    "amplitud": 0.40832,
+    "amplitud": 0.399711,
     "dif_cierre_vs_apertura": 0.000226
    },
    "Hong Kong": {
@@ -6842,10 +7921,10 @@
     "razones": [
      "el mercado (China grandes empresas) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses bajó 10% medido en pesos",
-     "24% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "25% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "FXI",
-    "amplitud": 0.244344,
+    "amplitud": 0.248869,
     "dif_cierre_vs_apertura": -0.000565
    },
    "Corea": {
@@ -6858,7 +7937,7 @@
      "10% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "EWY",
-    "amplitud": 0.100575,
+    "amplitud": 0.10084,
     "dif_cierre_vs_apertura": -0.00059
    },
    "Asia (ADR en Nueva York)": {
@@ -6886,7 +7965,7 @@
    "vol": 0.213033,
    "sobre_ma200": true,
    "dist52": -0.022567,
-   "vol_3m": 0.176437,
+   "vol_3m": 0.176436,
    "vol_larga": 0.161268
   },
   {
@@ -6921,12 +8000,12 @@
    "region": "Bonos",
    "r1m": 0.032874,
    "r3m": 0.089835,
-   "r12": 0.05131,
+   "r12": 0.051309,
    "vol": 0.135133,
    "sobre_ma200": false,
    "dist52": -0.082248,
-   "vol_3m": 0.116378,
-   "vol_larga": 0.112984
+   "vol_3m": 0.116377,
+   "vol_larga": 0.112982
   },
   {
    "ticker": "EWU",
@@ -7012,7 +8091,7 @@
    "region": "Mundo",
    "r1m": 0.002716,
    "r3m": 0.0322,
-   "r12": 0.211973,
+   "r12": 0.211974,
    "vol": 0.267043,
    "sobre_ma200": false,
    "dist52": -0.068615,
@@ -7068,7 +8147,7 @@
    "vol": 0.43032,
    "sobre_ma200": false,
    "dist52": -0.138549,
-   "vol_3m": 0.283903,
+   "vol_3m": 0.283904,
    "vol_larga": 0.225962
   },
   {
@@ -7082,7 +8161,7 @@
    "sobre_ma200": false,
    "dist52": -0.115504,
    "vol_3m": 0.193591,
-   "vol_larga": 0.180456
+   "vol_larga": 0.180457
   },
   {
    "ticker": "FXI",
@@ -7172,7 +8251,7 @@
    "vol": 0.986764,
    "sobre_ma200": false,
    "dist52": -0.238644,
-   "vol_3m": 0.74064,
+   "vol_3m": 0.740639,
    "vol_larga": 0.418044
   },
   {
@@ -7186,7 +8265,7 @@
    "sobre_ma200": false,
    "dist52": -0.324453,
    "vol_3m": 0.758441,
-   "vol_larga": 1.196819
+   "vol_larga": 1.196844
   },
   {
    "ticker": "SMH",

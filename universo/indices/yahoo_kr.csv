@@ -41,7 +41,6 @@ simbolo,nombre,moneda,divisor,sector
 033780.KS,KT&G Corporation,KRW,1,
 051910.KS,"LG Chem, Ltd.",KRW,1,
 009540.KS,"HD Korea Shipbuilding & Offshore Engineering Co., Ltd.",KRW,1,
-015760.KS,Korea Electric Power Corporation,KRW,1,
 096770.KS,"SK Innovation Co., Ltd.",KRW,1,
 042700.KS,"HANMI Semiconductor Co., Ltd.",KRW,1,
 003670.KS,"Posco Future M Co., Ltd.",KRW,1,
@@ -298,3 +297,4 @@ simbolo,nombre,moneda,divisor,sector
 280360.KS,"Lotte Wellfood Co.,Ltd",KRW,1,
 300720.KS,"Hanil Cement Co., Ltd.",KRW,1,
 065350.KQ,"Shinsung Delta Tech Co.,Ltd.",KRW,1,
+232140.KQ,YC Corporation,KRW,1,
