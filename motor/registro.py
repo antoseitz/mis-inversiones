@@ -29,7 +29,7 @@ F_RESULT = RAIZ / "registro" / "resultados.csv"
 COLS_SENAL = ["id", "fecha", "ticker", "nombre", "tipo", "puntaje", "cierre_local", "moneda",
               "cierre_clp", "origen", "registrado_utc"]
 COLS_RES = ["id", "h", "fecha_salida", "ret_apertura", "ret_cierre", "ret_neto", "spy", "base",
-            "exceso_spy", "exceso_base", "costo_ida_vuelta", "nota", "calculado_utc"]
+            "exceso_spy", "exceso_base", "costo_ida_vuelta", "nota", "calculado_utc", "ola_5d"]
 ESPERA_SIN_PRECIO = 15     # dias habiles que se espera un precio antes de darlo por perdido
 
 
@@ -85,6 +85,11 @@ def evaluar(senales: pd.DataFrame, hechos: pd.DataFrame, p, instr, acciones) -> 
     ya = set(zip(hechos["id"], hechos["h"].astype(int))) if len(hechos) else set()
     fut = retornos_futuros(p, acciones)
     donde = instr.set_index("ticker")["donde"].to_dict()
+    # ¿se hizo ola? subio >= 3% en un dia con volumen >= 1,5x en los 5 dias siguientes a la senal
+    r1d = p.cierre.pct_change(fill_method=None) * 100
+    volx = p.volumen / p.volumen.shift(1).rolling(20, min_periods=15).mean()
+    ola = ((r1d >= 3) & (volx >= 1.5)).astype(float)
+    ola_5d = (ola.shift(-1) + ola.shift(-2) + ola.shift(-3) + ola.shift(-4) + ola.shift(-5)) > 0
 
     bm = config.BENCHMARK
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
@@ -123,7 +128,8 @@ def evaluar(senales: pd.DataFrame, hechos: pd.DataFrame, p, instr, acciones) -> 
                           "ret_apertura": ap, "ret_cierre": ci, "ret_neto": neto, "spy": spy, "base": base,
                           "exceso_spy": neto - spy, "exceso_base": neto - base,
                           "costo_ida_vuelta": 1 - (1 - c) ** 2 * (1 - imp), "nota": nota,
-                          "calculado_utc": ahora})
+                          "calculado_utc": ahora,
+                          "ola_5d": int(bool(ola_5d.at[d, s.ticker])) if (h == 5 and s.ticker in ola_5d) else None})
     return pd.DataFrame(filas, columns=COLS_RES)
 
 
@@ -139,6 +145,7 @@ def _stats(g: pd.DataFrame, h: int) -> dict:
     dias = np.busday_count(np.datetime64("2000-01-03"), pd.to_datetime(g["fecha"]).values.astype("datetime64[D]"))
     return {
         "n": n, "sin_precio": sin, "periodos": int(len(np.unique(dias // h))),
+        "pct_ola_5d": float(g["ola_5d"].mean()) if "ola_5d" in g and g["ola_5d"].notna().any() else None,
         "media_neta": m,
         "mediana_neta": g["ret_neto"].median(),
         "pct_ganadoras": (g["ret_neto"] > 0).mean(),

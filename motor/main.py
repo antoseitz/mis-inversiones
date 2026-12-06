@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 import config
-from motor import datos, dolar, modelos, registro, senales
+from motor import datos, dolar, fundamentales, modelos, redes, registro, senales
 
 GARCH = pd.DataFrame()      # volatilidad pronosticada por GARCH(1,1), por instrumento
 
@@ -276,6 +276,55 @@ def calendario(dias=45):
              "importancia": r.importancia, "nota": r.nota if isinstance(r.nota, str) else ""} for r in c.itertuples()]
 
 
+def razones_preola(f, hoy, t):
+    """Las razones de la pre-ola en palabras, como la Mesa."""
+    g = lambda k: float(f[k].at[hoy, t]) if k in f and np.isfinite(f[k].at[hoy, t]) else None
+    r = []
+    d52, vx5, vx, r1d, r1m, r3m, rsi, v20, v90 = (g(k) for k in ("dist52", "volx5", "volx", "r1d", "r1m", "r3m", "rsi", "vol20", "vol90"))
+    partes = []
+    if d52 is not None and d52 >= -8:
+        partes.append(f"a {abs(d52):.0f}% de su máximo de 52 semanas")
+    if vx5 is not None and vx5 >= 1.3:
+        partes.append(f"volumen de la semana {vx5:.1f}× lo normal sin haber subido fuerte (alguien está comprando)")
+    if vx is not None and vx >= 1.5 and r1d is not None and 0 < r1d < 3:
+        partes.append(f"hoy volumen {vx:.1f}× con precio casi quieto ({r1d:+.1f}%)")
+    if r1m is not None and r3m is not None and r1m > 0 and r3m > 0:
+        partes.append(f"tendencia de fondo positiva (mes {r1m:+.0f}%, 3 meses {r3m:+.0f}%)")
+    if rsi is not None and 50 <= rsi <= 68:
+        partes.append(f"RSI {rsi:.0f}: con fuerza y sin sobrecalentar")
+    if v20 is not None and v90 is not None and v20 < 0.75 * v90:
+        partes.append("volatilidad comprimida (suele preceder un movimiento)")
+    if partes:
+        r.append("Posible próxima ola (todavía no sube): " + "; ".join(partes))
+    c = g("corr")
+    if c is not None:
+        if c < 0.3:
+            r.append(f"Va por su cuenta (correlación {c:.2f} con el mercado): no depende de que suba todo")
+        elif c >= 0.6:
+            r.append(f"Se mueve casi como el índice (correlación {c:.2f})")
+    rs = g("relS")
+    if rs is not None and rs > 0:
+        r.append(f"Le gana al mercado esta semana: {rs:+.1f}% de diferencia")
+    return r
+
+
+def redes_de(R, t):
+    if not R:
+        return None
+    out = {}
+    rd = (R.get("reddit") or {}).get(t)
+    if rd:
+        out["reddit"] = rd
+        out["nivel"] = "muy comentada" if rd.get("rank", 999) <= 20 else "comentada" if rd.get("rank", 999) <= 60 else "poco"
+        out["sube"] = bool(rd.get("m", 0) > 1.5 * max(rd.get("m24", 0), 1))
+    if t in (R.get("stocktwits") or []):
+        out["stocktwits"] = True
+    for reg, lst in (R.get("yahoo") or {}).items():
+        if t in lst:
+            out.setdefault("yahoo", []).append(reg)
+    return out or None
+
+
 def correr_modelos(p, sint):
     """Dolar (VARX + GARCH/GARCH-X), contagio desde Nueva York (VARX) y correlaciones (DCC).
     Si algo falla, la pagina igual se publica: el error queda anotado."""
@@ -453,9 +502,18 @@ def main():
             compacto=True)
     hoy = cal[-1]
     hoy_s = todas[todas["fecha"] == hoy.strftime("%Y-%m-%d")]
+    # fundamentales de las candidatas del dia (cache semanal) y tendencias en redes
+    cand_hoy = sorted(set(hoy_s["ticker"]) | {a["ticker"] for a in cartera["hoy"] + cartera["corto"]}
+                      | {a["ticker"] for v in cartera["por_mercado"].values() for a in v})
+    FUND = fundamentales.actualizar(SALIDA / "fundamentales.json", cand_hoy, sintetico=sint)
+    redes_prev = fundamentales.cargar(SALIDA / "redes.json")
+    REDES = redes.sintetico(list(p.cierre.columns)) if sint else redes.obtener(redes_prev)
+    guardar("redes.json", REDES)
     lista = []
     for s in hoy_s.itertuples(index=False):
         t = s.ticker
+        fu = FUND.get(t) or {}
+        f_pts, f_raz, f_al = fundamentales.puntos(fu)
         mh = config.PLAZO[s.tipo]
         tt = marc["tipos"].get(s.tipo, {}).get(str(mh), {})
         st, sv = tt.get("todas", {}), tt.get("vivo", {})
@@ -476,6 +534,14 @@ def main():
             "vivo_n": sv.get("n", 0), "vivo_media_neta": sv.get("media_neta"),
             "vivo_exceso_spy": sv.get("exceso_spy"), "vivo_periodos": sv.get("periodos", 0),
             "veredicto": ver,
+            # pre-ola estilo Mesa: puntos tecnicos + fundamentales, razones y alertas
+            "pts": (round(float(s.puntaje) + f_pts, 1) if s.tipo == "pre_ola" else None),
+            "razones": razones_preola(f, hoy, t) + f_raz if s.tipo == "pre_ola" else f_raz,
+            "alertas": f_al,
+            "fund": {k: fu.get(k) for k in ("ventas", "utilidad", "reco", "n_analistas", "upside", "resultados")} if fu else None,
+            "corr": f["corr"].at[hoy, t] if "corr" in f else None,
+            "relS": f["relS"].at[hoy, t] if "relS" in f else None, "relM": f["relM"].at[hoy, t] if "relM" in f else None,
+            "redes": redes_de(REDES, t),
             # movimiento "normal" (1 desviacion) en el plazo sugerido, solo por volatilidad
             "mov_tipico": v * math.sqrt(mh / 252) if np.isfinite(v) else None,
         })

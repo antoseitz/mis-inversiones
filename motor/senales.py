@@ -33,7 +33,22 @@ def indicadores(p) -> dict:
         "volx5": v.rolling(5, min_periods=4).mean() / v.shift(5).rolling(20, min_periods=15).mean(),
         # volumen de la ultima semana vs las 10 semanas anteriores (Gervais, Kaniel y Mingelgrin)
         "volsem": v.rolling(5, min_periods=4).mean() / v.shift(5).rolling(50, min_periods=40).mean(),
+        **relativos(p),
     }
+
+
+def relativos(p):
+    """Contra el mercado (SPY), en dolares: diferencia de retorno a 5 y 21 dias y correlacion de
+    60 dias de los retornos diarios. Como en la Mesa (relS, relM, corr)."""
+    usd = p.cierre * p.a_usd
+    bm = config.BENCHMARK
+    if bm not in usd:
+        return {}
+    r = usd.pct_change(fill_method=None)
+    ret = lambda k: (usd / usd.shift(k) - 1) * 100
+    spy5, spy21 = ret(5)[bm], ret(21)[bm]
+    return {"relS": ret(5).sub(spy5, axis=0), "relM": ret(21).sub(spy21, axis=0),
+            "corr": r.rolling(60, min_periods=40).corr(r[bm])}
 
 
 def candidatos(f: dict, acciones: list) -> dict:
@@ -75,6 +90,10 @@ def candidatos(f: dict, acciones: list) -> dict:
            + ((g["r1m"] > 0) & (g["r3m"] > 0))
            + 0.5 * ((g["rsi"] >= 50) & (g["rsi"] <= 68)) - 1.0 * (g["rsi"] >= 75)
            + 0.5 * (g["vol20"] < 0.75 * g["vol90"]))
+    if "corr" in g:   # como en la Mesa: va por su cuenta (+0,5), se mueve como el indice (-0,5)
+        pts = pts + 0.5 * (g["corr"] < 0.3) - 0.5 * (g["corr"] >= 0.6)
+    if "relS" in g:   # peor que el mercado esta semana Y este mes: fuera (veto relativo de la Mesa)
+        pts = pts.where(~((g["relS"] <= 0) & (g["relM"] <= 0)), -9)
     ok = liq & (g["r1d"] < 3) & (g["r1s"] < 8) & (pts >= 3) & g["dist52"].notna()
     out["pre_ola"] = (pts + g["volx5"].clip(upper=3) / 10).where(ok)
 

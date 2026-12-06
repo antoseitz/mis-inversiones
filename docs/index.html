@@ -67,6 +67,9 @@ p{margin:0}
 .a-sell{background:#330a0a;color:#fca5a5;border-bottom:1px solid #7f1d1d}
 .a-wait{background:#2d1a04;color:#fcd34d;border-bottom:1px solid #78350f}
 .a-watch{background:#06263d;color:#7dd3fc;border-bottom:1px solid #0c4a6e}
+.a-ant{background:#1e0f3a;color:#d8b4fe;border-bottom:1px solid #581c87}
+.razones{margin:0;padding-left:18px;font-size:12.5px;color:#c9d4e5}.razones li{margin:3px 0}.razones li.al{color:#fcd34d}
+.plan-ola{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:12.5px;display:flex;flex-direction:column;gap:3px}
 .dec .body{padding:12px 14px;display:flex;flex-direction:column;gap:9px}
 .tk{font-family:var(--mono);font-weight:600;font-size:15px}
 .precio{font-family:var(--mono);font-size:20px;font-weight:600}
@@ -454,6 +457,8 @@ function renderHoy() {
   <div class="panel"><header><h2>Mercado por mercado</h2><span class="sub">dónde conviene y dónde no, según la tendencia · detalles en ② Qué comprar</span></header>
     <div class="grid g4">${ORDEN_MK.filter(m => (C.estado_mercados || {})[m]).map(m => { const est = C.estado_mercados[m];
       return `<div class="dec" style="cursor:pointer" data-irmk2="${esc(m)}"><div class="bar ${VER_CLASE[est.veredicto]}">${esc(m.replace(" (ADR en Nueva York)", " en NY").toUpperCase())}<span class="sc">${est.veredicto}</span></div><div class="body"><span style="font-size:12.5px">${esc(est.razones[0] || "")}</span></div></div>`; }).join("")}</div></div>
+  ${(H.senales || []).some(x => x.tipo === "pre_ola") ? `<div class="panel"><header><h2>Anticipar: ${(H.senales || []).filter(x => x.tipo === "pre_ola").length} posibles próximas olas</h2><a class="btn small" href="#corto">Ver →</a></header>
+    <span class="sub">${(H.senales || []).filter(x => x.tipo === "pre_ola").sort((a, b) => (b.pts || 0) - (a.pts || 0)).slice(0, 6).map(a => `<span class="mono">${esc(a.ticker)}</span> ${esc(a.nombre)} (${num(a.pts, 1)} pts)`).join(" · ")}</span></div>` : ""}
   ${(C.corto || []).length ? `<div class="panel"><header><h2>Corto plazo (1 mes): ${C.corto.length} oportunidad${C.corto.length > 1 ? "es" : ""} hoy</h2><a class="btn small" href="#corto">Ver →</a></header>
     <span class="sub">${C.corto.map(a => `<span class="mono">${esc(a.ticker)}</span> ${esc(a.nombre)} (${esc(a.mercado)})`).join(" · ")}</span></div>` : ""}
   ${panelCalendario(21)}
@@ -835,6 +840,44 @@ function renderAcierta() {
   $("#sel-origen").querySelectorAll("button").forEach(b => b.onclick = () => { ORIGEN = b.dataset.o; renderAcierta(); });
 }
 
+/* ---------------- pre-ola estilo Mesa ---------------- */
+function tarjetaPreOla(s, st) {
+  const stop = s.precio * 0.95, conf = s.precio * 1.03;
+  const red = s.redes, redTxt = red ? (red.nivel ? `Redes: ${red.nivel} en Reddit${red.sube ? ", menciones al alza" : ""}` : "") + (red.yahoo ? `${red.nivel ? " · " : ""}entre las más buscadas en Yahoo (${red.yahoo.join(", ")})` : "") + (red.stocktwits ? " · en tendencia en StockTwits" : "") : "";
+  const avisoRed = red && red.nivel === "muy comentada" && (s.r1d || 0) >= 5;
+  return `<div class="dec"><div class="bar a-ant">ANTICIPAR<span class="sc">${num(s.pts, 1)} pts</span></div><div class="body">
+    <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(s.ticker)}</span> <span class="sub">${esc(s.nombre)}</span></div><div class="row">${s.donde.map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join("")}</div></div>
+    <div class="sub" style="font-size:12px">${esc(s.region)}${s.sector && !s.sector.startsWith("Asia") ? " · " + esc(s.sector) : ""}</div>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><span><span class="precio" data-lv="px" data-tk="${esc(s.ticker)}" data-div="${s.divisor}">${num(s.precio, dec(s.precio))}</span> <span class="faint">${esc(s.moneda)}</span></span>
+      <span class="mono" style="font-size:12px">Día ${pctS(p100(s.r1d))} · Sem ${pctS(p100(s.r1s))} · Mes ${pctS(p100(s.r1m))}</span></div>
+    <div data-lv="spark" data-tk="${esc(s.ticker)}" data-h="44"></div>
+    <b style="font-size:13px">Posible próxima ola: todavía no sube, pero tiene las señales que suelen venir antes. Entrar con una posición chica y aumentar solo si confirma (sube ≥ 3% con volumen alto).</b>
+    <span class="faint" style="font-size:11px;letter-spacing:.06em">POR QUÉ</span>
+    <ul class="razones">${(s.razones || []).map(r => `<li>${esc(r)}</li>`).join("")}${(s.alertas || []).map(a => `<li class="al">⚠ ${esc(a)}</li>`).join("")}
+      ${redTxt ? `<li class="${avisoRed ? "al" : ""}">${avisoRed ? "⚠ " : ""}${esc(redTxt)}${avisoRed ? " y ya subió hoy: riesgo de que se devuelva" : ""}</li>` : ""}
+      ${s.moneda !== "USD" && s.moneda !== "CLP" ? `<li class="al">⚠ Cotiza en ${esc(s.moneda)}: el tipo de cambio también pesa en tu resultado en pesos</li>` : ""}</ul>
+    <div class="plan-ola"><span><b>Entrada chica:</b> a ≈ ${num(s.precio, dec(s.precio))} ${esc(s.moneda)} (≈ $${num(s.precio_clp)} por acción), cerca del cierre de su bolsa.</span>
+      <span><b>Aumentar solo si confirma:</b> cierra sobre ${num(conf, dec(conf))} (+3%) con volumen ≥ 1,5× lo normal.</span>
+      <span><b>Salida si falla:</b> bajo ${num(stop, dec(stop))} (−5%), o si en 10 días hábiles no arrancó.</span>
+      <span><b>Si arranca:</b> pasa a la regla de corto plazo (mantener ~20 días hábiles).</span>
+      <span class="faint">Comisión ida y vuelta ~1%: con posición chica el costo pesa igual, por eso solo vale la pena si confirma.</span></div>
+    <div class="row"><button class="btn small" data-graf="${esc(s.ticker)}" data-nom="${esc(s.nombre)}">📈 Gráfico</button><button class="btn small" data-not="${esc(s.ticker)}" data-nom="${esc(s.nombre)}">📰 Noticias</button></div></div></div>`;
+}
+function panelRedes() {
+  if (!H.redes) return "";
+  const R = H.redes, u = t => U?.i[t];
+  const nom = t => u(t) ? `${esc(t)} <span class="sub">${esc(u(t).n.slice(0, 22))}</span>` : esc(t);
+  const rd = Object.entries(R.reddit || {}).sort((a, b) => a[1].rank - b[1].rank).slice(0, 15);
+  const yah = Object.entries(R.yahoo || {});
+  return `<div class="panel"><header><h2>🔥 De qué se habla</h2><span class="sub">${esc((R.fuentes || []).join(" · "))} · ${esc(R.hora)} UTC</span></header>
+    <div class="grid g3">
+      <div><h3 style="margin-bottom:6px">Reddit (EE.UU.)</h3>${rd.length ? `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th>Menciones 24h</th><th>Antes</th><th>Hoy</th></tr></thead><tbody>
+        ${rd.map(([t, x]) => `<tr><td class="izq">${nom(t)}</td><td class="mono">${num(x.m)}${x.m > 1.5 * Math.max(x.m24, 1) ? ' <span class="chip warn">↑</span>' : ""}</td><td class="mono faint">${num(x.m24)}</td><td class="mono" data-lv="dia" data-tk="${esc(t)}">–</td></tr>`).join("")}</tbody></table></div>` : `<p class="vacio">Sin datos.</p>`}</div>
+      <div><h3 style="margin-bottom:6px">StockTwits (EE.UU.)</h3><div class="row">${(R.stocktwits || []).slice(0, 20).map(t => `<span class="chip">${esc(t)}</span>`).join("") || '<span class="vacio">Sin datos.</span>'}</div></div>
+      <div><h3 style="margin-bottom:6px">Más buscadas en Yahoo, por región</h3>${yah.map(([reg, L]) => `<div style="margin:4px 0"><span class="sub">${esc(reg)}:</span> ${L.slice(0, 10).map(t => `<span class="chip ${u(t) ? "info" : ""}">${esc(t)}</span>`).join(" ")}</div>`).join("") || '<span class="vacio">Sin datos.</span>'}</div></div>
+    <span class="faint" style="font-size:12px">Esto dice de qué habla la gente, no qué va a subir. Úsalo para dos cosas: encontrar nombres que después revisas en ⑧ Explorar, y como alerta: una acción "muy comentada" que ya subió fuerte tiende a devolverse. Reddit y StockTwits cubren solo EE.UU.; Yahoo cubre cada región.</span></div>`;
+}
+
 /* ---------------- ⑦ Corto plazo ---------------- */
 function renderCorto() {
   const por = {}; (H.senales || []).forEach(s => (por[s.tipo] ??= []).push(s));
@@ -853,9 +896,21 @@ function renderCorto() {
       <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados"}</div></div></div>
     ${Object.keys(pm).length ? `<span class="faint" style="font-size:12px">Por mercado (neto a 20 días): ${Object.entries(pm).filter(([, x]) => x.n).map(([m, x]) => `${esc(m)} ${pctS(x.media_neta)} (${num(x.n)})`).join(" · ")}</span>` : ""}</div>
   <div class="grid g3">${L.map(a => tarjetaCompra({ ...a, nueva: true, _corto: true }, pm)).join("") || `<p class="vacio">Hoy ninguna acción cumple la regla de corto plazo. Es normal: aparecen pocas y no todos los días.</p>`}</div>
-  <div class="box-mal" style="margin-top:8px"><b>Más abajo, solo para mirar:</b> todas las olas y pre-olas del día, sin filtrar por tendencia ni liquidez. A su plazo corto, después de la comisión, en promedio <b>no han dejado ganancia</b> (ver ⑥). Sirven para ver qué se está moviendo.</div>`;
+`;
+  const PO = (por.pre_ola || []).slice().sort((a, b) => (b.pts || 0) - (a.pts || 0));
+  const st5 = M.tipos?.pre_ola?.["5"]?.todas || {}, st20 = M.tipos?.pre_ola?.["20"]?.todas || {}, base5 = M.tipos?.ola_hoy?.["5"]?.todas || {};
+  h += `<div class="panel"><header><h2>Anticipar: posibles próximas olas</h2><span class="sub">el embudo de la Mesa: cerca del máximo, volumen despertando, precio aún quieto, tendencia de fondo, resultados y analistas</span></header>
+    <div class="kpis">
+      <div class="kpi"><div class="l">¿Se hizo ola en los 5 días siguientes?</div><div class="v">${pct(st5.pct_ola_5d, 0)}</div><div class="s">subió ≥3% en un día con volumen ≥1,5× · ${num(st5.n)} casos</div></div>
+      <div class="kpi"><div class="l">Una acción cualquiera, misma pregunta</div><div class="v">${pct(base5.pct_ola_5d, 0)}</div><div class="s">base de comparación (olas ya iniciadas)</div></div>
+      <div class="kpi"><div class="l">Ganancia neta a 20 días</div><div class="v">${pctS(st20.media_neta)}</div><div class="s">vs S&amp;P 500 ${pctS(st20.exceso_spy)} · ${num(st20.periodos)} periodos</div></div>
+      <div class="kpi"><div class="l">Hoy</div><div class="v">${PO.length}</div><div class="s">candidatas · entrar chico y aumentar solo si confirma</div></div></div>
+    <span class="faint" style="font-size:12px">El marcador mide dos cosas: si la ola efectivamente llegó (lo que preguntábamos en el torneo) y cuánto se ganó comprando sin esperar la confirmación. Los puntos suman lo técnico (como la pre-ola de la Mesa) más resultados de la empresa, analistas, correlación con el mercado y si le gana al mercado en la semana.</span></div>
+  <div class="grid g3">${PO.map(s_ => tarjetaPreOla(s_)).join("") || `<p class="vacio">Hoy ninguna acción junta señales suficientes.</p>`}</div>
+  ${panelRedes()}
+  <div class="box-mal" style="margin-top:8px"><b>Más abajo, solo para mirar:</b> las olas del día sin filtrar por tendencia ni liquidez. A su plazo corto, después de la comisión, en promedio <b>no han dejado ganancia</b> (ver ⑥). Sirven para ver qué se está moviendo.</div>`;
   for (const tipo of Object.keys(H.nombres)) {
-    if (tipo === "recomendada") continue; const L = por[tipo] || [];
+    if (tipo === "recomendada" || tipo === "pre_ola") continue; const L = por[tipo] || [];
     h += `<div class="panel"><header><h3>${esc(H.nombres[tipo])}</h3><span class="sub">${esc(H.descripciones[tipo])}</span></header>` +
       (L.length ? `<div class="grid g3">${L.map(s => `<div class="dec"><div class="bar a-watch">${esc(H.nombres[tipo].toUpperCase())}<span class="sc">plazo ${s.plazo_sugerido} días</span></div><div class="body">
         <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(s.ticker)}</span> <span class="sub">${esc(s.nombre)}</span></div><div class="row">${s.donde.map(d => `<span class="chip info">${esc(d)}</span>`).join("")}</div></div>
@@ -869,9 +924,13 @@ function renderCorto() {
 }
 
 /* ---------------- ⑧ Explorar: todas las acciones ---------------- */
-const ORDENES = { mo: ["Momentum 12m (sin últ. mes)", -1], y1: ["12 meses", -1], m1: ["1 mes", -1], d5: ["5 días", -1], d1: ["Último día", -1],
+const ORDENES = { tend: ["🔥 En tendencia (redes) primero", -1], mo: ["Momentum 12m (sin últ. mes)", -1], y1: ["12 meses", -1], m1: ["1 mes", -1], d5: ["5 días", -1], d1: ["Último día", -1],
   vx: ["Volumen inusual", -1], rs: ["RSI más alto", -1], rsb: ["RSI más bajo", 1], dm: ["Más cerca de su máximo", -1], lq: ["Más transada", -1] };
 let EX = Object.assign({ q: "", mk: "", solo: true, ord: "mo", pag: 0 }, load("mi-ex") || {});
+function enTendencia(t) {
+  const R = H.redes; if (!R) return false;
+  return !!(R.reddit?.[t] && R.reddit[t].rank <= 60) || (R.stocktwits || []).includes(t) || Object.values(R.yahoo || {}).some(L => L.includes(t));
+}
 function renderExplorar() {
   if (!U) { $("#v-explorar").innerHTML = `<p class="vacio">Falta correr "Diario" para tener los datos.</p>`; return; }
   const todos = Object.entries(U.i).filter(([, u]) => u.k === "accion");
@@ -888,16 +947,17 @@ function renderExplorar() {
   tablaExplorar(todos);
 }
 function tablaExplorar(todos) {
-  const q = EX.q.trim().toLowerCase(), [, dir] = ORDENES[EX.ord] || ORDENES.mo, campo = EX.ord === "rsb" ? "rs" : EX.ord;
+  const q = EX.q.trim().toLowerCase(), [, dir] = ORDENES[EX.ord] || ORDENES.mo, campo = EX.ord === "rsb" ? "rs" : EX.ord === "tend" ? "mo" : EX.ord;
   let L = todos.filter(([t, u]) => (!EX.mk || u.mk === EX.mk) && (!EX.solo || u.w) && (!q || t.toLowerCase().includes(q) || (u.n || "").toLowerCase().includes(q)));
   L = L.filter(([, u]) => u[campo] != null).sort((a, b) => dir * (a[1][campo] - b[1][campo]));
+  if (EX.ord === "tend") L = L.filter(([t]) => enTendencia(t)).concat(L.filter(([t]) => !enTendencia(t)));
   const por = 100, pags = Math.max(1, Math.ceil(L.length / por)); EX.pag = Math.min(EX.pag, pags - 1);
   const V = L.slice(EX.pag * por, EX.pag * por + por);
   const est = e => e ? `<span class="chip ${ESTADO[e] || ""}">${esc(e === "considerar vender" ? "débil" : e === "mantener" ? "fuerte" : e)}</span>` : "";
   $("#ex-tabla").innerHTML = `<p class="sub" style="font-size:12px">${num(L.length)} resultados. "Fuerte" = sobre su promedio de 200 días y con momentum fuera del 35% más bajo (la misma regla de ③).</p>
     <div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th><th>Precio</th><th>Último día</th><th>5 días</th><th>1 mes</th><th>12 meses</th>
       <th>RSI</th><th>Volumen</th><th>Bajo máx.</th><th class="izq">Regla</th><th></th></tr></thead><tbody>
-    ${V.map(([t, u]) => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(t)}</span> <span class="sub">${esc((u.n || "").slice(0, 28))}</span>${u.l ? ' <span class="chip good">en la lista</span>' : ""}</td>
+    ${V.map(([t, u]) => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(t)}</span> <span class="sub">${esc((u.n || "").slice(0, 28))}</span>${u.l ? ' <span class="chip good">en la lista</span>' : ""}${enTendencia(t) ? ' <span class="chip warn" title="Aparece en Reddit, StockTwits o entre las más buscadas de Yahoo">🔥</span>' : ""}</td>
       <td class="izq sub">${esc(u.mk)}</td><td class="izq">${u.w ? u.w.split("|").map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join(" ") : '<span class="faint">no disponible</span>'}</td>
       <td class="mono">${num(u.px, dec(u.px))} <span class="faint">${esc(u.m)}</span></td><td class="mono">${pctS(u.d1)}</td><td class="mono">${pctS(u.d5)}</td><td class="mono">${pctS(u.m1)}</td><td class="mono">${pctS(u.y1, 0)}</td>
       <td class="mono">${u.rs == null ? "–" : `<span class="${u.rs >= 70 ? "down" : u.rs <= 30 ? "up" : ""}">${num(u.rs)}</span>`}</td><td class="mono">${volTxt(u.vx)}</td><td class="mono">${pct(u.dm, 0)}</td>
@@ -922,8 +982,8 @@ function mostrar() {
 window.addEventListener("hashchange", mostrar);
 
 Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json").catch(() => null), cargar("modelos.json").catch(() => null),
-  fetch(`vivo.json?t=${Date.now()}`).then(r => r.json()).catch(() => ({}))]).then(([h, m, u, mo, v]) => {
-  H = h; M = m; U = u; Mo = mo; VIVO = v.url || ""; UNI_COSTO = (u && u.costo) || h.costos || {};
+  fetch(`vivo.json?t=${Date.now()}`).then(r => r.json()).catch(() => ({})), cargar("redes.json").catch(() => null)]).then(([h, m, u, mo, v, rd]) => {
+  H = h; M = m; U = u; Mo = mo; H.redes = rd; VIVO = v.url || ""; UNI_COSTO = (u && u.costo) || h.costos || {};
   $("#st-datos").innerHTML = `datos al <b class="mono">${esc(H.fecha)}</b> · dólar <b class="mono">$${num(H.usdclp, 1)}</b>`;
   if (H.sintetico) $("#aviso").innerHTML = `<div class="box-mal" style="margin-bottom:14px">Datos de prueba (sintéticos): todavía no corre con precios reales.</div>`;
   $("#n-comprar").textContent = (H.cartera?.hoy || []).length || "";

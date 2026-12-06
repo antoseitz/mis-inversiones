@@ -43,6 +43,20 @@ python -m motor.main               # datos reales
 El repositorio es público. **No guardar aquí montos, posiciones ni claves.** Si más adelante se usa
 la API del Banco Central, la clave va en *Settings → Secrets*, nunca en el código.
 
+## Reglas que se miden (plazo fijo, decidido de antemano)
+
+| Regla | Qué busca | Plazo | Dónde se ve |
+|---|---|---|---|
+| Recomendación (lista) | momentum 12-1 + cerca del máximo + volumen semanal, liquidez ≥ 10 MM USD | 60 días | ② Qué comprar |
+| Por mercado | lo mismo, las 3 mejores de cada mercado | 60 días | ② (selector) |
+| Corto plazo | ola de la semana en una acción que ya venía fuerte, RSI < 80 | 20 días | ⑦ |
+| Pre-ola (anticipar) | cerca del máximo, volumen despertando, precio quieto, tendencia, resultados, analistas, correlación | 5 y 20 días; además "¿se hizo ola en 5 días?" | ⑦ |
+| Olas y tendencia | las del radar antiguo, solo para mirar | 5/10/60 días | ⑦ y ⑥ |
+
+Fuentes externas diarias: Yahoo (precios, buscador, fundamentales, tendencias por región), Banco Central
+de Chile (dólar, DEPUC, tasa, cobre), ApeWisdom (Reddit) y StockTwits (solo EE.UU.), calendario oficial
+de Fed, BCE, BCCh y BLS (`universo/calendario.csv`, editable).
+
 ## Pendiente
 
 - Módulo del dólar (GARCH, DEPUC, cobre) con su propio marcador contra la caminata aleatoria.
