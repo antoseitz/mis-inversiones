@@ -86,6 +86,7 @@ p{margin:0}
 table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{font-weight:600;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--line2)}
+th.ord{cursor:pointer;user-select:none}th.ord:hover{color:var(--fg)}
 th:first-child,td:first-child,.izq{text-align:left}
 tr.marca td{background:#0b2440}
 td.mono{font-family:var(--mono)}
@@ -950,7 +951,7 @@ function renderCorto() {
 
 /* ---------------- ⑧ Explorar: todas las acciones ---------------- */
 const ORDENES = { tend: ["🔥 En tendencia (redes) primero", -1], mo: ["Momentum 12m (sin últ. mes)", -1], y1: ["12 meses", -1], m1: ["1 mes", -1], d5: ["5 días", -1], d1: ["Último día", -1],
-  vx: ["Volumen inusual", -1], rs: ["RSI más alto", -1], rsb: ["RSI más bajo", 1], dm: ["Más cerca de su máximo", -1], lq: ["Más transada", -1] };
+  vx: ["Volumen inusual", -1], rs: ["RSI más alto", -1], rsb: ["RSI más bajo", 1], dm: ["Más cerca de su máximo", -1], lq: ["Más transada", -1], px: ["Precio", -1] };
 let EX = Object.assign({ q: "", mk: "", solo: true, ord: "mo", pag: 0 }, load("mi-ex") || {});
 function enTendencia(t) {
   const R = H.redes; if (!R) return false;
@@ -985,13 +986,13 @@ function tablaExplorar(todos) {
   let L = todos.filter(([t, u]) => (!EX.mk || u.mk === EX.mk) && (!EX.solo || u.w) && (!q || t.toLowerCase().includes(q) || (u.n || "").toLowerCase().includes(q)));
   if (q && !L.length) { EX._sinResultado = EX.q; } else EX._sinResultado = "";
   L = L.filter(([, u]) => u[campo] != null).sort((a, b) => dir * (a[1][campo] - b[1][campo]));
+  if (EX.ord === "vx") L = L.filter(([, u]) => (u.lq || 0) >= 0.5 && u.y1 != null);   // volumen inusual: solo con algo de liquidez e historia
   if (EX.ord === "tend") L = L.filter(([t]) => enTendencia(t)).concat(L.filter(([t]) => !enTendencia(t)));
   const por = 100, pags = Math.max(1, Math.ceil(L.length / por)); EX.pag = Math.min(EX.pag, pags - 1);
   const V = L.slice(EX.pag * por, EX.pag * por + por);
   const est = e => e ? `<span class="chip ${ESTADO[e] || ""}">${esc(e === "considerar vender" ? "débil" : e === "mantener" ? "fuerte" : e)}</span>` : "";
   $("#ex-tabla").innerHTML = `${EX._sinResultado ? `<div class="box-info">No encuentro "<b>${esc(EX._sinResultado)}</b>". Puede que no esté en el universo o que la casilla "Solo las que puedo comprar" la esté ocultando. Para agregarla: en GitHub, edita <span class="mono">universo/extra.txt</span> y escribe el código en una línea (ej. <span class="mono">9532 JP</span> o <span class="mono">9532.T</span>); entra en la próxima corrida de "Diario".</div>` : ""}<p class="sub" style="font-size:12px">${num(L.length)} resultados. "Fuerte" = sobre su promedio de 200 días y con momentum fuera del 35% más bajo (la misma regla de ③).</p>
-    <div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th><th>Precio</th><th>Último día</th><th>5 días</th><th>1 mes</th><th>12 meses</th>
-      <th>RSI</th><th>Volumen</th><th>Bajo máx.</th><th class="izq">Regla</th><th></th></tr></thead><tbody>
+    <div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th>${[["px", "Precio"], ["d1", "Último día"], ["d5", "5 días"], ["m1", "1 mes"], ["y1", "12 meses"], ["rs", "RSI"], ["vx", "Volumen"], ["dm", "Bajo máx."]].map(([k, n]) => `<th class="ord" data-col="${k}" title="Ordenar">${n}${EX.ord === k || (k === "rs" && EX.ord === "rsb") ? (EX.ord === "rsb" ? " ↑" : " ↓") : ""}</th>`).join("")}<th class="izq">Regla</th><th></th></tr></thead><tbody>
     ${V.map(([t, u]) => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(t)}</span> <span class="sub">${esc((u.n || "").slice(0, 28))}</span>${u.l ? ' <span class="chip good">en la lista</span>' : ""}${enTendencia(t) ? ' <span class="chip warn" title="Aparece en Reddit, StockTwits o entre las más buscadas de Yahoo">🔥</span>' : ""}</td>
       <td class="izq sub">${esc(u.mk)}</td><td class="izq">${u.w ? u.w.split("|").map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join(" ") : '<span class="faint">no disponible</span>'}</td>
       <td class="mono">${num(u.px, dec(u.px))} <span class="faint">${esc(u.m)}</span></td><td class="mono">${pctS(u.d1)}</td><td class="mono">${pctS(u.d5)}</td><td class="mono">${pctS(u.m1)}</td><td class="mono">${pctS(u.y1, 0)}</td>
@@ -999,6 +1000,12 @@ function tablaExplorar(todos) {
       <td class="izq">${est(u.e)}</td><td><button class="btn small" data-graf="${esc(t)}" data-nom="${esc(u.n)}">📈</button> <button class="btn small" data-not="${esc(t)}" data-nom="${esc(u.n)}">📰</button></td></tr>`).join("")}
     </tbody></table></div>
     <div class="row" style="justify-content:center">${EX.pag > 0 ? `<button class="btn small" id="ex-ant">← Anteriores</button>` : ""}<span class="sub">página ${EX.pag + 1} de ${pags}</span>${EX.pag < pags - 1 ? `<button class="btn small" id="ex-sig">Siguientes →</button>` : ""}</div>`;
+  document.querySelectorAll("#ex-tabla th.ord").forEach(th => th.onclick = () => {
+    const k = th.dataset.col;
+    EX.ord = k === "rs" ? (EX.ord === "rs" ? "rsb" : "rs") : k;      // RSI: un clic = más alto, otro = más bajo
+    if (!ORDENES[EX.ord]) ORDENES[EX.ord] = [th.textContent.trim(), -1];
+    EX.pag = 0; store("mi-ex", EX); const sel = $("#ex-ord"); if (sel) sel.value = EX.ord; tablaExplorar(todos);
+  });
   const a = $("#ex-ant"), b = $("#ex-sig");
   if (a) a.onclick = () => { EX.pag--; tablaExplorar(todos); window.scrollTo({ top: 0 }); };
   if (b) b.onclick = () => { EX.pag++; tablaExplorar(todos); window.scrollTo({ top: 0 }); };

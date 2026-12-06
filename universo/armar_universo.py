@@ -124,6 +124,14 @@ def bajar_yahoo():
                     local = MONEDA_CENTAVOS.get(cur, (cur.upper(),))[0]
                     if pais not in ("us", "gb", "nl", "ch", "hk") and fin and fin != local:
                         continue      # empresa extranjera listada en otra bolsa (ej. Apple en Alemania)
+                    if pais == "gb" and (sym.startswith("0") or cur.upper() not in ("GBP", "GBP", "GBX", "USD")):
+                        continue      # 0HN0.L etc.: listados cruzados de empresas extranjeras en Londres
+                    if pais == "gb" and cur.upper() == "USD" and fin and fin != "GBP" and (x.get("marketCap") or 0) > 2e11:
+                        continue
+                    if pais == "ch" and cur.upper() != "CHF":
+                        continue
+                    if pais == "nl" and cur.upper() != "EUR":
+                        continue
                     mon, div = MONEDA_CENTAVOS.get(cur, (cur.upper(), 1))
                     filas.append({"simbolo": sym, "nombre": (x.get("longName") or x.get("shortName") or sym)[:60],
                                   "moneda": mon, "divisor": div, "sector": x.get("sector") or ""})
