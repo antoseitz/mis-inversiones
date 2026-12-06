@@ -120,6 +120,7 @@ footer{margin-top:36px;color:var(--faint);font-size:12px}
     <a class="tab" href="#mercados" data-v="mercados">⑤ Mercados del mundo</a>
     <a class="tab" href="#acierta" data-v="acierta">⑥ ¿Acierta?</a>
     <a class="tab" href="#corto" data-v="corto">⑦ Corto plazo</a>
+    <a class="tab" href="#explorar" data-v="explorar">⑧ Explorar <span class="n" id="n-explorar"></span></a>
   </nav>
   <div id="aviso"></div>
 
@@ -150,6 +151,7 @@ footer{margin-top:36px;color:var(--faint);font-size:12px}
   <section id="v-mercados" hidden></section>
   <section id="v-acierta" hidden></section>
   <section id="v-corto" hidden></section>
+  <section id="v-explorar" hidden></section>
   <div id="modal"></div>
   <footer id="pie">No es una recomendación de inversión: es una herramienta para ordenar ideas con evidencia. Todo en pesos chilenos, descontando la comisión de la app.</footer>
 </div>
@@ -316,7 +318,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").
 /* ---------------- precios en vivo ---------------- */
 function aClp(moneda) {
   const q = t => Q[t] && Q[t].p, clp = q("CLP=X"); if (!clp) return null;
-  if (moneda === "USD") return clp; const f = FX[moneda]; if (!f || !q(f[0])) return null;
+  if (moneda === "USD") return clp; if (moneda === "CLP") return 1; const f = FX[moneda] || [moneda + "=X", true]; if (!q(f[0])) return null;
   return (f[1] ? 1 / q(f[0]) : q(f[0])) * clp;
 }
 function clpAhora(t) {
@@ -329,7 +331,7 @@ function tickersVivos() {
   const mon = new Set(["CLP"]);
   [...(C.hoy || []), ...(C.anteriores || []), ...(H?.senales || [])].forEach(a => mon.add(a.moneda));
   leerCartera().posiciones.forEach(p => { s.add(p.ticker); const u = U?.i[p.ticker]; if (u) mon.add(u.m); });
-  mon.forEach(m => FX[m] && s.add(FX[m][0]));
+  mon.forEach(m => { if (m !== "USD" && m !== "CLP") s.add((FX[m] || [m + "=X"])[0]); });
   return [...s];
 }
 async function refrescar() {
@@ -734,8 +736,49 @@ function renderCorto() {
   $("#v-corto").innerHTML = h; pintarVivo();
 }
 
+/* ---------------- ⑧ Explorar: todas las acciones ---------------- */
+const ORDENES = { mo: ["Momentum 12m (sin últ. mes)", -1], y1: ["12 meses", -1], m1: ["1 mes", -1], d5: ["5 días", -1], d1: ["Último día", -1],
+  vx: ["Volumen inusual", -1], rs: ["RSI más alto", -1], rsb: ["RSI más bajo", 1], dm: ["Más cerca de su máximo", -1], lq: ["Más transada", -1] };
+let EX = Object.assign({ q: "", mk: "", solo: true, ord: "mo", pag: 0 }, load("mi-ex") || {});
+function renderExplorar() {
+  if (!U) { $("#v-explorar").innerHTML = `<p class="vacio">Falta correr "Diario" para tener los datos.</p>`; return; }
+  const todos = Object.entries(U.i).filter(([, u]) => u.k === "accion");
+  const mks = [...new Set(todos.map(([, u]) => u.mk))].sort((a, b) => todos.filter(x => x[1].mk === b).length - todos.filter(x => x[1].mk === a).length);
+  $("#v-explorar").innerHTML = `<div class="panel"><header><h2>Explorar</h2><span class="sub">${num(todos.length)} acciones de ${mks.length} mercados · datos al cierre del ${esc(U.fecha)}</span></header>
+    <div class="form">
+      <label>Buscar<input id="ex-q" placeholder="nombre o ticker (ej. toyota, 2330)" value="${esc(EX.q)}"></label>
+      <label>Mercado<select id="ex-mk"><option value="">Todos</option>${mks.map(m => `<option ${m === EX.mk ? "selected" : ""}>${esc(m)}</option>`).join("")}</select></label>
+      <label>Ordenar por<select id="ex-ord">${Object.entries(ORDENES).map(([k, v]) => `<option value="${k}" ${k === EX.ord ? "selected" : ""}>${v[0]}</option>`).join("")}</select></label>
+      <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="ex-solo" ${EX.solo ? "checked" : ""} style="min-width:0"> Solo las que puedo comprar (XTB / Fintual)</label>
+    </div><div id="ex-tabla"></div></div>`;
+  const upd = () => { EX.q = $("#ex-q").value; EX.mk = $("#ex-mk").value; EX.ord = $("#ex-ord").value; EX.solo = $("#ex-solo").checked; EX.pag = 0; store("mi-ex", EX); tablaExplorar(todos); };
+  $("#ex-q").oninput = upd; $("#ex-mk").onchange = upd; $("#ex-ord").onchange = upd; $("#ex-solo").onchange = upd;
+  tablaExplorar(todos);
+}
+function tablaExplorar(todos) {
+  const q = EX.q.trim().toLowerCase(), [, dir] = ORDENES[EX.ord] || ORDENES.mo, campo = EX.ord === "rsb" ? "rs" : EX.ord;
+  let L = todos.filter(([t, u]) => (!EX.mk || u.mk === EX.mk) && (!EX.solo || u.w) && (!q || t.toLowerCase().includes(q) || (u.n || "").toLowerCase().includes(q)));
+  L = L.filter(([, u]) => u[campo] != null).sort((a, b) => dir * (a[1][campo] - b[1][campo]));
+  const por = 100, pags = Math.max(1, Math.ceil(L.length / por)); EX.pag = Math.min(EX.pag, pags - 1);
+  const V = L.slice(EX.pag * por, EX.pag * por + por);
+  const est = e => e ? `<span class="chip ${ESTADO[e] || ""}">${esc(e === "considerar vender" ? "débil" : e === "mantener" ? "fuerte" : e)}</span>` : "";
+  $("#ex-tabla").innerHTML = `<p class="sub" style="font-size:12px">${num(L.length)} resultados. "Fuerte" = sobre su promedio de 200 días y con momentum fuera del 35% más bajo (la misma regla de ③).</p>
+    <div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th><th>Precio</th><th>Último día</th><th>5 días</th><th>1 mes</th><th>12 meses</th>
+      <th>RSI</th><th>Volumen</th><th>Bajo máx.</th><th class="izq">Regla</th><th></th></tr></thead><tbody>
+    ${V.map(([t, u]) => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(t)}</span> <span class="sub">${esc((u.n || "").slice(0, 28))}</span>${u.l ? ' <span class="chip good">en la lista</span>' : ""}</td>
+      <td class="izq sub">${esc(u.mk)}</td><td class="izq">${u.w ? u.w.split("|").map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join(" ") : '<span class="faint">no disponible</span>'}</td>
+      <td class="mono">${num(u.px, dec(u.px))} <span class="faint">${esc(u.m)}</span></td><td class="mono">${pctS(u.d1)}</td><td class="mono">${pctS(u.d5)}</td><td class="mono">${pctS(u.m1)}</td><td class="mono">${pctS(u.y1, 0)}</td>
+      <td class="mono">${u.rs == null ? "–" : `<span class="${u.rs >= 70 ? "down" : u.rs <= 30 ? "up" : ""}">${num(u.rs)}</span>`}</td><td class="mono">${volTxt(u.vx)}</td><td class="mono">${pct(u.dm, 0)}</td>
+      <td class="izq">${est(u.e)}</td><td><button class="btn small" data-graf="${esc(t)}" data-nom="${esc(u.n)}">📈</button> <button class="btn small" data-not="${esc(t)}" data-nom="${esc(u.n)}">📰</button></td></tr>`).join("")}
+    </tbody></table></div>
+    <div class="row" style="justify-content:center">${EX.pag > 0 ? `<button class="btn small" id="ex-ant">← Anteriores</button>` : ""}<span class="sub">página ${EX.pag + 1} de ${pags}</span>${EX.pag < pags - 1 ? `<button class="btn small" id="ex-sig">Siguientes →</button>` : ""}</div>`;
+  const a = $("#ex-ant"), b = $("#ex-sig");
+  if (a) a.onclick = () => { EX.pag--; tablaExplorar(todos); window.scrollTo({ top: 0 }); };
+  if (b) b.onclick = () => { EX.pag++; tablaExplorar(todos); window.scrollTo({ top: 0 }); };
+}
+
 /* ---------------- navegación ---------------- */
-const RENDER = { hoy: renderHoy, comprar: renderComprar, cartera: () => {}, dolar: renderDolar, mercados: renderMercados, acierta: renderAcierta, corto: renderCorto };
+const RENDER = { hoy: renderHoy, comprar: renderComprar, cartera: () => {}, dolar: renderDolar, mercados: renderMercados, acierta: renderAcierta, corto: renderCorto, explorar: renderExplorar };
 const hechas = new Set();
 function mostrar() {
   const v = (location.hash || "#hoy").slice(1), vista = RENDER[v] ? v : "hoy";
@@ -752,6 +795,7 @@ Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json"
   $("#st-datos").innerHTML = `datos al <b class="mono">${esc(H.fecha)}</b> · dólar <b class="mono">$${num(H.usdclp, 1)}</b>`;
   if (H.sintetico) $("#aviso").innerHTML = `<div class="box-mal" style="margin-bottom:14px">Datos de prueba (sintéticos): todavía no corre con precios reales.</div>`;
   $("#n-comprar").textContent = (H.cartera?.hoy || []).length || "";
+  if (U) $("#n-explorar").textContent = num(Object.values(U.i).filter(u => u.k === "accion").length);
   if (U) iniciarCartera(); else $("#mc-resumen").innerHTML = `<p class="vacio">Falta correr "Diario" una vez para tener los precios.</p>`;
   pintarVivo(); mostrar();
   $("#pie").innerHTML += ` Generado ${esc(H.generado_utc)} UTC.`;

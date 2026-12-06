@@ -1,4 +1,6 @@
-"""Arma universo/instrumentos.csv: S&P 500 + grandes empresas europeas + ETFs de paises/sectores.
+"""Arma universo/instrumentos.csv (~5.000 acciones de todo el mundo):
+  S&P 500, 400 y 600 (EE.UU. grandes, medianas y chicas), indices principales de Europa,
+  la lista WLS del torneo (Asia, emergentes), grandes empresas curadas y ETFs de paises/sectores.
 
 Uso:  python universo/armar_universo.py          (usa sp500_wikipedia.csv local)
       python universo/armar_universo.py --web    (baja la lista actual del S&P 500 antes)
@@ -10,6 +12,152 @@ from pathlib import Path
 
 AQUI = Path(__file__).parent
 URL_SP = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
+
+# Bolsa (codigo Bloomberg de la lista WLS) -> (sufijo Yahoo, moneda, divisor)
+BBG2YF = {
+    "US": ("", "USD", 1), "UN": ("", "USD", 1), "UW": ("", "USD", 1), "UQ": ("", "USD", 1), "UA": ("", "USD", 1),
+    "UR": ("", "USD", 1), "UP": ("", "USD", 1), "UV": ("", "USD", 1),
+    "CN": (".TO", "CAD", 1), "CT": (".TO", "CAD", 1), "BZ": (".SA", "BRL", 1), "MM": (".MX", "MXN", 1), "CI": (".SN", "CLP", 1),
+    "LN": (".L", "GBP", 100), "GR": (".DE", "EUR", 1), "GY": (".DE", "EUR", 1), "FP": (".PA", "EUR", 1), "NA": (".AS", "EUR", 1),
+    "SM": (".MC", "EUR", 1), "IM": (".MI", "EUR", 1), "BB": (".BR", "EUR", 1), "AV": (".VI", "EUR", 1), "PL": (".LS", "EUR", 1),
+    "FH": (".HE", "EUR", 1), "ID": (".IR", "EUR", 1), "SW": (".SW", "CHF", 1), "SE": (".SW", "CHF", 1), "SS": (".ST", "SEK", 1),
+    "DC": (".CO", "DKK", 1), "NO": (".OL", "NOK", 1), "PW": (".WA", "PLN", 1), "HB": (".BD", "HUF", 1), "TI": (".IS", "TRY", 1),
+    "IT": (".TA", "ILS", 100), "AB": (".SR", "SAR", 1), "QD": (".QA", "QAR", 1), "SJ": (".JO", "ZAR", 100),
+    "JP": (".T", "JPY", 1), "JT": (".T", "JPY", 1), "KS": (".KS", "KRW", 1), "KQ": (".KQ", "KRW", 1), "TT": (".TW", "TWD", 1),
+    "HK": (".HK", "HKD", 1), "C1": (".SS", "CNY", 1), "C2": (".SZ", "CNY", 1), "IN": (".NS", "INR", 1), "IS": (".NS", "INR", 1),
+    "IB": (".BO", "INR", 1), "SP": (".SI", "SGD", 1), "TB": (".BK", "THB", 1), "IJ": (".JK", "IDR", 1), "PM": (".PS", "PHP", 1),
+    "AU": (".AX", "AUD", 1), "NZ": (".NZ", "NZD", 1), "MK": (".KL", "MYR", 1), "CB": (".CL", "COP", 1),
+    "EY": (".CA", "EGP", 1), "VN": (".VN", "VND", 1), "KK": (".KW", "KWD", 1000),
+}
+# Donde se puede comprar (acciones reales, no CFD). XTB: EE.UU. y 13 bolsas europeas.
+# Asia: "XTB?" = confirmar en la app. Vacio = no disponible en XTB ni Fintual (solo para mirar).
+XTB_EUROPA = {".L", ".DE", ".PA", ".AS", ".MC", ".MI", ".BR", ".LS", ".SW", ".ST", ".CO", ".OL", ".HE", ".WA"}
+ASIA_VERIFICAR = {".T", ".KS", ".KQ", ".TW", ".HK", ".NS", ".BO"}
+PAIS = {".TO": "Canadá", ".SA": "Brasil", ".MX": "México", ".SN": "Chile", ".L": "Reino Unido", ".DE": "Alemania",
+        ".PA": "Francia", ".AS": "Países Bajos", ".MC": "España", ".MI": "Italia", ".BR": "Bélgica", ".VI": "Austria",
+        ".LS": "Portugal", ".HE": "Finlandia", ".IR": "Irlanda", ".SW": "Suiza", ".ST": "Suecia", ".CO": "Dinamarca",
+        ".OL": "Noruega", ".WA": "Polonia", ".BD": "Hungría", ".IS": "Turquía", ".TA": "Israel", ".SR": "Arabia Saudita",
+        ".QA": "Qatar", ".JO": "Sudáfrica", ".T": "Japón", ".KS": "Corea del Sur", ".KQ": "Corea del Sur", ".TW": "Taiwán",
+        ".HK": "Hong Kong", ".SS": "China", ".SZ": "China", ".NS": "India", ".BO": "India", ".SI": "Singapur",
+        ".BK": "Tailandia", ".JK": "Indonesia", ".PS": "Filipinas", ".AX": "Australia", ".NZ": "Nueva Zelanda",
+        ".KL": "Malasia", ".CL": "Colombia", ".CA": "Egipto", ".VN": "Vietnam", ".KW": "Kuwait"}
+
+
+def donde_por_sufijo(suf):
+    if suf == "":
+        return "XTB|Fintual"
+    if suf in XTB_EUROPA:
+        return "XTB"
+    if suf in ASIA_VERIFICAR:
+        return "XTB?"
+    return ""
+
+
+def a_yahoo(texto):
+    """'000660 KS' -> ('000660.KS', sufijo, moneda, divisor). None si la bolsa no esta en Yahoo."""
+    p = texto.upper().replace(" EQUITY", "").split()
+    if not p:
+        return None
+    sym, ex = p[0], (p[1] if len(p) > 1 else "US")
+    if ex not in BBG2YF:
+        return None
+    suf, mon, div = BBG2YF[ex]
+    if ex == "HK" and sym.isdigit():
+        sym = sym.zfill(4)
+    if ex in ("SS", "DC", "NO", "FH") and len(sym) >= 4 and sym[-1] in "AB" and not sym.isdigit():
+        sym = sym[:-1] + "-" + sym[-1]          # ERICB -> ERIC-B (clases de acciones nordicas)
+    return sym.replace("/", "-").replace(".", "-") + suf, suf, mon, div
+
+
+# Indices de Wikipedia: (archivo cache, url, sufijo, moneda, divisor, columnas posibles del ticker)
+WIKI = [
+    ("sp400.csv", "https://en.wikipedia.org/wiki/List_of_S%26P_400_companies", "", "USD", 1, ["Symbol", "Ticker symbol", "Ticker"]),
+    ("sp600.csv", "https://en.wikipedia.org/wiki/List_of_S%26P_600_companies", "", "USD", 1, ["Symbol", "Ticker symbol", "Ticker"]),
+    ("ftse100.csv", "https://en.wikipedia.org/wiki/FTSE_100_Index", ".L", "GBP", 100, ["Ticker", "EPIC"]),
+    ("ftse250.csv", "https://en.wikipedia.org/wiki/FTSE_250_Index", ".L", "GBP", 100, ["Ticker", "EPIC"]),
+    ("dax.csv", "https://en.wikipedia.org/wiki/DAX", ".DE", "EUR", 1, ["Ticker"]),
+    ("mdax.csv", "https://en.wikipedia.org/wiki/MDAX", ".DE", "EUR", 1, ["Symbol", "Ticker"]),
+    ("cac40.csv", "https://en.wikipedia.org/wiki/CAC_40", ".PA", "EUR", 1, ["Ticker"]),
+    ("ibex35.csv", "https://en.wikipedia.org/wiki/IBEX_35", ".MC", "EUR", 1, ["Ticker"]),
+    ("ftsemib.csv", "https://en.wikipedia.org/wiki/FTSE_MIB", ".MI", "EUR", 1, ["Ticker"]),
+    ("aex.csv", "https://en.wikipedia.org/wiki/AEX_index", ".AS", "EUR", 1, ["Ticker symbol", "Ticker"]),
+    ("smi.csv", "https://en.wikipedia.org/wiki/Swiss_Market_Index", ".SW", "CHF", 1, ["Ticker", "Symbol"]),
+    ("omxs30.csv", "https://en.wikipedia.org/wiki/OMX_Stockholm_30", ".ST", "SEK", 1, ["Ticker", "Symbol"]),
+]
+
+
+def bajar_wiki():
+    """En GitHub Actions: lee las tablas de Wikipedia y las guarda en universo/indices/ (si falla,
+    se usa la copia anterior)."""
+    import io
+    import pandas as pd
+    carpeta = AQUI / "indices"
+    carpeta.mkdir(exist_ok=True)
+    for arch, url, suf, mon, div, cols in WIKI:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (mis-inversiones)"})
+            html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+            mejor = None
+            for t in pd.read_html(io.StringIO(html)):
+                t.columns = [" ".join(map(str, c)) if isinstance(c, tuple) else str(c) for c in t.columns]
+                col = next((c for c in t.columns for k in cols if c.strip().lower() == k.lower()), None)
+                if col and (mejor is None or len(t) > len(mejor[0])):
+                    mejor = (t, col)
+            if mejor is None:
+                print(f"  {arch}: no encontre la tabla")
+                continue
+            t, col = mejor
+            nom = next((c for c in t.columns if c.lower() in ("security", "company", "name", "constituent", "company name")), None)
+            sec = next((c for c in t.columns if "sector" in c.lower() or "industry" in c.lower()), None)
+            out = pd.DataFrame({"simbolo": t[col].astype(str).str.strip(),
+                                "nombre": t[nom].astype(str) if nom else t[col].astype(str),
+                                "sector": t[sec].astype(str) if sec else ""})
+            out.to_csv(carpeta / arch, index=False)
+            print(f"  {arch}: {len(out)}")
+        except Exception as e:
+            print(f"  {arch}: {e.__class__.__name__}")
+
+
+def leer_wiki():
+    filas = []
+    for arch, _, suf, mon, div, _ in WIKI:
+        f = AQUI / "indices" / arch
+        if not f.exists():
+            continue
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            sym = r["simbolo"].split(":")[-1].strip().upper()
+            if not sym or sym == "NAN" or " " in sym:
+                continue
+            if suf == "":
+                sym = sym.replace(".", "-")
+            elif suf == ".L":
+                sym = sym.rstrip(".").replace(".", "-")         # BT.A -> BT-A (como en Yahoo)
+            else:
+                sym = sym.replace(".", "-") if suf in (".ST", ".CO", ".OL", ".HE") else sym
+                sym = sym.split(".")[0]                              # algunos vienen con sufijo propio
+            t = sym + suf
+            region = "EE.UU." if suf == "" else PAIS.get(suf, "")
+            filas.append({"ticker": t, "nombre": r["nombre"][:60], "tipo": "accion", "region": region,
+                          "sector": r.get("sector", "") if suf == "" else "", "moneda": mon, "divisor": div,
+                          "donde": donde_por_sufijo(suf)})
+    return filas
+
+
+def leer_wls():
+    filas = []
+    for linea in open(AQUI / "wls.txt", encoding="utf-8"):
+        linea = linea.strip()
+        if not linea or linea.startswith("#"):
+            continue
+        cod, _, nombre = linea.partition("|")
+        y = a_yahoo(cod)
+        if not y:
+            continue
+        t, suf, mon, div = y
+        filas.append({"ticker": t, "nombre": (nombre.strip() or cod).title()[:60], "tipo": "accion",
+                      "region": "EE.UU." if suf == "" else PAIS.get(suf, ""), "sector": "",
+                      "moneda": mon, "divisor": div, "donde": donde_por_sufijo(suf)})
+    return filas
 
 # (ticker Yahoo, nombre, pais, moneda, divisor)  divisor 100: la bolsa de Londres cotiza en peniques
 EUROPA = [
@@ -126,8 +274,12 @@ ETFS = [
 def main():
     sp = AQUI / "sp500_wikipedia.csv"
     if "--web" in sys.argv:
-        with urllib.request.urlopen(URL_SP, timeout=30) as r:
-            sp.write_bytes(r.read())
+        try:
+            with urllib.request.urlopen(URL_SP, timeout=30) as r:
+                sp.write_bytes(r.read())
+        except Exception as e:
+            print(f"  S&P 500: {e.__class__.__name__}, uso la copia anterior")
+        bajar_wiki()
     filas = []
     with open(sp, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -146,6 +298,8 @@ def main():
     for t, n, reg in ETFS:
         filas.append({"ticker": t, "nombre": n, "tipo": "etf", "region": reg, "sector": "",
                       "moneda": "USD", "divisor": 1, "donde": "XTB|Fintual"})
+    filas += leer_wiki()     # S&P 400/600 e indices europeos (despues de las curadas: no las pisan)
+    filas += leer_wls()      # lista del torneo: Asia y emergentes
     vistos, unicas = set(), []
     for r in filas:
         if r["ticker"] not in vistos:

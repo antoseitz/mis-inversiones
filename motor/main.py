@@ -44,9 +44,11 @@ def limpiar(x):
     return x
 
 
-def guardar(nombre, obj):
+def guardar(nombre, obj, compacto=False):
     SALIDA.mkdir(parents=True, exist_ok=True)
-    (SALIDA / nombre).write_text(json.dumps(limpiar(obj), ensure_ascii=False, indent=1), encoding="utf-8")
+    txt = (json.dumps(limpiar(obj), ensure_ascii=False, separators=(",", ":")) if compacto
+           else json.dumps(limpiar(obj), ensure_ascii=False, indent=1))
+    (SALIDA / nombre).write_text(txt, encoding="utf-8")
 
 
 def quitar_dia_incompleto(p):
@@ -118,13 +120,22 @@ def estado_universo(p, f, info, acciones, lista_hoy):
         if not np.isfinite(c):
             continue
         sector = info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else ""
+        r4 = lambda x, k=4: round(float(x), k) if x is not None and np.isfinite(x) else None
+        dn = info.loc[t, "donde"]
         out[t] = {"n": info.loc[t, "nombre"], "m": info.loc[t, "moneda"], "d": float(info.loc[t, "divisor"]),
-                  "w": str(info.loc[t, "donde"]), "k": info.loc[t, "tipo"],
-                  "mk": registro.mercado(t, sector), "px": c / float(info.loc[t, "divisor"]),
-                  "clp": c * p.a_clp.at[hoy, t],
+                  "w": dn if isinstance(dn, str) else "", "k": info.loc[t, "tipo"],
+                  "mk": registro.mercado(t, sector), "px": r4(c / float(info.loc[t, "divisor"]), 4),
+                  "clp": r4(c * p.a_clp.at[hoy, t], 2),
                   "e": estado_accion(t, f, hoy, rango_mom) if info.loc[t, "tipo"] == "accion" else None,
-                  "rm": rango_mom.get(t), "ma": bool(f["sobre_ma200"].at[hoy, t]),
-                  "l": t in en_lista}
+                  "rm": r4(rango_mom.get(t), 3), "ma": bool(f["sobre_ma200"].at[hoy, t]),
+                  "l": t in en_lista,
+                  # para la pestaña Explorar (todas las acciones del mundo)
+                  "s": sector, "r": info.loc[t, "region"] if isinstance(info.loc[t, "region"], str) else "",
+                  "d1": r4(f["r1d"].at[hoy, t] / 100), "d5": r4(f["r1s"].at[hoy, t] / 100),
+                  "m1": r4(f["r1m"].at[hoy, t] / 100), "y1": r4(f["r12"].at[hoy, t] / 100),
+                  "mo": r4(f["mom"].at[hoy, t] / 100), "rs": r4(f["rsi"].at[hoy, t], 1),
+                  "vx": r4(f["volx"].at[hoy, t], 2), "dm": r4(f["dist52"].at[hoy, t] / 100),
+                  "lq": r4(f["liq"].at[hoy, t], 2)}
     return out
 
 
@@ -257,7 +268,10 @@ def main():
     cal = p.cierre.index
     info = instr.set_index("ticker")
     activo = info["activo"] if "activo" in info else pd.Series(1, index=info.index)
-    acciones = [t for t in p.cierre.columns if info.loc[t, "tipo"] == "accion" and activo[t] == 1]
+    comprable = info["donde"].fillna("").astype(str).str.len() > 0
+    # las senales y recomendaciones son solo para acciones que se pueden comprar en XTB o Fintual;
+    # el resto (China continental, emergentes) igual se descarga para mirarlo en "Explorar"
+    acciones = [t for t in p.cierre.columns if info.loc[t, "tipo"] == "accion" and activo[t] == 1 and comprable[t]]
     print(f"{len(p.cierre.columns)} instrumentos con datos, {len(cal)} dias "
           f"({cal[0].date()} a {cal[-1].date()}), USD/CLP {p.usdclp.iloc[-1]:.1f}")
 
@@ -349,7 +363,8 @@ def main():
     for x in cartera["hoy"]:
         x["nueva"] = x["ticker"] in nuevas_hoy
     guardar("universo.json", {"fecha": cal[-1], "usdclp": p.usdclp.iloc[-1], "plazo": config.PLAZO["recomendada"],
-                              "costo": config.COSTO_POR_LADO, "i": estado_universo(p, f, info, acciones, cartera["hoy"])})
+                              "costo": config.COSTO_POR_LADO, "i": estado_universo(p, f, info, acciones, cartera["hoy"])},
+            compacto=True)
     hoy = cal[-1]
     hoy_s = todas[todas["fecha"] == hoy.strftime("%Y-%m-%d")]
     lista = []

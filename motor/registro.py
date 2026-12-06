@@ -155,11 +155,22 @@ def _stats(g: pd.DataFrame, h: int) -> dict:
     }
 
 
+EUROPA_SUF = {".L", ".DE", ".PA", ".AS", ".MC", ".MI", ".BR", ".VI", ".LS", ".HE", ".IR", ".SW", ".ST", ".CO", ".OL",
+              ".WA", ".BD"}
+OTROS_SUF = {".SS": "China", ".SZ": "China", ".SA": "Brasil", ".SN": "Chile", ".MX": "México", ".TO": "Canadá",
+             ".JK": "Indonesia", ".BK": "Tailandia", ".IS": "Turquía", ".TA": "Israel", ".JO": "Sudáfrica",
+             ".AX": "Australia", ".SI": "Singapur", ".KL": "Malasia", ".SR": "Medio Oriente", ".QA": "Medio Oriente",
+             ".KW": "Medio Oriente", ".CA": "Medio Oriente", ".CL": "Colombia", ".PS": "Filipinas", ".VN": "Vietnam", ".NZ": "Australia"}
+
+
 def mercado(t: str, sector: str = "") -> str:
     suf = sufijo(t)
     if not suf:
         return "Asia (ADR en Nueva York)" if sector == "Asia (ADR)" else "EE.UU."
-    return {".T": "Japón", ".HK": "Hong Kong", ".KS": "Corea", ".TW": "Taiwán", ".NS": "India"}.get(suf, "Europa")
+    if suf in EUROPA_SUF:
+        return "Europa"
+    return {".T": "Japón", ".HK": "Hong Kong", ".KS": "Corea", ".KQ": "Corea", ".TW": "Taiwán",
+            ".NS": "India", ".BO": "India"}.get(suf) or OTROS_SUF.get(suf, "Otros")
 
 
 def marcador(senales: pd.DataFrame, res: pd.DataFrame, instr: pd.DataFrame = None) -> dict:

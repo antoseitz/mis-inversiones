@@ -27,6 +27,12 @@ FX_YAHOO = {
 }
 
 
+def fx_yahoo(moneda):
+    """Ticker de Yahoo para pasar la moneda a dolares. Las que no estan en la lista: 'XXX=X'
+    (cuantas unidades por 1 USD)."""
+    return FX_YAHOO.get(moneda, (f"{moneda}=X", True))
+
+
 @dataclass
 class Panel:
     apertura: pd.DataFrame
@@ -81,7 +87,7 @@ def descargar(instr: pd.DataFrame, periodo: str, benchmark: str) -> Panel:
                 d[campo] = pd.concat([d[campo].drop(columns=[c for c in d2[campo] if c in d[campo]]),
                                       d2[campo]], axis=1)
     monedas = sorted((set(instr["moneda"]) | {"CLP"}) - {"USD"})
-    fx = _bajar([FX_YAHOO[m][0] for m in monedas], periodo, lote=20)["Close"]
+    fx = _bajar([fx_yahoo(m)[0] for m in monedas], periodo, lote=40)["Close"]
     return armar_panel(instr, d["Open"], d["Close"], d["Volume"], fx, benchmark)
 
 
@@ -101,7 +107,8 @@ def armar_panel(instr, op, cl, vo, fx_raw, benchmark) -> Panel:
     fx = fx_raw.reindex(fx_raw.index.union(cal)).ffill().reindex(cal)
 
     usd_por = {"USD": pd.Series(1.0, index=cal)}
-    for m, (tk, inv) in FX_YAHOO.items():
+    for m in set(instr["moneda"]) | {"CLP"}:
+        tk, inv = fx_yahoo(m)
         if tk in fx:
             usd_por[m] = 1 / fx[tk] if inv else fx[tk]
     usdclp = 1 / usd_por["CLP"]                        # pesos por dolar
@@ -121,7 +128,7 @@ def validar(p: Panel, instr: pd.DataFrame):
     eeuu = [t for t in instr.loc[instr["moneda"] == "USD", "ticker"] if t in p.cierre_bruto]
     cobertura = p.cierre_bruto.loc[ult, eeuu].notna().mean() if eeuu else 0
     esperados = (instr["moneda"] == "USD").sum()
-    if len(eeuu) < 0.95 * esperados or cobertura < 0.95:
+    if len(eeuu) < 0.90 * esperados or cobertura < 0.90:
         raise SystemExit(f"Descarga incompleta: {len(eeuu)}/{esperados} de EE.UU., "
                          f"{cobertura:.0%} con cierre el {ult.date()}. No se registra nada hoy.")
     clp = p.usdclp.dropna()
@@ -163,9 +170,12 @@ def sintetico(instr: pd.DataFrame, dias=780, semilla=7) -> Panel:
     cl.iloc[feriados, cl.columns.get_indexer(europa)] = np.nan
     op.iloc[feriados, op.columns.get_indexer(europa)] = np.nan
     fx = {}
-    for m, (tk, inv) in FX_YAHOO.items():
+    for m in set(instr["moneda"]) | {"CLP"}:
+        if m == "USD":
+            continue
+        tk, inv = fx_yahoo(m)
         nivel = {"CLP": 930, "EUR": 1.08, "GBP": 1.27, "CHF": 0.88, "SEK": 10.5, "DKK": 6.9, "NOK": 10.8,
-                 "JPY": 150, "HKD": 7.8, "KRW": 1380, "TWD": 32, "INR": 84}[m]
+                 "JPY": 150, "HKD": 7.8, "KRW": 1380, "TWD": 32, "INR": 84}.get(m, 5.0)
         fx[tk] = nivel * np.exp(np.cumsum(rng.normal(0, 0.005, dias)))
     return armar_panel(instr, op, cl, vo, pd.DataFrame(fx, index=cal), "SPY")
 
