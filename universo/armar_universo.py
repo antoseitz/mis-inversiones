@@ -121,8 +121,9 @@ def bajar_yahoo():
                     if pais != "us" and suf not in SUF_PAIS.get(pais, {suf}):
                         continue
                     fin = (x.get("financialCurrency") or "").upper()
-                    if pais != "us" and fin and fin not in (cur.upper(), MONEDA_CENTAVOS.get(cur, (cur,))[0]) and fin == "USD" and x.get("marketCap", 0) > 5e11:
-                        continue      # gigantes extranjeros listados en otra bolsa (ej. Apple en Alemania)
+                    local = MONEDA_CENTAVOS.get(cur, (cur.upper(),))[0]
+                    if pais not in ("us", "gb", "nl", "ch", "hk") and fin and fin != local:
+                        continue      # empresa extranjera listada en otra bolsa (ej. Apple en Alemania)
                     mon, div = MONEDA_CENTAVOS.get(cur, (cur.upper(), 1))
                     filas.append({"simbolo": sym, "nombre": (x.get("longName") or x.get("shortName") or sym)[:60],
                                   "moneda": mon, "divisor": div, "sector": x.get("sector") or ""})
