@@ -198,7 +198,7 @@
    "mk": "EE.UU.",
    "px": 129.679993,
    "clp": 133491.28956,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.460486,
    "ma": true,
    "l": false
@@ -212,7 +212,7 @@
    "mk": "EE.UU.",
    "px": 15.04,
    "clp": 15482.025781,
-   "e": "considerar vender",
+   "e": "sin datos",
    "rm": null,
    "ma": false,
    "l": false
@@ -240,7 +240,7 @@
    "mk": "EE.UU.",
    "px": 80.25,
    "clp": 82608.548676,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.422492,
    "ma": true,
    "l": false
@@ -422,7 +422,7 @@
    "mk": "EE.UU.",
    "px": 497.529999,
    "clp": 512152.412731,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.475684,
    "ma": true,
    "l": false
@@ -618,7 +618,7 @@
    "mk": "EE.UU.",
    "px": 172.639999,
    "clp": 177713.891501,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.358663,
    "ma": true,
    "l": false
@@ -646,7 +646,7 @@
    "mk": "EE.UU.",
    "px": 186.440002,
    "clp": 191919.476844,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.452888,
    "ma": true,
    "l": false
@@ -690,20 +690,6 @@
    "clp": 318122.698923,
    "e": "considerar vender",
    "rm": 0.179331,
-   "ma": false,
-   "l": false
-  },
-  "AZO": {
-   "n": "AutoZone",
-   "m": "USD",
-   "d": 1.0,
-   "w": "XTB|Fintual",
-   "k": "accion",
-   "mk": "EE.UU.",
-   "px": 3145.98999,
-   "clp": 3238450.682131,
-   "e": "considerar vender",
-   "rm": 0.151976,
    "ma": false,
    "l": false
   },
@@ -814,7 +800,7 @@
    "mk": "EE.UU.",
    "px": 30.450001,
    "clp": 31344.926731,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.367781,
    "ma": true,
    "l": false
@@ -1122,7 +1108,7 @@
    "mk": "EE.UU.",
    "px": 85.900002,
    "clp": 88424.603829,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.433131,
    "ma": true,
    "l": false
@@ -1416,7 +1402,7 @@
    "mk": "EE.UU.",
    "px": 41.880001,
    "clp": 43110.854913,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.425532,
    "ma": true,
    "l": false
@@ -1500,7 +1486,7 @@
    "mk": "EE.UU.",
    "px": 358.809998,
    "clp": 369355.428643,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.382979,
    "ma": true,
    "l": false
@@ -1514,7 +1500,7 @@
    "mk": "EE.UU.",
    "px": 1105.040039,
    "clp": 1137517.181998,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.49696,
    "ma": true,
    "l": false
@@ -2018,7 +2004,7 @@
    "mk": "EE.UU.",
    "px": 192.039993,
    "clp": 197684.051502,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.483283,
    "ma": true,
    "l": false
@@ -2060,7 +2046,7 @@
    "mk": "EE.UU.",
    "px": 147.309998,
    "clp": 151639.440545,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.419453,
    "ma": true,
    "l": false
@@ -2088,7 +2074,7 @@
    "mk": "EE.UU.",
    "px": 72.989998,
    "clp": 75135.17497,
-   "e": "considerar vender",
+   "e": "sin datos",
    "rm": null,
    "ma": false,
    "l": false
@@ -2200,7 +2186,7 @@
    "mk": "EE.UU.",
    "px": 211.119995,
    "clp": 217324.814866,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.468085,
    "ma": true,
    "l": false
@@ -2256,7 +2242,7 @@
    "mk": "EE.UU.",
    "px": 132.169998,
    "clp": 136054.476351,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.462006,
    "ma": true,
    "l": false
@@ -2354,7 +2340,7 @@
    "mk": "EE.UU.",
    "px": 114.029999,
    "clp": 117381.342114,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.448328,
    "ma": true,
    "l": false
@@ -2466,7 +2452,7 @@
    "mk": "EE.UU.",
    "px": 72.25,
    "clp": 74373.428558,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.455927,
    "ma": true,
    "l": false
@@ -2480,7 +2466,7 @@
    "mk": "EE.UU.",
    "px": 276.450012,
    "clp": 284574.882115,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.424012,
    "ma": true,
    "l": false
@@ -2550,7 +2536,7 @@
    "mk": "EE.UU.",
    "px": 45.959999,
    "clp": 47310.764131,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.390578,
    "ma": true,
    "l": false
@@ -2690,7 +2676,7 @@
    "mk": "EE.UU.",
    "px": 128.960007,
    "clp": 132750.1432,
-   "e": "considerar vender",
+   "e": "sin datos",
    "rm": null,
    "ma": false,
    "l": false
@@ -2704,7 +2690,7 @@
    "mk": "EE.UU.",
    "px": 47.349998,
    "clp": 48741.615623,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.399696,
    "ma": true,
    "l": false
@@ -2816,7 +2802,7 @@
    "mk": "EE.UU.",
    "px": 61.310001,
    "clp": 63111.903212,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.360182,
    "ma": true,
    "l": false
@@ -2830,7 +2816,7 @@
    "mk": "EE.UU.",
    "px": 68.370003,
    "clp": 70379.398129,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.37538,
    "ma": true,
    "l": false
@@ -2900,7 +2886,7 @@
    "mk": "EE.UU.",
    "px": 377.109985,
    "clp": 388193.253345,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.43465,
    "ma": true,
    "l": false
@@ -3152,7 +3138,7 @@
    "mk": "EE.UU.",
    "px": 470.630005,
    "clp": 484461.82762,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.37234,
    "ma": true,
    "l": false
@@ -3180,7 +3166,7 @@
    "mk": "EE.UU.",
    "px": 134.470001,
    "clp": 138422.076526,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.361702,
    "ma": true,
    "l": false
@@ -3222,7 +3208,7 @@
    "mk": "EE.UU.",
    "px": 232.740005,
    "clp": 239580.237664,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.493921,
    "ma": true,
    "l": false
@@ -3236,7 +3222,7 @@
    "mk": "EE.UU.",
    "px": 164.919998,
    "clp": 169766.999331,
-   "e": "considerar vender",
+   "e": "sin datos",
    "rm": null,
    "ma": false,
    "l": false
@@ -3404,7 +3390,7 @@
    "mk": "EE.UU.",
    "px": 176.490005,
    "clp": 181677.04934,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.474164,
    "ma": true,
    "l": false
@@ -3516,7 +3502,7 @@
    "mk": "EE.UU.",
    "px": 27.75,
    "clp": 28565.572906,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.351064,
    "ma": true,
    "l": false
@@ -3558,7 +3544,7 @@
    "mk": "EE.UU.",
    "px": 87.870003,
    "clp": 90452.503414,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.370821,
    "ma": true,
    "l": false
@@ -3782,7 +3768,7 @@
    "mk": "EE.UU.",
    "px": 25.540001,
    "clp": 26290.621917,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.395137,
    "ma": true,
    "l": false
@@ -3838,7 +3824,7 @@
    "mk": "EE.UU.",
    "px": 109.769997,
    "clp": 112996.138452,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.405775,
    "ma": true,
    "l": false
@@ -3866,7 +3852,7 @@
    "mk": "EE.UU.",
    "px": 70.300003,
    "clp": 72366.121171,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.379939,
    "ma": true,
    "l": false
@@ -4356,7 +4342,7 @@
    "mk": "EE.UU.",
    "px": 491.570007,
    "clp": 506017.25704,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.413374,
    "ma": true,
    "l": false
@@ -4384,7 +4370,7 @@
    "mk": "EE.UU.",
    "px": 94.059998,
    "clp": 96824.422265,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.384498,
    "ma": true,
    "l": false
@@ -4664,7 +4650,7 @@
    "mk": "EE.UU.",
    "px": 87.440002,
    "clp": 90009.865394,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.387538,
    "ma": true,
    "l": false
@@ -4706,7 +4692,7 @@
    "mk": "EE.UU.",
    "px": 44.689999,
    "clp": 46003.438341,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.449848,
    "ma": true,
    "l": false
@@ -4902,7 +4888,7 @@
    "mk": "EE.UU.",
    "px": 60.25,
    "clp": 62020.748383,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.396657,
    "ma": true,
    "l": false
@@ -5056,7 +5042,7 @@
    "mk": "EE.UU.",
    "px": 116.290001,
    "clp": 119707.765746,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.430091,
    "ma": true,
    "l": false
@@ -5168,7 +5154,7 @@
    "mk": "EE.UU.",
    "px": 229.160004,
    "clp": 235895.019527,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.442249,
    "ma": true,
    "l": false
@@ -5182,7 +5168,7 @@
    "mk": "EE.UU.",
    "px": 951.099976,
    "clp": 979052.817801,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.366261,
    "ma": true,
    "l": false
@@ -5196,7 +5182,7 @@
    "mk": "EE.UU.",
    "px": 128.160004,
    "clp": 131926.628047,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.363222,
    "ma": true,
    "l": false
@@ -5322,7 +5308,7 @@
    "mk": "EE.UU.",
    "px": 35.82,
    "clp": 36872.750011,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.378419,
    "ma": true,
    "l": false
@@ -5378,7 +5364,7 @@
    "mk": "EE.UU.",
    "px": 196.5,
    "clp": 202275.137878,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.43769,
    "ma": true,
    "l": false
@@ -5518,7 +5504,7 @@
    "mk": "EE.UU.",
    "px": 161.639999,
    "clp": 166390.601339,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.404255,
    "ma": true,
    "l": false
@@ -5588,7 +5574,7 @@
    "mk": "EE.UU.",
    "px": 492.570007,
    "clp": 507046.647055,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.451368,
    "ma": true,
    "l": false
@@ -5686,7 +5672,7 @@
    "mk": "EE.UU.",
    "px": 362.5,
    "clp": 373153.88031,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.407295,
    "ma": true,
    "l": false
@@ -5798,7 +5784,7 @@
    "mk": "EE.UU.",
    "px": 95.82,
    "clp": 98636.150889,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.417933,
    "ma": true,
    "l": false
@@ -5812,7 +5798,7 @@
    "mk": "EE.UU.",
    "px": 86.690002,
    "clp": 89237.822883,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.355623,
    "ma": true,
    "l": false
@@ -5994,7 +5980,7 @@
    "mk": "EE.UU.",
    "px": 83.379997,
    "clp": 85830.536594,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.410334,
    "ma": true,
    "l": false
@@ -6204,7 +6190,7 @@
    "mk": "EE.UU.",
    "px": 104.379997,
    "clp": 107447.726902,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.471125,
    "ma": true,
    "l": false
@@ -6358,7 +6344,7 @@
    "mk": "Japón",
    "px": 24300.0,
    "clp": 155430.314943,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.402736,
    "ma": true,
    "l": false
@@ -6568,7 +6554,7 @@
    "mk": "Europa",
    "px": 171.600006,
    "clp": 191007.071515,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.465046,
    "ma": true,
    "l": false
@@ -6848,7 +6834,7 @@
    "mk": "Europa",
    "px": 30.125,
    "clp": 33531.980331,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.443769,
    "ma": true,
    "l": false
@@ -6890,7 +6876,7 @@
    "mk": "EE.UU.",
    "px": 130.029999,
    "clp": 133851.582348,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.495441,
    "ma": true,
    "l": false
@@ -6932,7 +6918,7 @@
    "mk": "Europa",
    "px": 23.43,
    "clp": 26079.8111,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.457447,
    "ma": true,
    "l": false
@@ -7254,7 +7240,7 @@
    "mk": "Europa",
    "px": 105.6,
    "clp": 140942.8514,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.445289,
    "ma": true,
    "l": false
@@ -7310,7 +7296,7 @@
    "mk": "Europa",
    "px": 88.339996,
    "clp": 106625.135317,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.489362,
    "ma": true,
    "l": false
@@ -7380,7 +7366,7 @@
    "mk": "Europa",
    "px": 375.399994,
    "clp": 417855.774654,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.486322,
    "ma": true,
    "l": false
@@ -7506,7 +7492,7 @@
    "mk": "Europa",
    "px": 191.059998,
    "clp": 212667.886476,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.369301,
    "ma": true,
    "l": false
@@ -7590,7 +7576,7 @@
    "mk": "EE.UU.",
    "px": 63.52,
    "clp": 65386.854202,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.420973,
    "ma": true,
    "l": false
@@ -7702,7 +7688,7 @@
    "mk": "EE.UU.",
    "px": 37.369999,
    "clp": 38468.303748,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.416413,
    "ma": true,
    "l": false
@@ -7744,7 +7730,7 @@
    "mk": "Europa",
    "px": 51.08,
    "clp": 68175.76562,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.352584,
    "ma": true,
    "l": false
@@ -7912,7 +7898,7 @@
    "mk": "EE.UU.",
    "px": 66.389999,
    "clp": 68341.202444,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.401216,
    "ma": true,
    "l": false
@@ -8052,7 +8038,7 @@
    "mk": "EE.UU.",
    "px": 71.099998,
    "clp": 73189.628471,
-   "e": "considerar vender",
+   "e": "sin datos",
    "rm": null,
    "ma": false,
    "l": false
@@ -8136,7 +8122,7 @@
    "mk": "EE.UU.",
    "px": 119.32,
    "clp": 122826.816234,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.472644,
    "ma": true,
    "l": false
@@ -8178,7 +8164,7 @@
    "mk": "EE.UU.",
    "px": 244.419998,
    "clp": 251603.505496,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.463526,
    "ma": true,
    "l": false
@@ -8192,7 +8178,7 @@
    "mk": "EE.UU.",
    "px": 73.099998,
    "clp": 75248.4085,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.480243,
    "ma": true,
    "l": false
@@ -8206,7 +8192,7 @@
    "mk": "EE.UU.",
    "px": 126.760002,
    "clp": 130485.480456,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.487842,
    "ma": true,
    "l": false
@@ -8220,7 +8206,7 @@
    "mk": "EE.UU.",
    "px": 76.889999,
    "clp": 79149.797598,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.43921,
    "ma": true,
    "l": false
@@ -8262,7 +8248,7 @@
    "mk": "EE.UU.",
    "px": 355.609985,
    "clp": 366061.36803,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.411854,
    "ma": true,
    "l": false
@@ -8304,7 +8290,7 @@
    "mk": "EE.UU.",
    "px": 81.760002,
    "clp": 84162.929797,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.3769,
    "ma": true,
    "l": false
@@ -8332,7 +8318,7 @@
    "mk": "EE.UU.",
    "px": 168.600006,
    "clp": 173555.162753,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.481763,
    "ma": true,
    "l": false
@@ -8696,7 +8682,7 @@
    "mk": "Japón",
    "px": 173.5,
    "clp": 1109.759656,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.431611,
    "ma": true,
    "l": false
@@ -8766,7 +8752,7 @@
    "mk": "Asia (ADR en Nueva York)",
    "px": 18.459999,
    "clp": 19002.538728,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.484802,
    "ma": true,
    "l": false
@@ -9298,7 +9284,7 @@
    "mk": "Asia (ADR en Nueva York)",
    "px": 15.26,
    "clp": 15708.491859,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.364742,
    "ma": true,
    "l": false
@@ -9634,9 +9620,23 @@
    "mk": "Asia (ADR en Nueva York)",
    "px": 52.740002,
    "clp": 54290.0311,
-   "e": "considerar vender",
+   "e": "mantener",
    "rm": 0.398176,
    "ma": true,
+   "l": false
+  },
+  "AZO": {
+   "n": "AutoZone",
+   "m": "USD",
+   "d": 1.0,
+   "w": "XTB|Fintual",
+   "k": "accion",
+   "mk": "EE.UU.",
+   "px": 3145.98999,
+   "clp": 3238450.682131,
+   "e": "considerar vender",
+   "rm": 0.151976,
+   "ma": false,
    "l": false
   }
  }

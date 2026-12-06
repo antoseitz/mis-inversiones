@@ -10,7 +10,7 @@
    "cobre": "BCCh F019.PPB.PRE.100.D (Precio del cobre refinado BML (dólares/libra) | Diario )"
   },
   "rezagos": 2,
-  "modelo": "D_tc+D_tasa+D_ldepuc_L5+D_lcobre_L1",
+  "modelo": "D_tc+D_tasa+D_ldepuc_L5+D_lcobre_L1|BCCh",
   "variables": {
    "endogenas": [
     "D_tc",
@@ -24,117 +24,97 @@
   "r1m": 0.0568,
   "pronostico": [
    {
-    "h": 1,
-    "varx": 1027.197334,
-    "lo80": 1017.740512,
-    "hi80": 1036.742029
-   },
-   {
     "h": 5,
-    "varx": 1027.899174,
-    "lo80": 1006.752981,
-    "hi80": 1049.489529
+    "varx": 1027.810165,
+    "lo80": 1006.664427,
+    "hi80": 1049.400084
    },
    {
     "h": 20,
-    "varx": 1030.552203,
-    "lo80": 987.907705,
-    "hi80": 1075.037514
+    "varx": 1030.422773,
+    "lo80": 987.78032,
+    "hi80": 1074.9061
    }
   ],
   "garch": {
-   "vol_hoy": 0.118174,
-   "vol_larga": 0.128269,
-   "alfa": 0.065754,
-   "beta": 0.913709
+   "vol_hoy": 0.118184,
+   "vol_larga": 0.128273,
+   "alfa": 0.065815,
+   "beta": 0.913621
   },
   "garch_x": {
-   "gamma": 0.008836,
-   "alfa": 0.05523,
-   "beta": 0.922739,
-   "lr": 2.758713,
-   "p": 0.048363,
+   "gamma": 0.008837,
+   "alfa": 0.055234,
+   "beta": 0.922733,
+   "lr": 2.759156,
+   "p": 0.04835,
    "mejora": true
   },
   "efectos": {
-   "depuc_sube_10": 0.778715,
-   "cobre_baja_10": 1.392916
+   "depuc_sube_10": 0.789856,
+   "cobre_baja_10": 1.382663
   },
   "coeficientes": {
    "D_ldepuc_L5": {
-    "coef": 7.075295,
-    "p": 0.215396
+    "coef": 7.186758,
+    "p": 0.208469
    },
    "D_lcobre_L1": {
-    "coef": -11.449461,
-    "p": 0.347481
+    "coef": -11.35564,
+    "p": 0.351529
    },
    "L1.D_tc": {
-    "coef": 0.173055,
+    "coef": 0.172932,
     "p": 0.0
    },
    "L1.D_tasa": {
-    "coef": 13.529914,
+    "coef": 13.541119,
     "p": 0.0
    }
   },
   "marcador": {
    "retro": {
-    "1": {
-     "n": 60,
-     "rmse_varx": 5.442465,
-     "rmse_rw": 5.544781,
-     "ratio": 0.981547,
-     "pct_mas_cerca": 0.55,
-     "direccion": 0.616667,
-     "cobertura80": 0.85
-    },
     "5": {
      "n": 60,
-     "rmse_varx": 13.753809,
+     "rmse_varx": 13.704771,
      "rmse_rw": 13.896092,
-     "ratio": 0.989761,
-     "pct_mas_cerca": 0.533333,
-     "direccion": 0.55,
-     "cobertura80": 0.833333
+     "ratio": 0.986232,
+     "pct_mas_cerca": 0.566667,
+     "direccion": 0.583333,
+     "cobertura80": 0.833333,
+     "dm_p": 0.109175
     },
     "20": {
      "n": 57,
-     "rmse_varx": 26.743656,
+     "rmse_varx": 26.744012,
      "rmse_rw": 27.034516,
-     "ratio": 0.989241,
-     "pct_mas_cerca": 0.526316,
-     "direccion": 0.54386,
-     "cobertura80": 0.807018
+     "ratio": 0.989254,
+     "pct_mas_cerca": 0.54386,
+     "direccion": 0.561404,
+     "cobertura80": 0.807018,
+     "dm_p": 0.312874
     }
    },
    "todas": {
-    "1": {
-     "n": 60,
-     "rmse_varx": 5.442465,
-     "rmse_rw": 5.544781,
-     "ratio": 0.981547,
-     "pct_mas_cerca": 0.55,
-     "direccion": 0.616667,
-     "cobertura80": 0.85
-    },
     "5": {
      "n": 60,
-     "rmse_varx": 13.753809,
+     "rmse_varx": 13.704771,
      "rmse_rw": 13.896092,
-     "ratio": 0.989761,
-     "pct_mas_cerca": 0.533333,
-     "direccion": 0.55,
-     "cobertura80": 0.833333
+     "ratio": 0.986232,
+     "pct_mas_cerca": 0.566667,
+     "direccion": 0.583333,
+     "cobertura80": 0.833333,
+     "dm_p": 0.109175
     },
     "20": {
      "n": 57,
-     "rmse_varx": 26.743656,
+     "rmse_varx": 26.744012,
      "rmse_rw": 27.034516,
-     "ratio": 0.989241,
-     "pct_mas_cerca": 0.526316,
-     "direccion": 0.54386,
-     "cobertura80": 0.807018
+     "ratio": 0.989254,
+     "pct_mas_cerca": 0.54386,
+     "direccion": 0.561404,
+     "cobertura80": 0.807018,
+     "dm_p": 0.312874
     }
    }
   },
