@@ -86,6 +86,72 @@ WIKI = [
 ]
 
 
+# Buscador de acciones de Yahoo Finance: las mas grandes (por valor de mercado) de cada pais.
+# Es la fuente principal; Wikipedia y la lista WLS completan lo que falte.
+YAHOO_PAISES = {"us": 1500, "gb": 250, "de": 200, "fr": 150, "ch": 100, "nl": 60, "es": 80, "it": 100,
+                "se": 120, "dk": 50, "no": 60, "fi": 50, "be": 40, "pt": 20, "pl": 40, "ie": 20,
+                "jp": 600, "kr": 300, "tw": 300, "hk": 250, "in": 400}
+BOLSAS_EEUU = {"NMS", "NYQ", "NGM", "NCM", "ASE", "BTS", "PCX", "NYS", "NAS"}   # sin OTC
+# sufijo de la bolsa local de cada pais (Yahoo tambien lista, por ejemplo, Apple en Frankfurt: se descarta)
+SUF_PAIS = {"gb": {".L"}, "de": {".DE"}, "fr": {".PA"}, "ch": {".SW"}, "nl": {".AS"}, "es": {".MC"}, "it": {".MI"},
+            "se": {".ST"}, "dk": {".CO"}, "no": {".OL"}, "fi": {".HE"}, "be": {".BR"}, "pt": {".LS"}, "pl": {".WA"},
+            "ie": {".IR"}, "jp": {".T"}, "kr": {".KS", ".KQ"}, "tw": {".TW"}, "hk": {".HK"}, "in": {".NS"}}
+MONEDA_CENTAVOS = {"GBp": ("GBP", 100), "GBX": ("GBP", 100), "ZAc": ("ZAR", 100), "ILA": ("ILS", 100)}
+
+
+def bajar_yahoo():
+    import time
+    import pandas as pd
+    import yfinance as yf
+    from yfinance import EquityQuery
+    carpeta = AQUI / "indices"
+    carpeta.mkdir(exist_ok=True)
+    for pais, n in YAHOO_PAISES.items():
+        filas = []
+        try:
+            q = EquityQuery("eq", ["region", pais])
+            for off in range(0, n, 250):
+                r = yf.screen(q, offset=off, size=min(250, n - off), sortField="intradaymarketcap", sortAsc=False)
+                quotes = (r or {}).get("quotes") or []
+                for x in quotes:
+                    sym, cur = x.get("symbol"), x.get("currency") or ""
+                    if not sym or (pais == "us" and (x.get("exchange") not in BOLSAS_EEUU or "." in sym)):
+                        continue
+                    suf = "." + sym.rsplit(".", 1)[1] if "." in sym else ""
+                    if pais != "us" and suf not in SUF_PAIS.get(pais, {suf}):
+                        continue
+                    fin = (x.get("financialCurrency") or "").upper()
+                    if pais != "us" and fin and fin not in (cur.upper(), MONEDA_CENTAVOS.get(cur, (cur,))[0]) and fin == "USD" and x.get("marketCap", 0) > 5e11:
+                        continue      # gigantes extranjeros listados en otra bolsa (ej. Apple en Alemania)
+                    mon, div = MONEDA_CENTAVOS.get(cur, (cur.upper(), 1))
+                    filas.append({"simbolo": sym, "nombre": (x.get("longName") or x.get("shortName") or sym)[:60],
+                                  "moneda": mon, "divisor": div, "sector": x.get("sector") or ""})
+                if len(quotes) < 250:
+                    break
+                time.sleep(1)
+            if len(filas) > 10:
+                pd.DataFrame(filas).drop_duplicates("simbolo").to_csv(carpeta / f"yahoo_{pais}.csv", index=False)
+            print(f"  Yahoo {pais}: {len(filas)}")
+        except Exception as e:
+            print(f"  Yahoo {pais}: {e.__class__.__name__}: {str(e)[:80]} (uso la copia anterior)")
+        time.sleep(1)
+
+
+def leer_yahoo():
+    filas = []
+    for f in sorted((AQUI / "indices").glob("yahoo_*.csv")):
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            t = r["simbolo"].strip().upper()
+            suf = "." + t.rsplit(".", 1)[1] if "." in t else ""
+            if suf == "" and "." in t:
+                continue
+            mon = r["moneda"] or "USD"
+            filas.append({"ticker": t, "nombre": r["nombre"], "tipo": "accion",
+                          "region": "EE.UU." if suf == "" else PAIS.get(suf, ""), "sector": r.get("sector", ""),
+                          "moneda": mon, "divisor": int(float(r.get("divisor") or 1)), "donde": donde_por_sufijo(suf)})
+    return filas
+
+
 def bajar_wiki():
     """En GitHub Actions: lee las tablas de Wikipedia y las guarda en universo/indices/ (si falla,
     se usa la copia anterior)."""
@@ -279,6 +345,7 @@ def main():
                 sp.write_bytes(r.read())
         except Exception as e:
             print(f"  S&P 500: {e.__class__.__name__}, uso la copia anterior")
+        bajar_yahoo()
         bajar_wiki()
     filas = []
     with open(sp, newline="", encoding="utf-8") as f:
@@ -298,7 +365,8 @@ def main():
     for t, n, reg in ETFS:
         filas.append({"ticker": t, "nombre": n, "tipo": "etf", "region": reg, "sector": "",
                       "moneda": "USD", "divisor": 1, "donde": "XTB|Fintual"})
-    filas += leer_wiki()     # S&P 400/600 e indices europeos (despues de las curadas: no las pisan)
+    filas += leer_yahoo()    # buscador de Yahoo: las mas grandes de cada pais
+    filas += leer_wiki()     # S&P 400/600 e indices europeos (respaldo; las curadas van primero y no se pisan)
     filas += leer_wls()      # lista del torneo: Asia y emergentes
     vistos, unicas = set(), []
     for r in filas:
