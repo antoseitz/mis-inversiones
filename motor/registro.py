@@ -35,8 +35,7 @@ ESPERA_SIN_PRECIO = 15     # dias habiles que se espera un precio antes de darlo
 
 def leer(f, cols):
     if f.exists() and f.stat().st_size > 0:
-        d = pd.read_csv(f, dtype={"id": str})
-        return d
+        return pd.read_csv(f, dtype={"id": str}, low_memory=False)
     return pd.DataFrame(columns=cols)
 
 
@@ -45,7 +44,24 @@ def agregar(f, filas: pd.DataFrame, cols):
         return
     f.parent.mkdir(parents=True, exist_ok=True)
     nuevo = not f.exists() or f.stat().st_size == 0
+    if not nuevo:
+        migrar_columnas(f, cols)
     filas[cols].to_csv(f, mode="a", header=nuevo, index=False, float_format="%.6g")
+
+
+def migrar_columnas(f, cols):
+    """Si el archivo fue escrito con menos columnas (version anterior), se reescribe con las nuevas
+    (vacias en las filas antiguas). Asi agregar una columna no rompe el registro."""
+    with open(f, encoding="utf-8") as fh:
+        cabecera = fh.readline().strip().split(",")
+    if cabecera == list(cols):
+        return
+    d = pd.read_csv(f, dtype={"id": str}, low_memory=False)
+    for c in cols:
+        if c not in d:
+            d[c] = np.nan
+    d[list(cols)].to_csv(f, index=False, float_format="%.6g")
+    print(f"  {f.name}: columnas actualizadas {len(cabecera)} -> {len(cols)}")
 
 
 def sufijo(ticker: str) -> str:
