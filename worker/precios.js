@@ -21,6 +21,13 @@ export default {
     const params = new URL(req.url).searchParams;
     // modo grafico: ?g=7203.T&r=1y&i=1d  -> velas (para dibujar cualquier bolsa, incluida Asia)
     // modo noticias: ?n=AAPL  -> titulares recientes (Yahoo)
+    // modo listas de Yahoo: ?s=day_gainers | most_actives | day_losers  -> las del dia en EE.UU.
+    const sc = params.get("s");
+    if (sc && LISTAS_YAHOO.includes(sc)) {
+      return new Response(JSON.stringify(await listaYahoo(sc)), {
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
     const nt = params.get("n");
     if (nt && /^[A-Za-z0-9.\-=^ ]{1,30}$/.test(nt)) {
       return new Response(JSON.stringify(await noticias(nt)), {
@@ -53,6 +60,25 @@ export default {
 
 // rango -> intervalos permitidos (el primero es el por defecto)
 const RANGOS = { "1d": ["5m", "15m"], "5d": ["15m", "60m"], "1mo": ["60m", "1d"], "6mo": ["1d"], "1y": ["1d"], "5y": ["1wk"] };
+
+const LISTAS_YAHOO = ["day_gainers", "most_actives", "day_losers"];
+async function listaYahoo(id) {
+  for (const host of ["query1", "query2"]) {
+    try {
+      const resp = await fetch(
+        `https://${host}.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100&formatted=false&lang=en-US&region=US`,
+        { headers: { "User-Agent": "Mozilla/5.0", "Accept": "application/json" } });
+      if (!resp.ok) continue;
+      const q = (await resp.json())?.finance?.result?.[0]?.quotes || [];
+      if (!q.length) continue;
+      return { id, hora: Date.now(), acciones: q.map(x => ({
+        t: x.symbol, n: x.shortName || x.longName || "", p: x.regularMarketPrice,
+        d: x.regularMarketChangePercent, vol: x.regularMarketVolume, vp: x.averageDailyVolume3Month,
+        cap: x.marketCap })).filter(x => x.t) };
+    } catch (e) { /* probar el otro servidor */ }
+  }
+  return { id, acciones: [] };
+}
 
 async function noticias(q) {
   for (const host of ["query1", "query2"]) {

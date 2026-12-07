@@ -373,6 +373,7 @@ function pintarVivo() {
   if (U) pintarCarteraDatos();
   const vx = $("#lectura-vix"); if (vx && Q["^VIX"]) vx.innerHTML = lecturaVix();
   const sh = $("#shock"); if (sh) sh.innerHTML = avisoShock();
+  document.querySelectorAll("[data-yh]").forEach(el => { const y = enYahoo(el.dataset.yh); el.innerHTML = y ? chipYahoo(y) : ""; });
 }
 function lecturaVix() {
   const v = Q["^VIX"], sp = Q["^GSPC"] || Q["ES=F"]; if (!v || !v.pc) return "";
@@ -560,7 +561,7 @@ function tarjetaCompra(a, pm) {
     <div class="note" style="font-size:12.5px">${porQue(a)}</div>
     ${entradaRsi(a)}
     <div data-lv="aviso" data-tk="${esc(a.ticker)}" data-div="${a.divisor}" data-ma="${a.ma200 || 0}"></div>
-    <div class="row">${rsiChip(a.rsi)}${resChip(a.resultados)}${a.volx >= 2 ? '<span class="chip warn" title="Se transó más del doble de lo normal: algo pasó (noticia, resultados…)">volumen inusual</span>' : ""}</div>
+    <div class="row">${rsiChip(a.rsi)}<span data-yh="${esc(a.ticker)}"></span>${resChip(a.resultados)}${a.volx >= 2 ? '<span class="chip warn" title="Se transó más del doble de lo normal: algo pasó (noticia, resultados…)">volumen inusual</span>' : ""}</div>
     ${em && em.n ? `<span class="faint" style="font-size:12px">Esta regla en ${esc(a.mercado)}: ${pctS(em.media_neta)} neto promedio a 3 meses, positiva ${pct(em.pct_ganadoras, 0)} de las veces (${num(em.n)} casos)</span>` : ""}
     <div class="row" style="justify-content:space-between"><div class="row"><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈 Gráfico</button>
       <button class="btn small" data-not="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📰 Noticias</button></div>
@@ -633,6 +634,8 @@ function renderComprar() {
         <span style="font-size:12.5px">${esc(est.razones[0] || "")}</span>
         ${top ? `<span class="sub" style="font-size:12px">Mejor acción: <span class="mono">${esc(top.ticker)}</span> ${esc(top.nombre)}</span>` : ""}
         <span class="faint" style="font-size:12px">Comprar ~${CIERRE_CL[m]} (cerca del cierre)</span></div></div>`; }).join("")}</div></div>
+  <div class="panel"><header><h2>Hoy en Yahoo × tu lista</h2><span class="sub">las que más suben y más se transan hoy en EE.UU., cruzadas con la regla</span></header>
+    <div id="yahoo-cruce">${tablaYahoo()}</div></div>
   <div class="panel"><header><h3>¿Cómo le ha ido a esta regla?</h3><span class="sub">comprando la lista completa de cualquier día y vendiendo a los ~3 meses</span></header>
     <div class="kpis">
       <div class="kpi"><div class="l">Ganancia neta promedio</div><div class="v">${pctS(et.media_neta)}</div><div class="s">en pesos, ya restada la comisión</div></div>
@@ -1027,7 +1030,7 @@ function tablaExplorar(todos) {
   const est = e => e ? `<span class="chip ${ESTADO[e] || ""}">${esc(e === "considerar vender" ? "débil" : e === "mantener" ? "fuerte" : e)}</span>` : "";
   $("#ex-tabla").innerHTML = `${EX._sinResultado ? `<div class="box-info">No encuentro "<b>${esc(EX._sinResultado)}</b>". Puede que no esté en el universo o que la casilla "Solo las que puedo comprar" la esté ocultando. Para agregarla: en GitHub, edita <span class="mono">universo/extra.txt</span> y escribe el código en una línea (ej. <span class="mono">9532 JP</span> o <span class="mono">9532.T</span>); entra en la próxima corrida de "Diario".</div>` : ""}<p class="sub" style="font-size:12px">${num(L.length)} resultados. "Fuerte" = sobre su promedio de 200 días y con momentum fuera del 35% más bajo (la misma regla de ③). Haz clic en una columna para ordenar por ella. Sin búsqueda se ocultan las que casi no se transan (menos de US$300.000 al día). Precio y "Hoy" se actualizan en vivo cada 30 s (si la bolsa está cerrada, muestran su último día); el resto de las columnas es al cierre del ${esc(U?.fecha || "")}.</p>
     <div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th>${[["px", "Precio (vivo)"], ["d1", "Hoy"], ["d5", "5 días"], ["m1", "1 mes"], ["y1", "12 meses"], ["rs", "RSI"], ["vx", "Volumen"], ["dm", "Bajo máx."]].map(([k, n]) => `<th class="ord" data-col="${k}" title="Ordenar">${n}${EX.ord === k || (k === "rs" && EX.ord === "rsb") ? (EX.ord === "rsb" ? " ↑" : " ↓") : ""}</th>`).join("")}<th class="izq">Regla</th><th></th></tr></thead><tbody>
-    ${V.map(([t, u]) => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(t)}</span> <span class="sub">${esc((u.n || "").slice(0, 28))}</span>${u.l ? ' <span class="chip good">en la lista</span>' : ""}${enTendencia(t) ? ' <span class="chip warn" title="Aparece en Reddit, StockTwits o entre las más buscadas de Yahoo">🔥</span>' : ""}</td>
+    ${V.map(([t, u]) => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(t)}</span> <span class="sub">${esc((u.n || "").slice(0, 28))}</span>${u.l ? ' <span class="chip good">en la lista</span>' : ""}${enTendencia(t) ? ' <span class="chip warn" title="Aparece en Reddit, StockTwits o entre las más buscadas de Yahoo">🔥</span>' : ""} <span data-yh="${esc(t)}"></span></td>
       <td class="izq sub">${esc(u.mk)}</td><td class="izq">${u.w ? u.w.split("|").map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join(" ") : '<span class="faint">no disponible</span>'}</td>
       <td class="mono"><span data-lv="px" data-tk="${esc(t)}" data-div="${u.d || 1}">${num(u.px, dec(u.px))}</span> <span class="faint">${esc(u.m)}</span></td><td class="mono" data-lv="dia" data-tk="${esc(t)}">${pctS(u.d1)}</td><td class="mono">${pctS(u.d5)}</td><td class="mono">${pctS(u.m1)}</td><td class="mono">${pctS(u.y1, 0)}</td>
       <td class="mono">${u.rs == null ? "–" : `<span class="${u.rs >= 70 ? "down" : u.rs <= 30 ? "up" : ""}">${num(u.rs)}</span>`}</td><td class="mono">${volTxt(u.vx)}</td><td class="mono">${pct(u.dm, 0)}</td>
@@ -1087,6 +1090,53 @@ document.addEventListener("click", e => {
   if (e.target.closest("#deshacer-app")) { NO_APP = new Set(); store("mi-no-app", []); aplicarApps(); hechas.clear(); mostrar(); }
 });
 
+
+/* ---------------- cruce con las listas del día de Yahoo (EE.UU.) ---------------- */
+let YH = null;
+async function cargarYahoo() {
+  if (!VIVO || document.hidden) return;
+  try {
+    const [g, a] = await Promise.all(["day_gainers", "most_actives"].map(s => fetch(`${VIVO}?s=${s}`).then(r => r.json())));
+    YH = { g: g.acciones || [], a: (a.acciones || []).filter(x => x.d > 0), hora: Date.now() };   // activas solo si suben
+  } catch (e) { YH = YH || { g: [], a: [], error: true }; }
+  pintarYahoo();
+}
+function enYahoo(t) {
+  if (!YH) return null; const g = YH.g.find(x => x.t === t), a = YH.a.find(x => x.t === t);
+  return g || a ? { ...(g || a), g: !!g, a: !!a } : null;
+}
+function chipYahoo(y) {
+  return `<span class="chip warn" title="Aparece hoy en las listas de Yahoo Finance (EE.UU.): ${y.g ? "mayores alzas" : ""}${y.g && y.a ? " y " : ""}${y.a ? "más transadas" : ""}">🔥 Yahoo hoy: ${y.g ? "en alza" : "más activa"} ${pctS(y.d / 100, 1)}</span>`;
+}
+function pintarYahoo() {
+  document.querySelectorAll("[data-yh]").forEach(el => { const y = enYahoo(el.dataset.yh); el.innerHTML = y ? chipYahoo(y) : ""; });
+  const box = $("#yahoo-cruce"); if (box) box.innerHTML = tablaYahoo();
+}
+function tablaYahoo() {
+  if (!YH) return `<p class="sub">Cargando las listas de Yahoo…</p>`;
+  const C = H.cartera || {}, enHoy = new Set((C.hoy || []).map(a => a.ticker)), enCorto = new Set((C.corto || []).map(a => a.ticker));
+  const vistos = new Map(); [...YH.g.map(x => ({ ...x, g: 1 })), ...YH.a.map(x => ({ ...x, a: 1 }))].forEach(x => vistos.set(x.t, { ...(vistos.get(x.t) || {}), ...x }));
+  if (!vistos.size) return `<p class="sub">${YH.error ? "No pude leer las listas de Yahoo (el intermediario de precios necesita actualizarse o Yahoo no respondió)." : "Las listas de Yahoo están vacías (¿bolsa de EE.UU. cerrada?)."}</p>`;
+  const clase = x => { const u = U?.i[x.t];
+    if (enHoy.has(x.t)) return [0, '<span class="chip good">✅ En tu lista de compra</span>', "Recomendada y hoy con interés. Si ya sube 6% o más, no persigas: compra una parte o espera."];
+    if (enCorto.has(x.t)) return [1, '<span class="chip good">✅ Corto plazo</span>', "Está en la regla de 1 mes."];
+    if (u && u.e === "mantener" && u.ma) return [2, '<span class="chip info">👀 En tendencia</span>', `Viene fuerte (${pctS(u.y1, 0)} en 12 meses) pero no entró a la lista${(u.dm ?? 0) < -0.15 ? " (lejos de su máximo)" : (u.rs ?? 0) >= 80 ? " (recalentada)" : ""}. Candidata: mírala.`];
+    if (u) return [3, '<span class="chip bad">⚠️ Sin tendencia</span>', "Sube hoy pero venía débil: estas alzas de un día suelen devolverse."];
+    return [4, '<span class="faint">no la sigue la página</span>', "Fuera del universo (chica, nueva o muy poco transada)."]; };
+  const F = [...vistos.values()].map(x => ({ x, c: clase(x), u: U?.i[x.t] })).sort((a, b) => a.c[0] - b.c[0] || b.x.d - a.x.d);
+  const n0 = F.filter(f => f.c[0] <= 1).length, n2 = F.filter(f => f.c[0] === 2).length;
+  return `<p style="margin:4px 0 8px">De las <b>${F.length}</b> acciones de EE.UU. que más suben o más se transan (subiendo) hoy, <b>${n0}</b> ${n0 === 1 ? "está" : "están"} en tus recomendaciones y <b>${n2}</b> ${n2 === 1 ? "viene" : "vienen"} en tendencia sin estar en la lista.</p>
+    <div class="tabla"><table><thead><tr><th class="izq">Acción</th><th>Hoy</th><th>Volumen vs normal</th><th class="izq">En Yahoo</th><th class="izq">La página dice</th><th>12 meses</th><th>RSI</th><th class="izq">Dónde</th><th></th></tr></thead><tbody>
+    ${F.map(({ x, c, u }) => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(x.t)}</span> <span class="sub">${esc((x.n || "").slice(0, 26))}</span></td>
+      <td class="mono up">${pctS(x.d / 100, 1)}</td><td class="mono">${x.vp ? num(x.vol / x.vp, 1) + "x" : "–"}</td>
+      <td class="izq sub">${[x.g ? "alza" : "", x.a ? "activa" : ""].filter(Boolean).join(" · ")}</td>
+      <td class="izq">${c[1]}<div class="faint" style="font-size:11.5px;max-width:320px">${c[2]}</div></td>
+      <td class="mono">${u ? pctS(u.y1, 0) : "–"}</td><td class="mono">${u?.rs == null ? "–" : num(u.rs)}</td>
+      <td class="izq">${u?.w ? u.w.split("|").map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join(" ") : ""}</td>
+      <td><button class="btn small" data-graf="${esc(x.t)}" data-nom="${esc(x.n)}">📈</button></td></tr>`).join("")}</tbody></table></div>
+    <span class="faint" style="font-size:12px">Listas "Mayores alzas" y "Más activas" de Yahoo Finance (solo EE.UU.), actualizadas cada 5 min · ${new Date(YH.hora).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })} · 12 meses y RSI son al último cierre. Que una acción esté en estas listas no es razón para comprarla: lo útil es cuando coincide con la regla.</span>`;
+}
+
 /* ---------------- navegación ---------------- */
 const RENDER = { hoy: renderHoy, comprar: renderComprar, cartera: () => {}, dolar: renderDolar, mercados: renderMercados, acierta: renderAcierta, corto: renderCorto, explorar: renderExplorar };
 const hechas = new Set();
@@ -1110,6 +1160,7 @@ Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json"
   pintarVivo(); mostrar();
   $("#pie").innerHTML += ` Generado ${esc(H.generado_utc)} UTC.`;
   refrescar(); setInterval(refrescar, 30000);
+  cargarYahoo(); setInterval(cargarYahoo, 300000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
 }).catch(e => { $("#v-hoy").innerHTML = `<div class="box-mal">Todavía no hay datos. Corre el proceso "Diario" en la pestaña Actions de GitHub.</div>`; console.error(e); });
 </script>
