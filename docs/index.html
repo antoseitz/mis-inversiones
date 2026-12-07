@@ -140,7 +140,8 @@ footer{margin-top:36px;color:var(--faint);font-size:12px}
         <label>Acción o ETF<input name="ticker" list="mc-lista" placeholder="ej. AAPL, 7203.T, SPY" required autocomplete="off"></label>
         <label>App<select name="app"><option>XTB</option><option>Fintual</option><option>Otra</option></select></label>
         <label>Cantidad de acciones<input name="cantidad" type="number" step="any" min="0" placeholder="ej. 0,35" required></label>
-        <label>Pagaste en total (pesos)<input name="pagado" type="number" step="any" min="0" placeholder="ej. 100000" required></label>
+        <label>Pagaste en total<input name="pagado" type="number" step="any" min="0" placeholder="ej. 100000 o 50" required></label>
+        <label>Moneda<select name="moneda"><option value="CLP">pesos</option><option value="USD">dólares</option></select></label>
         <label>Fecha de compra<input name="fecha" type="date" required></label>
         <button class="btn primary" type="submit">Agregar</button>
       </form><datalist id="mc-lista"></datalist></div>
@@ -712,23 +713,29 @@ function pintarCarteraDatos() {
   if (!U) return;
   const C = leerCartera(), costo = app => UNI_COSTO[app] ?? Math.max(...Object.values(UNI_COSTO), 0.005);
   let tInv = 0, tVal = 0, tNeto = 0, tHoy = 0; const porMk = {};
-  const F = C.posiciones.map(x => {
+  const fxu = aClp("USD") || H.usdclp;
+  const F = C.posiciones.map(x0 => {
+    // compras en dolares (Fintual con dolares propios): se pasa lo pagado a pesos con el dolar de HOY, asi la
+    // ganancia es la de la accion en dolares (sin efecto del dolar) y no hay costo de cambio al vender
+    const usd = x0.moneda === "USD", x = usd ? { ...x0, pagado: x0.pagado * fxu } : x0;
     const u = U.i[x.ticker], px = clpAhora(x.ticker), q = Q[x.ticker];
     const valor = px != null ? px * x.cantidad : null, dias = diasDesde(x.fecha);
-    const neto = valor != null ? valor * (1 - costo(x.app)) - x.pagado : null;
+    const neto = valor != null ? valor * (1 - (usd ? 0 : costo(x.app))) - x.pagado : null;
     const dHoy = q && q.pc ? q.p / q.pc - 1 : null, pHoy = valor != null && dHoy != null ? valor * dHoy / (1 + dHoy) : null;
     tInv += x.pagado; tVal += valor ?? x.pagado; tNeto += neto ?? 0; tHoy += pHoy ?? 0;
     const mk = u ? u.mk : "Otro"; porMk[mk] = (porMk[mk] || 0) + (valor ?? x.pagado);
-    return { x, u, valor, dias, neto, dHoy, pHoy, q, c: consejo(x, u, dias) };
+    return { x, x0, usd, u, valor, dias, neto, dHoy, pHoy, q, c: consejo(x, u, dias) };
   });
   $("#n-cartera").textContent = C.posiciones.length || "";
   const hc = $("#hoy-cartera"); if (hc) hc.innerHTML = C.posiciones.length ? `Vale ${peso(tVal)} · ${pesoS(tVal - tInv)} (${pctS(tInv ? tVal / tInv - 1 : null)}) · hoy ${pesoS(tHoy)}` : "";
-  const barra = e => e === "mantener" ? "a-hold" : e === "considerar vender" ? "a-sell" : e === "ETF" ? "a-watch" : "a-wait";
+  const din = (f, v) => f.usd ? (v == null || !isFinite(v) ? "–" : "US$" + num(v / fxu, 2)) : peso(v);
+  const dinS = (f, v) => f.usd ? (v == null || !isFinite(v) ? "–" : `<span class="${v >= 0 ? "up" : "down"}">${v >= 0 ? "+" : "−"}US$${num(Math.abs(v) / fxu, 2)}</span>`) : pesoS(v);
+  const barra = e => e === "mantener" ? "a-hold" : e === "considerar vender" ? "a-sell" : e === "precio congelado" ? "a-wait" : e === "ETF" ? "a-watch" : "a-wait";
   const cards = F.map(f => `<div class="dec"><div class="bar ${barra(f.c[0])}">${esc(f.c[0].toUpperCase())}<span class="sc">${esc(f.x.app)}</span></div><div class="body">
       <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(f.x.ticker)}</span> <span class="sub">${esc(f.u?.n || "")}</span></div><span class="faint mono">${f.q ? hhmm(f.q.ts) : ""}</span></div>
-      <div class="row" style="justify-content:space-between;align-items:baseline"><span class="precio">${peso(f.valor)}</span><span class="mono">${pctS(f.dHoy, 2)} <span class="faint" style="font-size:11px">hoy</span></span></div>
+      <div class="row" style="justify-content:space-between;align-items:baseline"><span class="precio">${din(f, f.valor)}</span><span class="mono">${pctS(f.dHoy, 2)} <span class="faint" style="font-size:11px">hoy</span></span></div>
       ${f.q ? spark(f.q.v, f.q.pc) : ""}
-      <div class="row mono" style="justify-content:space-between;font-size:12px"><span>${pesoS(f.pHoy)} hoy</span><span>desde la compra ${pctS(f.valor != null ? f.valor / f.x.pagado - 1 : null)}</span></div>
+      <div class="row mono" style="justify-content:space-between;font-size:12px"><span>${dinS(f, f.pHoy)} hoy</span><span>desde la compra ${pctS(f.valor != null ? f.valor / f.x.pagado - 1 : null)}</span></div>
       <span class="faint" style="font-size:12px">${esc(f.c[1])}</span>
       <div class="row"><button class="btn small" data-graf="${esc(f.x.ticker)}" data-nom="${esc(f.u?.n || "")}">📈 Gráfico</button><button class="btn small" data-not="${esc(f.x.ticker)}" data-nom="${esc(f.u?.n || "")}">📰 Noticias</button></div></div></div>`).join("");
   const t = $("#hoy-tengo");
@@ -746,7 +753,7 @@ function pintarCarteraDatos() {
   $("#mc-cards").innerHTML = cards;
   $("#mc-tabla").innerHTML = `<div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">App</th><th>Cantidad</th><th>Pagaste</th><th>Vale</th><th>Ganancia</th><th>Si vendes</th><th>Días</th><th class="izq">Regla</th><th></th></tr></thead><tbody>
     ${F.map(f => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(f.x.ticker)}</span></td><td class="izq">${esc(f.x.app)}</td><td class="mono">${num(f.x.cantidad, 4)}</td>
-      <td class="mono">${peso(f.x.pagado)}</td><td class="mono">${peso(f.valor)}</td><td class="mono">${pesoS(f.valor != null ? f.valor - f.x.pagado : null)}</td><td class="mono">${pesoS(f.neto)}</td><td>${f.dias}</td>
+      <td class="mono">${din(f, f.x.pagado)}</td><td class="mono">${din(f, f.valor)}</td><td class="mono">${dinS(f, f.valor != null ? f.valor - f.x.pagado : null)}</td><td class="mono">${dinS(f, f.neto)}</td><td>${f.dias}</td>
       <td class="regla"><span class="chip ${ESTADO[f.c[0]] || ""}">${esc(f.c[0])}</span></td><td><button class="quitar" title="Quitar" data-id="${esc(f.x.id)}">✕</button></td></tr>`).join("")}</tbody></table></div>`;
   document.querySelectorAll(".quitar").forEach(b => b.onclick = () => { const c = leerCartera(); c.posiciones = c.posiciones.filter(p => p.id !== b.dataset.id); store(CLAVE, c); pintarCarteraDatos(); });
   sugerencia();
@@ -771,11 +778,12 @@ function iniciarCartera() {
   $("#mc-lista").innerHTML = Object.entries(U.i).map(([t, u]) => `<option value="${esc(t)}">${esc(u.n)} · ${esc(u.mk)}</option>`).join("");
   const f = $("#mc-form"); f.fecha.valueAsDate = new Date();
   f.onsubmit = ev => { ev.preventDefault(); const c = leerCartera();
-    c.posiciones.push({ id: String(Date.now()), ticker: f.ticker.value.trim().toUpperCase(), app: f.app.value, cantidad: parseFloat(f.cantidad.value), pagado: parseFloat(f.pagado.value), fecha: f.fecha.value });
+    c.posiciones.push({ id: String(Date.now()), ticker: f.ticker.value.trim().toUpperCase(), app: f.app.value, cantidad: parseFloat(f.cantidad.value), pagado: parseFloat(f.pagado.value), moneda: f.moneda.value, fecha: f.fecha.value });
     store(CLAVE, c); f.reset(); f.fecha.valueAsDate = new Date(); pintarCarteraDatos(); refrescar(); };
   $("#mc-efectivo").oninput = sugerencia;
   $("#mc-exportar").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(leerCartera(), null, 1)], { type: "application/json" })); a.download = "mi-cartera.json"; a.click(); };
-  $("#mc-importar").onchange = async ev => { try { const c = JSON.parse(await ev.target.files[0].text()); if (Array.isArray(c.posiciones)) { store(CLAVE, c); pintarCarteraDatos(); } } catch (e) {} };
+  $("#mc-importar").onchange = async ev => { try { const c = JSON.parse(await ev.target.files[0].text()); if (Array.isArray(c.posiciones)) { const a = leerCartera(), ids = new Set(a.posiciones.map(p => p.id));
+      a.posiciones.push(...c.posiciones.filter(p => !ids.has(p.id))); store(CLAVE, a); pintarCarteraDatos(); refrescar(); } } catch (e) {} };
   $("#mc-borrar").onclick = () => { const b = $("#mc-borrar"); if (!b.dataset.ok) { b.dataset.ok = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; setTimeout(() => { delete b.dataset.ok; b.textContent = "Borrar todo"; }, 4000); return; }
     store(CLAVE, { posiciones: [] }); delete b.dataset.ok; b.textContent = "Borrar todo"; pintarCarteraDatos(); };
   pintarCarteraDatos();
