@@ -51,6 +51,9 @@ PESOS_RECOMENDACION = {"momentum_12_1": 0.50, "cerca_maximo_52s": 0.25, "volumen
 MAX_POR_GRUPO = 2                  # maximo de acciones del mismo sector / pais en la cartera
 PESO_MAXIMO = 0.20                 # ninguna accion mas del 20% de la cartera
 CASTIGO_JAPON = 0.85
+# Precio "congelado": volatilidad de 20 dias bajo 8% anual. Casi siempre es una empresa con una oferta de
+# compra en efectivo aceptada (el precio queda pegado al precio de la oferta): ya no tiene de donde subir.
+VOL_MIN_CONGELADA = 8.0
 # Para lo que ya tienes: "considerar vender" solo si cae bajo su promedio de 200 dias o su
 # momentum queda en el 35% mas bajo. Entre 35% y 50% se mantiene (no vale pagar 1% por poco).
 UMBRAL_VENTA_MOMENTUM = 0.35               # el momentum ha sido debil en Japon (Asness, Moskowitz y Pedersen)

@@ -60,8 +60,10 @@ def candidatos(f: dict, acciones: list) -> dict:
     # Recomendacion: momentum 12-1 + cerca del maximo de 52 semanas + volumen semanal alto.
     # Fuera: bajo su promedio de 200 dias, o recalentadas (reversion de corto plazo).
     liq_rec = g["liq"] >= config.LIQ_MIN_RECOMENDACION
+    # congelada = probable compra/fusion en efectivo pendiente: el precio ya no se mueve (ver config)
+    viva = ~(g["vol20"] < config.VOL_MIN_CONGELADA)
     ok = (liq_rec & g["sobre_ma200"] & (g["mom"] > 0) & (g["dist52"] >= -15)
-          & ~(g["r1s"] >= 10) & ~(g["rsi"] >= 80))
+          & ~(g["r1s"] >= 10) & ~(g["rsi"] >= 80) & viva)
     rk = lambda x: x.where(ok).rank(axis=1, pct=True)
     w = config.PESOS_RECOMENDACION
     rmom = rk(g["mom"])

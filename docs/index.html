@@ -181,7 +181,7 @@ const TIRA = [["ES=F", "S&P 500 (futuro)"], ["NQ=F", "Nasdaq 100 (futuro)"], ["N
   ["CLP=X", "Dólar"], ["HG=F", "Cobre"], ["GC=F", "Oro"], ["^IPSA", "IPSA"]];
 const BOLSAS = [["^GSPC", "EE.UU. · S&P 500"], ["^STOXX50E", "Europa · Euro Stoxx 50"], ["^N225", "Japón · Nikkei"], ["^KS11", "Corea · KOSPI"],
   ["^TWII", "Taiwán · TAIEX"], ["^HSI", "Hong Kong · Hang Seng"], ["^BSESN", "India · Sensex"], ["^IPSA", "Chile · IPSA"]];
-const ESTADO = { "mantener": "good", "considerar vender": "bad", "plazo cumplido: revisar": "warn", "ETF": "info", "sin datos": "" };
+const ESTADO = { "precio congelado": "warn", "mantener": "good", "considerar vender": "bad", "plazo cumplido: revisar": "warn", "ETF": "info", "sin datos": "" };
 
 async function cargar(n) { const r = await fetch(`datos/${n}?t=${Date.now()}`); if (!r.ok) throw new Error(n); return r.json(); }
 
@@ -703,6 +703,7 @@ function consejo(x, u, dias) {
   if (u.k !== "accion") return ["ETF", "ETF (mercado completo): la regla de momentum no aplica. Mantener según tu plan."];
   if (u.e === "sin datos") return ["sin datos", "Le falta historia de precios para aplicar la regla (por ejemplo, salió a bolsa hace poco)."];
   if (u.e === "considerar vender") return ["considerar vender", "Ya no cumple la regla: cayó bajo su promedio de 200 días o su fuerza quedó en el 35% más bajo."];
+  if (u.e === "precio congelado") return ["precio congelado", "Su precio casi no se mueve (menos de 8% de volatilidad anual). Casi siempre es porque otra empresa ofreció comprarla en efectivo: el precio queda pegado a la oferta y ya no tiene de dónde subir. Revisa las noticias (📰): si es eso, la ganancia que queda es la diferencia con el precio de la oferta."];
   if (dias >= 91 && !u.l) return ["plazo cumplido: revisar", "Pasaron ~3 meses y ya no está en la lista de hoy: considera cambiarla por una de la lista."];
   if (dias >= 91) return ["mantener", "Pasaron ~3 meses pero sigue en la lista: no vale la pena pagar la comisión de cambiarla."];
   return ["mantener", u.l ? "Sigue en la recomendación de hoy." : "Sigue cumpliendo la regla."];

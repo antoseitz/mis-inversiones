@@ -130,6 +130,8 @@ def estado_accion(t, f, hoy, rango_mom):
         return "sin datos"
     if not bool(f["sobre_ma200"].at[hoy, t]) or rango_mom[t] < config.UMBRAL_VENTA_MOMENTUM:
         return "considerar vender"
+    if f["vol20"].at[hoy, t] < config.VOL_MIN_CONGELADA:
+        return "precio congelado"
     return "mantener"
 
 
