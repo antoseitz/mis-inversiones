@@ -1,0 +1,3 @@
+# Acciones que buscaste en XTB y NO aparecen. Una por linea (formato Yahoo, ej. LOTB.BR o 9532.T).
+# La pagina deja de recomendarlas para XTB (si estan en Fintual, siguen como "Fintual").
+# Tambien puedes marcarlas con el boton "No está en XTB" de cada tarjeta (eso queda solo en tu navegador).

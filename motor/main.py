@@ -2,6 +2,7 @@
                    python -m motor.main --sintetico (datos falsos, para probar sin internet)
 """
 import json
+from pathlib import Path
 import math
 import sys
 from datetime import datetime, timezone
@@ -78,6 +79,21 @@ def mapa_mercados(p, instr, f):
                       "vol_3m": GARCH.at[t.ticker, "vol_3m"] if t.ticker in GARCH.index else None,
                       "vol_larga": GARCH.at[t.ticker, "vol_larga"] if t.ticker in GARCH.index else None})
     return sorted(filas, key=lambda r: -(r["r3m"] if np.isfinite(r["r3m"]) else -9))
+
+
+def quitar_no_xtb(donde):
+    """universo/no_xtb.txt: acciones que se buscaron en XTB y no estan. Se les quita "XTB" de donde
+    comprar; si tampoco estan en Fintual quedan solo para mirar (sin senales ni recomendacion)."""
+    arch = Path(__file__).resolve().parent.parent / "universo" / "no_xtb.txt"
+    if not arch.exists():
+        return donde
+    no = {l.split("#")[0].strip().upper() for l in arch.read_text(encoding="utf-8").splitlines()} - {""}
+    d = donde.fillna("").astype(str).copy()
+    for t in d.index:
+        if t.upper() in no:
+            d[t] = "|".join(x for x in d[t].split("|") if x and not x.startswith("XTB"))
+    print(f"no_xtb.txt: {len(no)} acciones marcadas")
+    return d
 
 
 def completar_rsi(todas, f):
@@ -406,6 +422,7 @@ def main():
         datos.validar(p, instr)
     cal = p.cierre.index
     info = instr.set_index("ticker")
+    info["donde"] = quitar_no_xtb(info["donde"])
     activo = info["activo"] if "activo" in info else pd.Series(1, index=info.index)
     comprable = info["donde"].fillna("").astype(str).str.len() > 0
     # las senales y recomendaciones son solo para acciones que se pueden comprar en XTB o Fintual;
@@ -493,9 +510,14 @@ def main():
     marc = registro.marcador(todas_m, res, instr)
     cartera = armar_cartera(todas, p, f, info, acciones, marc)
     cartera["hoy"] = seleccion_hoy(cand, p, f, info, grupos)
+    # reserva: las siguientes de la misma lista, para que la pagina rellene si marcas que alguna
+    # no esta en tu app (no cambia lo que se registra ni se mide)
+    larga = senales.lista_del_dia(cand["recomendada"], cal[-1], grupos, n=config.MAX_POR_DIA["recomendada"] + 15)
+    cartera["reserva"] = seleccion_hoy(cand, p, f, info, grupos, larga[len(cartera["hoy"]):])
     # corto plazo: las 5 mejores de hoy (misma funcion de seleccion, sin limite por grupo)
-    fila_c = cand["corto"].loc[cal[-1]].dropna().sort_values(ascending=False).head(config.MAX_POR_DIA["corto"])
-    cartera["corto"] = seleccion_hoy(cand, p, f, info, grupos, list(fila_c.items()))
+    fila_c = list(cand["corto"].loc[cal[-1]].dropna().sort_values(ascending=False).head(config.MAX_POR_DIA["corto"] + 10).items())
+    cartera["corto"] = seleccion_hoy(cand, p, f, info, grupos, fila_c[:config.MAX_POR_DIA["corto"]])
+    cartera["corto_reserva"] = seleccion_hoy(cand, p, f, info, grupos, fila_c[config.MAX_POR_DIA["corto"]:])
     for a in cartera["corto"]:
         a["peso"] = 1.0 / max(len(cartera["corto"]), 1)
     hc = config.PLAZO["corto"]
@@ -504,13 +526,17 @@ def main():
                                   "veredicto": marc["veredicto"].get("corto", {}),
                                   "por_mercado": marc["por_mercado"].get("corto", {}),
                                   "por_rsi": marc["por_rsi"].get("corto", {})}
-    cartera["por_mercado"] = {mk: seleccion_hoy(cand, p, f, info, grupos, l)
-                              for mk, l in senales.por_mercado_del_dia(cand["mercado"], cal[-1], mercados).items()}
+    nm = config.MAX_POR_DIA["mercado"]
+    pm_largo = senales.por_mercado_del_dia(cand["mercado"], cal[-1], mercados, n=nm + 5)
+    cartera["por_mercado"] = {mk: seleccion_hoy(cand, p, f, info, grupos, l[:nm]) for mk, l in pm_largo.items()}
+    cartera["por_mercado_reserva"] = {mk: seleccion_hoy(cand, p, f, info, grupos, l[nm:]) for mk, l in pm_largo.items()}
     cartera["evidencia_mercado"] = {mk: {"todas": marc["por_mercado"].get("mercado", {}).get(mk, {})}
                                     for mk in cartera["por_mercado"]}
     cartera["fecha_hoy"] = cal[-1]
     # proximas fechas de resultados de las empresas recomendadas (la "noticia" mas predecible)
-    todos = cartera["hoy"] + [a for v in cartera["por_mercado"].values() for a in v] + cartera.get("acciones", []) + cartera.get("anteriores", [])
+    todos = (cartera["hoy"] + cartera["reserva"] + cartera["corto"] + cartera["corto_reserva"]
+             + [a for k in ("por_mercado", "por_mercado_reserva") for v in cartera[k].values() for a in v]
+             + cartera.get("acciones", []) + cartera.get("anteriores", []))
     fechas_res = {} if sint else datos.proximos_resultados(sorted({a["ticker"] for a in todos}))
     for a in todos:
         a["resultados"] = fechas_res.get(a["ticker"])

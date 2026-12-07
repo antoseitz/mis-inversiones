@@ -554,7 +554,8 @@ function tarjetaCompra(a, pm) {
     ${em && em.n ? `<span class="faint" style="font-size:12px">Esta regla en ${esc(a.mercado)}: ${pctS(em.media_neta)} neto promedio a 3 meses, positiva ${pct(em.pct_ganadoras, 0)} de las veces (${num(em.n)} casos)</span>` : ""}
     <div class="row" style="justify-content:space-between"><div class="row"><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈 Gráfico</button>
       <button class="btn small" data-not="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📰 Noticias</button></div>
-      <span class="faint" style="font-size:12px">cierre $${num(a.precio_clp)} por acción</span></div></div></div>`;
+      <span class="faint" style="font-size:12px">cierre $${num(a.precio_clp)} por acción</span></div>
+    <div class="row" style="gap:6px">${a.donde.map(d => `<button class="btn small" style="opacity:.7" data-noapp="${esc(d.replace("?", ""))}" data-tk="${esc(a.ticker)}" title="La busqué y no aparece: mostrar la siguiente de la lista">✕ No está en ${esc(d.replace("?", ""))}</button>`).join("")}</div></div></div>`;
 }
 const HORARIO = {  // hora de Chile en verano (UTC-3)
   "EE.UU.": "Nueva York abre 11:30 y cierra 18:00.", "Asia (ADR en Nueva York)": "Se transan en Nueva York: 11:30 a 18:00.",
@@ -588,6 +589,7 @@ function renderMercadoSel(C) {
       <div class="kpi"><div class="l">vs S&amp;P 500</div><div class="v">${pctS(e.exceso_spy)}</div><div class="s">${(e.periodos || 0) < 20 ? "poca evidencia todavía" : ""}</div></div>
       <div class="kpi"><div class="l">vs promedio de acciones</div><div class="v">${pctS(e.exceso_base)}</div><div class="s">reconstruido hacia atrás</div></div></div>
     ${MK_SEL === "Japón" ? `<span class="faint" style="font-size:12px">Ojo: en Japón el momentum ha sido históricamente débil (Asness, Moskowitz y Pedersen).</span>` : ""}</div>
+    ${avisoOcultas()}
     <div class="grid g3">${L.map(a => tarjetaCompra({ ...a, nueva: false, _mk: true }, {})).join("") || `<p class="vacio">Hoy ninguna acción de ${esc(MK_SEL)} cumple la regla (por ejemplo, ese mercado está bajo su promedio de 200 días).</p>`}</div>`;
 }
 function renderComprar() {
@@ -613,6 +615,7 @@ function renderComprar() {
       <div class="note"><b>Cuándo vender:</b> si en ③ queda en "considerar vender", o a los ~3 meses si salió de la lista.</div>
       <div class="note"><b>Costo:</b> ~1% ida y vuelta con cuenta en pesos. Por eso no conviene cambiar seguido.</div></div>
     <span class="faint" style="font-size:12px">¿Quieres invertir en un mercado puntual (Europa, Japón, Corea…)? Elígelo arriba: te muestra las 3 mejores de ese mercado y a qué hora abre.</span></div>
+  ${avisoOcultas()}
   <div class="grid g3">${hoy.map(a => tarjetaCompra(a, pm)).join("") || `<p class="vacio">Hoy ninguna acción cumple la regla.</p>`}</div>
   <div class="panel"><header><h2>Mercado por mercado</h2><span class="sub">si prefieres invertir en un país puntual · pulsa uno para ver sus 3 mejores</span></header>
     <div class="grid g4">${ORDEN_MK.filter(m => (C.estado_mercados || {})[m]).map(m => { const est = C.estado_mercados[m], top = (C.por_mercado[m] || [])[0];
@@ -939,6 +942,7 @@ function renderCorto() {
       <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados"}</div></div></div>
     ${Object.keys(pm).length ? `<span class="faint" style="font-size:12px">Por mercado (neto a 20 días): ${Object.entries(pm).filter(([, x]) => x.n).map(([m, x]) => `${esc(m)} ${pctS(x.media_neta)} (${num(x.n)})`).join(" · ")}</span>` : ""}
     ${E.por_rsi ? `<details style="margin-top:8px"><summary>¿Y con RSI alto?</summary>${tablaRsi(E.por_rsi, "20 días hábiles")}</details>` : ""}</div>
+  ${avisoOcultas()}
   <div class="grid g3">${L.map(a => tarjetaCompra({ ...a, nueva: true, _corto: true }, pm)).join("") || `<p class="vacio">Hoy ninguna acción cumple la regla de corto plazo. Es normal: aparecen pocas y no todos los días.</p>`}</div>
 `;
   const PO = (por.pre_ola || []).slice().sort((a, b) => (b.pts || 0) - (a.pts || 0));
@@ -1030,6 +1034,47 @@ function tablaExplorar(todos) {
   if (b) b.onclick = () => { EX.pag++; tablaExplorar(todos); window.scrollTo({ top: 0 }); };
 }
 
+
+/* ---------------- acciones que no están en tu app ---------------- */
+// Marcas guardadas solo en este navegador ("XTB|LOTB.BR"). Las tarjetas marcadas se reemplazan por la siguiente de la lista.
+let NO_APP = new Set(load("mi-no-app") || []);
+const ORIG = {};
+function dondeDe(a) { a._donde0 ??= (a.donde || []).slice(); return a._donde0.filter(d => !NO_APP.has(d.replace("?", "") + "|" + a.ticker)); }
+function repesar(L, igual) {
+  if (!L.length) return;
+  let w = L.map(a => igual ? 1 : (a.vol > 0 ? 1 / a.vol : 0)); if (!w.some(x => x > 0)) w = L.map(() => 1);
+  let s = w.reduce((x, y) => x + y, 0); w = w.map(x => x / s);
+  for (let k = 0; k < 10; k++) { w = w.map(x => Math.min(x, 0.2)); s = w.reduce((x, y) => x + y, 0); w = w.map(x => x / s); }
+  L.forEach((a, i) => a.peso = w[i]);
+}
+function aplicarApps() {
+  const C = H.cartera || {}, ocultas = new Set();
+  ORIG.hoy ??= [C.hoy || [], C.reserva || []]; ORIG.corto ??= [C.corto || [], C.corto_reserva || []];
+  ORIG.pm ??= Object.fromEntries(Object.entries(C.por_mercado || {}).map(([m, L]) => [m, [L, (C.por_mercado_reserva || {})[m] || []]]));
+  const tomar = ([base, res], n, igual) => {
+    const L = [...base, ...res].filter(a => { a.donde = dondeDe(a); if (!a.donde.length) ocultas.add(a.ticker); return a.donde.length > 0; }).slice(0, n);
+    repesar(L, igual); return L;
+  };
+  C.hoy = tomar(ORIG.hoy, ORIG.hoy[0].length || 10);
+  C.corto = tomar(ORIG.corto, ORIG.corto[0].length || 5, true);
+  C.por_mercado = Object.fromEntries(Object.entries(ORIG.pm).map(([m, par]) => [m, tomar(par, par[0].length || 3)]));
+  C._ocultas = [...ocultas].sort();
+  $("#n-comprar").textContent = C.hoy.length || ""; $("#n-corto").textContent = C.corto.length || "";
+}
+function marcarNoApp(app, tk) {
+  NO_APP.add(app + "|" + tk); store("mi-no-app", [...NO_APP]); aplicarApps(); hechas.clear(); mostrar();
+}
+function avisoOcultas() {
+  const o = (H.cartera || {})._ocultas || [], marcadas = [...NO_APP];
+  if (!marcadas.length) return "";
+  return `<div class="note" style="font-size:12.5px">Marcaste ${marcadas.length} como "no está en tu app" (${marcadas.map(x => esc(x.replace("|", ": "))).join(", ")}). ${o.length ? "Se reemplazaron por las siguientes de la lista." : ""}
+    <button class="btn small" id="deshacer-app">Deshacer todo</button> <span class="faint">Para que quede fija para siempre, dime cuáles y las agrego a la página.</span></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-noapp]"); if (b) { e.preventDefault(); marcarNoApp(b.dataset.noapp, b.dataset.tk); return; }
+  if (e.target.closest("#deshacer-app")) { NO_APP = new Set(); store("mi-no-app", []); aplicarApps(); hechas.clear(); mostrar(); }
+});
+
 /* ---------------- navegación ---------------- */
 const RENDER = { hoy: renderHoy, comprar: renderComprar, cartera: () => {}, dolar: renderDolar, mercados: renderMercados, acierta: renderAcierta, corto: renderCorto, explorar: renderExplorar };
 const hechas = new Set();
@@ -1047,8 +1092,7 @@ Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json"
   H = h; M = m; U = u; Mo = mo; H.redes = rd; VIVO = v.url || ""; UNI_COSTO = (u && u.costo) || h.costos || {};
   $("#st-datos").innerHTML = `datos al <b class="mono">${esc(H.fecha)}</b> · dólar <b class="mono">$${num(H.usdclp, 1)}</b>`;
   if (H.sintetico) $("#aviso").innerHTML = `<div class="box-mal" style="margin-bottom:14px">Datos de prueba (sintéticos): todavía no corre con precios reales.</div>`;
-  $("#n-comprar").textContent = (H.cartera?.hoy || []).length || "";
-  $("#n-corto").textContent = (H.cartera?.corto || []).length || "";
+  aplicarApps();
   if (U) $("#n-explorar").textContent = num(Object.values(U.i).filter(u => u.k === "accion").length);
   if (U) iniciarCartera(); else $("#mc-resumen").innerHTML = `<p class="vacio">Falta correr "Diario" una vez para tener los precios.</p>`;
   pintarVivo(); mostrar();
