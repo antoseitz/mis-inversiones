@@ -421,12 +421,13 @@ function planPorMonto(monto, lista, costoLado = 0.005, minPorAccion = 50000) {
 }
 function tablaPlan(P, titulo) {
   if (!P) return "";
-  return `<div class="note"><b>${titulo}</b>: ${P.n} ${P.n > 1 ? "acciones" : "acción"}. Comisión de entrada ~${peso(P.costo)}; ida y vuelta ~${peso(P.idaVuelta)} (${pct(P.pctIdaVuelta, 1)}): la inversión tiene que subir más de eso para ganar.</div>
+  const din = x => P.usd ? (x == null || !isFinite(x) ? "–" : "US$" + num(x / P.usd, 2)) : peso(x);
+  return `<div class="note"><b>${titulo}</b>: ${P.n} ${P.n > 1 ? "acciones" : "acción"}. ${P.costo > 0 ? `Comisión de entrada ~${din(P.costo)}; ida y vuelta ~${din(P.idaVuelta)} (${pct(P.pctIdaVuelta, 1)}): la inversión tiene que subir más de eso para ganar.` : "Sin costo de cambio de moneda (compras con tus dólares)."}</div>
     <div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Dónde</th><th>Monto</th><th>Aprox. acciones</th><th>Precio</th></tr></thead><tbody>
     ${P.filas.map(f => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(f.a.ticker)}</span> <span class="sub">${esc(f.a.nombre)}</span></td><td class="izq">${(f.a.donde || []).map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join(" ")}</td>
-      <td class="mono"><b>${peso(f.monto)}</b></td><td class="mono">${f.acciones ? num(f.acciones, f.acciones < 1 ? 3 : 1) : "–"}</td><td class="mono">${peso(f.px)}</td></tr>`).join("")}</tbody></table></div>`;
+      <td class="mono"><b>${din(f.monto)}</b></td><td class="mono">${f.acciones ? num(f.acciones, f.acciones < 1 ? 3 : 1) : "–"}</td><td class="mono">${din(f.px)}</td></tr>`).join("")}</tbody></table></div>`;
 }
-let MONTO = load("mi-monto") || 0;
+let MONTO = load("mi-monto") || 0, MONTO_USD = load("mi-monto-usd") || 0, PLAN_MON = load("mi-plan-mon") || "CLP";
 
 /* ---------------- ① Hoy ---------------- */
 const TV_OPC = [["CAPITALCOM:VIX", "VIX solo", null], ["CAPITALCOM:VIX", "VIX vs S&P 500", "CAPITALCOM:US500"], ["CAPITALCOM:US500", "S&P 500", null],
@@ -464,8 +465,9 @@ function renderHoy() {
     <div class="box-info" id="lectura-vix">${VIVO ? "Cargando lectura del VIX…" : "Precios en vivo apagados."}</div>
   </div>
   <div class="panel"><header><h2>Arma mi plan</h2><span class="sub">escribe cuánto quieres invertir y te lo reparto, con la comisión que vas a pagar</span></header>
-    <div class="form"><label>Monto a invertir (pesos)<input id="plan-monto" type="number" step="any" min="0" placeholder="ej. 200000" value="${MONTO || ""}"></label>
-      <div class="seg" id="plan-tipo"><button data-t="mediano" aria-selected="true">Mediano plazo (~3 meses)</button><button data-t="corto" aria-selected="false">Corto plazo (~1 mes)</button></div></div>
+    <div class="form"><label>Monto a invertir<input id="plan-monto" type="number" step="any" min="0" placeholder="${PLAN_MON === "USD" ? "ej. 200" : "ej. 200000"}" value="${(PLAN_MON === "USD" ? MONTO_USD : MONTO) || ""}"></label>
+      <div class="seg" id="plan-mon"><button data-m="CLP" aria-selected="${PLAN_MON === "CLP"}">en pesos (XTB)</button><button data-m="USD" aria-selected="${PLAN_MON === "USD"}">en dólares (Fintual)</button></div>
+      <div class="seg" id="plan-tipo"><button data-t="mediano" aria-selected="true">Mediano plazo (~3 meses)</button><button data-t="grandes" aria-selected="false">Grandes y líquidas</button><button data-t="corto" aria-selected="false">Corto plazo (~1 mes)</button></div></div>
     <div id="plan-salida"><p class="sub">Con montos chicos conviene pocas acciones: cada compra paga comisión y las órdenes mínimas pesan más. El plan usa ~$50.000 por acción como mínimo.</p></div></div>
   <div class="panel"><header><h2>Mercado por mercado</h2><span class="sub">dónde conviene y dónde no, según la tendencia · detalles en ② Qué comprar</span></header>
     <div class="grid g4">${ORDEN_MK.filter(m => (C.estado_mercados || {})[m]).map(m => { const est = C.estado_mercados[m];
@@ -490,11 +492,20 @@ function renderHoy() {
       <div data-lv="spark" data-tk="${t}" data-h="50"></div></div>`).join("")}</div></div>`;
   document.querySelectorAll("[data-irmk2]").forEach(b => b.onclick = () => { MK_SEL = b.dataset.irmk2; store("mi-mk", MK_SEL); hechas.delete("comprar"); location.hash = "#comprar"; });
   let planTipo = "mediano";
-  const pintarPlan = () => { MONTO = parseFloat($("#plan-monto").value || "0"); store("mi-monto", MONTO);
-    const lista = planTipo === "corto" ? (C.corto || []) : (C.hoy || []);
-    const P = planPorMonto(MONTO, lista, Math.min(...Object.values(UNI_COSTO)));
-    $("#plan-salida").innerHTML = P ? tablaPlan(P, planTipo === "corto" ? "Plan corto plazo" : "Plan mediano plazo") + `<span class="faint" style="font-size:12px">${planTipo === "corto" ? "Comprar cerca del cierre de su bolsa y vender a los ~20 días hábiles (o antes si cae bajo su promedio de 200 días)." : "Comprar cerca del cierre; revisar una vez al mes en ③ Mi cartera. Anota cada compra ahí."}</span>` : `<p class="sub">${lista.length ? "Escribe un monto." : "Hoy no hay acciones para este plan."}</p>`; };
+  const pintarPlan = () => {
+    const v = parseFloat($("#plan-monto").value || "0"), usd = PLAN_MON === "USD", fx = aClp("USD") || H.usdclp;
+    if (usd) { MONTO_USD = v; store("mi-monto-usd", v); } else { MONTO = v; store("mi-monto", v); }
+    // en dolares (Fintual): solo lo que se compra en Fintual; el reparto se calcula en pesos y se muestra en US$
+    let lista = planTipo === "corto" ? (C.corto || []) : planTipo === "grandes" ? (C.grandes || []) : (C.hoy || []);
+    if (usd) lista = lista.filter(a => (a.donde || []).includes("Fintual"));
+    // con dolares ya comprados en Fintual no hay cambio de moneda al entrar: costo 0 por lado
+    const P = planPorMonto(usd ? v * fx : v, lista, usd ? 0 : Math.min(...Object.values(UNI_COSTO)));
+    if (P && usd) P.usd = fx;
+    $("#plan-salida").innerHTML = P ? tablaPlan(P, planTipo === "corto" ? "Plan corto plazo" : planTipo === "grandes" ? "Plan grandes y líquidas" : "Plan mediano plazo") + (usd ? `<div class="faint" style="font-size:12px">Con los dólares que ya tienes en Fintual no pagas cambio de moneda al comprar ni al vender (dólares → acción → dólares). Solo pagarías ~${pct(UNI_COSTO.Fintual ?? 0.0045, 2)} si después vuelves a pesos. Dólar usado para el mínimo por acción: $${num(fx, 1)}.</div>` : "") + `<span class="faint" style="font-size:12px">${planTipo === "corto" ? "Comprar cerca del cierre de su bolsa y vender a los ~20 días hábiles (o antes si cae bajo su promedio de 200 días)." : "Comprar cerca del cierre; revisar una vez al mes en ③ Mi cartera. Anota cada compra ahí."}</span>` : `<p class="sub">${lista.length ? "Escribe un monto." : "Hoy no hay acciones para este plan."}</p>`; };
   $("#plan-monto").oninput = pintarPlan;
+  $("#plan-mon").querySelectorAll("button").forEach(b => b.onclick = () => { PLAN_MON = b.dataset.m; store("mi-plan-mon", PLAN_MON);
+    $("#plan-mon").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
+    $("#plan-monto").value = (PLAN_MON === "USD" ? MONTO_USD : MONTO) || ""; $("#plan-monto").placeholder = PLAN_MON === "USD" ? "ej. 200" : "ej. 200000"; pintarPlan(); });
   $("#plan-tipo").querySelectorAll("button").forEach(b => b.onclick = () => { planTipo = b.dataset.t; $("#plan-tipo").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); pintarPlan(); });
   pintarPlan();
   $("#tv-seg").querySelectorAll("[data-tv]").forEach(b => b.onclick = () => { store("mi-tv", +b.dataset.tv); $("#tv-seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); tvHoy(); });
