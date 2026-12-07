@@ -186,6 +186,8 @@ def seleccion_hoy(cand, p, f, info, grupos, lista=None):
             "rango_3m": (vol_pron(t, f, hoy) or 0) * np.sqrt(60 / 252),
             "r1s": f["r1s"].at[hoy, t] / 100,
             "rsi": f["rsi"].at[hoy, t], "volx": f["volx"].at[hoy, t],
+            # promedio de 200 dias en la moneda del precio mostrado: para avisar en vivo si hoy cae bajo el
+            "ma200": f["ma200"].at[hoy, t] / div if "ma200" in f else None,
             # volumen diario promedio (20 dias), para comparar en vivo el volumen de hoy
             "vol_prom": float(p.volumen[t].iloc[-21:-1].mean()) if t in p.volumen else None,
         })

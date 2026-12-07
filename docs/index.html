@@ -360,6 +360,13 @@ function pintarVivo() {
     else if (k === "dia") el.innerHTML = pctS(q.pc ? q.p / q.pc - 1 : null, 2);
     else if (k === "spark") el.innerHTML = spark(q.v, q.pc, 260, +(el.dataset.h || 64));
     else if (k === "hora") el.textContent = hhmm(q.ts);
+    else if (k === "aviso") {   // revision en vivo de la recomendacion de ayer (la lista se rehace al cierre)
+      const px = q.p / div, d = q.pc ? q.p / q.pc - 1 : null, ma = +el.dataset.ma; let t = "";
+      if (ma > 0 && px < ma) t = `<div class="box-mal" style="font-size:12.5px;padding:8px 10px"><b>Hoy cayó bajo su promedio de 200 días</b> (${num(ma, dec(ma))}). La regla la sacaría si cierra así: mejor no comprarla hoy.</div>`;
+      else if (d != null && d >= 0.06) t = `<div class="box-mal" style="font-size:12.5px;padding:8px 10px"><b>Hoy ya sube ${pctS(d, 1)}.</b> No persigas el precio: espera al cierre o a mañana, o compra solo una parte.</div>`;
+      else if (d != null && d <= -0.05) t = `<div class="note" style="font-size:12.5px"><b>Hoy cae ${pctS(d, 1)}.</b> Revisa noticias (📰) antes de comprar: si no hay nada grave, sigue en la lista.</div>`;
+      el.innerHTML = t;
+    }
     else if (k === "volhoy") { const pr = +el.dataset.prom; if (q.vol != null && pr > 0) el.innerHTML = volTxt(q.vol / pr); }
     else if (k === "desde") { const fx = aClp(el.dataset.mon); if (fx && +el.dataset.ref) el.innerHTML = pctS((q.p / div) * fx / +el.dataset.ref - 1); }
   });
@@ -552,6 +559,7 @@ function tarjetaCompra(a, pm) {
       <div><span>Volumen hoy</span><b data-lv="volhoy" data-tk="${esc(a.ticker)}" data-prom="${a.vol_prom || 0}">–</b></div><div><span>Movimiento hoy</span><b data-lv="dia" data-tk="${esc(a.ticker)}">–</b></div></div>
     <div class="note" style="font-size:12.5px">${porQue(a)}</div>
     ${entradaRsi(a)}
+    <div data-lv="aviso" data-tk="${esc(a.ticker)}" data-div="${a.divisor}" data-ma="${a.ma200 || 0}"></div>
     <div class="row">${rsiChip(a.rsi)}${resChip(a.resultados)}${a.volx >= 2 ? '<span class="chip warn" title="Se transó más del doble de lo normal: algo pasó (noticia, resultados…)">volumen inusual</span>' : ""}</div>
     ${em && em.n ? `<span class="faint" style="font-size:12px">Esta regla en ${esc(a.mercado)}: ${pctS(em.media_neta)} neto promedio a 3 meses, positiva ${pct(em.pct_ganadoras, 0)} de las veces (${num(em.n)} casos)</span>` : ""}
     <div class="row" style="justify-content:space-between"><div class="row"><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈 Gráfico</button>
