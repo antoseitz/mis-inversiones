@@ -401,7 +401,9 @@ function planPorMonto(monto, lista, costoLado = 0.005, minPorAccion = 50000) {
   // Con poca plata, menos acciones: cada compra chica paga proporcionalmente mas (minimos, redondeos).
   if (!monto || !lista.length) return null;
   const n = Math.max(1, Math.min(lista.length, Math.floor(monto / minPorAccion)));
-  const L = lista.slice(0, n); let w = L.map(a => a.peso || 1 / n), s0 = w.reduce((x, y) => x + y, 0); w = w.map(x => x / s0);
+  // con pocas acciones, primero las que no estan recalentadas (RSI < 70)
+  const orden = lista.map((a, i) => [a, i]).sort((x, y) => ((x[0].rsi >= 70) - (y[0].rsi >= 70)) || x[1] - y[1]).map(x => x[0]);
+  const L = orden.slice(0, n); let w = L.map(a => a.peso || 1 / n), s0 = w.reduce((x, y) => x + y, 0); w = w.map(x => x / s0);
   for (let k = 0; k < 10; k++) { w = w.map(x => Math.min(x, Math.max(0.2, 1 / n))); const s1 = w.reduce((x, y) => x + y, 0); if (s1 >= 0.999) break; w = w.map(x => x / s1); }
   const filas = L.map((a, i) => { const m = monto * w[i], px = clpAhora(a.ticker) || a.precio_clp; return { a, monto: m, acciones: px ? m / px : null, px }; });
   const costo = monto * costoLado, idaVuelta = monto * (1 - (1 - costoLado) ** 2);
@@ -520,6 +522,19 @@ function porQue(a) {
   if (a.rango_3m != null) r.push(`en 3 meses suele moverse ±${pct(a.rango_3m, 0)} (por eso pesa ${pct(a.peso, 0)})`);
   return "Por qué: " + r.join("; ") + ".";
 }
+function entradaRsi(a) {
+  // RSI alto no es motivo para descartar (en momentum suelen seguir "sobrecompradas"), pero si para entrar con calma
+  if (a.rsi == null || !isFinite(a.rsi) || a.rsi < 70) return "";
+  return `<div class="box-mal" style="font-size:12.5px;padding:8px 10px"><b>Entrada con calma (RSI ${num(a.rsi)}):</b> subió rápido en pocos días. Compra la mitad hoy y la otra mitad si en la semana retrocede un poco o si sigue fuerte después de 3–5 días. No persigas el precio en un día de alza fuerte.</div>`;
+}
+function tablaRsi(T, plazo) {
+  // Resultado de la regla segun el RSI que tenia la accion el dia de la senal (medido, no supuesto)
+  if (!T || !Object.values(T).some(x => x && x.n)) return "";
+  const nom = { "<60": "RSI bajo 60", "60-70": "RSI 60 a 70", ">=70": "RSI 70 o más" };
+  return `<div class="tabla" style="margin-top:8px"><table><thead><tr><th class="izq">RSI el día de la señal</th><th>Ganancia neta prom.</th><th>Mediana</th><th>Veces en ganancia</th><th>vs S&amp;P 500</th><th>Casos</th><th>Periodos</th></tr></thead><tbody>
+    ${Object.entries(T).map(([k, x]) => `<tr><td class="izq">${nom[k] || esc(k)}</td><td class="mono">${x.n ? pctS(x.media_neta) : "–"}</td><td class="mono">${x.n ? pctS(x.mediana) : "–"}</td><td class="mono">${x.n ? pct(x.pct_ganadoras, 0) : "–"}</td><td class="mono">${x.n ? pctS(x.exceso_spy) : "–"}</td><td class="mono">${num(x.n || 0)}</td><td class="mono">${num(x.periodos || 0)}</td></tr>`).join("")}
+    </tbody></table></div><span class="faint" style="font-size:12px">A ${plazo}, comprando al día siguiente de la señal. Si las de RSI alto rinden parecido, el RSI alto no es motivo para no comprar, solo para entrar por partes.</span>`;
+}
 function tarjetaCompra(a, pm) {
   const em = pm[a.mercado];
   return `<div class="dec"><div class="bar a-buy">${a._corto ? 'CORTO PLAZO <span class="chip good">1 MES</span>' : a._mk ? `MEJOR EN ${esc(a.mercado.toUpperCase())}` : a.nueva ? 'COMPRAR <span class="chip good">ENTRÓ HOY</span>' : "EN LA LISTA"}<span class="sc">${pct(a.peso, 0)} ${a._mk || a._corto ? "del monto" : "de tu plata"}</span></div><div class="body">
@@ -534,6 +549,7 @@ function tarjetaCompra(a, pm) {
       <div><span>RSI (14 días)</span><b>${num(a.rsi)}</b></div><div><span>Volumen al cierre</span><b>${volTxt(a.volx)}</b></div>
       <div><span>Volumen hoy</span><b data-lv="volhoy" data-tk="${esc(a.ticker)}" data-prom="${a.vol_prom || 0}">–</b></div><div><span>Movimiento hoy</span><b data-lv="dia" data-tk="${esc(a.ticker)}">–</b></div></div>
     <div class="note" style="font-size:12.5px">${porQue(a)}</div>
+    ${entradaRsi(a)}
     <div class="row">${rsiChip(a.rsi)}${resChip(a.resultados)}${a.volx >= 2 ? '<span class="chip warn" title="Se transó más del doble de lo normal: algo pasó (noticia, resultados…)">volumen inusual</span>' : ""}</div>
     ${em && em.n ? `<span class="faint" style="font-size:12px">Esta regla en ${esc(a.mercado)}: ${pctS(em.media_neta)} neto promedio a 3 meses, positiva ${pct(em.pct_ganadoras, 0)} de las veces (${num(em.n)} casos)</span>` : ""}
     <div class="row" style="justify-content:space-between"><div class="row"><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈 Gráfico</button>
@@ -610,7 +626,8 @@ function renderComprar() {
       <div class="kpi"><div class="l">Veces que terminó en ganancia</div><div class="v">${pct(et.pct_ganadoras, 0)}</div><div class="s">${num(et.n)} casos, ${num(et.periodos)} periodos distintos</div></div>
       <div class="kpi"><div class="l">vs S&amp;P 500 mismas fechas</div><div class="v">${pctS(et.exceso_spy)}</div><div class="s">${ok}</div></div>
       <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados: lo anterior es reconstruido y se ve mejor que la realidad"}</div></div></div>
-    ${en.n ? `<span class="faint" style="font-size:12px">Solo las que <b>entraron</b> a la lista ese día: ${pctS(en.media_neta)} neto promedio, positiva ${pct(en.pct_ganadoras, 0)} (${num(en.n)} casos, ${num(en.periodos)} periodos). "Periodos" = tramos de 3 meses distintos: pocos periodos = poca evidencia, aunque haya muchos casos.</span>` : ""}</div>
+    ${en.n ? `<span class="faint" style="font-size:12px">Solo las que <b>entraron</b> a la lista ese día: ${pctS(en.media_neta)} neto promedio, positiva ${pct(en.pct_ganadoras, 0)} (${num(en.n)} casos, ${num(en.periodos)} periodos). "Periodos" = tramos de 3 meses distintos: pocos periodos = poca evidencia, aunque haya muchos casos.</span>` : ""}
+    ${E.por_rsi ? `<h3 style="margin-top:12px">¿Conviene comprar las de RSI alto?</h3>${tablaRsi(E.por_rsi, "~3 meses")}` : ""}</div>
   ${ant.length ? `<div class="panel"><header><h3>Recomendadas en los últimos 3 meses</h3><span class="sub">cómo van en pesos y qué dice la regla hoy</span></header>
     <div class="tabla"><table><thead><tr><th class="izq">Entró</th><th class="izq">Acción</th><th>Días</th><th>Desde entonces</th><th class="izq">Hoy</th><th></th></tr></thead><tbody>
     ${ant.map(a => `<tr><td class="mono izq">${esc(a.fecha)}</td><td class="izq"><span class="tk" style="font-size:13px">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></td><td>${a.dias}</td>
@@ -920,7 +937,8 @@ function renderCorto() {
       <div class="kpi"><div class="l">Veces en ganancia</div><div class="v">${pct(et.pct_ganadoras, 0)}</div><div class="s">${num(et.n)} casos, ${num(et.periodos)} periodos</div></div>
       <div class="kpi"><div class="l">vs S&amp;P 500 mismas fechas</div><div class="v">${pctS(et.exceso_spy)}</div><div class="s">${(et.periodos || 0) < 20 ? "poca evidencia todavía" : ""}</div></div>
       <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados"}</div></div></div>
-    ${Object.keys(pm).length ? `<span class="faint" style="font-size:12px">Por mercado (neto a 20 días): ${Object.entries(pm).filter(([, x]) => x.n).map(([m, x]) => `${esc(m)} ${pctS(x.media_neta)} (${num(x.n)})`).join(" · ")}</span>` : ""}</div>
+    ${Object.keys(pm).length ? `<span class="faint" style="font-size:12px">Por mercado (neto a 20 días): ${Object.entries(pm).filter(([, x]) => x.n).map(([m, x]) => `${esc(m)} ${pctS(x.media_neta)} (${num(x.n)})`).join(" · ")}</span>` : ""}
+    ${E.por_rsi ? `<details style="margin-top:8px"><summary>¿Y con RSI alto?</summary>${tablaRsi(E.por_rsi, "20 días hábiles")}</details>` : ""}</div>
   <div class="grid g3">${L.map(a => tarjetaCompra({ ...a, nueva: true, _corto: true }, pm)).join("") || `<p class="vacio">Hoy ninguna acción cumple la regla de corto plazo. Es normal: aparecen pocas y no todos los días.</p>`}</div>
 `;
   const PO = (por.pre_ola || []).slice().sort((a, b) => (b.pts || 0) - (a.pts || 0));

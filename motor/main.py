@@ -80,6 +80,20 @@ def mapa_mercados(p, instr, f):
     return sorted(filas, key=lambda r: -(r["r3m"] if np.isfinite(r["r3m"]) else -9))
 
 
+def completar_rsi(todas, f):
+    t = todas.copy()
+    if "rsi" not in t:
+        t["rsi"] = np.nan
+    t["rsi"] = pd.to_numeric(t["rsi"], errors="coerce")
+    falta = t["rsi"].isna()
+    if falta.any():
+        rs = f["rsi"]
+        fechas = pd.to_datetime(t.loc[falta, "fecha"])
+        t.loc[falta, "rsi"] = [rs.at[d, k] if (k in rs.columns and d in rs.index) else np.nan
+                               for d, k in zip(fechas, t.loc[falta, "ticker"])]
+    return t
+
+
 def pesos_por_vol(filas):
     """Cuanto poner en cada una: menos en las mas volatiles (peso ~ 1/volatilidad), tope PESO_MAXIMO."""
     inv = np.array([1 / x["vol"] if x.get("vol") and x["vol"] > 0 else 0 for x in filas])
@@ -213,11 +227,13 @@ def armar_cartera(todas, p, f, info, acciones, marc):
             "regimen": regimen, "plazo": h,
             "evidencia": {"todas": st.get("todas", {}), "vivo": st.get("vivo", {}),
                           "veredicto": marc["veredicto"].get("recomendada", {}),
-                          "por_mercado": marc["por_mercado"].get("recomendada", {})},
+                          "por_mercado": marc["por_mercado"].get("recomendada", {}),
+                          "por_rsi": marc["por_rsi"].get("recomendada", {})},
             "evidencia_lista": {"todas": marc["tipos"].get("lista", {}).get(str(h), {}).get("todas", {}),
                                 "vivo": marc["tipos"].get("lista", {}).get(str(h), {}).get("vivo", {}),
                                 "veredicto": marc["veredicto"].get("lista", {}),
-                                "por_mercado": marc["por_mercado"].get("lista", {})}}
+                                "por_mercado": marc["por_mercado"].get("lista", {}),
+                                "por_rsi": marc["por_rsi"].get("lista", {})}}
 
 
 ETF_MERCADO = {"EE.UU.": "SPY", "Europa": "VGK", "Japón": "EWJ", "Corea": "EWY", "Taiwán": "EWT",
@@ -440,6 +456,8 @@ def main():
         e["moneda"] = e["ticker"].map(info["moneda"])
         e["cierre_local"] = [p.cierre.at[d, t] for d, t in zip(e["fecha"], e["ticker"])]
         e["cierre_clp"] = [p.cierre.at[d, t] * p.a_clp.at[d, t] for d, t in zip(e["fecha"], e["ticker"])]
+        e["rsi"] = [round(float(f["rsi"].at[d, t]), 1) if t in f["rsi"] and pd.notna(f["rsi"].at[d, t]) else np.nan
+                    for d, t in zip(e["fecha"], e["ticker"])]
         # "vivo" = anotada antes de que abra la bolsa al dia siguiente (se pudo actuar a tiempo).
         # Las de dias atrasados (corrida fallida, feriado de Yahoo) quedan como "tardia".
         def hora_apertura(t):
@@ -469,7 +487,10 @@ def main():
     res = registro.leer(registro.F_RESULT, registro.COLS_RES)
 
     # ---- 3. archivos para la pagina ----
-    marc = registro.marcador(todas, res, instr)
+    # senales anotadas antes de que se guardara el RSI: se completa en memoria (no en el registro)
+    # con el RSI de ese dia, que solo depende de precios hasta ese cierre.
+    todas_m = completar_rsi(todas, f)
+    marc = registro.marcador(todas_m, res, instr)
     cartera = armar_cartera(todas, p, f, info, acciones, marc)
     cartera["hoy"] = seleccion_hoy(cand, p, f, info, grupos)
     # corto plazo: las 5 mejores de hoy (misma funcion de seleccion, sin limite por grupo)
@@ -481,7 +502,8 @@ def main():
     cartera["evidencia_corto"] = {"todas": marc["tipos"].get("corto", {}).get(str(hc), {}).get("todas", {}),
                                   "vivo": marc["tipos"].get("corto", {}).get(str(hc), {}).get("vivo", {}),
                                   "veredicto": marc["veredicto"].get("corto", {}),
-                                  "por_mercado": marc["por_mercado"].get("corto", {})}
+                                  "por_mercado": marc["por_mercado"].get("corto", {}),
+                                  "por_rsi": marc["por_rsi"].get("corto", {})}
     cartera["por_mercado"] = {mk: seleccion_hoy(cand, p, f, info, grupos, l)
                               for mk, l in senales.por_mercado_del_dia(cand["mercado"], cal[-1], mercados).items()}
     cartera["evidencia_mercado"] = {mk: {"todas": marc["por_mercado"].get("mercado", {}).get(mk, {})}

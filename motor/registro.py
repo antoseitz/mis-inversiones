@@ -27,7 +27,7 @@ F_SENALES = RAIZ / "registro" / "senales.csv"
 F_RESULT = RAIZ / "registro" / "resultados.csv"
 
 COLS_SENAL = ["id", "fecha", "ticker", "nombre", "tipo", "puntaje", "cierre_local", "moneda",
-              "cierre_clp", "origen", "registrado_utc"]
+              "cierre_clp", "origen", "registrado_utc", "rsi"]
 COLS_RES = ["id", "h", "fecha_salida", "ret_apertura", "ret_cierre", "ret_neto", "spy", "base",
             "exceso_spy", "exceso_base", "costo_ida_vuelta", "nota", "calculado_utc", "ola_5d"]
 ESPERA_SIN_PRECIO = 15     # dias habiles que se espera un precio antes de darlo por perdido
@@ -197,10 +197,11 @@ def mercado(t: str, sector: str = "") -> str:
 
 
 def marcador(senales: pd.DataFrame, res: pd.DataFrame, instr: pd.DataFrame = None) -> dict:
-    out = {"tipos": {}, "plazo": config.PLAZO, "veredicto": {}, "por_mercado": {}}
+    out = {"tipos": {}, "plazo": config.PLAZO, "veredicto": {}, "por_mercado": {}, "por_rsi": {}}
     if res.empty:
         return out
-    r = res.merge(senales[["id", "tipo", "origen", "fecha", "ticker"]], on="id", how="inner")
+    cols = ["id", "tipo", "origen", "fecha", "ticker"] + (["rsi"] if "rsi" in senales else [])
+    r = res.merge(senales[cols], on="id", how="inner")
     sector = instr.set_index("ticker")["sector"].fillna("").to_dict() if instr is not None else {}
     r["mercado"] = [mercado(t, sector.get(t, "")) for t in r["ticker"]]
     for tipo in config.NOMBRES_SENAL:
@@ -220,4 +221,13 @@ def marcador(senales: pd.DataFrame, res: pd.DataFrame, instr: pd.DataFrame = Non
         }
         g = r[(r["tipo"] == tipo) & (r["h"] == h)]
         out["por_mercado"][tipo] = {m: _stats(x, h) for m, x in g.groupby("mercado")}
+        # Resultado segun que tan "recalentada" estaba la accion el dia de la senal (RSI 14 dias).
+        if "rsi" in g:
+            rsi = pd.to_numeric(g["rsi"], errors="coerce")
+            out["por_rsi"][tipo] = {nom: _stats(g[(rsi >= lo) & (rsi < hi)], h)
+                                    for nom, lo, hi in TRAMOS_RSI}
     return out
+
+
+# Tramos de RSI fijados de antemano (70 = "sobrecompra" de manual)
+TRAMOS_RSI = [("<60", -1, 60), ("60-70", 60, 70), (">=70", 70, 101)]
