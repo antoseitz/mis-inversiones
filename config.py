@@ -27,7 +27,7 @@ APERTURA_UTC_EEUU = 14.5
 
 # Plazo FIJO con que se juzga cada tipo de senal. Se decide de antemano y no se cambia segun los
 # resultados: elegir "el plazo que mejor salio" despues de verlos infla la evidencia.
-PLAZO = {"corto": 20, "mercado": 60, "lista": 60, "recomendada": 60, "ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
+PLAZO = {"grandes": 60, "corto": 20, "mercado": 60, "lista": 60, "recomendada": 60, "ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
 MIN_PERIODOS = 20                  # periodos independientes minimos para tomarse en serio un resultado
 BENCHMARK = "SPY"                   # S&P 500: "lo que habria ganado sin hacer nada"
 MONEDA_BASE = "CLP"
@@ -39,8 +39,9 @@ DIAS_RETRO_MAX = 520               # en la primera corrida se reconstruyen senal
 # ---------------- Senales ----------------
 LIQ_MIN_USD_MM = 2.0               # volumen transado minimo (millones de USD al dia, promedio 20 dias)
 LIQ_MIN_RECOMENDACION = 10.0       # para la recomendacion: solo acciones muy transadas (precio estable, poco spread)
-MAX_POR_DIA = {"corto": 5, "mercado": 3, "lista": 10, "recomendada": 10, "ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
-ENFRIAMIENTO = {"corto": 20, "mercado": 1, "lista": 1, "recomendada": 21, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
+LIQ_MIN_GRANDES = 100.0            # lista "grandes y liquidas": empresas que se transan US$100 millones o mas al dia
+MAX_POR_DIA = {"grandes": 10, "corto": 5, "mercado": 3, "lista": 10, "recomendada": 10, "ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
+ENFRIAMIENTO = {"grandes": 1, "corto": 20, "mercado": 1, "lista": 1, "recomendada": 21, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
 
 # ---------------- Recomendacion del mes ----------------
 # Se calcula cada dia. Se registran solo las que ENTRAN a la lista (una accion no se vuelve a
@@ -62,6 +63,7 @@ CORTO_LIQ_MIN = 10.0
 CORTO_RSI_MAX = 80
 
 NOMBRES_SENAL = {
+    "grandes": "Grandes y líquidas",
     "corto": "Corto plazo (1 mes)",
     "lista": "Lista completa del día",
     "mercado": "Las 3 mejores de cada mercado",
@@ -72,6 +74,9 @@ NOMBRES_SENAL = {
     "tendencia": "Tendencia larga",
 }
 DESCRIPCION_SENAL = {
+    "grandes": "La misma regla de la recomendación (momentum 12 meses, cerca del máximo, volumen semanal, sobre su "
+               "promedio de 200 días, sin recalentadas), pero solo entre empresas que se transan US$100 millones o "
+               "más al día. Las 10 del día; se mide comprando la lista de cualquier día y manteniéndola ~3 meses.",
     "corto": "Acción que ya venía fuerte (sobre su promedio de 200 días y con momentum) y que esta semana "
              "arrancó: subió 8% o más en 5 días con volumen alto. Se compra cerca del cierre y se mantiene "
              "~20 días hábiles (1 mes). Máximo 5 por día.",

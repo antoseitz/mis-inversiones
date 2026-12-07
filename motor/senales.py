@@ -72,6 +72,15 @@ def candidatos(f: dict, acciones: list) -> dict:
     out["recomendada"] = sc.where(ok & (rmom >= 0.7))
     out["lista"] = out["recomendada"]
 
+    # Grandes y liquidas: misma regla, rankeada solo entre las que transan >= LIQ_MIN_GRANDES al dia
+    okg = ok & (g["liq"] >= config.LIQ_MIN_GRANDES)
+    rkg = lambda x: x.where(okg).rank(axis=1, pct=True)
+    rmg = rkg(g["mom"])
+    scg = (w["momentum_12_1"] * rmg + w["cerca_maximo_52s"] * rkg(g["dist52"])
+           + w["volumen_semanal"] * rkg(g["volsem"].clip(upper=5)))
+    scg[japon] = scg[japon] * config.CASTIGO_JAPON
+    out["grandes"] = scg.where(okg & (rmg >= 0.7))
+
     # Corto plazo: ola de la semana + tendencia ya formada + liquidez + no recalentada
     rk_all = g["mom"].rank(axis=1, pct=True)
     ok_c = ((g["liq"] >= config.CORTO_LIQ_MIN) & g["sobre_ma200"] & (rk_all >= 0.5)
@@ -160,7 +169,7 @@ def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None, m
                     for tk, sc in lista:
                         elegidas.append({"fecha": d, "ticker": tk, "tipo": tipo, "puntaje": round(sc, 3)})
                 continue
-            if tipo in ("recomendada", "lista"):
+            if tipo in ("recomendada", "lista", "grandes"):
                 # "lista": se registran las 10 del dia, todas. "recomendada": solo las que entran
                 # (no estuvieron en la lista en los ultimos ENFRIAMIENTO dias). No se rellena con
                 # otras mas abajo: lo registrado es exactamente lo que la pagina recomendo.

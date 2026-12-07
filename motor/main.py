@@ -516,6 +516,17 @@ def main():
     # no esta en tu app (no cambia lo que se registra ni se mide)
     larga = senales.lista_del_dia(cand["recomendada"], cal[-1], grupos, n=config.MAX_POR_DIA["recomendada"] + 15)
     cartera["reserva"] = seleccion_hoy(cand, p, f, info, grupos, larga[len(cartera["hoy"]):])
+    # grandes y liquidas: misma regla entre las que transan >= US$100 millones al dia
+    larga_g = senales.lista_del_dia(cand["grandes"], cal[-1], grupos, n=config.MAX_POR_DIA["grandes"] + 15)
+    ng = config.MAX_POR_DIA["grandes"]
+    cartera["grandes"] = seleccion_hoy(cand, p, f, info, grupos, larga_g[:ng])
+    cartera["grandes_reserva"] = seleccion_hoy(cand, p, f, info, grupos, larga_g[ng:])
+    hg = config.PLAZO["grandes"]
+    cartera["evidencia_grandes"] = {"todas": marc["tipos"].get("grandes", {}).get(str(hg), {}).get("todas", {}),
+                                    "vivo": marc["tipos"].get("grandes", {}).get(str(hg), {}).get("vivo", {}),
+                                    "veredicto": marc["veredicto"].get("grandes", {}),
+                                    "por_mercado": marc["por_mercado"].get("grandes", {}),
+                                    "por_rsi": marc["por_rsi"].get("grandes", {})}
     # corto plazo: las 5 mejores de hoy (misma funcion de seleccion, sin limite por grupo)
     fila_c = list(cand["corto"].loc[cal[-1]].dropna().sort_values(ascending=False).head(config.MAX_POR_DIA["corto"] + 10).items())
     cartera["corto"] = seleccion_hoy(cand, p, f, info, grupos, fila_c[:config.MAX_POR_DIA["corto"]])
@@ -536,7 +547,7 @@ def main():
                                     for mk in cartera["por_mercado"]}
     cartera["fecha_hoy"] = cal[-1]
     # proximas fechas de resultados de las empresas recomendadas (la "noticia" mas predecible)
-    todos = (cartera["hoy"] + cartera["reserva"] + cartera["corto"] + cartera["corto_reserva"]
+    todos = (cartera["hoy"] + cartera["reserva"] + cartera["grandes"] + cartera["grandes_reserva"] + cartera["corto"] + cartera["corto_reserva"]
              + [a for k in ("por_mercado", "por_mercado_reserva") for v in cartera[k].values() for a in v]
              + cartera.get("acciones", []) + cartera.get("anteriores", []))
     fechas_res = {} if sint else datos.proximos_resultados(sorted({a["ticker"] for a in todos}))
@@ -553,7 +564,7 @@ def main():
     hoy = cal[-1]
     hoy_s = todas[todas["fecha"] == hoy.strftime("%Y-%m-%d")]
     # fundamentales de las candidatas del dia (cache semanal) y tendencias en redes
-    cand_hoy = sorted(set(hoy_s["ticker"]) | {a["ticker"] for a in cartera["hoy"] + cartera["corto"]}
+    cand_hoy = sorted(set(hoy_s["ticker"]) | {a["ticker"] for a in cartera["hoy"] + cartera["corto"] + cartera["grandes"]}
                       | {a["ticker"] for v in cartera["por_mercado"].values() for a in v})
     FUND = fundamentales.actualizar(SALIDA / "fundamentales.json", cand_hoy, sintetico=sint)
     redes_prev = fundamentales.cargar(SALIDA / "redes.json")
@@ -608,7 +619,7 @@ def main():
         "spy_clp_r1m": spy_clp.iloc[-1] / spy_clp.iloc[-22] - 1,
         "costos": config.COSTO_POR_LADO,
         "nombres": config.NOMBRES_SENAL, "descripciones": config.DESCRIPCION_SENAL,
-        "senales": sorted([x for x in lista if x["tipo"] not in ("recomendada", "lista", "mercado", "corto")],
+        "senales": sorted([x for x in lista if x["tipo"] not in ("recomendada", "lista", "mercado", "corto", "grandes")],
                           key=lambda r: (list(config.NOMBRES_SENAL).index(r["tipo"]), -r["puntaje"])),
         "calendario": calendario(),
         "cartera": cartera,

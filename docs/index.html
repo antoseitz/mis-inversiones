@@ -332,9 +332,9 @@ function clpAhora(t) {
 let EX_VISIBLES = [], EX_T = null;
 function tickersVivos() {
   const s = new Set([...TIRA.map(x => x[0]), ...BOLSAS.map(x => x[0])]), C = H?.cartera || {};
-  [...(C.hoy || []), ...(C.anteriores || []), ...(C.acciones || []), ...(H?.senales || []), ...(H?.mercados || [])].forEach(a => s.add(a.ticker));
+  [...(C.hoy || []), ...(C.grandes || []), ...(C.anteriores || []), ...(C.acciones || []), ...(H?.senales || []), ...(H?.mercados || [])].forEach(a => s.add(a.ticker));
   const mon = new Set(["CLP"]);
-  [...(C.hoy || []), ...(C.anteriores || []), ...(H?.senales || [])].forEach(a => mon.add(a.moneda));
+  [...(C.hoy || []), ...(C.grandes || []), ...(C.anteriores || []), ...(H?.senales || [])].forEach(a => mon.add(a.moneda));
   if ((location.hash || "") === "#explorar") EX_VISIBLES.forEach(t => s.add(t));   // filas visibles de Explorar
   leerCartera().posiciones.forEach(p => { s.add(p.ticker); const u = U?.i[p.ticker]; if (u) mon.add(u.m); });
   mon.forEach(m => { if (m !== "USD" && m !== "CLP") s.add((FX[m] || [m + "=X"])[0]); });
@@ -603,16 +603,36 @@ function renderMercadoSel(C) {
     ${avisoOcultas()}
     <div class="grid g3">${L.map(a => tarjetaCompra({ ...a, nueva: false, _mk: true }, {})).join("") || `<p class="vacio">Hoy ninguna acción de ${esc(MK_SEL)} cumple la regla (por ejemplo, ese mercado está bajo su promedio de 200 días).</p>`}</div>`;
 }
+function renderGrandes(C) {
+  const L = C.grandes || [], E = C.evidencia_grandes || {}, et = E.todas || {}, ev = E.vivo || {}, pm = E.por_mercado || {}, R = C.regimen || {};
+  if (!C.evidencia_grandes) return `<div class="panel"><p class="vacio">Esta lista aparece después de la próxima corrida de "Diario" (hoy a las 19:30, o córrela a mano en GitHub → Actions).</p></div>`;
+  return `<div class="panel"><header><h2>Grandes y líquidas</h2><span class="sub">la misma regla, solo entre empresas que se transan US$100 millones o más al día</span></header>
+    <p class="sub">${esc(H.descripciones.grandes || "")}</p>
+    <div class="${R.spy_sobre_ma200 ? "box-bien" : "box-mal"}">${R.spy_sobre_ma200 ? "<b>Mercado en alza</b>: buen contexto para esta regla." : "<b>Mercado en baja</b> (S&amp;P 500 bajo su promedio de 200 días): si inviertes, monto menor."}</div>
+    <div class="grid g4">
+      <div class="note"><b>Por qué grandes:</b> precio de compra y venta más juntos, menos saltos raros y más noticias/análisis disponibles. A cambio, suelen moverse menos.</div>
+      <div class="note"><b>Plazo ~3 meses.</b> Revisa una vez al mes en ③ Mi cartera.</div>
+      <div class="note"><b>Cuánto en cada una:</b> el % de la barra verde (menos en las más volátiles, máx. 20%).</div>
+      <div class="note"><b>Cuándo comprar:</b> cerca del cierre de su bolsa (EE.UU. ~17:30 hora de Chile).</div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Ganancia neta promedio a ~3 meses</div><div class="v">${pctS(et.media_neta)}</div><div class="s">en pesos, con comisión e impuestos</div></div>
+      <div class="kpi"><div class="l">Veces en ganancia</div><div class="v">${pct(et.pct_ganadoras, 0)}</div><div class="s">${num(et.n)} casos, ${num(et.periodos)} periodos</div></div>
+      <div class="kpi"><div class="l">vs S&amp;P 500 mismas fechas</div><div class="v">${pctS(et.exceso_spy)}</div><div class="s">${(et.periodos || 0) < 20 ? "poca evidencia todavía (reconstruido hacia atrás)" : ""}</div></div>
+      <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados"}</div></div></div>
+    ${E.por_rsi ? `<details style="margin-top:8px"><summary>¿Y con RSI alto?</summary>${tablaRsi(E.por_rsi, "~3 meses")}</details>` : ""}</div>
+  ${avisoOcultas()}
+  <div class="grid g3">${L.map(a => tarjetaCompra(a, pm)).join("") || `<p class="vacio">Hoy ninguna empresa grande cumple la regla (pasa cuando el mercado está débil).</p>`}</div>`;
+}
 function renderComprar() {
   const C = H.cartera || {}, R = C.regimen || {}, E = C.evidencia_lista || C.evidencia || {}, et = E.todas || {}, ev = E.vivo || {}, ve = E.veredicto || {}, pm = E.por_mercado || {};
   const En = C.evidencia || {}, en = En.todas || {};
   const hoy = C.hoy || [], ant = [...(C.acciones || []), ...(C.anteriores || [])].filter(a => !hoy.some(x => x.ticker === a.ticker));
   const ok = ve.suficiente ? (ve.le_gana_a_spy ? `<b class="up">le ha ganado al S&amp;P 500</b>` : `<b class="down">no le ha ganado al S&amp;P 500</b>`) : `<b>todavía es poca evidencia</b>`;
   const mks = ORDEN_MK.filter(m => (C.por_mercado || {})[m]);
-  if (MK_SEL !== "general" && !mks.includes(MK_SEL)) MK_SEL = "general";
-  const selector = `<div class="seg" id="sel-mk"><button data-mk="general" aria-selected="${MK_SEL === "general"}">Lista general</button>${mks.map(m => `<button data-mk="${esc(m)}" aria-selected="${MK_SEL === m}">${esc(m.replace(" (ADR en Nueva York)", " en NY"))}</button>`).join("")}</div>`;
+  if (MK_SEL !== "general" && MK_SEL !== "grandes" && !mks.includes(MK_SEL)) MK_SEL = "general";
+  const selector = `<div class="seg" id="sel-mk"><button data-mk="general" aria-selected="${MK_SEL === "general"}">Lista general</button><button data-mk="grandes" aria-selected="${MK_SEL === "grandes"}">Grandes y líquidas</button>${mks.map(m => `<button data-mk="${esc(m)}" aria-selected="${MK_SEL === m}">${esc(m.replace(" (ADR en Nueva York)", " en NY"))}</button>`).join("")}</div>`;
   if (MK_SEL !== "general") {
-    $("#v-comprar").innerHTML = selector + renderMercadoSel(C);
+    $("#v-comprar").innerHTML = selector + (MK_SEL === "grandes" ? renderGrandes(C) : renderMercadoSel(C));
     $("#sel-mk").querySelectorAll("button").forEach(b => b.onclick = () => { MK_SEL = b.dataset.mk; store("mi-mk", MK_SEL); renderComprar(); });
     pintarVivo(); return;
   }
@@ -971,7 +991,7 @@ function renderCorto() {
   ${panelRedes()}
   <div class="box-mal" style="margin-top:8px"><b>Más abajo, solo para mirar:</b> las olas del día sin filtrar por tendencia ni liquidez. A su plazo corto, después de la comisión, en promedio <b>no han dejado ganancia</b> (ver ⑥). Sirven para ver qué se está moviendo.</div>`;
   for (const tipo of Object.keys(H.nombres)) {
-    if (tipo === "recomendada" || tipo === "pre_ola") continue; const L = por[tipo] || [];
+    if (["recomendada", "pre_ola", "lista", "mercado", "corto", "grandes"].includes(tipo)) continue; const L = por[tipo] || [];
     h += `<div class="panel"><header><h3>${esc(H.nombres[tipo])}</h3><span class="sub">${esc(H.descripciones[tipo])}</span></header>` +
       (L.length ? `<div class="grid g3">${L.map(s => `<div class="dec"><div class="bar a-watch">${esc(H.nombres[tipo].toUpperCase())}<span class="sc">plazo ${s.plazo_sugerido} días</span></div><div class="body">
         <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(s.ticker)}</span> <span class="sub">${esc(s.nombre)}</span></div><div class="row">${s.donde.map(d => `<span class="chip info">${esc(d)}</span>`).join("")}</div></div>
@@ -1072,6 +1092,8 @@ function aplicarApps() {
   };
   C.hoy = tomar(ORIG.hoy, ORIG.hoy[0].length || 10, false, true);
   C.corto = tomar(ORIG.corto, ORIG.corto[0].length || 5, true, true);
+  ORIG.gr ??= [C.grandes || [], C.grandes_reserva || []];
+  C.grandes = tomar(ORIG.gr, ORIG.gr[0].length || 10, false, true);
   C.por_mercado = Object.fromEntries(Object.entries(ORIG.pm).map(([m, par]) => [m, tomar(par, par[0].length || 3)]));
   C._ocultas = [...ocultas].sort();
   $("#n-comprar").textContent = C.hoy.length || ""; $("#n-corto").textContent = C.corto.length || "";
@@ -1120,6 +1142,7 @@ function tablaYahoo() {
   const clase = x => { const u = U?.i[x.t];
     if (enHoy.has(x.t)) return [0, '<span class="chip good">✅ En tu lista de compra</span>', "Recomendada y hoy con interés. Si ya sube 6% o más, no persigas: compra una parte o espera."];
     if (enCorto.has(x.t)) return [1, '<span class="chip good">✅ Corto plazo</span>', "Está en la regla de 1 mes."];
+    if ((C.grandes || []).some(a => a.ticker === x.t)) return [1, '<span class="chip good">✅ Grandes y líquidas</span>', "Está en la lista de empresas grandes."];
     if (u && u.e === "mantener" && u.ma) return [2, '<span class="chip info">👀 En tendencia</span>', `Viene fuerte (${pctS(u.y1, 0)} en 12 meses) pero no entró a la lista${(u.dm ?? 0) < -0.15 ? " (lejos de su máximo)" : (u.rs ?? 0) >= 80 ? " (recalentada)" : ""}. Candidata: mírala.`];
     if (u) return [3, '<span class="chip bad">⚠️ Sin tendencia</span>', "Sube hoy pero venía débil: estas alzas de un día suelen devolverse."];
     return [4, '<span class="faint">no la sigue la página</span>', "Fuera del universo (chica, nueva o muy poco transada)."]; };
