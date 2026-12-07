@@ -1051,12 +1051,13 @@ function aplicarApps() {
   const C = H.cartera || {}, ocultas = new Set();
   ORIG.hoy ??= [C.hoy || [], C.reserva || []]; ORIG.corto ??= [C.corto || [], C.corto_reserva || []];
   ORIG.pm ??= Object.fromEntries(Object.entries(C.por_mercado || {}).map(([m, L]) => [m, [L, (C.por_mercado_reserva || {})[m] || []]]));
-  const tomar = ([base, res], n, igual) => {
-    const L = [...base, ...res].filter(a => { a.donde = dondeDe(a); if (!a.donde.length) ocultas.add(a.ticker); return a.donde.length > 0; }).slice(0, n);
+  // seguras = solo las que tienen al menos una app confirmada (sin "?"): para la lista general y corto plazo
+  const tomar = ([base, res], n, igual, seguras) => {
+    const L = [...base, ...res].filter(a => { a.donde = dondeDe(a); const ok = seguras ? a.donde.some(d => !d.endsWith("?")) : a.donde.length > 0; if (!ok) ocultas.add(a.ticker); return ok; }).slice(0, n);
     repesar(L, igual); return L;
   };
-  C.hoy = tomar(ORIG.hoy, ORIG.hoy[0].length || 10);
-  C.corto = tomar(ORIG.corto, ORIG.corto[0].length || 5, true);
+  C.hoy = tomar(ORIG.hoy, ORIG.hoy[0].length || 10, false, true);
+  C.corto = tomar(ORIG.corto, ORIG.corto[0].length || 5, true, true);
   C.por_mercado = Object.fromEntries(Object.entries(ORIG.pm).map(([m, par]) => [m, tomar(par, par[0].length || 3)]));
   C._ocultas = [...ocultas].sort();
   $("#n-comprar").textContent = C.hoy.length || ""; $("#n-corto").textContent = C.corto.length || "";
@@ -1066,7 +1067,7 @@ function marcarNoApp(app, tk) {
 }
 function avisoOcultas() {
   const o = (H.cartera || {})._ocultas || [], marcadas = [...NO_APP];
-  if (!marcadas.length) return "";
+  if (!marcadas.length) return `<div class="faint" style="font-size:12px">Solo se muestran acciones de EE.UU. y Europa (las de Asia local no están confirmadas en XTB: míralas en su mercado, arriba). ¿Una no aparece en tu app? Aprieta "✕ No está en XTB" en su tarjeta y entra la siguiente.</div>`;
   return `<div class="note" style="font-size:12.5px">Marcaste ${marcadas.length} como "no está en tu app" (${marcadas.map(x => esc(x.replace("|", ": "))).join(", ")}). ${o.length ? "Se reemplazaron por las siguientes de la lista." : ""}
     <button class="btn small" id="deshacer-app">Deshacer todo</button> <span class="faint">Para que quede fija para siempre, dime cuáles y las agrego a la página.</span></div>`;
 }
