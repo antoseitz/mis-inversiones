@@ -107,6 +107,7 @@ details summary{cursor:pointer;font-weight:600}
 .barra-mk{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
 footer{margin-top:36px;color:var(--faint);font-size:12px}
 .bases li{margin:5px 0}
+.titulares{margin:4px 0 0;padding-left:18px;font-size:13px}.titulares li{margin:3px 0}.titulares a{color:inherit}
 </style>
 </head>
 <body>
@@ -332,7 +333,8 @@ function clpAhora(t) {
 }
 let EX_VISIBLES = [], EX_T = null;
 function tickersVivos() {
-  const s = new Set([...TIRA.map(x => x[0]), ...BOLSAS.map(x => x[0])]), C = H?.cartera || {};
+  const s = new Set([...TIRA.map(x => x[0]), ...BOLSAS.map(x => x[0]), ...MACRO.map(x => x[0])]), C = H?.cartera || {};
+  ((ORIG.hoy || [])[1] || []).forEach(a => s.add(a.ticker));   // reserva: para rellenar "Para comprar hoy"
   [...(C.hoy || []), ...(C.grandes || []), ...(C.anteriores || []), ...(C.acciones || []), ...(H?.senales || []), ...(H?.mercados || [])].forEach(a => s.add(a.ticker));
   const mon = new Set(["CLP"]);
   [...(C.hoy || []), ...(C.grandes || []), ...(C.anteriores || []), ...(H?.senales || [])].forEach(a => mon.add(a.moneda));
@@ -374,6 +376,7 @@ function pintarVivo() {
   if (U) pintarCarteraDatos();
   const vx = $("#lectura-vix"); if (vx && Q["^VIX"]) vx.innerHTML = lecturaVix();
   const sh = $("#shock"); if (sh) sh.innerHTML = avisoShock();
+  pintarPasando(); pintarParaHoy();
   document.querySelectorAll("[data-yh]").forEach(el => { const y = enYahoo(el.dataset.yh); el.innerHTML = y ? chipYahoo(y) : ""; });
 }
 function lecturaVix() {
@@ -390,7 +393,7 @@ function lecturaVix() {
 /* ---------------- calendario de eventos ---------------- */
 function eventosProximos(dias) {
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  return (H.calendario || []).map(e => ({ ...e, d: Math.round((new Date(e.fecha + "T12:00:00") - hoy) / 864e5) })).filter(e => e.d >= 0 && e.d <= dias);
+  return (H.calendario || []).map(e => ({ ...e, d: Math.floor((new Date(e.fecha + "T12:00:00") - hoy) / 864e5) })).filter(e => e.d >= 0 && e.d <= dias);
 }
 function avisoEventos() {
   const prox = eventosProximos(2).filter(e => e.importancia === "alta");
@@ -465,6 +468,10 @@ function renderHoy() {
     ${avisoEventos()}
     <div class="box-info" id="lectura-vix">${VIVO ? "Cargando lectura del VIX…" : "Precios en vivo apagados."}</div>
   </div>
+  <div class="panel"><header><h2>🛒 Para comprar hoy, antes del cierre</h2><span class="sub">la lista revisada con el precio en vivo, separada por app</span></header>
+    <div id="para-hoy">${htmlParaHoy()}</div></div>
+  <div class="panel"><header><h2>📰 Qué está pasando</h2><span class="sub">cómo reacciona el mercado ahora y qué pasó con los anuncios</span></header>
+    <div id="pasando">${htmlPasando()}</div></div>
   <div class="panel"><header><h2>Arma mi plan</h2><span class="sub">escribe cuánto quieres invertir y te lo reparto, con la comisión que vas a pagar</span></header>
     <div class="form"><label>Monto a invertir<input id="plan-monto" type="number" step="any" min="0" placeholder="${PLAN_MON === "USD" ? "ej. 200" : "ej. 200000"}" value="${(PLAN_MON === "USD" ? MONTO_USD : MONTO) || ""}"></label>
       <div class="seg" id="plan-mon"><button data-m="CLP" aria-selected="${PLAN_MON === "CLP"}">en pesos (XTB)</button><button data-m="USD" aria-selected="${PLAN_MON === "USD"}">en dólares (Fintual)</button></div>
@@ -1179,6 +1186,93 @@ function tablaYahoo() {
       <td><button class="btn small" data-graf="${esc(x.t)}" data-nom="${esc(x.n)}">📈</button></td></tr>`).join("")}</tbody></table></div>
     <span class="faint" style="font-size:12px">Listas "Mayores alzas" y "Más activas" de Yahoo Finance (solo EE.UU.), actualizadas cada 5 min · ${new Date(YH.hora).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })} · 12 meses y RSI son al último cierre. Que una acción esté en estas listas no es razón para comprarla: lo útil es cuando coincide con la regla.</span>`;
 }
+
+
+/* ---------------- qué está pasando: eventos recientes + reacción del mercado + titulares ---------------- */
+const MACRO = [["^GSPC", "S&P 500", "%"], ["^IXIC", "Nasdaq", "%"], ["^VIX", "VIX (miedo)", "%"], ["^TNX", "Tasa EE.UU. 10 años", "pb"],
+  ["DX-Y.NYB", "Dólar global", "%"], ["CLP=X", "Dólar en Chile", "%"], ["GC=F", "Oro", "%"], ["BZ=F", "Petróleo Brent", "%"]];
+function busquedaEvento(e) {
+  const t = e.evento;
+  if (/Fed/.test(t)) return "Federal Reserve interest rate decision";
+  if (/BCE/.test(t)) return "ECB interest rate decision";
+  if (/IPC|inflación/.test(t)) return "US CPI inflation report";
+  if (/empleo/.test(t)) return "US jobs report payrolls";
+  if (/Chile|RPM|IPoM/.test(t)) return "Banco Central de Chile tasa";
+  if (/opciones/.test(t)) return "options expiration stock market";
+  return null;
+}
+const TITULARES = {};
+async function cargarTitulares(q) {
+  if (!VIVO || TITULARES[q]?.cargando || (TITULARES[q] && Date.now() - TITULARES[q].hora < 600000)) return;
+  TITULARES[q] = { ...(TITULARES[q] || {}), cargando: true };
+  try { const r = await fetch(`${VIVO}?n=${encodeURIComponent(q)}`).then(r => r.json()); TITULARES[q] = { n: Array.isArray(r) ? r : (r.noticias || []), hora: Date.now() }; }
+  catch (e) { TITULARES[q] = { n: [], hora: Date.now(), error: true }; }
+  pintarPasando();
+}
+function eventosRecientes() {
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  return (H.calendario || []).map(e => ({ ...e, d: Math.floor((new Date(e.fecha + "T12:00:00") - hoy) / 864e5) }))
+    .filter(e => e.d >= -3 && e.d <= 0 && e.importancia !== "baja" && !/día 1/.test(e.evento) && busquedaEvento(e)).sort((a, b) => b.d - a.d);
+}
+function listaTitulares(q, n = 4, diasMax = 3) {
+  const T = TITULARES[q];
+  if (!T || T.cargando && !T.n) return `<p class="faint" style="font-size:12px">Cargando titulares…</p>`;
+  const L = (T.n || []).filter(x => !x.ts || Date.now() / 1000 - x.ts < diasMax * 86400).slice(0, n);
+  if (!L.length) return `<p class="faint" style="font-size:12px">${T.error ? "No pude leer titulares ahora." : "Sin titulares recientes."}</p>`;
+  return `<ul class="titulares">${L.map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titulo)}</a> <span class="faint">${esc(x.fuente || "")}${x.ts ? " · " + hace(x.ts) : ""}</span></li>`).join("")}</ul>`;
+}
+function htmlPasando() {
+  const tiles = MACRO.map(([t, n, u]) => { const q = Q[t]; if (!q || !q.pc) return `<div class="kpi"><div class="l">${esc(n)}</div><div class="v">–</div></div>`;
+    const d = u === "pb" ? (q.p - q.pc) * 100 : q.p / q.pc - 1;
+    const malo = t === "^VIX" || t === "^TNX" ? d > 0 : t === "CLP=X" ? false : d < 0;
+    return `<div class="kpi"><div class="l">${esc(n)}</div><div class="v ${Math.abs(d) < (u === "pb" ? 2 : 0.003) ? "" : malo ? "down" : "up"}">${u === "pb" ? (d >= 0 ? "+" : "−") + num(Math.abs(d), 0) + " pb" : pctS(d, 2)}</div><div class="s">${t === "^TNX" ? num(q.p, 2) + "%" : num(q.p, q.p < 50 ? 2 : 0)} · ${hhmm(q.ts)}</div></div>`; }).join("");
+  const ev = eventosRecientes();
+  const evHtml = ev.map(e => { const q = busquedaEvento(e); cargarTitulares(q);
+    return `<div class="note"><b>${e.d === 0 ? "Hoy" : e.d === -1 ? "Ayer" : `Hace ${-e.d} días`}: ${esc(e.evento)}</b> <span class="faint">(${esc(e.alcance)})</span>${listaTitulares(q, 4, 2 - e.d)}</div>`; }).join("");
+  cargarTitulares("stock market today");
+  return `<div class="kpis">${tiles}</div>
+    ${evHtml ? `<h3 style="margin:10px 0 4px">Lo que pasó con los anuncios</h3>${evHtml}` : ""}
+    <h3 style="margin:10px 0 4px">Titulares del mercado</h3>${listaTitulares("stock market today", 5, 1)}
+    <span class="faint" style="font-size:12px">Precios en vivo (cada 30 s) y titulares de Yahoo Finance (cada 10 min, en inglés). Cómo leerlo: si la Fed <b>sube</b> tasas o el IPC sale <b>alto</b>, suele subir la tasa a 10 años y el dólar, y bajan las acciones de crecimiento; si es al revés, suben. Lo que importa es la reacción: mira si el S&amp;P 500 y la tasa se mueven fuerte después del anuncio.</span>`;
+}
+function pintarPasando() { const el = $("#pasando"); if (el) el.innerHTML = htmlPasando(); }
+
+/* ---------------- para comprar hoy: lista revisada en vivo antes del cierre ---------------- */
+// Cierres: Nueva York 16:00 (hora de Nueva York), Europa ~17:30 (hora de Paris/Frankfurt; Londres 16:30)
+function cierreHoy(tz, h, m) {
+  const ahora = new Date(), p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23", weekday: "short" }).formatToParts(ahora).map(x => [x.type, x.value]));
+  const minAhora = +p.hour * 60 + +p.minute, minCierre = h * 60 + m, finde = p.weekday === "Sat" || p.weekday === "Sun";
+  return { abierta: !finde && minAhora < minCierre && minAhora >= (tz === "America/New_York" ? 9 * 60 + 30 : 9 * 60), falta: minCierre - minAhora, finde,
+           horaChile: new Date(ahora.getTime() + (minCierre - minAhora) * 60000).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }) };
+}
+function estadoVivo(a) {
+  const q = Q[a.ticker]; if (!q || !q.p) return ["?", "sin precio en vivo"];
+  const div = a.divisor || 1, px = q.p / div, d = q.pc ? q.p / q.pc - 1 : null;
+  if (a.ma200 > 0 && px < a.ma200) return ["no", "cayó bajo su promedio de 200 días"];
+  if (d != null && d >= 0.06) return ["parte", `ya sube ${pctS(d, 1)}: compra solo una parte`];
+  if (a.rsi >= 70) return ["parte", `RSI ${num(a.rsi)}: entra por partes`];
+  return ["si", d == null ? "" : `hoy ${pctS(d, 1)}`];
+}
+function htmlParaHoy() {
+  const C = H.cartera || {}, ny = cierreHoy("America/New_York", 16, 0), eu = cierreHoy("Europe/Paris", 17, 30);
+  const fed = eventosProximos(0).some(e => /Fed: decisión/.test(e.evento)) && ny.abierta && ny.falta > 120;
+  const pool = [...(C.hoy || []), ...((ORIG.hoy || [])[1] || [])];
+  const elegir = (app, eu_) => {
+    const out = []; const vistos = new Set();
+    for (const a of pool) { if (out.length >= 5 || vistos.has(a.ticker)) continue; vistos.add(a.ticker);
+      const d = dondeDe(a).map(x => x.replace("?", "")), esEu = (a.mercado || "") === "Europa";
+      if (!d.includes(app) || (eu_ !== esEu) || dondeDe(a).every(x => x.endsWith("?"))) continue;
+      const [s, txt] = estadoVivo(a); if (s === "no") continue; out.push({ a, s, txt }); }
+    return out;
+  };
+  const caja = (titulo, cierre, L, app) => `<div class="dec"><div class="bar ${cierre.abierta ? "a-buy" : "a-wait"}">${esc(titulo)}<span class="sc">${cierre.finde ? "fin de semana" : cierre.abierta ? `cierra ${cierre.horaChile} (en ${Math.floor(cierre.falta / 60)} h ${cierre.falta % 60} min)` : cierre.falta <= 0 ? "ya cerró hoy" : "aún no abre"}</span></div><div class="body">
+      ${L.length ? L.map(({ a, s, txt }) => `<div class="row" style="justify-content:space-between"><span><span class="tk" style="font-size:14px">${esc(a.ticker)}</span> <span class="sub">${esc((a.nombre || "").slice(0, 22))}</span></span><span class="chip ${s === "si" ? "good" : "warn"}">${s === "si" ? "comprar" : "por partes"}</span></div><span class="faint" style="font-size:11.5px;margin-top:-4px">${txt}</span>`).join("") : `<span class="sub">Ninguna de la lista pasa la revisión en vivo ahora.</span>`}
+      ${!cierre.abierta && cierre.falta <= 0 ? `<span class="sub">Si no alcanzaste, la lista de mañana sale después del cierre de Nueva York.</span>` : ""}</div></div>`;
+  return `${fed ? `<div class="box-mal">Hoy decide la Fed (16:00 hora de Chile): espera el anuncio antes de comprar en EE.UU.</div>` : ""}
+    <div class="grid g3">${caja("FINTUAL · EE.UU.", ny, elegir("Fintual", false), "Fintual")}${caja("XTB · EE.UU.", ny, elegir("XTB", false), "XTB")}${caja("XTB · EUROPA", eu, elegir("XTB", true), "XTB")}</div>
+    <span class="faint" style="font-size:12px">La lista sale del cierre anterior (${esc(H.fecha)}) y aquí se revisa con el precio en vivo: se saca la que cae bajo su promedio de 200 días y entra la siguiente; "por partes" si ya subió mucho hoy o está recalentada. Lo ideal es comprar en la última hora antes del cierre. Plazo ~3 meses.</span>`;
+}
+function pintarParaHoy() { const el = $("#para-hoy"); if (el && H) el.innerHTML = htmlParaHoy(); }
 
 /* ---------------- navegación ---------------- */
 const RENDER = { hoy: renderHoy, comprar: renderComprar, cartera: () => {}, dolar: renderDolar, mercados: renderMercados, acierta: renderAcierta, corto: renderCorto, explorar: renderExplorar };

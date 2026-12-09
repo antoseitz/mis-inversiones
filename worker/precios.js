@@ -29,7 +29,7 @@ export default {
       });
     }
     const nt = params.get("n");
-    if (nt && /^[A-Za-z0-9.\-=^ ]{1,30}$/.test(nt)) {
+    if (nt && /^[A-Za-z0-9.\-=^ ]{1,60}$/.test(nt)) {
       return new Response(JSON.stringify(await noticias(nt)), {
         headers: { ...cors, "Content-Type": "application/json" },
       });
