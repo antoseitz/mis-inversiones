@@ -151,7 +151,7 @@ footer{margin-top:36px;color:var(--faint);font-size:12px}
       <div id="mc-sugerencia"></div></div>
     <div class="row"><button class="btn" id="mc-exportar" type="button">Exportar</button>
       <label class="btn">Importar<input id="mc-importar" type="file" accept=".json" hidden></label>
-      <button class="btn" id="mc-borrar" type="button">Borrar todo</button></div>
+      <button class="btn" id="mc-borrar" type="button">Borrar todo</button> <span class="sub" id="mc-msg"></span></div>
   </section>
   <section id="v-dolar" hidden></section>
   <section id="v-mercados" hidden></section>
@@ -781,6 +781,19 @@ function sugerencia() {
       return `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></td><td class="izq">${a.donde.map(esc).join(", ")}</td><td class="mono">${peso(m)}</td><td class="mono">${px ? num(m / px, 3) : "–"}</td></tr>`; }).join("") +
     `</tbody></table></div><p class="sub" style="font-size:12px">Según el peso de la recomendación de hoy, sin las que ya tienes, máximo 20% por acción.${sobra > 0.001 ? ` <b>Quedan ${peso(ef * sobra)} sin asignar</b> para no concentrar demasiado en pocas acciones.` : ""} Con montos chicos (menos de ~$20.000 por acción) conviene elegir menos acciones.</p>`;
 }
+// Acepta el formato de la pagina ({posiciones:[...]}) y listas de compras tipo Fintual/XTB:
+// [{symbol, tradeDate, purchasePrice, quantity, commission, totalCost}] (montos en dolares)
+function normalizarImport(c) {
+  const L = Array.isArray(c) ? c : Array.isArray(c?.posiciones) ? c.posiciones : Array.isArray(c?.positions) ? c.positions : [];
+  return L.map((p, i) => {
+    if (p.ticker && p.cantidad != null) return { id: p.id || `imp-${Date.now()}-${i}`, moneda: "CLP", ...p };
+    const t = String(p.symbol || p.ticker || "").trim().toUpperCase(), q = +(p.quantity ?? p.qty ?? p.cantidad);
+    const tot = +(p.totalCost ?? p.total ?? (q * +(p.purchasePrice ?? p.price ?? 0)) + +(p.commission || 0));
+    if (!t || !(q > 0) || !(tot > 0)) return null;
+    return { id: `imp-${t}-${p.tradeDate || ""}-${i}`, ticker: t, app: p.app || "Fintual", cantidad: q, pagado: tot,
+             moneda: (p.currency || "USD").toUpperCase() === "CLP" ? "CLP" : "USD", fecha: String(p.tradeDate || p.date || p.fecha || new Date().toISOString()).slice(0, 10) };
+  }).filter(Boolean);
+}
 function iniciarCartera() {
   $("#mc-lista").innerHTML = Object.entries(U.i).map(([t, u]) => `<option value="${esc(t)}">${esc(u.n)} · ${esc(u.mk)}</option>`).join("");
   const f = $("#mc-form"); f.fecha.valueAsDate = new Date();
@@ -789,8 +802,18 @@ function iniciarCartera() {
     store(CLAVE, c); f.reset(); f.fecha.valueAsDate = new Date(); pintarCarteraDatos(); refrescar(); };
   $("#mc-efectivo").oninput = sugerencia;
   $("#mc-exportar").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(leerCartera(), null, 1)], { type: "application/json" })); a.download = "mi-cartera.json"; a.click(); };
-  $("#mc-importar").onchange = async ev => { try { const c = JSON.parse(await ev.target.files[0].text()); if (Array.isArray(c.posiciones)) { const a = leerCartera(), ids = new Set(a.posiciones.map(p => p.id));
-      a.posiciones.push(...c.posiciones.filter(p => !ids.has(p.id))); store(CLAVE, a); pintarCarteraDatos(); refrescar(); } } catch (e) {} };
+  $("#mc-importar").onchange = async ev => {
+    const msg = t => { $("#mc-msg").textContent = t; };
+    try {
+      const nuevas = normalizarImport(JSON.parse(await ev.target.files[0].text()));
+      if (!nuevas.length) return msg("No encontré compras en ese archivo.");
+      const a = leerCartera(), clave = p => `${p.ticker}|${p.fecha}|${(+p.cantidad).toFixed(6)}`, ya = new Set(a.posiciones.map(clave));
+      const agregar = nuevas.filter(p => !ya.has(clave(p)));
+      a.posiciones.push(...agregar); store(CLAVE, a); pintarCarteraDatos(); refrescar();
+      msg(`Agregué ${agregar.length} compra${agregar.length === 1 ? "" : "s"}${nuevas.length - agregar.length ? ` (${nuevas.length - agregar.length} ya estaban)` : ""}.`);
+    } catch (e) { msg("No pude leer el archivo: ¿es un .json?"); }
+    ev.target.value = "";
+  };
   $("#mc-borrar").onclick = () => { const b = $("#mc-borrar"); if (!b.dataset.ok) { b.dataset.ok = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; setTimeout(() => { delete b.dataset.ok; b.textContent = "Borrar todo"; }, 4000); return; }
     store(CLAVE, { posiciones: [] }); delete b.dataset.ok; b.textContent = "Borrar todo"; pintarCarteraDatos(); };
   pintarCarteraDatos();
