@@ -3757,8 +3757,7 @@ CVBF,CVB Financial Corp.,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
 CVCO,"Cavco Industries, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 CVI,"CVR Energy, Inc.",accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
 CVSA,Covista Inc.,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
-CWEN,"Clearway Energy, Inc. (Class C)",accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
-CWEN-A,"Clearway Energy, Inc. (Class A)",accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
+CWEN,"Clearway Energy, Inc.",accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
 CWK,Cushman & Wakefield plc,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
 CWST,"Casella Waste Systems, Inc.",accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 CWT,California Water Service Group,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
@@ -4078,7 +4077,8 @@ ROG,Rogers Corporation,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
 RRR,"Red Rock Resorts, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 RSI,"Rush Street Interactive, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 RUN,Sunrun,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
-RUSHA,Rush Enterprises,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+RUSHA,Rush Enterprises (Class A),accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+RUSHB,Rush Enterprises (Class B),accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 RXO,"RXO, Inc.",accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 SAFE,"Safehold, Inc.",accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
 SABR,Sabre,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
