@@ -43930,3 +43930,90 @@ id,fecha,ticker,nombre,tipo,puntaje,cierre_local,moneda,cierre_clp,origen,regist
 2026-12-08|HPE|tendencia,2026-12-08,HPE,Hewlett Packard Enterprise,tendencia,95.359,47.18,USD,48496.8,vivo,2026-12-09 07:02,48.8
 2026-12-08|QPOWER.NS|tendencia,2026-12-08,QPOWER.NS,Quality Power El,tendencia,90.28,1754.9,INR,19453.6,tardia,2026-12-09 07:02,69
 2026-12-08|089860.KS|tendencia,2026-12-08,089860.KS,"LOTTE rental co.,ltd.",tendencia,89.475,58200,KRW,45607.9,tardia,2026-12-09 07:02,63.7
+2026-12-09|HRB|corto,2026-12-09,HRB,H&R Block,corto,27.776,51.94,USD,53379.3,vivo,2026-12-10 10:47,64.3
+2026-12-09|003550.KS|corto,2026-12-09,003550.KS,LG Corp.,corto,26.076,108500,KRW,84650.4,tardia,2026-12-10 10:47,67.9
+2026-12-09|QNST|corto,2026-12-09,QNST,"QuinStreet, Inc.",corto,25.138,22.45,USD,23072.1,vivo,2026-12-10 10:47,74.8
+2026-12-09|OC|corto,2026-12-09,OC,Owens Corning,corto,23.808,136.99,USD,140786,vivo,2026-12-10 10:47,68.1
+2026-12-09|3697.T|corto,2026-12-09,3697.T,SHIFT Inc.,corto,18.537,1248,JPY,7979.53,tardia,2026-12-10 10:47,63.4
+2026-12-09|RXO|grandes,2026-12-09,RXO,"RXO, Inc.",grandes,0.928,29.52,USD,30338,vivo,2026-12-10 10:47,64.3
+2026-12-09|NSIT|grandes,2026-12-09,NSIT,"Insight Enterprises, Inc.",grandes,0.888,173.21,USD,178010,vivo,2026-12-10 10:47,57.2
+2026-12-09|TRGP|grandes,2026-12-09,TRGP,Targa Resources,grandes,0.869,312.59,USD,321252,vivo,2026-12-10 10:47,61.6
+2026-12-09|DGX|grandes,2026-12-09,DGX,Quest Diagnostics,grandes,0.864,269.91,USD,277389,vivo,2026-12-10 10:47,64.3
+2026-12-09|RPRX|grandes,2026-12-09,RPRX,Royalty Pharma plc,grandes,0.863,71.69,USD,73676.5,vivo,2026-12-10 10:47,63.6
+2026-12-09|TGTX|grandes,2026-12-09,TGTX,"TG Therapeutics, Inc.",grandes,0.861,69.73,USD,71662.2,vivo,2026-12-10 10:47,60.5
+2026-12-09|CHYM|grandes,2026-12-09,CHYM,Chime Financial,grandes,0.845,36.74,USD,37758.1,vivo,2026-12-10 10:47,72.3
+2026-12-09|ROIV|grandes,2026-12-09,ROIV,Roivant Sciences Ltd.,grandes,0.842,45.8,USD,47069.1,vivo,2026-12-10 10:47,66.1
+2026-12-09|HAS|grandes,2026-12-09,HAS,Hasbro,grandes,0.842,120.2,USD,123531,vivo,2026-12-10 10:47,63.8
+2026-12-09|CPAY|grandes,2026-12-09,CPAY,Corpay,grandes,0.82,460.93,USD,473702,vivo,2026-12-10 10:47,60
+2026-12-09|APLE|lista,2026-12-09,APLE,"Apple Hospitality REIT, Inc.",lista,0.968,20.32,USD,20883.1,vivo,2026-12-10 10:47,70.3
+2026-12-09|MAHABANK.NS|lista,2026-12-09,MAHABANK.NS,Bank of Maharashtra,lista,0.945,105.7,INR,1173.83,tardia,2026-12-10 10:47,73.5
+2026-12-09|ORNBV.HE|lista,2026-12-09,ORNBV.HE,Orion Oyj,lista,0.93,106.5,EUR,118930,tardia,2026-12-10 10:47,67.8
+2026-12-09|NAVINFLUOR.NS|lista,2026-12-09,NAVINFLUOR.NS,Navin Fluorine International Limited,lista,0.929,11508,INR,127800,tardia,2026-12-10 10:47,77.4
+2026-12-09|VSTS|lista,2026-12-09,VSTS,Vestis,lista,0.92,16.24,USD,16690,vivo,2026-12-10 10:47,64.8
+2026-12-09|BAMNB.AS|lista,2026-12-09,BAMNB.AS,Koninklijke BAM Groep nv,lista,0.919,14.05,EUR,15689.8,tardia,2026-12-10 10:47,66.6
+2026-12-09|RXO|lista,2026-12-09,RXO,"RXO, Inc.",lista,0.912,29.52,USD,30338,vivo,2026-12-10 10:47,64.3
+2026-12-09|VAC|lista,2026-12-09,VAC,Marriott Vacations Worldwide,lista,0.903,120.66,USD,124003,vivo,2026-12-10 10:47,62.9
+2026-12-09|HSX.L|lista,2026-12-09,HSX.L,Hiscox Ltd,lista,0.898,2022,GBP,27048.5,tardia,2026-12-10 10:47,64.6
+2026-12-09|SPM.MI|lista,2026-12-09,SPM.MI,Saipem,lista,0.893,5.256,EUR,5869.44,tardia,2026-12-10 10:47,73.2
+2026-12-09|APLE|mercado,2026-12-09,APLE,"Apple Hospitality REIT, Inc.",mercado,0.968,20.32,USD,20883.1,vivo,2026-12-10 10:47,70.3
+2026-12-09|VSTS|mercado,2026-12-09,VSTS,Vestis,mercado,0.92,16.24,USD,16690,vivo,2026-12-10 10:47,64.8
+2026-12-09|RXO|mercado,2026-12-09,RXO,"RXO, Inc.",mercado,0.912,29.52,USD,30338,vivo,2026-12-10 10:47,64.3
+2026-12-09|MAHABANK.NS|mercado,2026-12-09,MAHABANK.NS,Bank of Maharashtra,mercado,0.945,105.7,INR,1173.83,tardia,2026-12-10 10:47,73.5
+2026-12-09|NAVINFLUOR.NS|mercado,2026-12-09,NAVINFLUOR.NS,Navin Fluorine International Limited,mercado,0.929,11508,INR,127800,tardia,2026-12-10 10:47,77.4
+2026-12-09|LAURUSLABS.NS|mercado,2026-12-09,LAURUSLABS.NS,Laurus Labs Limited,mercado,0.894,2715.5,INR,30156.4,tardia,2026-12-10 10:47,70.2
+2026-12-09|ORNBV.HE|mercado,2026-12-09,ORNBV.HE,Orion Oyj,mercado,0.93,106.5,EUR,118930,tardia,2026-12-10 10:47,67.8
+2026-12-09|BAMNB.AS|mercado,2026-12-09,BAMNB.AS,Koninklijke BAM Groep nv,mercado,0.919,14.05,EUR,15689.8,tardia,2026-12-10 10:47,66.6
+2026-12-09|HSX.L|mercado,2026-12-09,HSX.L,Hiscox Ltd,mercado,0.898,2022,GBP,27048.5,tardia,2026-12-10 10:47,64.6
+2026-12-09|2466.TW|mercado,2026-12-09,2466.TW,Cosmo Electronics Corporation,mercado,0.841,409.5,TWD,12768.2,tardia,2026-12-10 10:47,56.6
+2026-12-09|2395.TW|mercado,2026-12-09,2395.TW,"Advantech Co., Ltd.",mercado,0.776,673,TWD,20984,tardia,2026-12-10 10:47,59.6
+2026-12-09|9933.TW|mercado,2026-12-09,9933.TW,CTCI Corporation,mercado,0.768,60.6,TWD,1889.5,tardia,2026-12-10 10:47,65.9
+2026-12-09|028050.KS|mercado,2026-12-09,028050.KS,"Samsung E&A Co., Ltd.",mercado,0.802,67600,KRW,52740.7,tardia,2026-12-10 10:47,61.2
+2026-12-09|192820.KS|mercado,2026-12-09,192820.KS,"Cosmax, Inc.",mercado,0.716,332000,KRW,259022,tardia,2026-12-10 10:47,64.5
+2026-12-09|005830.KS|mercado,2026-12-09,005830.KS,"DB Insurance Co., Ltd.",mercado,0.62,175600,KRW,137001,tardia,2026-12-10 10:47,56.2
+2026-12-09|0669.HK|mercado,2026-12-09,0669.HK,Techtronic Industries Company Limited,mercado,0.792,144.7,HKD,18989.7,tardia,2026-12-10 10:47,58.8
+2026-12-09|0019.HK|mercado,2026-12-09,0019.HK,Swire Pacific Limited,mercado,0.788,108.3,HKD,14212.7,tardia,2026-12-10 10:47,48.5
+2026-12-09|2319.HK|mercado,2026-12-09,2319.HK,China Mengniu Dairy Company Limited,mercado,0.745,22.72,HKD,2981.66,tardia,2026-12-10 10:47,59.5
+2026-12-09|2810.T|mercado,2026-12-09,2810.T,House Foods Group Inc.,mercado,0.714,4904,JPY,31355.5,tardia,2026-12-10 10:47,59.5
+2026-12-09|9831.T|mercado,2026-12-09,9831.T,"Yamada Holdings Co., Ltd.",mercado,0.698,839,JPY,5364.44,tardia,2026-12-10 10:47,61.6
+2026-12-09|8725.T|mercado,2026-12-09,8725.T,"MS&AD Insurance Group Holdings, Inc.",mercado,0.693,5350,JPY,34207.1,tardia,2026-12-10 10:47,54
+2026-12-09|AVAV|ola_hoy,2026-12-09,AVAV,AeroVironment,ola_hoy,89.898,140.05,USD,143931,vivo,2026-12-10 10:47,67.6
+2026-12-09|CHWY|ola_hoy,2026-12-09,CHWY,Chewy,ola_hoy,75.832,26.38,USD,27111,vivo,2026-12-10 10:47,75
+2026-12-09|MRO.L|ola_hoy,2026-12-09,MRO.L,Melrose Industries PLC,ola_hoy,59.138,655.2,GBP,8764.68,tardia,2026-12-10 10:47,84.4
+2026-12-09|TUI1.DE|ola_hoy,2026-12-09,TUI1.DE,TUI,ola_hoy,21.554,7.438,EUR,8306.1,tardia,2026-12-10 10:47,61.3
+2026-12-09|VAC|ola_hoy,2026-12-09,VAC,Marriott Vacations Worldwide,ola_hoy,20.828,120.66,USD,124003,vivo,2026-12-10 10:47,62.9
+2026-12-09|6957.TW|ola_hoy,2026-12-09,6957.TW,"Horizon Fixture Group Co., Ltd.",ola_hoy,20.35,528,TWD,16463,tardia,2026-12-10 10:47,66.1
+2026-12-09|TYRES.HE|ola_hoy,2026-12-09,TYRES.HE,Nokian Renkaat Oyj,ola_hoy,19.969,13.99,EUR,15622.8,tardia,2026-12-10 10:47,58.8
+2026-12-09|SAX.DE|ola_hoy,2026-12-09,SAX.DE,Ströer,ola_hoy,18.59,43.9,EUR,49023.7,tardia,2026-12-10 10:47,73.6
+2026-12-09|012330.KS|ola_hoy,2026-12-09,012330.KS,"Hyundai Mobis Co.,Ltd",ola_hoy,18.189,376500,KRW,293741,tardia,2026-12-10 10:47,58.3
+2026-12-09|IHP.L|ola_hoy,2026-12-09,IHP.L,IntegraFin Holdings,ola_hoy,17.037,398.5,GBP,5330.78,tardia,2026-12-10 10:47,66.3
+2026-12-09|CHWY|ola_semana,2026-12-09,CHWY,Chewy,ola_semana,52.427,26.38,USD,27111,vivo,2026-12-10 10:47,75
+2026-12-09|AVAV|ola_semana,2026-12-09,AVAV,AeroVironment,ola_semana,50.361,140.05,USD,143931,vivo,2026-12-10 10:47,67.6
+2026-12-09|MRO.L|ola_semana,2026-12-09,MRO.L,Melrose Industries PLC,ola_semana,46.274,655.2,GBP,8764.68,tardia,2026-12-10 10:47,84.4
+2026-12-09|COHANCE.NS|ola_semana,2026-12-09,COHANCE.NS,Cohance Lifescie,ola_semana,35.38,572.15,INR,6353.9,tardia,2026-12-10 10:47,77.6
+2026-12-09|002380.KS|ola_semana,2026-12-09,002380.KS,KCC Corporation,ola_semana,31.303,459000,KRW,358106,tardia,2026-12-10 10:47,69.3
+2026-12-09|OLAELEC.NS|ola_semana,2026-12-09,OLAELEC.NS,Ola Electric Mob,ola_semana,30.461,33.97,INR,377.247,tardia,2026-12-10 10:47,53.9
+2026-12-09|6919.TW|ola_semana,2026-12-09,6919.TW,"Caliway Biopharmaceuticals Co., Ltd.",ola_semana,28.734,80.1,TWD,2497.51,tardia,2026-12-10 10:47,61.1
+2026-12-09|KPITTECH.NS|ola_semana,2026-12-09,KPITTECH.NS,Kpit Technologie,ola_semana,28.08,588,INR,6529.92,tardia,2026-12-10 10:47,70.1
+2026-12-09|004020.KS|ola_semana,2026-12-09,004020.KS,Hyundai Steel Company,ola_semana,26.686,31500,KRW,24575.9,tardia,2026-12-10 10:47,65.7
+2026-12-09|489790.KS|ola_semana,2026-12-09,489790.KS,"Hanwha Vision CO.,LTD",ola_semana,26.599,45500,KRW,35498.5,tardia,2026-12-10 10:47,60.3
+2026-12-09|PETS.L|pre_ola,2026-12-09,PETS.L,Pets at Home,pre_ola,5.653,288.8,GBP,3863.31,tardia,2026-12-10 10:47,67.9
+2026-12-09|TRST.L|pre_ola,2026-12-09,TRST.L,Trustpilot,pre_ola,5.63,277.2,GBP,3708.14,tardia,2026-12-10 10:47,59.9
+2026-12-09|ANTHEM.NS|pre_ola,2026-12-09,ANTHEM.NS,Anthem Biosciences Limited,pre_ola,5.3,1041.8,INR,11569.5,tardia,2026-12-10 10:47,62.2
+2026-12-09|IDL.PA|pre_ola,2026-12-09,IDL.PA,ID Logistics Group SA,pre_ola,5.3,404,EUR,451152,tardia,2026-12-10 10:47,74.1
+2026-12-09|4722.T|pre_ola,2026-12-09,4722.T,Future Corp,pre_ola,5.226,2433,JPY,15556.3,tardia,2026-12-10 10:47,61
+2026-12-09|0135.HK|pre_ola,2026-12-09,0135.HK,Kunlun Energy Company Limited,pre_ola,5.218,7.685,HKD,1008.54,tardia,2026-12-10 10:47,53.1
+2026-12-09|SHOT.ST|pre_ola,2026-12-09,SHOT.ST,Scandic Hotels Group AB (publ),pre_ola,5.187,111.1,SEK,11035.9,tardia,2026-12-10 10:47,74.9
+2026-12-09|PEAB-B.ST|pre_ola,2026-12-09,PEAB-B.ST,Peab AB (publ),pre_ola,5.184,100.8,SEK,10012.8,tardia,2026-12-10 10:47,61.8
+2026-12-09|MRC.L|pre_ola,2026-12-09,MRC.L,Mercantile Investment Trust,pre_ola,5.147,281.5,GBP,3765.66,tardia,2026-12-10 10:47,57.2
+2026-12-09|BAMNB.AS|pre_ola,2026-12-09,BAMNB.AS,Koninklijke BAM Groep nv,pre_ola,5.133,14.05,EUR,15689.8,tardia,2026-12-10 10:47,66.6
+2026-12-09|VAC|recomendada,2026-12-09,VAC,Marriott Vacations Worldwide,recomendada,0.903,120.66,USD,124003,vivo,2026-12-10 10:47,62.9
+2026-12-09|CPPLUS.NS|tendencia,2026-12-09,CPPLUS.NS,Aditya Infotech Limited,tendencia,181.976,4528.5,INR,50290.4,tardia,2026-12-10 10:47,68.1
+2026-12-09|6957.TW|tendencia,2026-12-09,6957.TW,"Horizon Fixture Group Co., Ltd.",tendencia,138.462,528,TWD,16463,tardia,2026-12-10 10:47,66.1
+2026-12-09|VAC|tendencia,2026-12-09,VAC,Marriott Vacations Worldwide,tendencia,127.232,120.66,USD,124003,vivo,2026-12-10 10:47,62.9
+2026-12-09|OVH.PA|tendencia,2026-12-09,OVH.PA,OVH Groupe S.A.,tendencia,117.257,15.73,EUR,17565.9,tardia,2026-12-10 10:47,60.8
+2026-12-09|2805.T|tendencia,2026-12-09,2805.T,S & B Foods Inc,tendencia,114.028,7370,JPY,47122.7,tardia,2026-12-10 10:47,52.7
+2026-12-09|RXO|tendencia,2026-12-09,RXO,"RXO, Inc.",tendencia,97.734,29.52,USD,30338,vivo,2026-12-10 10:47,64.3
+2026-12-09|180640.KS|tendencia,2026-12-09,180640.KS,Hanjin Kal,tendencia,95.253,205500,KRW,160329,tardia,2026-12-10 10:47,47.5
+2026-12-09|2359.HK|tendencia,2026-12-09,2359.HK,"WuXi AppTec Co., Ltd.",tendencia,94.388,190.7,HKD,25026.5,tardia,2026-12-10 10:47,47.5
+2026-12-09|DHER.DE|tendencia,2026-12-09,DHER.DE,Delivery Hero,tendencia,93.123,37.83,EUR,42245.2,tardia,2026-12-10 10:47,63.4
+2026-12-09|UNIMECH.NS|tendencia,2026-12-09,UNIMECH.NS,Unimech Aerospac,tendencia,91.741,1955.1,INR,21712,tardia,2026-12-10 10:47,61.5
