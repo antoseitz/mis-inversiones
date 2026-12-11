@@ -168,6 +168,8 @@ def estado_universo(p, f, info, acciones, lista_hoy):
                   "mo": r4(f["mom"].at[hoy, t] / 100), "rs": r4(f["rsi"].at[hoy, t], 1),
                   "vx": r4(f["volx"].at[hoy, t], 2), "dm": r4(f["dist52"].at[hoy, t] / 100),
                   "lq": r4(f["liq"].at[hoy, t], 2)}
+        if f["vol20"].at[hoy, t] < config.VOL_MIN_CONGELADA:
+            out[t]["cg"] = 1    # precio congelado: probable compra en efectivo pendiente
     return out
 
 

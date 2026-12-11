@@ -208,7 +208,9 @@ async function verNoticias(t, nombre) {
     <div id="nt-cuerpo"><p class="sub">Cargando…</p></div><span class="faint" style="font-size:12px">Titulares de Yahoo Finanzas (en inglés). Cuando lees una noticia, el precio normalmente ya reaccionó: úsalas para entender por qué se mueve, no para comprar o vender apurado.</span></div></div>`;
   $("#cerrar").onclick = () => $("#modal").innerHTML = "";
   $("#modal-fondo").onclick = e => { if (e.target.id === "modal-fondo") $("#modal").innerHTML = ""; };
-  $("#nt-cuerpo").innerHTML = listaNoticias(await noticiasDe(t));
+  const L = await noticiasDe(t);
+  if (L) FUSION[t] = { hora: Date.now(), hits: L.filter(n => (!n.ts || Date.now() / 1000 - n.ts < 120 * 86400) && RE_COMPRA.test(n.titulo || "")) };
+  $("#nt-cuerpo").innerHTML = avisoFusion(t) + listaNoticias(L);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-not]"); if (b) { e.preventDefault(); verNoticias(b.dataset.not, b.dataset.nom); } });
 function rsiSerie(c, n = 14) {
@@ -579,6 +581,7 @@ function tarjetaCompra(a, pm) {
       <div><span>Volumen hoy</span><b data-lv="volhoy" data-tk="${esc(a.ticker)}" data-prom="${a.vol_prom || 0}">–</b></div><div><span>Movimiento hoy</span><b data-lv="dia" data-tk="${esc(a.ticker)}">–</b></div></div>
     <div class="note" style="font-size:12.5px">${porQue(a)}</div>
     ${entradaRsi(a)}
+    <div data-fusion="${esc(a.ticker)}">${avisoFusion(a.ticker)}</div>
     <div data-lv="aviso" data-tk="${esc(a.ticker)}" data-div="${a.divisor}" data-ma="${a.ma200 || 0}"></div>
     <div class="row">${rsiChip(a.rsi)}<span data-yh="${esc(a.ticker)}"></span>${resChip(a.resultados)}${a.volx >= 2 ? '<span class="chip warn" title="Se transó más del doble de lo normal: algo pasó (noticia, resultados…)">volumen inusual</span>' : ""}</div>
     ${em && em.n ? `<span class="faint" style="font-size:12px">Esta regla en ${esc(a.mercado)}: ${pctS(em.media_neta)} neto promedio a 3 meses, positiva ${pct(em.pct_ganadoras, 0)} de las veces (${num(em.n)} casos)</span>` : ""}
@@ -711,7 +714,7 @@ function consejo(x, u, dias) {
   if (u.k !== "accion") return ["ETF", "ETF (mercado completo): la regla de momentum no aplica. Mantener según tu plan."];
   if (u.e === "sin datos") return ["sin datos", "Le falta historia de precios para aplicar la regla (por ejemplo, salió a bolsa hace poco)."];
   if (u.e === "considerar vender") return ["considerar vender", "Ya no cumple la regla: cayó bajo su promedio de 200 días o su fuerza quedó en el 35% más bajo."];
-  if (u.e === "precio congelado") return ["precio congelado", "Su precio casi no se mueve (menos de 8% de volatilidad anual). Casi siempre es porque otra empresa ofreció comprarla en efectivo: el precio queda pegado a la oferta y ya no tiene de dónde subir. Revisa las noticias (📰): si es eso, la ganancia que queda es la diferencia con el precio de la oferta."];
+  if (u.e === "precio congelado" || u.cg) return ["precio congelado", "Su precio casi no se mueve (menos de 8% de volatilidad anual). Casi siempre es porque otra empresa ofreció comprarla en efectivo: el precio queda pegado a la oferta y ya no tiene de dónde subir. Revisa las noticias (📰): si es eso, la ganancia que queda es la diferencia con el precio de la oferta."];
   if (dias >= 91 && !u.l) return ["plazo cumplido: revisar", "Pasaron ~3 meses y ya no está en la lista de hoy: considera cambiarla por una de la lista."];
   if (dias >= 91) return ["mantener", "Pasaron ~3 meses pero sigue en la lista: no vale la pena pagar la comisión de cambiarla."];
   return ["mantener", u.l ? "Sigue en la recomendación de hoy." : "Sigue cumpliendo la regla."];
@@ -744,6 +747,7 @@ function pintarCarteraDatos() {
       ${f.q ? spark(f.q.v, f.q.pc) : ""}
       <div class="row mono" style="justify-content:space-between;font-size:12px"><span>${dinS(f, f.pHoy)} hoy</span><span>desde la compra ${pctS(f.valor != null ? f.valor / f.x.pagado - 1 : null)}</span></div>
       <span class="faint" style="font-size:12px">${esc(f.c[1])}</span>
+      <div data-fusion="${esc(f.x.ticker)}">${avisoFusion(f.x.ticker)}</div>
       <div class="row"><button class="btn small" data-graf="${esc(f.x.ticker)}" data-nom="${esc(f.u?.n || "")}">📈 Gráfico</button><button class="btn small" data-not="${esc(f.x.ticker)}" data-nom="${esc(f.u?.n || "")}">📰 Noticias</button></div></div></div>`).join("");
   const t = $("#hoy-tengo");
   if (t) t.innerHTML = C.posiciones.length ? `<div class="panel"><header><h2>📡 Cómo va lo que tengo</h2><span class="sub">verde = sube vs el cierre anterior (línea punteada)</span></header><div class="grid g3">${cards}</div></div>` : "";
@@ -1097,14 +1101,15 @@ function tablaExplorar(todos) {
   const por = 100, pags = Math.max(1, Math.ceil(L.length / por)); EX.pag = Math.min(EX.pag, pags - 1);
   const V = L.slice(EX.pag * por, EX.pag * por + por);
   EX_VISIBLES = V.map(([t]) => t); clearTimeout(EX_T); EX_T = setTimeout(refrescar, 400);
-  const est = e => e ? `<span class="chip ${ESTADO[e] || ""}">${esc(e === "considerar vender" ? "débil" : e === "mantener" ? "fuerte" : e)}</span>` : "";
+  const est = (e, t) => (e ? `<span class="chip ${ESTADO[e] || ""}">${esc(e === "considerar vender" ? "débil" : e === "mantener" ? "fuerte" : e)}</span>` : "")
+    + (U?.i[t]?.cg ? ' <span class="chip warn" title="Precio casi sin movimiento: suele ser una empresa con oferta de compra en efectivo pendiente (como OGN)">⚠️ ¿la compran?</span>' : "");
   $("#ex-tabla").innerHTML = `${EX._sinResultado ? `<div class="box-info">No encuentro "<b>${esc(EX._sinResultado)}</b>". Puede que no esté en el universo o que la casilla "Solo las que puedo comprar" la esté ocultando. Para agregarla: en GitHub, edita <span class="mono">universo/extra.txt</span> y escribe el código en una línea (ej. <span class="mono">9532 JP</span> o <span class="mono">9532.T</span>); entra en la próxima corrida de "Diario".</div>` : ""}<p class="sub" style="font-size:12px">${num(L.length)} resultados. "Fuerte" = sobre su promedio de 200 días y con momentum fuera del 35% más bajo (la misma regla de ③). Haz clic en una columna para ordenar por ella. Sin búsqueda se ocultan las que casi no se transan (menos de US$300.000 al día). Precio y "Hoy" se actualizan en vivo cada 30 s (si la bolsa está cerrada, muestran su último día); el resto de las columnas es al cierre del ${esc(U?.fecha || "")}.</p>
     <div class="tabla"><table><thead><tr><th class="izq">Acción</th><th class="izq">Mercado</th><th class="izq">Dónde</th>${[["px", "Precio (vivo)"], ["d1", "Hoy"], ["d5", "5 días"], ["m1", "1 mes"], ["y1", "12 meses"], ["rs", "RSI"], ["vx", "Volumen"], ["dm", "Bajo máx."]].map(([k, n]) => `<th class="ord" data-col="${k}" title="Ordenar">${n}${EX.ord === k || (k === "rs" && EX.ord === "rsb") ? (EX.ord === "rsb" ? " ↑" : " ↓") : ""}</th>`).join("")}<th class="izq">Regla</th><th></th></tr></thead><tbody>
     ${V.map(([t, u]) => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(t)}</span> <span class="sub">${esc((u.n || "").slice(0, 28))}</span>${u.l ? ' <span class="chip good">en la lista</span>' : ""}${enTendencia(t) ? ' <span class="chip warn" title="Aparece en Reddit, StockTwits o entre las más buscadas de Yahoo">🔥</span>' : ""} <span data-yh="${esc(t)}"></span></td>
       <td class="izq sub">${esc(u.mk)}</td><td class="izq">${u.w ? u.w.split("|").map(d => `<span class="chip ${d.endsWith("?") ? "warn" : "info"}">${esc(d)}</span>`).join(" ") : '<span class="faint">no disponible</span>'}</td>
       <td class="mono"><span data-lv="px" data-tk="${esc(t)}" data-div="${u.d || 1}">${num(u.px, dec(u.px))}</span> <span class="faint">${esc(u.m)}</span></td><td class="mono" data-lv="dia" data-tk="${esc(t)}">${pctS(u.d1)}</td><td class="mono">${pctS(u.d5)}</td><td class="mono">${pctS(u.m1)}</td><td class="mono">${pctS(u.y1, 0)}</td>
       <td class="mono">${u.rs == null ? "–" : `<span class="${u.rs >= 70 ? "down" : u.rs <= 30 ? "up" : ""}">${num(u.rs)}</span>`}</td><td class="mono">${volTxt(u.vx)}</td><td class="mono">${pct(u.dm, 0)}</td>
-      <td class="izq">${est(u.e)}</td><td><button class="btn small" data-graf="${esc(t)}" data-nom="${esc(u.n)}">📈</button> <button class="btn small" data-not="${esc(t)}" data-nom="${esc(u.n)}">📰</button></td></tr>`).join("")}
+      <td class="izq">${est(u.e, t)}</td><td><button class="btn small" data-graf="${esc(t)}" data-nom="${esc(u.n)}">📈</button> <button class="btn small" data-not="${esc(t)}" data-nom="${esc(u.n)}">📰</button></td></tr>`).join("")}
     </tbody></table></div>
     <div class="row" style="justify-content:center">${EX.pag > 0 ? `<button class="btn small" id="ex-ant">← Anteriores</button>` : ""}<span class="sub">página ${EX.pag + 1} de ${pags}</span>${EX.pag < pags - 1 ? `<button class="btn small" id="ex-sig">Siguientes →</button>` : ""}</div>`;
   document.querySelectorAll("#ex-tabla th.ord").forEach(th => th.onclick = () => {
@@ -1285,17 +1290,41 @@ function htmlParaHoy() {
     for (const a of pool) { if (out.length >= 5 || vistos.has(a.ticker)) continue; vistos.add(a.ticker);
       const d = dondeDe(a).map(x => x.replace("?", "")), esEu = (a.mercado || "") === "Europa";
       if (!d.includes(app) || (eu_ !== esEu) || dondeDe(a).every(x => x.endsWith("?"))) continue;
-      const [s, txt] = estadoVivo(a); if (s === "no") continue; out.push({ a, s, txt }); }
+      if (U?.i[a.ticker]?.cg) continue;
+      const [s0, txt0] = estadoVivo(a); if (s0 === "no") continue;
+      const fu = FUSION[a.ticker]?.hits?.length, s = fu ? "parte" : s0, txt = fu ? "⚠️ hay titulares de compra/fusión: revisa 📰 antes" : txt0;
+      out.push({ a, s, txt }); }
     return out;
   };
   const caja = (titulo, cierre, L, app) => `<div class="dec"><div class="bar ${cierre.abierta ? "a-buy" : "a-wait"}">${esc(titulo)}<span class="sc">${cierre.finde ? "fin de semana" : cierre.abierta ? `cierra ${cierre.horaChile} (en ${Math.floor(cierre.falta / 60)} h ${cierre.falta % 60} min)` : cierre.falta <= 0 ? "ya cerró hoy" : "aún no abre"}</span></div><div class="body">
-      ${L.length ? L.map(({ a, s, txt }) => `<div class="row" style="justify-content:space-between"><span><span class="tk" style="font-size:14px">${esc(a.ticker)}</span> <span class="sub">${esc((a.nombre || "").slice(0, 22))}</span></span><span class="chip ${s === "si" ? "good" : "warn"}">${s === "si" ? "comprar" : "por partes"}</span></div><span class="faint" style="font-size:11.5px;margin-top:-4px">${txt}</span>`).join("") : `<span class="sub">Ninguna de la lista pasa la revisión en vivo ahora.</span>`}
+      ${L.length ? L.map(({ a, s, txt }) => `<div class="row" style="justify-content:space-between"><span><span class="tk" style="font-size:14px">${esc(a.ticker)}</span> <span class="sub">${esc((a.nombre || "").slice(0, 22))}</span></span><span class="chip ${s === "si" ? "good" : "warn"}">${s === "si" ? "comprar" : FUSION[a.ticker]?.hits?.length ? "revisar" : "por partes"}</span></div><span class="faint" style="font-size:11.5px;margin-top:-4px">${txt}</span>`).join("") : `<span class="sub">Ninguna de la lista pasa la revisión en vivo ahora.</span>`}
       ${!cierre.abierta && cierre.falta <= 0 ? `<span class="sub">Si no alcanzaste, la lista de mañana sale después del cierre de Nueva York.</span>` : ""}</div></div>`;
   return `${fed ? `<div class="box-mal">Hoy decide la Fed (16:00 hora de Chile): espera el anuncio antes de comprar en EE.UU.</div>` : ""}
     <div class="grid g3">${caja("FINTUAL · EE.UU.", ny, elegir("Fintual", false), "Fintual")}${caja("XTB · EE.UU.", ny, elegir("XTB", false), "XTB")}${caja("XTB · EUROPA", eu, elegir("XTB", true), "XTB")}</div>
     <span class="faint" style="font-size:12px">La lista sale del cierre anterior (${esc(H.fecha)}) y aquí se revisa con el precio en vivo: se saca la que cae bajo su promedio de 200 días y entra la siguiente; "por partes" si ya subió mucho hoy o está recalentada. Lo ideal es comprar en la última hora antes del cierre. Plazo ~3 meses.</span>`;
 }
 function pintarParaHoy() { const el = $("#para-hoy"); if (el && H) el.innerHTML = htmlParaHoy(); }
+
+
+/* ---------------- alerta de compra/fusión pendiente (como OGN) ---------------- */
+// Dos señales: 1) precio "congelado" (volatilidad de 20 dias bajo 8% anual, viene en los datos: u.cg)
+// 2) titulares recientes que hablan de compra, fusion u oferta (se revisan en vivo, cada 6 h por accion)
+const RE_COMPRA = /\b(to be acquired|to acquire|acquires|acquired by|acquisition of|agrees? to (buy|be bought|sell itself)|buyout|take[- ]private|go(ing)? private|merger agreement|definitive agreement|tender offer|per share in cash|all[- ]cash (deal|offer|transaction)|takeover (bid|offer)|bought out)\b/i;
+const FUSION = {};
+async function revisarFusion(t) {
+  if (!VIVO || FUSION[t] && Date.now() - FUSION[t].hora < 6 * 3600e3) return;
+  FUSION[t] = { hora: Date.now(), cargando: true };
+  const L = await noticiasDe(t) || [];
+  const hits = L.filter(n => (!n.ts || Date.now() / 1000 - n.ts < 120 * 86400) && RE_COMPRA.test(n.titulo || ""));
+  FUSION[t] = { hora: Date.now(), hits };
+  pintarFusion();
+}
+function avisoFusion(t) {
+  const u = U?.i[t], f = FUSION[t], n = f?.hits?.length || 0;
+  if (!u?.cg && !n) return "";
+  return `<div class="box-mal" style="font-size:12.5px;padding:8px 10px"><b>⚠️ ¿La están comprando?</b> ${u?.cg ? "Su precio casi no se mueve (como OGN antes de la compra de Sun Pharma). " : ""}${n ? `Hay titulares de compra o fusión: <a href="${esc(f.hits[0].link)}" target="_blank" rel="noopener">${esc(f.hits[0].titulo)}</a>. ` : ""}Si otra empresa ofreció comprarla en efectivo, el precio queda pegado a la oferta: casi no queda ganancia y, si la compra se cae, puede caer fuerte. Revisa antes de comprar (si ella es la compradora, no aplica).</div>`;
+}
+function pintarFusion() { document.querySelectorAll("[data-fusion]").forEach(el => { el.innerHTML = avisoFusion(el.dataset.fusion); }); }
 
 /* ---------------- navegación ---------------- */
 const RENDER = { hoy: renderHoy, comprar: renderComprar, cartera: () => {}, dolar: renderDolar, mercados: renderMercados, acierta: renderAcierta, corto: renderCorto, explorar: renderExplorar };
@@ -1321,6 +1350,11 @@ Promise.all([cargar("hoy.json"), cargar("marcador.json"), cargar("universo.json"
   $("#pie").innerHTML += ` Generado ${esc(H.generado_utc)} UTC.`;
   refrescar(); setInterval(refrescar, 30000);
   cargarYahoo(); setInterval(cargarYahoo, 300000);
+  // revisa titulares de compra/fusion de tus acciones y de las listas, de a una (cada 6 h)
+  const revisarTodas = async () => { const C = H.cartera || {};
+    const ts = [...new Set([...leerCartera().posiciones.map(p => p.ticker), ...(C.hoy || []), ...(C.grandes || []), ...(C.corto || []), ...((ORIG.hoy || [])[1] || []).slice(0, 5)].map(x => x.ticker || x))];
+    for (const t of ts) { await revisarFusion(t); await new Promise(r => setTimeout(r, 300)); } pintarParaHoy(); };
+  setTimeout(revisarTodas, 3000); setInterval(revisarTodas, 6 * 3600e3);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
 }).catch(e => { $("#v-hoy").innerHTML = `<div class="box-mal">Todavía no hay datos. Corre el proceso "Diario" en la pestaña Actions de GitHub.</div>`; console.error(e); });
 </script>
