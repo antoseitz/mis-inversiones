@@ -109,9 +109,10 @@ def analizar(d, tipo):
         dif_e, dif_p = fe - base_e, fp - base_p
         estado = "poca evidencia"
         if ne >= MIN_N and np_ >= MIN_N // 2:
-            if dif_e >= MIN_DIF and dif_p > 0:
+            # en la parte de prueba se exige al menos la mitad de la diferencia (no basta con "apenas mejor")
+            if dif_e >= MIN_DIF and dif_p >= MIN_DIF / 2:
                 estado = "se repite"
-            elif dif_e <= -MIN_DIF and dif_p < 0:
+            elif dif_e <= -MIN_DIF and dif_p <= -MIN_DIF / 2:
                 estado = "se repite (en contra)"
             elif abs(dif_e) >= MIN_DIF:
                 estado = "no se repitió"
