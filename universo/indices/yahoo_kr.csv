@@ -40,7 +40,6 @@ simbolo,nombre,moneda,divisor,sector
 051910.KS,"LG Chem, Ltd.",KRW,1,
 267260.KS,"HD Hyundai Electric Co., Ltd.",KRW,1,
 009540.KS,"HD Korea Shipbuilding & Offshore Engineering Co., Ltd.",KRW,1,
-015760.KS,Korea Electric Power Corporation,KRW,1,
 033780.KS,KT&G Corporation,KRW,1,
 003550.KS,LG Corp.,KRW,1,
 003670.KS,"Posco Future M Co., Ltd.",KRW,1,
@@ -298,3 +297,4 @@ simbolo,nombre,moneda,divisor,sector
 000080.KS,"HITEJINRO Co., Ltd.",KRW,1,
 060370.KQ,"LS Marine Solution Co., Ltd.",KRW,1,
 096530.KQ,"Seegene, Inc.",KRW,1,
+005070.KS,"Cosmo Advanced Materials & Technology Co., Ltd.",KRW,1,
