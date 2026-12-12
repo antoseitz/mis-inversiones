@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 import config
-from motor import datos, dolar, fundamentales, modelos, redes, registro, senales
+from motor import olas, datos, dolar, fundamentales, modelos, redes, registro, senales
 
 GARCH = pd.DataFrame()      # volatilidad pronosticada por GARCH(1,1), por instrumento
 
@@ -514,6 +514,10 @@ def main():
     # con el RSI de ese dia, que solo depende de precios hasta ese cierre.
     todas_m = completar_rsi(todas, f)
     marc = registro.marcador(todas_m, res, instr)
+    try:
+        guardar("olas.json", olas.historial(todas_m, res, f, info), compacto=True)
+    except Exception as e:   # el historial de olas es un extra: no debe botar la corrida
+        print(f"historial de olas: no se pudo ({e})")
     cartera = armar_cartera(todas, p, f, info, acciones, marc)
     cartera["hoy"] = seleccion_hoy(cand, p, f, info, grupos)
     # reserva: las siguientes de la misma lista, para que la pagina rellene si marcas que alguna
