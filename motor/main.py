@@ -2,6 +2,7 @@
                    python -m motor.main --sintetico (datos falsos, para probar sin internet)
 """
 import json
+import re
 from pathlib import Path
 import math
 import sys
@@ -456,7 +457,8 @@ def main():
         print(f"GARCH fallo: {ex}")
     cand = senales.candidatos(f, acciones)
     # Chile: acciones de la Bolsa de Santiago (se compran con corredora chilena, fuera de XTB/Fintual)
-    chile = [t for t in p.cierre.columns if t.endswith(".SN") and info.loc[t, "tipo"] == "accion" and activo[t] == 1]
+    chile = [t for t in p.cierre.columns if t.endswith(".SN") and info.loc[t, "tipo"] == "accion" and activo[t] == 1
+             and not t.startswith("CFI") and not re.search(r"fondo|\betf\b", str(info.loc[t, "nombre"]), re.I)]
     if chile:
         cand["chile"] = senales.candidatos_chile(f, chile)
     # ola de resultados: se activa cuando hay fechas de resultados de casi todas las acciones liquidas
