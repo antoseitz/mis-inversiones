@@ -197,10 +197,10 @@ def mercado(t: str, sector: str = "") -> str:
 
 
 def marcador(senales: pd.DataFrame, res: pd.DataFrame, instr: pd.DataFrame = None) -> dict:
-    out = {"tipos": {}, "plazo": config.PLAZO, "veredicto": {}, "por_mercado": {}, "por_rsi": {}}
+    out = {"tipos": {}, "plazo": config.PLAZO, "veredicto": {}, "por_mercado": {}, "por_rsi": {}, "por_dist52": {}}
     if res.empty:
         return out
-    cols = ["id", "tipo", "origen", "fecha", "ticker"] + (["rsi"] if "rsi" in senales else [])
+    cols = ["id", "tipo", "origen", "fecha", "ticker"] + [c for c in ("rsi", "dist52") if c in senales]
     r = res.merge(senales[cols], on="id", how="inner")
     sector = instr.set_index("ticker")["sector"].fillna("").to_dict() if instr is not None else {}
     r["mercado"] = [mercado(t, sector.get(t, "")) for t in r["ticker"]]
@@ -226,8 +226,13 @@ def marcador(senales: pd.DataFrame, res: pd.DataFrame, instr: pd.DataFrame = Non
             rsi = pd.to_numeric(g["rsi"], errors="coerce")
             out["por_rsi"][tipo] = {nom: _stats(g[(rsi >= lo) & (rsi < hi)], h)
                                     for nom, lo, hi in TRAMOS_RSI}
+        if "dist52" in g:
+            d52 = pd.to_numeric(g["dist52"], errors="coerce")
+            out["por_dist52"][tipo] = {nom: _stats(g[(d52 >= lo) & (d52 < hi)], h) for nom, lo, hi in TRAMOS_DIST52}
     return out
 
 
 # Tramos de RSI fijados de antemano (70 = "sobrecompra" de manual)
 TRAMOS_RSI = [("<60", -1, 60), ("60-70", 60, 70), (">=70", 70, 101)]
+# distancia al maximo de 52 semanas (%): en el maximo, cerca, mas lejos
+TRAMOS_DIST52 = [("a menos de 2%", -2, 1), ("2% a 5% abajo", -5, -2), ("5% a 15% abajo", -15, -5), ("más de 15% abajo", -101, -15)]

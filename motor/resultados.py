@@ -103,3 +103,25 @@ def sintetico(acciones, cal, semilla=3) -> pd.DataFrame:
         for i in range(int(rng.integers(0, 63)), len(cal), 63):
             filas.append({"ticker": t, "dia": cal[i].strftime("%Y-%m-%d"), "actualizado": cal[-1].strftime("%Y-%m-%d")})
     return pd.DataFrame(filas, columns=COLS)
+
+
+def proximos(tab: pd.DataFrame, p, dias=14) -> dict:
+    """Proximas publicaciones de resultados (hasta `dias` dias corridos) y como reacciono el precio
+    las veces anteriores: movimiento tipico (promedio del |cambio| ese dia) y cuantas veces subio."""
+    if tab is None or tab.empty:
+        return {}
+    hoy = pd.Timestamp.today().normalize()
+    r1d = p.cierre_bruto.pct_change(fill_method=None)
+    t2 = tab[tab["dia"].fillna("") != ""].copy()
+    t2["d"] = pd.to_datetime(t2["dia"])
+    out = {}
+    for t, x in t2.groupby("ticker"):
+        fut = x[(x["d"] >= hoy) & (x["d"] <= hoy + pd.Timedelta(days=dias))]["d"]
+        if fut.empty:
+            continue
+        pas = [d for d in x[x["d"] < hoy]["d"] if t in r1d.columns and d in r1d.index]
+        mov = [float(r1d.at[d, t]) for d in pas if np.isfinite(r1d.at[d, t])][-8:]
+        out[t] = {"dia": fut.min().strftime("%Y-%m-%d"), "n": len(mov),
+                  "mov": float(np.mean(np.abs(mov))) if mov else None,
+                  "sube": int(sum(m > 0 for m in mov)), "ultimo": mov[-1] if mov else None}
+    return out

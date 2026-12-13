@@ -46,6 +46,7 @@ def limpiar(x):
 
 
 COBERTURA_RES = 0.0
+PROX_RES = {}      # proximas publicaciones de resultados: {ticker: {dia, mov, sube, n, ultimo}}
 
 
 def guardar(nombre, obj, compacto=False):
@@ -101,6 +102,10 @@ def quitar_no_xtb(donde):
 
 def completar_rsi(todas, f):
     t = todas.copy()
+    # distancia al maximo del año el dia de la senal (para medir si conviene comprar cerca del maximo)
+    fechas = pd.to_datetime(t["fecha"])
+    d52 = f["dist52"]
+    t["dist52"] = [d52.at[d, k] if (k in d52.columns and d in d52.index) else np.nan for d, k in zip(fechas, t["ticker"])]
     if "rsi" not in t:
         t["rsi"] = np.nan
     t["rsi"] = pd.to_numeric(t["rsi"], errors="coerce")
@@ -253,12 +258,14 @@ def armar_cartera(todas, p, f, info, acciones, marc):
             "evidencia": {"todas": st.get("todas", {}), "vivo": st.get("vivo", {}),
                           "veredicto": marc["veredicto"].get("recomendada", {}),
                           "por_mercado": marc["por_mercado"].get("recomendada", {}),
-                          "por_rsi": marc["por_rsi"].get("recomendada", {})},
+                          "por_rsi": marc["por_rsi"].get("recomendada", {}),
+                          "por_dist52": marc["por_dist52"].get("recomendada", {})},
             "evidencia_lista": {"todas": marc["tipos"].get("lista", {}).get(str(h), {}).get("todas", {}),
                                 "vivo": marc["tipos"].get("lista", {}).get(str(h), {}).get("vivo", {}),
                                 "veredicto": marc["veredicto"].get("lista", {}),
                                 "por_mercado": marc["por_mercado"].get("lista", {}),
-                                "por_rsi": marc["por_rsi"].get("lista", {})}}
+                                "por_rsi": marc["por_rsi"].get("lista", {}),
+                                "por_dist52": marc["por_dist52"].get("lista", {})}}
 
 
 ETF_MERCADO = {"EE.UU.": "SPY", "Europa": "VGK", "Japón": "EWJ", "Corea": "EWY", "Taiwán": "EWT",
@@ -456,9 +463,12 @@ def main():
     global COBERTURA_RES
     try:
         liq_hoy = f["liq"].iloc[-1]
-        objetivo = [t for t in acciones if (liq_hoy.get(t) or 0) >= config.CORTO_LIQ_MIN]
+        # primero las empresas mas grandes (las que mas mueven el mercado y la gente sigue)
+        objetivo = sorted([t for t in acciones if (liq_hoy.get(t) or 0) >= config.CORTO_LIQ_MIN],
+                          key=lambda t: -(liq_hoy.get(t) or 0))
         tab_r = resultados.sintetico(acciones, cal) if sint else resultados.actualizar(objetivo)
         COBERTURA_RES = resultados.cobertura(tab_r, objetivo)
+        PROX_RES.update(resultados.proximos(tab_r, p))
         print(f"Cobertura de fechas de resultados: {COBERTURA_RES:.0%} de {len(objetivo)}")
         if COBERTURA_RES >= resultados.COBERTURA_MIN:
             cand["ola_resultados"] = resultados.candidatos(f, acciones, tab_r)
@@ -569,7 +579,8 @@ def main():
                                     "vivo": marc["tipos"].get("grandes", {}).get(str(hg), {}).get("vivo", {}),
                                     "veredicto": marc["veredicto"].get("grandes", {}),
                                     "por_mercado": marc["por_mercado"].get("grandes", {}),
-                                    "por_rsi": marc["por_rsi"].get("grandes", {})}
+                                    "por_rsi": marc["por_rsi"].get("grandes", {}),
+                                    "por_dist52": marc["por_dist52"].get("grandes", {})}
     # Chile
     if "chile" in cand:
         larga_cl = senales.lista_del_dia(cand["chile"], cal[-1], grupos, n=config.MAX_POR_DIA["chile"])
@@ -577,7 +588,8 @@ def main():
         hc = config.PLAZO["chile"]
         cartera["evidencia_chile"] = {"todas": marc["tipos"].get("chile", {}).get(str(hc), {}).get("todas", {}),
                                       "vivo": marc["tipos"].get("chile", {}).get(str(hc), {}).get("vivo", {}),
-                                      "por_rsi": marc["por_rsi"].get("chile", {})}
+                                      "por_rsi": marc["por_rsi"].get("chile", {}),
+                                      "por_dist52": marc["por_dist52"].get("chile", {})}
     # corto plazo: las 5 mejores de hoy (misma funcion de seleccion, sin limite por grupo)
     fila_c = list(cand["corto"].loc[cal[-1]].dropna().sort_values(ascending=False).head(config.MAX_POR_DIA["corto"] + 10).items())
     cartera["corto"] = seleccion_hoy(cand, p, f, info, grupos, fila_c[:config.MAX_POR_DIA["corto"]])
@@ -602,6 +614,8 @@ def main():
              + [a for k in ("por_mercado", "por_mercado_reserva") for v in cartera[k].values() for a in v]
              + cartera.get("acciones", []) + cartera.get("anteriores", []))
     fechas_res = {} if sint else datos.proximos_resultados(sorted({a["ticker"] for a in todos}))
+    for t, d in fechas_res.items():
+        PROX_RES.setdefault(t, {"dia": d, "n": 0, "mov": None, "sube": 0, "ultimo": None})
     for a in todos:
         a["resultados"] = fechas_res.get(a["ticker"])
     nuevas_hoy = set(todas.loc[(todas["tipo"] == "recomendada") & (todas["fecha"] == cal[-1].strftime("%Y-%m-%d")), "ticker"])
@@ -665,7 +679,7 @@ def main():
     spy_clp = p.cierre[bm] * p.a_clp[bm]
     guardar("hoy.json", {
         "fecha": hoy, "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
-        "sintetico": sint, "usdclp": p.usdclp.iloc[-1], "cobertura_resultados": COBERTURA_RES,
+        "sintetico": sint, "usdclp": p.usdclp.iloc[-1], "cobertura_resultados": COBERTURA_RES, "proximos_resultados": PROX_RES,
         "usdclp_r1m": p.usdclp.iloc[-1] / p.usdclp.iloc[-22] - 1,
         "spy_clp_r1m": spy_clp.iloc[-1] / spy_clp.iloc[-22] - 1,
         "costos": config.COSTO_POR_LADO,

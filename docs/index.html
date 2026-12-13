@@ -475,6 +475,8 @@ function renderHoy() {
     ${avisoEventos()}
     <div class="box-info" id="lectura-vix">${VIVO ? "Cargando lectura del VIX…" : "Precios en vivo apagados."}</div>
   </div>
+  <div class="panel"><header><h2>📅 Eventos clave de la semana</h2><span class="sub">anuncios, resultados de empresas y qué se comenta en redes</span></header>
+    <div id="eventos-semana">${htmlEventos()}</div></div>
   <div class="panel"><header><h2>🛒 Para comprar hoy, antes del cierre</h2><span class="sub">la lista revisada con el precio en vivo, separada por app</span></header>
     <div id="para-hoy">${htmlParaHoy()}</div></div>
   <div class="panel"><header><h2>📰 Qué está pasando</h2><span class="sub">cómo reacciona el mercado ahora y qué pasó con los anuncios</span></header>
@@ -571,6 +573,12 @@ function tablaRsi(T, plazo) {
     ${Object.entries(T).map(([k, x]) => `<tr><td class="izq">${nom[k] || esc(k)}</td><td class="mono">${x.n ? pctS(x.media_neta) : "–"}</td><td class="mono">${x.n ? pctS(x.mediana) : "–"}</td><td class="mono">${x.n ? pct(x.pct_ganadoras, 0) : "–"}</td><td class="mono">${x.n ? pctS(x.exceso_spy) : "–"}</td><td class="mono">${num(x.n || 0)}</td><td class="mono">${num(x.periodos || 0)}</td></tr>`).join("")}
     </tbody></table></div><span class="faint" style="font-size:12px">A ${plazo}, comprando al día siguiente de la señal. Si las de RSI alto rinden parecido, el RSI alto no es motivo para no comprar, solo para entrar por partes.</span>`;
 }
+function tablaDist52(T, plazo) {
+  if (!T || !Object.values(T).some(x => x && x.n)) return "";
+  return `<div class="tabla" style="margin-top:8px"><table><thead><tr><th class="izq">Distancia a su máximo del año, el día de la señal</th><th>Ganancia neta prom.</th><th>Mediana</th><th>Veces en ganancia</th><th>Peor</th><th>Casos</th><th>Periodos</th></tr></thead><tbody>
+    ${Object.entries(T).map(([k, x]) => `<tr><td class="izq">${esc(k)}</td><td class="mono">${x.n ? pctS(x.media_neta) : "–"}</td><td class="mono">${x.n ? pctS(x.mediana) : "–"}</td><td class="mono">${x.n ? pct(x.pct_ganadoras, 0) : "–"}</td><td class="mono">${x.n ? pctS(x.peor, 0) : "–"}</td><td class="mono">${num(x.n || 0)}</td><td class="mono">${num(x.periodos || 0)}</td></tr>`).join("")}
+    </tbody></table></div><span class="faint" style="font-size:12px">A ${plazo}, con tus datos. La regla solo acepta acciones a 15% o menos de su máximo, por eso no hay casos más lejos.</span>`;
+}
 function tarjetaCompra(a, pm) {
   const em = pm[a.mercado];
   return `<div class="dec"><div class="bar a-buy">${a._corto ? 'CORTO PLAZO <span class="chip good">1 MES</span>' : a._mk ? `MEJOR EN ${esc(a.mercado.toUpperCase())}` : a.nueva ? 'COMPRAR <span class="chip good">ENTRÓ HOY</span>' : "EN LA LISTA"}<span class="sc">${pct(a.peso, 0)} ${a._mk || a._corto ? "del monto" : "de tu plata"}</span></div><div class="body">
@@ -646,7 +654,8 @@ function renderGrandes(C) {
       <div class="kpi"><div class="l">Veces en ganancia</div><div class="v">${pct(et.pct_ganadoras, 0)}</div><div class="s">${num(et.n)} casos, ${num(et.periodos)} periodos</div></div>
       <div class="kpi"><div class="l">vs S&amp;P 500 mismas fechas</div><div class="v">${pctS(et.exceso_spy)}</div><div class="s">${(et.periodos || 0) < 20 ? "poca evidencia todavía (reconstruido hacia atrás)" : ""}</div></div>
       <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados"}</div></div></div>
-    ${E.por_rsi ? `<details style="margin-top:8px"><summary>¿Y con RSI alto?</summary>${tablaRsi(E.por_rsi, "~3 meses")}</details>` : ""}</div>
+    ${E.por_rsi ? `<details style="margin-top:8px"><summary>¿Y con RSI alto?</summary>${tablaRsi(E.por_rsi, "~3 meses")}</details>` : ""}
+    ${E.por_dist52 ? `<details style="margin-top:8px"><summary>¿Y cerca de su máximo?</summary>${tablaDist52(E.por_dist52, "~3 meses")}</details>` : ""}</div>
   ${avisoOcultas()}
   <div class="grid g3">${L.map(a => tarjetaCompra(a, pm)).join("") || `<p class="vacio">Hoy ninguna empresa grande cumple la regla (pasa cuando el mercado está débil).</p>`}</div>`;
 }
@@ -690,7 +699,8 @@ function renderComprar() {
       <div class="kpi"><div class="l">vs S&amp;P 500 mismas fechas</div><div class="v">${pctS(et.exceso_spy)}</div><div class="s">${ok}</div></div>
       <div class="kpi"><div class="l">Solo en vivo</div><div class="v">${ev.n ? pctS(ev.media_neta) : "–"}</div><div class="s">${ev.n ? num(ev.n) + " casos" : "aún sin casos cerrados: lo anterior es reconstruido y se ve mejor que la realidad"}</div></div></div>
     ${en.n ? `<span class="faint" style="font-size:12px">Solo las que <b>entraron</b> a la lista ese día: ${pctS(en.media_neta)} neto promedio, positiva ${pct(en.pct_ganadoras, 0)} (${num(en.n)} casos, ${num(en.periodos)} periodos). "Periodos" = tramos de 3 meses distintos: pocos periodos = poca evidencia, aunque haya muchos casos.</span>` : ""}
-    ${E.por_rsi ? `<h3 style="margin-top:12px">¿Conviene comprar las de RSI alto?</h3>${tablaRsi(E.por_rsi, "~3 meses")}` : ""}</div>
+    ${E.por_rsi ? `<h3 style="margin-top:12px">¿Conviene comprar las de RSI alto?</h3>${tablaRsi(E.por_rsi, "~3 meses")}` : ""}
+    ${E.por_dist52 ? `<h3 style="margin-top:12px">¿Conviene comprar cerca de su máximo?</h3>${tablaDist52(E.por_dist52, "~3 meses")}` : ""}</div>
   ${ant.length ? `<div class="panel"><header><h3>Recomendadas en los últimos 3 meses</h3><span class="sub">cómo van en pesos y qué dice la regla hoy</span></header>
     <div class="tabla"><table><thead><tr><th class="izq">Entró</th><th class="izq">Acción</th><th>Días</th><th>Desde entonces</th><th class="izq">Hoy</th><th></th></tr></thead><tbody>
     ${ant.map(a => `<tr><td class="mono izq">${esc(a.fecha)}</td><td class="izq"><span class="tk" style="font-size:13px">${esc(a.ticker)}</span> <span class="sub">${esc(a.nombre)}</span></td><td>${a.dias}</td>
@@ -1533,6 +1543,53 @@ document.addEventListener("click", async e => {
   $("#modal-fondo").onclick = ev => { if (ev.target.id === "modal-fondo") $("#modal").innerHTML = ""; };
   $("#nt-cuerpo").innerHTML = avisoFusion(b.dataset.tk) + listaGN(await noticiasGN(b.dataset.gnmodal), 10);
 });
+
+
+/* ---------------- eventos clave de la semana ---------------- */
+const QUE_PASA = [
+  [/Fed: decisión/, "Si sube tasas o anuncia más alzas: suelen caer las acciones de crecimiento (tecnología) y subir el dólar. Si baja o suaviza: al revés. Lo que mueve es la sorpresa, no lo esperado."],
+  [/IPC|inflación/, "Inflación más alta de lo esperado: el mercado teme más alzas de tasas, caen acciones y sube el dólar. Más baja: suben."],
+  [/empleo/, "Mucho empleo = economía fuerte pero tasas altas por más tiempo; poco empleo = miedo a recesión. Mueve todo a las 10:30 de Chile."],
+  [/BCE/, "Afecta a Europa: bancos europeos y el euro. Tasas más bajas suelen ayudar a las acciones europeas."],
+  [/RPM|IPoM|Chile/, "Mueve el dólar en Chile y el IPSA: si baja la tasa, suele subir el dólar y ayuda a las acciones chilenas."],
+  [/opciones/, "Mucho volumen y movimientos raros cerca del cierre de EE.UU.: no compres en la última media hora."],
+  [/cierra|cerrada|Navidad|Año Nuevo/, "Bolsa cerrada o con medio día: menos volumen; las órdenes quedan para el día siguiente."]];
+function quePasa(e) { const x = QUE_PASA.find(([r]) => r.test(e.evento)); return x ? x[1] : (e.nota || ""); }
+function diaSemana(f) { return new Date(f + "T12:00:00").toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "short" }); }
+function redesDe(t) {
+  const R = H.redes || {}, rd = (R.reddit || {})[t], st = (R.stocktwits || []).includes(t), yh = Object.entries(R.yahoo || {}).filter(([, L]) => L.includes(t)).map(([r]) => r);
+  const p = [];
+  if (rd) p.push(`Reddit: ${num(rd.m)} menciones en 24 h (puesto ${rd.rank})${rd.m > 1.5 * Math.max(rd.m24, 1) ? " ↑ subiendo" : ""}`);
+  if (st) p.push("tendencia en StockTwits");
+  if (yh.length) p.push(`muy buscada en Yahoo (${yh.join(", ")})`);
+  return p;
+}
+function htmlEventos() {
+  const C = H.cartera || {}, P = H.proximos_resultados || {}, hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const mias = new Set(leerCartera().posiciones.map(p => p.ticker));
+  const listas = new Set([...(C.hoy || []), ...(C.grandes || []), ...(C.corto || []), ...(C.chile || [])].map(a => a.ticker));
+  const macro = eventosProximos(7).filter(e => e.importancia !== "baja" && !/día 1/.test(e.evento));
+  const res = Object.entries(P).map(([t, x]) => ({ t, ...x, d: Math.floor((new Date(x.dia + "T12:00:00") - hoy) / 864e5), u: U?.i[t] }))
+    .filter(x => x.d >= 0 && x.d <= 7 && (mias.has(x.t) || listas.has(x.t) || (x.u?.lq || 0) >= 300 || (H.redes?.reddit || {})[x.t]))
+    .sort((a, b) => (mias.has(b.t) - mias.has(a.t)) || a.d - b.d || (b.u?.lq || 0) - (a.u?.lq || 0)).slice(0, 25);
+  const filaRes = x => { const red = redesDe(x.t), e = x.u?.e;
+    return `<tr><td class="izq">${esc(diaSemana(x.dia))}</td><td class="izq"><span class="tk" style="font-size:13px">${esc(x.t)}</span> <span class="sub">${esc((x.u?.n || "").slice(0, 24))}</span>
+      ${mias.has(x.t) ? ' <span class="chip warn">la tienes</span>' : ""}${listas.has(x.t) ? ' <span class="chip good">en tu lista</span>' : ""}</td>
+      <td class="mono">${x.mov != null ? "±" + pct(x.mov, 1) : "–"}</td><td class="mono">${x.n ? `${x.sube} de ${x.n}` : "–"}</td><td class="mono">${x.ultimo != null ? pctS(x.ultimo, 1) : "–"}</td>
+      <td class="izq">${e ? `<span class="chip ${ESTADO[e] || ""}">${esc(e === "considerar vender" ? "débil" : e === "mantener" ? "fuerte" : e)}</span>` : ""}</td>
+      <td class="izq sub" style="font-size:12px">${red.length ? esc(red.join(" · ")) : "–"}</td>
+      <td><button class="btn small" data-not="${esc(x.t)}" data-nom="${esc(x.u?.n || "")}">📰</button></td></tr>`; };
+  const tengoRes = res.filter(x => mias.has(x.t));
+  const rd = Object.entries(H.redes?.reddit || {}).filter(([, x]) => x.m > 1.5 * Math.max(x.m24, 1)).sort((a, b) => b[1].m - a[1].m).slice(0, 6);
+  return `<div class="grid g2">
+    <div><h3 style="margin:0 0 6px">🏛️ Anuncios de la semana</h3>${macro.length ? macro.map(e => `<div class="note" style="margin-bottom:6px"><b>${esc(diaSemana(e.fecha))}: ${esc(e.evento)}</b> <span class="chip ${e.importancia === "alta" ? "bad" : ""}">${esc(e.importancia)}</span><div style="font-size:12.5px;margin-top:3px">${esc(quePasa(e))}</div></div>`).join("") : `<p class="sub">Sin anuncios importantes en los próximos 7 días.</p>`}</div>
+    <div><h3 style="margin:0 0 6px">🔥 Lo que más sube en Reddit ahora</h3>${rd.length ? `<ul class="hechos">${rd.map(([t, x]) => `<li><b>${esc(t)}</b> ${esc((U?.i[t]?.n || "").slice(0, 24))}: ${num(x.m)} menciones (antes ${num(x.m24)})${P[t] ? ` · <b>resultados ${esc(diaSemana(P[t].dia))}</b>` : ""}</li>`).join("")}</ul><span class="faint" style="font-size:12px">Que se hable mucho no dice si va a subir: sirve para saber qué está mirando la gente. Si una muy comentada ya subió fuerte, suele devolverse.</span>` : `<p class="sub">Sin acciones con menciones disparadas.</p>`}</div></div>
+    <h3 style="margin:12px 0 4px">📊 Resultados de empresas esta semana</h3>
+    ${tengoRes.length ? `<div class="box-mal" style="font-size:12.5px">Tienes ${tengoRes.map(x => `<b>${esc(x.t)}</b> (${esc(diaSemana(x.dia))}, suele moverse ±${x.mov != null ? pct(x.mov, 0) : "?"})`).join(", ")}. Ese día puede saltar fuerte para cualquier lado. La regla no vende por resultados: si no quieres ese riesgo, puedes vender una parte antes; si no, mantén.</div>` : ""}
+    ${res.length ? `<div class="tabla"><table><thead><tr><th class="izq">Día</th><th class="izq">Empresa</th><th>Suele moverse ese día</th><th>Subió</th><th>La última vez</th><th class="izq">Regla</th><th class="izq">En redes</th><th></th></tr></thead><tbody>${res.map(filaRes).join("")}</tbody></table></div>
+      <span class="faint" style="font-size:12px">"Suele moverse" = promedio del cambio (para arriba o abajo) el día de sus últimos resultados. Comprar justo antes es apostar a un solo día: la regla prefiere esperar la reacción (ver "Ola de resultados" en ⑦).</span>`
+      : `<p class="sub">${(H.cobertura_resultados ?? 0) < 0.9 ? `Juntando fechas de resultados (${pct(H.cobertura_resultados || 0, 0)} de las empresas, primero las más grandes)…` : "Ninguna empresa grande o de tus listas publica resultados en los próximos 7 días."}</p>`}`;
+}
 
 /* ---------------- navegación ---------------- */
 const RENDER = { hoy: renderHoy, comprar: renderComprar, cartera: () => {}, dolar: renderDolar, mercados: renderMercados, acierta: renderAcierta, corto: renderCorto, explorar: renderExplorar, chile: renderChile };
