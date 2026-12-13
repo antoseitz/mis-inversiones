@@ -1,8 +1,9 @@
 {
  "fecha": "2026-12-11",
- "generado_utc": "2026-12-12 21:04",
+ "generado_utc": "2026-12-13 15:06",
  "sintetico": false,
  "usdclp": 1037.050049,
+ "cobertura_resultados": 0.060827,
  "usdclp_r1m": 0.054717,
  "spy_clp_r1m": -0.020964,
  "costos": {
@@ -10,6 +11,9 @@
   "Fintual": 0.0045
  },
  "nombres": {
+  "ola_resultados": "Ola de resultados",
+  "ola_aprendida": "Ola aprendida",
+  "preola_aprendida": "Pre-ola aprendida",
   "grandes": "Grandes y líquidas",
   "corto": "Corto plazo (1 mes)",
   "lista": "Lista completa del día",
@@ -21,6 +25,9 @@
   "tendencia": "Tendencia larga"
  },
  "descripciones": {
+  "ola_resultados": "El día que publicó sus resultados trimestrales subió 4% o más con al menos el doble de su volumen normal (señal de sorpresa positiva). Los estudios (deriva post-resultados, Bernard y Thomas 1989) muestran que estas acciones tienden a seguir subiendo semanas. Se mantiene ~20 días hábiles. Máximo 5 por día.",
+  "ola_aprendida": "Olas de hoy que se parecen a las que funcionaron: se puntúan con los patrones que la página encontró y comprobó en las olas cerradas (ver Historial de olas). Se registran solo si su probabilidad estimada supera en 4 puntos al promedio. Se miden en vivo desde el 14-dic-2026 contra la ola de hoy normal: así se sabe si aprender sirve.",
+  "preola_aprendida": "Lo mismo para las pre-olas: las que se parecen a las pre-olas que funcionaron. Se mantienen ~20 días hábiles. Medidas en vivo desde el 14-dic-2026.",
   "grandes": "La misma regla de la recomendación (momentum 12 meses, cerca del máximo, volumen semanal, sobre su promedio de 200 días, sin recalentadas), pero solo entre empresas que se transan US$100 millones o más al día. Las 10 del día; se mide comprando la lista de cualquier día y manteniéndola ~3 meses.",
   "corto": "Acción que ya venía fuerte (sobre su promedio de 200 días y con momentum) y que esta semana arrancó: subió 8% o más en 5 días con volumen alto. Se compra cerca del cierre y se mantiene ~20 días hábiles (1 mes). Máximo 5 por día.",
   "mercado": "Misma regla, pero las 3 mejores dentro de cada mercado (EE.UU., Europa, Japón, Corea, Taiwán, Hong Kong, India, Asia en Nueva York). Para quien quiere invertir en un mercado puntual.",
@@ -71,16 +78,14 @@
     "le_gana_al_promedio": false
    },
    "pts": null,
-   "razones": [
-    "Resultados: ventas +38% y utilidad +74% vs el año anterior"
-   ],
+   "razones": [],
    "alertas": [],
    "fund": {
-    "ventas": 37.801714,
-    "utilidad": 74.261024,
-    "reco": 1.613103,
-    "n_analistas": 2,
-    "upside": 4.442299,
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
     "resultados": null
    },
    "corr": 0.180147,
@@ -142,11 +147,7 @@
    "corr": 0.64433,
    "relS": 16.972184,
    "relM": 15.228546,
-   "redes": {
-    "yahoo": [
-     "EE.UU."
-    ]
-   },
+   "redes": null,
    "mov_tipico": 0.099726
   },
   {
@@ -258,7 +259,15 @@
    "corr": 0.616129,
    "relS": 8.954766,
    "relM": 2.799372,
-   "redes": null,
+   "redes": {
+    "reddit": {
+     "m": 1,
+     "m24": 1,
+     "rank": 183
+    },
+    "nivel": "poco",
+    "sube": false
+   },
    "mov_tipico": 0.090744
   },
   {
@@ -318,7 +327,7 @@
     "reddit": {
      "m": 1,
      "m24": 1,
-     "rank": 125
+     "rank": 112
     },
     "nivel": "poco",
     "sube": false
@@ -490,9 +499,9 @@
    "relM": 8.791837,
    "redes": {
     "reddit": {
-     "m": 8,
-     "m24": 52,
-     "rank": 26
+     "m": 3,
+     "m24": 29,
+     "rank": 49
     },
     "nivel": "comentada",
     "sube": false,
@@ -655,11 +664,11 @@
    "razones": [],
    "alertas": [],
    "fund": {
-    "ventas": -2.926676,
-    "utilidad": 11.240375,
-    "reco": 2.468403,
-    "n_analistas": 15,
-    "upside": 18.781873,
+    "ventas": null,
+    "utilidad": null,
+    "reco": null,
+    "n_analistas": null,
+    "upside": null,
     "resultados": null
    },
    "corr": 0.001203,
@@ -941,11 +950,7 @@
    "corr": 0.64433,
    "relS": 16.972184,
    "relM": 15.228546,
-   "redes": {
-    "yahoo": [
-     "EE.UU."
-    ]
-   },
+   "redes": null,
    "mov_tipico": 0.141034
   },
   {
@@ -966,7 +971,7 @@
    "r1d": 1.627833,
    "r1s": 15.278781,
    "r1m": 8.382264,
-   "r12": 141.512315,
+   "r12": 141.512332,
    "volx": 1.780553,
    "rsi": 69.010457,
    "dist52": 0.0,
@@ -1131,10 +1136,10 @@
    "r1d": 2.072968,
    "r1s": 11.101088,
    "r1m": 4.162768,
-   "r12": 3.632259,
+   "r12": 3.632251,
    "volx": 2.421763,
    "rsi": 68.962978,
-   "dist52": -17.811239,
+   "dist52": -17.811233,
    "plazo_sugerido": 10,
    "hist_media_neta": -2.5e-05,
    "hist_pct_ganadoras": 0.445385,
@@ -1246,7 +1251,7 @@
    "r1d": 0.820933,
    "r1s": 0.203976,
    "r1m": 2.139185,
-   "r12": 17.764341,
+   "r12": 17.76435,
    "volx": 3.562164,
    "rsi": 61.641725,
    "dist52": -0.880463,
@@ -1542,7 +1547,7 @@
    "r1d": 2.025002,
    "r1s": 2.546984,
    "r1m": 3.584651,
-   "r12": 30.172689,
+   "r12": 30.172703,
    "volx": 2.748593,
    "rsi": 74.571794,
    "dist52": 0.0,
@@ -2398,6 +2403,13 @@
    "alcance": "Chile",
    "importancia": "media",
    "nota": "Decisión el 26 en la tarde"
+  },
+  {
+   "fecha": "2027-01-27",
+   "evento": "Fed: decisión de tasas",
+   "alcance": "Mundo",
+   "importancia": "alta",
+   "nota": ""
   }
  ],
  "cartera": {
@@ -2502,7 +2514,7 @@
     "mom": 0.875945,
     "dist52": -0.049658,
     "volsem": 0.946272,
-    "vol": 0.367642,
+    "vol": 0.367643,
     "resultados": null
    },
    {
@@ -2723,7 +2735,7 @@
     "mom": 0.840964,
     "dist52": -0.067516,
     "volsem": 0.514314,
-    "vol": 0.318365,
+    "vol": 0.318367,
     "resultados": null
    },
    {
@@ -2747,7 +2759,7 @@
     "mom": 0.54963,
     "dist52": -0.02902,
     "volsem": 0.783977,
-    "vol": 0.304558,
+    "vol": 0.304555,
     "resultados": null
    },
    {
@@ -2967,7 +2979,7 @@
     "mom": 1.423243,
     "dist52": -0.117992,
     "volsem": 1.116932,
-    "vol": 0.57127,
+    "vol": 0.571271,
     "resultados": null
    },
    {
@@ -3066,7 +3078,7 @@
     "mom": 0.450244,
     "dist52": -0.051471,
     "volsem": 1.247154,
-    "vol": 0.226518,
+    "vol": 0.22658,
     "resultados": null
    },
    {
@@ -3090,7 +3102,7 @@
     "mom": 0.963703,
     "dist52": 0.0,
     "volsem": 1.484551,
-    "vol": 1.113369,
+    "vol": 1.11337,
     "resultados": null
    },
    {
@@ -3187,7 +3199,7 @@
     "mom": 0.427089,
     "dist52": -0.064516,
     "volsem": 0.39615,
-    "vol": 0.490864,
+    "vol": 0.490863,
     "resultados": null
    },
    {
@@ -3212,7 +3224,7 @@
     "mom": 0.417325,
     "dist52": -0.081844,
     "volsem": 0.780744,
-    "vol": 0.415971,
+    "vol": 0.415972,
     "resultados": null
    },
    {
@@ -3777,7 +3789,7 @@
     "mom": 0.307608,
     "dist52": -0.071752,
     "volsem": 1.347861,
-    "vol": 0.342529,
+    "vol": 0.34253,
     "resultados": null
    },
    {
@@ -3801,7 +3813,7 @@
     "mom": 0.554626,
     "dist52": -0.065172,
     "volsem": 0.826842,
-    "vol": 0.372007,
+    "vol": 0.372006,
     "resultados": null
    },
    {
@@ -4245,7 +4257,7 @@
     "mom": 1.276845,
     "dist52": -0.185923,
     "volsem": 1.099875,
-    "vol": 0.39708,
+    "vol": 0.397091,
     "resultados": null
    },
    {
@@ -4319,7 +4331,7 @@
     "mom": 0.609256,
     "dist52": -0.094507,
     "volsem": 0.853733,
-    "vol": 0.364044,
+    "vol": 0.364039,
     "resultados": null
    },
    {
@@ -4368,7 +4380,7 @@
     "mom": 0.620213,
     "dist52": -0.076733,
     "volsem": 1.069626,
-    "vol": 0.365127,
+    "vol": 0.365128,
     "resultados": null
    },
    {
@@ -4459,7 +4471,7 @@
     "moneda": "USD",
     "divisor": 1.0,
     "precio": 58.4814,
-    "precio_clp": 55924.662588,
+    "precio_clp": 55924.65887,
     "desde_senal_clp": -0.062616,
     "estado": "considerar vender",
     "puntaje": 0.858,
@@ -4590,7 +4602,7 @@
     "mom": 0.729264,
     "dist52": -0.275731,
     "volsem": 1.017148,
-    "vol": 0.348427,
+    "vol": 0.348426,
     "resultados": null
    },
    {
@@ -4615,7 +4627,7 @@
     "mom": 0.698156,
     "dist52": -0.015181,
     "volsem": 0.873366,
-    "vol": 0.262057,
+    "vol": 0.262056,
     "resultados": null
    },
    {
@@ -4639,7 +4651,7 @@
     "mom": 1.038221,
     "dist52": -0.190736,
     "volsem": 0.572147,
-    "vol": 0.379755,
+    "vol": 0.379756,
     "resultados": null
    },
    {
@@ -4663,7 +4675,7 @@
     "mom": 1.004404,
     "dist52": -0.402672,
     "volsem": 0.204848,
-    "vol": 0.637671,
+    "vol": 0.637669,
     "resultados": null
    },
    {
@@ -4760,7 +4772,7 @@
     "mom": 1.825342,
     "dist52": -0.432064,
     "volsem": 0.972002,
-    "vol": 0.73839,
+    "vol": 0.738391,
     "resultados": null
    },
    {
@@ -4807,7 +4819,7 @@
     "desde_senal_clp": -0.332702,
     "estado": "considerar vender",
     "puntaje": 0.897,
-    "mom": 0.411446,
+    "mom": 0.411447,
     "dist52": -0.396205,
     "volsem": 0.931771,
     "vol": 0.363625,
@@ -4958,7 +4970,7 @@
     "mom": 2.140148,
     "dist52": -0.67304,
     "volsem": 0.523282,
-    "vol": 1.023203,
+    "vol": 1.023204,
     "resultados": null
    },
    {
@@ -5129,7 +5141,7 @@
     "mom": 1.465589,
     "dist52": -0.467615,
     "volsem": 0.421224,
-    "vol": 1.10041,
+    "vol": 1.100409,
     "resultados": null
    },
    {
@@ -5597,7 +5609,7 @@
     "mom": 0.556262,
     "dist52": -0.241031,
     "volsem": 0.664294,
-    "vol": 0.357583,
+    "vol": 0.357584,
     "resultados": null
    },
    {
@@ -5840,7 +5852,7 @@
     "mom": 2.518639,
     "dist52": -0.435648,
     "volsem": 0.964568,
-    "vol": 1.08602,
+    "vol": 1.086021,
     "resultados": null
    },
    {
@@ -6272,58 +6284,58 @@
    },
    "por_rsi": {
     "<60": {
-     "n": 94,
+     "n": 92,
      "sin_precio": 0,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.07139,
-     "mediana_neta": 0.016556,
-     "pct_ganadoras": 0.521277,
-     "media_spy": 0.051535,
-     "exceso_spy": 0.019855,
-     "pct_gana_a_spy": 0.446809,
-     "exceso_base": -0.037728,
-     "media_apertura": 0.082713,
-     "media_cierre": 0.08058,
+     "media_neta": 0.067141,
+     "mediana_neta": 0.012459,
+     "pct_ganadoras": 0.51087,
+     "media_spy": 0.051381,
+     "exceso_spy": 0.01576,
+     "pct_gana_a_spy": 0.434783,
+     "exceso_base": -0.043373,
+     "media_apertura": 0.07845,
+     "media_cierre": 0.076174,
      "peor": -0.426835,
      "mejor": 1.39425,
-     "t": 2.635209
+     "t": 2.463392
     },
     "60-70": {
-     "n": 724,
+     "n": 713,
      "sin_precio": 1,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.036182,
-     "mediana_neta": -0.001635,
-     "pct_ganadoras": 0.494475,
-     "media_spy": 0.036914,
-     "exceso_spy": -0.000732,
-     "pct_gana_a_spy": 0.417127,
-     "exceso_base": -0.038308,
-     "media_apertura": 0.047351,
-     "media_cierre": 0.049072,
+     "media_neta": 0.034224,
+     "mediana_neta": -0.000744,
+     "pct_ganadoras": 0.496494,
+     "media_spy": 0.037329,
+     "exceso_spy": -0.003105,
+     "pct_gana_a_spy": 0.417952,
+     "exceso_base": -0.040227,
+     "media_apertura": 0.045372,
+     "media_cierre": 0.047118,
      "peor": -0.513415,
      "mejor": 2.8851,
-     "t": 3.269674
+     "t": 3.12673
     },
     ">=70": {
-     "n": 475,
+     "n": 464,
      "sin_precio": 2,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.084107,
-     "mediana_neta": 0.035763,
-     "pct_ganadoras": 0.562105,
-     "media_spy": 0.042025,
-     "exceso_spy": 0.042082,
-     "pct_gana_a_spy": 0.484211,
-     "exceso_base": 0.00801,
-     "media_apertura": 0.095912,
-     "media_cierre": 0.097888,
+     "media_neta": 0.084764,
+     "mediana_neta": 0.036447,
+     "pct_ganadoras": 0.5625,
+     "media_spy": 0.041928,
+     "exceso_spy": 0.042837,
+     "pct_gana_a_spy": 0.487069,
+     "exceso_base": 0.008834,
+     "media_apertura": 0.096556,
+     "media_cierre": 0.098492,
      "peor": -0.557651,
      "mejor": 1.80336,
-     "t": 5.884959
+     "t": 5.827758
     }
    }
   },
@@ -6504,58 +6516,58 @@
    },
    "por_rsi": {
     "<60": {
-     "n": 439,
+     "n": 436,
      "sin_precio": 0,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.079489,
-     "mediana_neta": 0.084311,
-     "pct_ganadoras": 0.585421,
-     "media_spy": 0.050219,
-     "exceso_spy": 0.029269,
-     "pct_gana_a_spy": 0.517084,
-     "exceso_base": -0.033499,
-     "media_apertura": 0.090912,
-     "media_cierre": 0.088622,
+     "media_neta": 0.078793,
+     "mediana_neta": 0.084732,
+     "pct_ganadoras": 0.582569,
+     "media_spy": 0.050192,
+     "exceso_spy": 0.028601,
+     "pct_gana_a_spy": 0.516055,
+     "exceso_base": -0.03464,
+     "media_apertura": 0.090212,
+     "media_cierre": 0.087958,
      "peor": -0.487076,
      "mejor": 1.39425,
-     "t": 6.009597
+     "t": 5.933393
     },
     "60-70": {
-     "n": 2314,
+     "n": 2281,
      "sin_precio": 1,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.033778,
-     "mediana_neta": 0.011468,
-     "pct_ganadoras": 0.517286,
-     "media_spy": 0.039837,
-     "exceso_spy": -0.006059,
-     "pct_gana_a_spy": 0.442092,
-     "exceso_base": -0.045435,
-     "media_apertura": 0.044881,
-     "media_cierre": 0.045795,
-     "peor": -0.58164,
+     "media_neta": 0.033866,
+     "mediana_neta": 0.010429,
+     "pct_ganadoras": 0.516879,
+     "media_spy": 0.04011,
+     "exceso_spy": -0.006245,
+     "pct_gana_a_spy": 0.443227,
+     "exceso_base": -0.045426,
+     "media_apertura": 0.044962,
+     "media_cierre": 0.045875,
+     "peor": -0.528051,
      "mejor": 2.8851,
-     "t": 6.046774
+     "t": 6.069666
     },
     ">=70": {
-     "n": 1623,
+     "n": 1603,
      "sin_precio": 3,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.070286,
-     "mediana_neta": 0.029561,
-     "pct_ganadoras": 0.559458,
-     "media_spy": 0.04048,
-     "exceso_spy": 0.029806,
-     "pct_gana_a_spy": 0.481824,
-     "exceso_base": -0.007098,
+     "media_neta": 0.070301,
+     "mediana_neta": 0.029774,
+     "pct_ganadoras": 0.559576,
+     "media_spy": 0.04051,
+     "exceso_spy": 0.02979,
+     "pct_gana_a_spy": 0.482845,
+     "exceso_base": -0.00732,
      "media_apertura": 0.081838,
      "media_cierre": 0.083322,
      "peor": -0.578335,
      "mejor": 2.39869,
-     "t": 9.588736
+     "t": 9.503863
     }
    }
   },
@@ -6563,7 +6575,7 @@
    {
     "ticker": "VSTS",
     "nombre": "Vestis",
-    "puntaje": 0.971547,
+    "puntaje": 0.971896,
     "mercado": "EE.UU.",
     "sector": "Industrials",
     "region": "EE.UU.",
@@ -6592,7 +6604,7 @@
    {
     "ticker": "MAHABANK.NS",
     "nombre": "Bank of Maharashtra",
-    "puntaje": 0.955618,
+    "puntaje": 0.95589,
     "mercado": "India",
     "sector": "",
     "region": "India",
@@ -6620,7 +6632,7 @@
    {
     "ticker": "YUBICO.ST",
     "nombre": "Yubico AB (publ)",
-    "puntaje": 0.929232,
+    "puntaje": 0.92913,
     "mercado": "Europa",
     "sector": "",
     "region": "Suecia",
@@ -6646,37 +6658,9 @@
     "nueva": false
    },
    {
-    "ticker": "LAURUSLABS.NS",
-    "nombre": "Laurus Labs Limited",
-    "puntaje": 0.924368,
-    "mercado": "India",
-    "sector": "",
-    "region": "India",
-    "donde": [
-     "XTB?"
-    ],
-    "moneda": "INR",
-    "divisor": 1.0,
-    "precio": 2724.0,
-    "precio_clp": 30458.71807,
-    "mom": 1.388507,
-    "dist52": -0.010174,
-    "volsem": 1.057703,
-    "vol": 0.335809,
-    "rango_3m": 0.163858,
-    "r1s": 0.050926,
-    "rsi": 69.524043,
-    "volx": 0.518969,
-    "ma200": 1667.592945,
-    "vol_prom": 2552798.789474,
-    "peso": 0.118194,
-    "resultados": null,
-    "nueva": false
-   },
-   {
     "ticker": "RXO",
     "nombre": "RXO, Inc.",
-    "puntaje": 0.924125,
+    "puntaje": 0.924487,
     "mercado": "EE.UU.",
     "sector": "Industrials",
     "region": "EE.UU.",
@@ -6703,9 +6687,37 @@
     "nueva": false
    },
    {
+    "ticker": "LAURUSLABS.NS",
+    "nombre": "Laurus Labs Limited",
+    "puntaje": 0.924487,
+    "mercado": "India",
+    "sector": "",
+    "region": "India",
+    "donde": [
+     "XTB?"
+    ],
+    "moneda": "INR",
+    "divisor": 1.0,
+    "precio": 2724.0,
+    "precio_clp": 30458.71807,
+    "mom": 1.388507,
+    "dist52": -0.010174,
+    "volsem": 1.057703,
+    "vol": 0.335809,
+    "rango_3m": 0.163858,
+    "r1s": 0.050926,
+    "rsi": 69.524043,
+    "volx": 0.518969,
+    "ma200": 1667.592946,
+    "vol_prom": 2552798.789474,
+    "peso": 0.118194,
+    "resultados": null,
+    "nueva": false
+   },
+   {
     "ticker": "BAMNB.AS",
     "nombre": "Koninklijke BAM Groep nv",
-    "puntaje": 0.92072,
+    "puntaje": 0.920821,
     "mercado": "Europa",
     "sector": "",
     "region": "Países Bajos",
@@ -6733,7 +6745,7 @@
    {
     "ticker": "APLE",
     "nombre": "Apple Hospitality REIT, Inc.",
-    "puntaje": 0.913424,
+    "puntaje": 0.913734,
     "mercado": "EE.UU.",
     "sector": "Real Estate",
     "region": "EE.UU.",
@@ -6762,7 +6774,7 @@
    {
     "ticker": "DSFIR.AS",
     "nombre": "DSM-Firmenich AG",
-    "puntaje": 0.909047,
+    "puntaje": 0.909091,
     "mercado": "Europa",
     "sector": "",
     "region": "Países Bajos",
@@ -6790,7 +6802,7 @@
    {
     "ticker": "LFST",
     "nombre": "Lifestance Health",
-    "puntaje": 0.895914,
+    "puntaje": 0.896383,
     "mercado": "EE.UU.",
     "sector": "Health Care",
     "region": "EE.UU.",
@@ -6819,7 +6831,7 @@
    {
     "ticker": "UNFI",
     "nombre": "United Natural Foods Inc",
-    "puntaje": 0.891537,
+    "puntaje": 0.892229,
     "mercado": "EE.UU.",
     "sector": "Consumer Staples",
     "region": "EE.UU.",
@@ -6850,7 +6862,7 @@
    {
     "ticker": "LOTB.BR",
     "nombre": "Lotus Bakeries NV",
-    "puntaje": 0.890078,
+    "puntaje": 0.890518,
     "mercado": "Europa",
     "sector": "",
     "region": "Bélgica",
@@ -6877,7 +6889,7 @@
    {
     "ticker": "RHP",
     "nombre": "Ryman Hospitality Properties",
-    "puntaje": 0.882782,
+    "puntaje": 0.883187,
     "mercado": "EE.UU.",
     "sector": "Real Estate",
     "region": "EE.UU.",
@@ -6905,7 +6917,7 @@
    {
     "ticker": "HSX.L",
     "nombre": "Hiscox Ltd",
-    "puntaje": 0.878405,
+    "puntaje": 0.879032,
     "mercado": "Europa",
     "sector": "",
     "region": "Reino Unido",
@@ -6920,7 +6932,7 @@
     "dist52": -0.01632,
     "volsem": 1.863453,
     "vol": 0.24794,
-    "rango_3m": 0.120983,
+    "rango_3m": 0.120982,
     "r1s": -0.006494,
     "rsi": 56.067645,
     "volx": 0.389175,
@@ -6932,7 +6944,7 @@
    {
     "ticker": "GKOS",
     "nombre": "Glaukos",
-    "puntaje": 0.874757,
+    "puntaje": 0.874633,
     "mercado": "EE.UU.",
     "sector": "Health Care",
     "region": "EE.UU.",
@@ -6960,7 +6972,7 @@
    {
     "ticker": "LSCC",
     "nombre": "Lattice Semiconductor Corporation",
-    "puntaje": 0.857733,
+    "puntaje": 0.858016,
     "mercado": "EE.UU.",
     "sector": "",
     "region": "EE.UU.",
@@ -6988,7 +7000,7 @@
    {
     "ticker": "UPBD",
     "nombre": "Upbound Group, Inc.",
-    "puntaje": 0.84983,
+    "puntaje": 0.850073,
     "mercado": "EE.UU.",
     "sector": "Consumer Discretionary",
     "region": "EE.UU.",
@@ -7003,20 +7015,20 @@
     "mom": 0.453455,
     "dist52": 0.0,
     "volsem": 1.078764,
-    "vol": 0.526786,
-    "rango_3m": 0.257045,
+    "vol": 0.526772,
+    "rango_3m": 0.257038,
     "r1s": 0.048499,
     "rsi": 76.221564,
     "volx": 0.988127,
     "ma200": 19.278506,
     "vol_prom": 1430585.0,
-    "peso": 0.042107,
+    "peso": 0.042108,
     "resultados": null
    },
    {
     "ticker": "HAS",
     "nombre": "Hasbro",
-    "puntaje": 0.848492,
+    "puntaje": 0.848729,
     "mercado": "EE.UU.",
     "sector": "Consumer Discretionary",
     "region": "EE.UU.",
@@ -7036,7 +7048,7 @@
     "r1s": 0.055319,
     "rsi": 59.383747,
     "volx": 1.178586,
-    "ma200": 94.411884,
+    "ma200": 94.411885,
     "vol_prom": 2407630.0,
     "peso": 0.069482,
     "resultados": null
@@ -7044,7 +7056,7 @@
    {
     "ticker": "2319.HK",
     "nombre": "China Mengniu Dairy Company Limited",
-    "puntaje": 0.847519,
+    "puntaje": 0.847996,
     "mercado": "Hong Kong",
     "sector": "",
     "region": "Hong Kong",
@@ -7071,7 +7083,7 @@
    {
     "ticker": "ENG.MC",
     "nombre": "Enagás, S.A.",
-    "puntaje": 0.84679,
+    "puntaje": 0.847019,
     "mercado": "Europa",
     "sector": "",
     "region": "España",
@@ -7098,7 +7110,7 @@
    {
     "ticker": "JDW.L",
     "nombre": "Wetherspoons",
-    "puntaje": 0.833658,
+    "puntaje": 0.834311,
     "mercado": "Europa",
     "sector": "",
     "region": "Reino Unido",
@@ -7112,8 +7124,8 @@
     "mom": 0.446077,
     "dist52": -0.029685,
     "volsem": 3.900837,
-    "vol": 0.326993,
-    "rango_3m": 0.159556,
+    "vol": 0.326989,
+    "rango_3m": 0.159554,
     "r1s": 0.011605,
     "rsi": 59.598738,
     "volx": 7.818022,
@@ -7125,7 +7137,7 @@
    {
     "ticker": "VCTR",
     "nombre": "Victory Capital Holdings, Inc.",
-    "puntaje": 0.827821,
+    "puntaje": 0.827957,
     "mercado": "EE.UU.",
     "sector": "Financials",
     "region": "EE.UU.",
@@ -7153,7 +7165,7 @@
    {
     "ticker": "ATEN",
     "nombre": "A10 Networks, Inc.",
-    "puntaje": 0.822471,
+    "puntaje": 0.822581,
     "mercado": "EE.UU.",
     "sector": "Information Technology",
     "region": "EE.UU.",
@@ -7168,8 +7180,8 @@
     "mom": 0.565723,
     "dist52": -0.055694,
     "volsem": 2.00674,
-    "vol": 0.51231,
-    "rango_3m": 0.249982,
+    "vol": 0.512309,
+    "rango_3m": 0.249981,
     "r1s": 0.078671,
     "rsi": 67.330907,
     "volx": 0.921067,
@@ -7181,7 +7193,7 @@
    {
     "ticker": "LNG",
     "nombre": "Cheniere Energy, Inc.",
-    "puntaje": 0.815418,
+    "puntaje": 0.815494,
     "mercado": "EE.UU.",
     "sector": "",
     "region": "EE.UU.",
@@ -7201,7 +7213,7 @@
     "r1s": -0.047442,
     "rsi": 50.249653,
     "volx": 1.532016,
-    "ma200": 268.752637,
+    "ma200": 268.752638,
     "vol_prom": 2077655.0,
     "peso": 0.0713,
     "resultados": null
@@ -7209,7 +7221,7 @@
    {
     "ticker": "PNDORA.CO",
     "nombre": "Pandora A/S",
-    "puntaje": 0.806907,
+    "puntaje": 0.807429,
     "mercado": "Europa",
     "sector": "",
     "region": "Dinamarca",
@@ -7223,8 +7235,8 @@
     "mom": 0.424993,
     "dist52": -0.027917,
     "volsem": 1.268521,
-    "vol": 0.459321,
-    "rango_3m": 0.224126,
+    "vol": 0.459316,
+    "rango_3m": 0.224123,
     "r1s": 0.012587,
     "rsi": 55.314514,
     "volx": 1.019291,
@@ -7236,7 +7248,7 @@
    {
     "ticker": "ORNBV.HE",
     "nombre": "Orion Oyj",
-    "puntaje": 0.806177,
+    "puntaje": 0.806696,
     "mercado": "Europa",
     "sector": "",
     "region": "Finlandia",
@@ -7265,7 +7277,7 @@
    {
     "ticker": "RXO",
     "nombre": "RXO, Inc.",
-    "puntaje": 0.932877,
+    "puntaje": 0.932692,
     "mercado": "EE.UU.",
     "sector": "Industrials",
     "region": "EE.UU.",
@@ -7287,13 +7299,13 @@
     "volx": 0.807721,
     "ma200": 22.9888,
     "vol_prom": 3889585.0,
-    "peso": 0.060361,
+    "peso": 0.060362,
     "resultados": null
    },
    {
     "ticker": "LFST",
     "nombre": "Lifestance Health",
-    "puntaje": 0.906164,
+    "puntaje": 0.906593,
     "mercado": "EE.UU.",
     "sector": "Health Care",
     "region": "EE.UU.",
@@ -7315,13 +7327,13 @@
     "volx": 1.257727,
     "ma200": 10.352475,
     "vol_prom": 9735025.0,
-    "peso": 0.070398,
+    "peso": 0.070399,
     "resultados": null
    },
    {
     "ticker": "GKOS",
     "nombre": "Glaukos",
-    "puntaje": 0.892466,
+    "puntaje": 0.892857,
     "mercado": "EE.UU.",
     "sector": "Health Care",
     "region": "EE.UU.",
@@ -7349,7 +7361,7 @@
    {
     "ticker": "LSCC",
     "nombre": "Lattice Semiconductor Corporation",
-    "puntaje": 0.878082,
+    "puntaje": 0.878434,
     "mercado": "EE.UU.",
     "sector": "",
     "region": "EE.UU.",
@@ -7377,7 +7389,7 @@
    {
     "ticker": "HAS",
     "nombre": "Hasbro",
-    "puntaje": 0.866438,
+    "puntaje": 0.866758,
     "mercado": "EE.UU.",
     "sector": "Consumer Discretionary",
     "region": "EE.UU.",
@@ -7397,15 +7409,15 @@
     "r1s": 0.055319,
     "rsi": 59.383747,
     "volx": 1.178586,
-    "ma200": 94.411884,
+    "ma200": 94.411885,
     "vol_prom": 2407630.0,
-    "peso": 0.115956,
+    "peso": 0.115957,
     "resultados": null
    },
    {
     "ticker": "LNG",
     "nombre": "Cheniere Energy, Inc.",
-    "puntaje": 0.834247,
+    "puntaje": 0.834478,
     "mercado": "EE.UU.",
     "sector": "",
     "region": "EE.UU.",
@@ -7425,7 +7437,7 @@
     "r1s": -0.047442,
     "rsi": 50.249653,
     "volx": 1.532016,
-    "ma200": 268.752637,
+    "ma200": 268.752638,
     "vol_prom": 2077655.0,
     "peso": 0.11899,
     "resultados": null
@@ -7433,7 +7445,7 @@
    {
     "ticker": "MAR",
     "nombre": "Marriott International",
-    "puntaje": 0.831507,
+    "puntaje": 0.831731,
     "mercado": "EE.UU.",
     "sector": "Consumer Discretionary",
     "region": "EE.UU.",
@@ -7461,7 +7473,7 @@
    {
     "ticker": "PANW",
     "nombre": "Palo Alto Networks",
-    "puntaje": 0.817123,
+    "puntaje": 0.817308,
     "mercado": "EE.UU.",
     "sector": "Information Technology",
     "region": "EE.UU.",
@@ -7489,7 +7501,7 @@
    {
     "ticker": "MSI",
     "nombre": "Motorola Solutions",
-    "puntaje": 0.809589,
+    "puntaje": 0.809753,
     "mercado": "EE.UU.",
     "sector": "Information Technology",
     "region": "EE.UU.",
@@ -7504,20 +7516,20 @@
     "mom": 0.460445,
     "dist52": -0.031659,
     "volsem": 1.114644,
-    "vol": 0.26104,
-    "rango_3m": 0.127374,
+    "vol": 0.261051,
+    "rango_3m": 0.12738,
     "r1s": -0.031659,
     "rsi": 61.681723,
     "volx": 1.119123,
     "ma200": 453.815076,
     "vol_prom": 1119805.0,
-    "peso": 0.141809,
+    "peso": 0.141804,
     "resultados": null
    },
    {
     "ticker": "HST",
     "nombre": "Host Hotels & Resorts",
-    "puntaje": 0.784247,
+    "puntaje": 0.785027,
     "mercado": "EE.UU.",
     "sector": "Real Estate",
     "region": "EE.UU.",
@@ -7539,7 +7551,7 @@
     "volx": 1.030801,
     "ma200": 22.319118,
     "vol_prom": 7080220.0,
-    "peso": 0.145882,
+    "peso": 0.145883,
     "resultados": null
    }
   ],
@@ -7547,7 +7559,7 @@
    {
     "ticker": "NDSN",
     "nombre": "Nordson Corporation",
-    "puntaje": 0.784247,
+    "puntaje": 0.784341,
     "mercado": "EE.UU.",
     "sector": "Industrials",
     "region": "EE.UU.",
@@ -7563,7 +7575,7 @@
     "dist52": -0.037213,
     "volsem": 1.218097,
     "vol": 0.256253,
-    "rango_3m": 0.125038,
+    "rango_3m": 0.125039,
     "r1s": -0.030455,
     "rsi": 49.954837,
     "volx": 1.404061,
@@ -7575,7 +7587,7 @@
    {
     "ticker": "SIRI",
     "nombre": "SiriusXM",
-    "puntaje": 0.758219,
+    "puntaje": 0.758929,
     "mercado": "EE.UU.",
     "sector": "Communication Services",
     "region": "EE.UU.",
@@ -7603,7 +7615,7 @@
    {
     "ticker": "TRGP",
     "nombre": "Targa Resources",
-    "puntaje": 0.75,
+    "puntaje": 0.750687,
     "mercado": "EE.UU.",
     "sector": "Energy",
     "region": "EE.UU.",
@@ -7618,12 +7630,12 @@
     "mom": 0.620213,
     "dist52": -0.076733,
     "volsem": 1.069626,
-    "vol": 0.365127,
+    "vol": 0.365128,
     "rango_3m": 0.178164,
     "r1s": -0.068153,
     "rsi": 46.51486,
     "volx": 1.531241,
-    "ma200": 269.779421,
+    "ma200": 269.77942,
     "vol_prom": 1353020.0,
     "peso": 0.058039,
     "resultados": null
@@ -7631,7 +7643,7 @@
    {
     "ticker": "SJM",
     "nombre": "J.M. Smucker Company (The)",
-    "puntaje": 0.735616,
+    "puntaje": 0.735577,
     "mercado": "EE.UU.",
     "sector": "Consumer Staples",
     "region": "EE.UU.",
@@ -7646,7 +7658,7 @@
     "mom": 0.376075,
     "dist52": -0.043552,
     "volsem": 1.120243,
-    "vol": 0.275256,
+    "vol": 0.275255,
     "rango_3m": 0.134311,
     "r1s": -0.043552,
     "rsi": 47.943186,
@@ -7659,7 +7671,7 @@
    {
     "ticker": "0939.HK",
     "nombre": "China Construction Bank",
-    "puntaje": 0.706849,
+    "puntaje": 0.707418,
     "mercado": "Hong Kong",
     "sector": "Asia (bolsa local)",
     "region": "Hong Kong",
@@ -7686,7 +7698,7 @@
    {
     "ticker": "TGT",
     "nombre": "Target Corporation",
-    "puntaje": 0.705479,
+    "puntaje": 0.706044,
     "mercado": "EE.UU.",
     "sector": "Consumer Staples",
     "region": "EE.UU.",
@@ -7714,7 +7726,7 @@
    {
     "ticker": "BALL",
     "nombre": "Ball Corporation",
-    "puntaje": 0.703425,
+    "puntaje": 0.703984,
     "mercado": "EE.UU.",
     "sector": "Materials",
     "region": "EE.UU.",
@@ -7734,7 +7746,7 @@
     "r1s": -0.03286,
     "rsi": 47.85947,
     "volx": 1.221856,
-    "ma200": 61.042675,
+    "ma200": 61.042674,
     "vol_prom": 1783435.0,
     "peso": 0.082853,
     "resultados": null
@@ -7742,7 +7754,7 @@
    {
     "ticker": "KNTK",
     "nombre": "Kinetik Holdings, Inc.",
-    "puntaje": 0.70137,
+    "puntaje": 0.701923,
     "mercado": "EE.UU.",
     "sector": "Energy",
     "region": "EE.UU.",
@@ -7770,7 +7782,7 @@
    {
     "ticker": "6532.T",
     "nombre": "Baycurrent, Inc.",
-    "puntaje": 0.691062,
+    "puntaje": 0.691209,
     "mercado": "Japón",
     "sector": "",
     "region": "Japón",
@@ -7797,7 +7809,7 @@
    {
     "ticker": "CPAY",
     "nombre": "Corpay",
-    "puntaje": 0.689726,
+    "puntaje": 0.690247,
     "mercado": "EE.UU.",
     "sector": "Financials",
     "region": "EE.UU.",
@@ -7825,7 +7837,7 @@
    {
     "ticker": "TRV",
     "nombre": "Travelers Companies (The)",
-    "puntaje": 0.679452,
+    "puntaje": 0.679945,
     "mercado": "EE.UU.",
     "sector": "Financials",
     "region": "EE.UU.",
@@ -7853,7 +7865,7 @@
    {
     "ticker": "BAYN.DE",
     "nombre": "Bayer",
-    "puntaje": 0.663014,
+    "puntaje": 0.663462,
     "mercado": "Europa",
     "sector": "",
     "region": "Alemania",
@@ -7867,7 +7879,7 @@
     "mom": 0.554626,
     "dist52": -0.065172,
     "volsem": 0.826842,
-    "vol": 0.372007,
+    "vol": 0.372006,
     "rango_3m": 0.181521,
     "r1s": -0.034033,
     "rsi": 50.204374,
@@ -7880,7 +7892,7 @@
    {
     "ticker": "7453.T",
     "nombre": "Ryohin Keikaku Co., Ltd.",
-    "puntaje": 0.65613,
+    "puntaje": 0.656765,
     "mercado": "Japón",
     "sector": "",
     "region": "Japón",
@@ -7907,7 +7919,7 @@
    {
     "ticker": "028050.KS",
     "nombre": "Samsung E&A Co., Ltd.",
-    "puntaje": 0.650685,
+    "puntaje": 0.651099,
     "mercado": "Corea",
     "sector": "",
     "region": "Corea del Sur",
@@ -7934,7 +7946,7 @@
    {
     "ticker": "DB1.DE",
     "nombre": "Deutsche Boerse",
-    "puntaje": 0.628082,
+    "puntaje": 0.628434,
     "mercado": "Europa",
     "sector": "",
     "region": "Alemania",
@@ -8195,7 +8207,7 @@
    {
     "ticker": "VAC",
     "nombre": "Marriott Vacations Worldwide",
-    "puntaje": 31.527076,
+    "puntaje": 31.529808,
     "mercado": "EE.UU.",
     "sector": "Consumer Discretionary",
     "region": "EE.UU.",
@@ -8223,7 +8235,7 @@
    {
     "ticker": "SAX.DE",
     "nombre": "Ströer",
-    "puntaje": 22.418068,
+    "puntaje": 22.408506,
     "mercado": "Europa",
     "sector": "",
     "region": "Alemania",
@@ -8237,8 +8249,8 @@
     "mom": 0.162815,
     "dist52": 0.0,
     "volsem": 7.419805,
-    "vol": 0.340577,
-    "rango_3m": 0.166185,
+    "vol": 0.340569,
+    "rango_3m": 0.166181,
     "r1s": 0.083744,
     "rsi": 73.863938,
     "volx": 1.55092,
@@ -8250,7 +8262,7 @@
    {
     "ticker": "QNST",
     "nombre": "QuinStreet, Inc.",
-    "puntaje": 21.499689,
+    "puntaje": 21.505296,
     "mercado": "EE.UU.",
     "sector": "Communication Services",
     "region": "EE.UU.",
@@ -8278,7 +8290,7 @@
    {
     "ticker": "ETERNAL.NS",
     "nombre": "Eternal Limited",
-    "puntaje": 19.148484,
+    "puntaje": 19.1564,
     "mercado": "India",
     "sector": "",
     "region": "India",
@@ -8305,7 +8317,7 @@
    {
     "ticker": "003550.KS",
     "nombre": "LG Corp.",
-    "puntaje": 18.75876,
+    "puntaje": 18.749326,
     "mercado": "Corea",
     "sector": "",
     "region": "Corea del Sur",
@@ -8508,58 +8520,58 @@
    },
    "por_rsi": {
     "<60": {
-     "n": 228,
+     "n": 225,
      "sin_precio": 0,
      "periodos": 26,
      "pct_ola_5d": null,
-     "media_neta": 0.011642,
-     "mediana_neta": -0.016236,
-     "pct_ganadoras": 0.464912,
-     "media_spy": 0.019095,
-     "exceso_spy": -0.007453,
-     "pct_gana_a_spy": 0.438596,
-     "exceso_base": -0.019432,
-     "media_apertura": 0.0225,
-     "media_cierre": 0.026664,
+     "media_neta": 0.013794,
+     "mediana_neta": -0.0158,
+     "pct_ganadoras": 0.466667,
+     "media_spy": 0.019226,
+     "exceso_spy": -0.005432,
+     "pct_gana_a_spy": 0.44,
+     "exceso_base": -0.01749,
+     "media_apertura": 0.024671,
+     "media_cierre": 0.029438,
      "peor": -0.506695,
      "mejor": 1.33177,
-     "t": 0.806837
+     "t": 0.952496
     },
     "60-70": {
-     "n": 772,
+     "n": 762,
      "sin_precio": 1,
      "periodos": 26,
      "pct_ola_5d": null,
-     "media_neta": 0.025622,
+     "media_neta": 0.026278,
      "mediana_neta": 0.001539,
-     "pct_ganadoras": 0.505181,
-     "media_spy": 0.012092,
-     "exceso_spy": 0.01353,
-     "pct_gana_a_spy": 0.459845,
-     "exceso_base": -0.004689,
-     "media_apertura": 0.036755,
-     "media_cierre": 0.040262,
+     "pct_ganadoras": 0.505249,
+     "media_spy": 0.012034,
+     "exceso_spy": 0.014243,
+     "pct_gana_a_spy": 0.46063,
+     "exceso_base": -0.00391,
+     "media_apertura": 0.037418,
+     "media_cierre": 0.040813,
      "peor": -0.57215,
      "mejor": 1.44756,
-     "t": 3.250355
+     "t": 3.300299
     },
     ">=70": {
-     "n": 1330,
+     "n": 1314,
      "sin_precio": 2,
      "periodos": 26,
      "pct_ola_5d": null,
-     "media_neta": 0.007344,
-     "mediana_neta": -0.016103,
-     "pct_ganadoras": 0.450376,
-     "media_spy": 0.00778,
-     "exceso_spy": -0.000435,
-     "pct_gana_a_spy": 0.433083,
-     "exceso_base": -0.017189,
-     "media_apertura": 0.01824,
-     "media_cierre": 0.018897,
+     "media_neta": 0.006842,
+     "mediana_neta": -0.016128,
+     "pct_ganadoras": 0.449772,
+     "media_spy": 0.007791,
+     "exceso_spy": -0.000949,
+     "pct_gana_a_spy": 0.432268,
+     "exceso_base": -0.01774,
+     "media_apertura": 0.017726,
+     "media_cierre": 0.018329,
      "peor": -0.677539,
      "mejor": 1.71168,
-     "t": 1.28739
+     "t": 1.192455
     }
    }
   },
@@ -8568,7 +8580,7 @@
     {
      "ticker": "VSTS",
      "nombre": "Vestis",
-     "puntaje": 0.971547,
+     "puntaje": 0.971896,
      "mercado": "EE.UU.",
      "sector": "Industrials",
      "region": "EE.UU.",
@@ -8596,7 +8608,7 @@
     {
      "ticker": "RXO",
      "nombre": "RXO, Inc.",
-     "puntaje": 0.924125,
+     "puntaje": 0.924487,
      "mercado": "EE.UU.",
      "sector": "Industrials",
      "region": "EE.UU.",
@@ -8624,7 +8636,7 @@
     {
      "ticker": "APLE",
      "nombre": "Apple Hospitality REIT, Inc.",
-     "puntaje": 0.913424,
+     "puntaje": 0.913734,
      "mercado": "EE.UU.",
      "sector": "Real Estate",
      "region": "EE.UU.",
@@ -8654,7 +8666,7 @@
     {
      "ticker": "MAHABANK.NS",
      "nombre": "Bank of Maharashtra",
-     "puntaje": 0.955618,
+     "puntaje": 0.95589,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -8681,7 +8693,7 @@
     {
      "ticker": "LAURUSLABS.NS",
      "nombre": "Laurus Labs Limited",
-     "puntaje": 0.924368,
+     "puntaje": 0.924487,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -8700,15 +8712,15 @@
      "r1s": 0.050926,
      "rsi": 69.524043,
      "volx": 0.518969,
-     "ma200": 1667.592945,
+     "ma200": 1667.592946,
      "vol_prom": 2552798.789474,
      "peso": 0.333333,
      "resultados": null
     },
     {
-     "ticker": "SAILIFE.NS",
-     "nombre": "Sai Life Science",
-     "puntaje": 0.914154,
+     "ticker": "NAVINFLUOR.NS",
+     "nombre": "Navin Fluorine International Limited",
+     "puntaje": 0.912268,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -8717,18 +8729,18 @@
      ],
      "moneda": "INR",
      "divisor": 1.0,
-     "precio": 2014.199951,
-     "precio_clp": 22522.007507,
-     "mom": 1.165829,
-     "dist52": -0.008711,
-     "volsem": 1.03336,
-     "vol": 0.377532,
-     "rango_3m": 0.184217,
-     "r1s": 0.080116,
-     "rsi": 73.820355,
-     "volx": 1.563513,
-     "ma200": 1338.647497,
-     "vol_prom": 867823.473684,
+     "precio": 11406.0,
+     "precio_clp": 127537.495705,
+     "mom": 0.626796,
+     "dist52": -0.008863,
+     "volsem": 1.159612,
+     "vol": 0.322859,
+     "rango_3m": 0.157539,
+     "r1s": 0.066081,
+     "rsi": 74.32386,
+     "volx": 1.040854,
+     "ma200": 7802.643691,
+     "vol_prom": 225300.578947,
      "peso": 0.333333,
      "resultados": null
     }
@@ -8737,7 +8749,7 @@
     {
      "ticker": "YUBICO.ST",
      "nombre": "Yubico AB (publ)",
-     "puntaje": 0.929232,
+     "puntaje": 0.92913,
      "mercado": "Europa",
      "sector": "",
      "region": "Suecia",
@@ -8764,7 +8776,7 @@
     {
      "ticker": "BAMNB.AS",
      "nombre": "Koninklijke BAM Groep nv",
-     "puntaje": 0.92072,
+     "puntaje": 0.920821,
      "mercado": "Europa",
      "sector": "",
      "region": "Países Bajos",
@@ -8791,7 +8803,7 @@
     {
      "ticker": "DSFIR.AS",
      "nombre": "DSM-Firmenich AG",
-     "puntaje": 0.909047,
+     "puntaje": 0.909091,
      "mercado": "Europa",
      "sector": "",
      "region": "Países Bajos",
@@ -8820,7 +8832,7 @@
     {
      "ticker": "2319.HK",
      "nombre": "China Mengniu Dairy Company Limited",
-     "puntaje": 0.847519,
+     "puntaje": 0.847996,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -8847,7 +8859,7 @@
     {
      "ticker": "0019.HK",
      "nombre": "Swire Pacific Limited",
-     "puntaje": 0.754864,
+     "puntaje": 0.755132,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -8874,7 +8886,7 @@
     {
      "ticker": "1038.HK",
      "nombre": "CK Infrastructure Holdings Limited",
-     "puntaje": 0.733463,
+     "puntaje": 0.734115,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -8903,7 +8915,7 @@
     {
      "ticker": "2395.TW",
      "nombre": "Advantech Co., Ltd.",
-     "puntaje": 0.751459,
+     "puntaje": 0.751222,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -8918,7 +8930,7 @@
      "dist52": -0.122973,
      "volsem": 1.390774,
      "vol": 0.502391,
-     "rango_3m": 0.245141,
+     "rango_3m": 0.245142,
      "r1s": 0.053571,
      "rsi": 54.655686,
      "volx": 1.055508,
@@ -8930,7 +8942,7 @@
     {
      "ticker": "9933.TW",
      "nombre": "CTCI Corporation",
-     "puntaje": 0.67607,
+     "puntaje": 0.676442,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -8957,7 +8969,7 @@
     {
      "ticker": "2618.TW",
      "nombre": "EVA Airways Corp.",
-     "puntaje": 0.603356,
+     "puntaje": 0.603617,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -8986,7 +8998,7 @@
     {
      "ticker": "192820.KS",
      "nombre": "Cosmax, Inc.",
-     "puntaje": 0.734193,
+     "puntaje": 0.734604,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -9001,7 +9013,7 @@
      "dist52": -0.008759,
      "volsem": 0.710235,
      "vol": 0.543563,
-     "rango_3m": 0.265232,
+     "rango_3m": 0.265231,
      "r1s": 0.027231,
      "rsi": 65.940513,
      "volx": 0.59054,
@@ -9013,7 +9025,7 @@
     {
      "ticker": "003490.KS",
      "nombre": "Korean Airlines Co.,Ltd.",
-     "puntaje": 0.657588,
+     "puntaje": 0.658113,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -9040,7 +9052,7 @@
     {
      "ticker": "028050.KS",
      "nombre": "Samsung E&A Co., Ltd.",
-     "puntaje": 0.636673,
+     "puntaje": 0.636364,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -9069,7 +9081,7 @@
     {
      "ticker": "6532.T",
      "nombre": "Baycurrent, Inc.",
-     "puntaje": 0.679876,
+     "puntaje": 0.680083,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -9096,7 +9108,7 @@
     {
      "ticker": "7552.T",
      "nombre": "Happinet Corporation",
-     "puntaje": 0.673261,
+     "puntaje": 0.673228,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -9123,7 +9135,7 @@
     {
      "ticker": "9831.T",
      "nombre": "Yamada Holdings Co., Ltd.",
-     "puntaje": 0.659825,
+     "puntaje": 0.660142,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -9154,7 +9166,7 @@
     {
      "ticker": "LFST",
      "nombre": "Lifestance Health",
-     "puntaje": 0.895914,
+     "puntaje": 0.896383,
      "mercado": "EE.UU.",
      "sector": "Health Care",
      "region": "EE.UU.",
@@ -9182,7 +9194,7 @@
     {
      "ticker": "UNFI",
      "nombre": "United Natural Foods Inc",
-     "puntaje": 0.891537,
+     "puntaje": 0.892229,
      "mercado": "EE.UU.",
      "sector": "Consumer Staples",
      "region": "EE.UU.",
@@ -9210,7 +9222,7 @@
     {
      "ticker": "RHP",
      "nombre": "Ryman Hospitality Properties",
-     "puntaje": 0.882782,
+     "puntaje": 0.883187,
      "mercado": "EE.UU.",
      "sector": "Real Estate",
      "region": "EE.UU.",
@@ -9238,7 +9250,7 @@
     {
      "ticker": "GKOS",
      "nombre": "Glaukos",
-     "puntaje": 0.874757,
+     "puntaje": 0.874633,
      "mercado": "EE.UU.",
      "sector": "Health Care",
      "region": "EE.UU.",
@@ -9266,7 +9278,7 @@
     {
      "ticker": "LSCC",
      "nombre": "Lattice Semiconductor Corporation",
-     "puntaje": 0.857733,
+     "puntaje": 0.858016,
      "mercado": "EE.UU.",
      "sector": "",
      "region": "EE.UU.",
@@ -9294,36 +9306,9 @@
    ],
    "India": [
     {
-     "ticker": "NAVINFLUOR.NS",
-     "nombre": "Navin Fluorine International Limited",
-     "puntaje": 0.911965,
-     "mercado": "India",
-     "sector": "",
-     "region": "India",
-     "donde": [
-      "XTB?"
-     ],
-     "moneda": "INR",
-     "divisor": 1.0,
-     "precio": 11406.0,
-     "precio_clp": 127537.495705,
-     "mom": 0.626796,
-     "dist52": -0.008863,
-     "volsem": 1.159612,
-     "vol": 0.322859,
-     "rango_3m": 0.157539,
-     "r1s": 0.066081,
-     "rsi": 74.32386,
-     "volx": 1.040854,
-     "ma200": 7802.643691,
-     "vol_prom": 225300.578947,
-     "peso": 0.20191,
-     "resultados": null
-    },
-    {
      "ticker": "CUPID.NS",
      "nombre": "Cupid Limited",
-     "puntaje": 0.867461,
+     "puntaje": 0.867791,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -9344,13 +9329,13 @@
      "volx": 0.405575,
      "ma200": 223.462949,
      "vol_prom": 16990484.368421,
-     "peso": 0.192359,
+     "peso": 0.193293,
      "resultados": null
     },
     {
      "ticker": "BOSCHLTD.NS",
      "nombre": "Bosch Limited",
-     "puntaje": 0.85591,
+     "puntaje": 0.856183,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -9371,13 +9356,13 @@
      "volx": 0.991307,
      "ma200": 41892.790547,
      "vol_prom": 47616.947368,
-     "peso": 0.20191,
+     "peso": 0.201677,
      "resultados": null
     },
     {
      "ticker": "MOTHERSON.NS",
      "nombre": "Samvardhana Motherson International Limited",
-     "puntaje": 0.845088,
+     "puntaje": 0.845552,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -9396,15 +9381,15 @@
      "r1s": 0.036309,
      "rsi": 54.631322,
      "volx": 0.563771,
-     "ma200": 145.924611,
+     "ma200": 145.924612,
      "vol_prom": 18520289.578947,
-     "peso": 0.20191,
+     "peso": 0.201677,
      "resultados": null
     },
     {
      "ticker": "MOTILALOFS.NS",
      "nombre": "Motilal Oswal Financial Services Limited",
-     "puntaje": 0.837913,
+     "puntaje": 0.838099,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -9425,7 +9410,34 @@
      "volx": 0.754948,
      "ma200": 931.155752,
      "vol_prom": 1616333.0,
-     "peso": 0.20191,
+     "peso": 0.201677,
+     "resultados": null
+    },
+    {
+     "ticker": "MCX.NS",
+     "nombre": "Multi Commodity Exchange of India Limited",
+     "puntaje": 0.818671,
+     "mercado": "India",
+     "sector": "",
+     "region": "India",
+     "donde": [
+      "XTB?"
+     ],
+     "moneda": "INR",
+     "divisor": 1.0,
+     "precio": 4106.5,
+     "precio_clp": 45917.300203,
+     "mom": 0.838232,
+     "dist52": -0.009742,
+     "volsem": 0.844492,
+     "vol": 0.39575,
+     "rango_3m": 0.193106,
+     "r1s": -0.00141,
+     "rsi": 66.630512,
+     "volx": 0.72561,
+     "ma200": 3048.076964,
+     "vol_prom": 2245178.105263,
+     "peso": 0.201677,
      "resultados": null
     }
    ],
@@ -9433,7 +9445,7 @@
     {
      "ticker": "LOTB.BR",
      "nombre": "Lotus Bakeries NV",
-     "puntaje": 0.890078,
+     "puntaje": 0.890518,
      "mercado": "Europa",
      "sector": "",
      "region": "Bélgica",
@@ -9460,7 +9472,7 @@
     {
      "ticker": "HSX.L",
      "nombre": "Hiscox Ltd",
-     "puntaje": 0.878405,
+     "puntaje": 0.879032,
      "mercado": "Europa",
      "sector": "",
      "region": "Reino Unido",
@@ -9475,7 +9487,7 @@
      "dist52": -0.01632,
      "volsem": 1.863453,
      "vol": 0.24794,
-     "rango_3m": 0.120983,
+     "rango_3m": 0.120982,
      "r1s": -0.006494,
      "rsi": 56.067645,
      "volx": 0.389175,
@@ -9487,7 +9499,7 @@
     {
      "ticker": "ENG.MC",
      "nombre": "Enagás, S.A.",
-     "puntaje": 0.84679,
+     "puntaje": 0.847019,
      "mercado": "Europa",
      "sector": "",
      "region": "España",
@@ -9514,7 +9526,7 @@
     {
      "ticker": "JDW.L",
      "nombre": "Wetherspoons",
-     "puntaje": 0.833658,
+     "puntaje": 0.834311,
      "mercado": "Europa",
      "sector": "",
      "region": "Reino Unido",
@@ -9528,8 +9540,8 @@
      "mom": 0.446077,
      "dist52": -0.029685,
      "volsem": 3.900837,
-     "vol": 0.326993,
-     "rango_3m": 0.159556,
+     "vol": 0.326989,
+     "rango_3m": 0.159554,
      "r1s": 0.011605,
      "rsi": 59.598738,
      "volx": 7.818022,
@@ -9541,7 +9553,7 @@
     {
      "ticker": "PNDORA.CO",
      "nombre": "Pandora A/S",
-     "puntaje": 0.806907,
+     "puntaje": 0.807429,
      "mercado": "Europa",
      "sector": "",
      "region": "Dinamarca",
@@ -9555,8 +9567,8 @@
      "mom": 0.424993,
      "dist52": -0.027917,
      "volsem": 1.268521,
-     "vol": 0.459321,
-     "rango_3m": 0.224126,
+     "vol": 0.459316,
+     "rango_3m": 0.224123,
      "r1s": 0.012587,
      "rsi": 55.314514,
      "volx": 1.019291,
@@ -9570,7 +9582,7 @@
     {
      "ticker": "1997.HK",
      "nombre": "Wharf Real Estate Investment Company Limited",
-     "puntaje": 0.71036,
+     "puntaje": 0.710411,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -9597,7 +9609,7 @@
     {
      "ticker": "0939.HK",
      "nombre": "China Construction Bank",
-     "puntaje": 0.69285,
+     "puntaje": 0.69306,
      "mercado": "Hong Kong",
      "sector": "Asia (bolsa local)",
      "region": "Hong Kong",
@@ -9624,7 +9636,7 @@
     {
      "ticker": "0293.HK",
      "nombre": "Cathay Pacific Airways Limited",
-     "puntaje": 0.65929,
+     "puntaje": 0.659335,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -9651,7 +9663,7 @@
     {
      "ticker": "1070.HK",
      "nombre": "TCL Electronics Holdings Limited",
-     "puntaje": 0.609922,
+     "puntaje": 0.610459,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -9678,7 +9690,7 @@
     {
      "ticker": "3988.HK",
      "nombre": "Bank of China Limited",
-     "puntaje": 0.608706,
+     "puntaje": 0.609238,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -9707,7 +9719,7 @@
     {
      "ticker": "2603.TW",
      "nombre": "Evergreen Marine Corporation (Taiwan) Ltd.",
-     "puntaje": 0.517267,
+     "puntaje": 0.517107,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -9734,7 +9746,7 @@
     {
      "ticker": "2027.TW",
      "nombre": "Ta Chen Stainless Pipe Co., Ltd.",
-     "puntaje": 0.413424,
+     "puntaje": 0.41349,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -9763,7 +9775,7 @@
     {
      "ticker": "086450.KQ",
      "nombre": "DongKook Pharmaceutical Co., Ltd.",
-     "puntaje": 0.604086,
+     "puntaje": 0.604106,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -9792,7 +9804,7 @@
     {
      "ticker": "7832.T",
      "nombre": "BANDAI NAMCO Holdings Inc.",
-     "puntaje": 0.644321,
+     "puntaje": 0.64477,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -9819,7 +9831,7 @@
     {
      "ticker": "7453.T",
      "nombre": "Ryohin Keikaku Co., Ltd.",
-     "puntaje": 0.643495,
+     "puntaje": 0.643732,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -9846,7 +9858,7 @@
     {
      "ticker": "2810.T",
      "nombre": "House Foods Group Inc.",
-     "puntaje": 0.635433,
+     "puntaje": 0.635423,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -9865,7 +9877,7 @@
      "r1s": -0.07006,
      "rsi": 44.270114,
      "volx": 1.1967,
-     "ma200": 3731.253087,
+     "ma200": 3731.253091,
      "vol_prom": 367510.526316,
      "peso": 0.201249,
      "resultados": null
@@ -9873,7 +9885,7 @@
     {
      "ticker": "4680.T",
      "nombre": "Round One Corporation",
-     "puntaje": 0.633159,
+     "puntaje": 0.633346,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -9887,7 +9899,7 @@
      "mom": 0.41986,
      "dist52": -0.047454,
      "volsem": 1.178166,
-     "vol": 0.451688,
+     "vol": 0.451689,
      "rango_3m": 0.220401,
      "r1s": 0.049152,
      "rsi": 59.835669,
@@ -9900,7 +9912,7 @@
     {
      "ticker": "3774.T",
      "nombre": "Internet Initiative Japan Inc.",
-     "puntaje": 0.631299,
+     "puntaje": 0.631476,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -10076,10 +10088,10 @@
     "razones": [
      "el mercado (S&P 500) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses subió 16% medido en pesos",
-     "35% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "34% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "SPY",
-    "amplitud": 0.345033,
+    "amplitud": 0.342137,
     "dif_cierre_vs_apertura": -0.001103
    },
    "India": {
@@ -10088,10 +10100,10 @@
     "razones": [
      "el mercado (India) está sobre su promedio de 200 días: tendencia al alza",
      "en 12 meses subió 12% medido en pesos",
-     "45% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "44% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "INDA",
-    "amplitud": 0.445255,
+    "amplitud": 0.442553,
     "dif_cierre_vs_apertura": 0.001231
    },
    "Europa": {
@@ -10100,10 +10112,10 @@
     "razones": [
      "el mercado (Europa) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses subió 18% medido en pesos",
-     "52% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "51% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "VGK",
-    "amplitud": 0.521702,
+    "amplitud": 0.512931,
     "dif_cierre_vs_apertura": -0.00034
    },
    "Hong Kong": {
@@ -10112,10 +10124,10 @@
     "razones": [
      "el mercado (China grandes empresas) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses bajó 8% medido en pesos",
-     "29% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "28% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "FXI",
-    "amplitud": 0.285088,
+    "amplitud": 0.28,
     "dif_cierre_vs_apertura": -0.00054
    },
    "Taiwán": {
@@ -10125,10 +10137,10 @@
      "el mercado (Taiwan) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses subió 45% medido en pesos",
      "está más agitado que lo normal (GARCH): más riesgo de corto plazo",
-     "19% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "20% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "EWT",
-    "amplitud": 0.189369,
+    "amplitud": 0.196429,
     "dif_cierre_vs_apertura": 0.001617
    },
    "Corea": {
@@ -10141,7 +10153,7 @@
      "13% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "EWY",
-    "amplitud": 0.129477,
+    "amplitud": 0.128852,
     "dif_cierre_vs_apertura": -0.000623
    },
    "Japón": {
@@ -10150,10 +10162,10 @@
     "razones": [
      "el mercado (Japon) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses subió 21% medido en pesos",
-     "38% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "36% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "EWJ",
-    "amplitud": 0.375796,
+    "amplitud": 0.360913,
     "dif_cierre_vs_apertura": 0.000118
    }
   }
@@ -10195,7 +10207,7 @@
    "vol": 0.111591,
    "sobre_ma200": false,
    "dist52": -0.06404,
-   "vol_3m": 0.112072,
+   "vol_3m": 0.112073,
    "vol_larga": 0.114468
   },
   {
@@ -10286,8 +10298,8 @@
    "vol": 0.265193,
    "sobre_ma200": false,
    "dist52": -0.097941,
-   "vol_3m": 0.170056,
-   "vol_larga": 0.151203
+   "vol_3m": 0.170055,
+   "vol_larga": 0.151202
   },
   {
    "ticker": "EWG",
@@ -10325,8 +10337,8 @@
    "vol": 0.24919,
    "sobre_ma200": false,
    "dist52": -0.134886,
-   "vol_3m": 0.209555,
-   "vol_larga": 0.208215
+   "vol_3m": 0.209558,
+   "vol_larga": 0.208217
   },
   {
    "ticker": "QQQ",
@@ -10429,7 +10441,7 @@
    "vol": 0.537777,
    "sobre_ma200": false,
    "dist52": -0.227376,
-   "vol_3m": 0.366011,
+   "vol_3m": 0.366012,
    "vol_larga": 0.296169
   },
   {
@@ -10442,8 +10454,8 @@
    "vol": 0.711799,
    "sobre_ma200": false,
    "dist52": -0.350411,
-   "vol_3m": 0.685773,
-   "vol_larga": 0.919281
+   "vol_3m": 0.685774,
+   "vol_larga": 0.919292
   },
   {
    "ticker": "EWZ",
