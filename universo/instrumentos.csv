@@ -689,6 +689,34 @@ XLE,Energia EE.UU.,etf,Sector,,USD,1,XTB|Fintual,1
 XLV,Salud EE.UU.,etf,Sector,,USD,1,XTB|Fintual,1
 SMH,Semiconductores,etf,Sector,,USD,1,XTB|Fintual,1
 UEC,UEC,accion,EE.UU.,,USD,1,XTB|Fintual,1
+FALABELLA.SN,Falabella,accion,Chile,,CLP,1,,1
+SQM-B.SN,SQM serie B,accion,Chile,,CLP,1,,1
+BSANTANDER.SN,Banco Santander Chile,accion,Chile,,CLP,1,,1
+ENELCHILE.SN,Enel Chile,accion,Chile,,CLP,1,,1
+MALLPLAZA.SN,Plaza S.A. (Mallplaza),accion,Chile,,CLP,1,,1
+CENCOMALLS.SN,Cencosud Shopping,accion,Chile,,CLP,1,,1
+CONCHATORO.SN,Viña Concha y Toro,accion,Chile,,CLP,1,,1
+ANDINA-B.SN,Embotelladora Andina B,accion,Chile,,CLP,1,,1
+AGUAS-A.SN,Aguas Andinas,accion,Chile,,CLP,1,,1
+VAPORES.SN,Compañía Sud Americana de Vapores,accion,Chile,,CLP,1,,1
+QUINENCO.SN,Quiñenco,accion,Chile,,CLP,1,,1
+RIPLEY.SN,Ripley Corp,accion,Chile,,CLP,1,,1
+SONDA.SN,Sonda,accion,Chile,,CLP,1,,1
+IAM.SN,Inversiones Aguas Metropolitanas,accion,Chile,,CLP,1,,1
+ILC.SN,Inversiones La Construcción,accion,Chile,,CLP,1,,1
+SALFACORP.SN,Salfacorp,accion,Chile,,CLP,1,,1
+CAMANCHACA.SN,Camanchaca,accion,Chile,,CLP,1,,1
+HITES.SN,Hites,accion,Chile,,CLP,1,,1
+ZOFRI.SN,Zona Franca de Iquique,accion,Chile,,CLP,1,,1
+FORUS.SN,Forus,accion,Chile,,CLP,1,,1
+SOCOVESA.SN,Socovesa,accion,Chile,,CLP,1,,1
+PAZ.SN,Paz Corp,accion,Chile,,CLP,1,,1
+BLUMAR.SN,Blumar,accion,Chile,,CLP,1,,1
+EMBONOR-B.SN,Coca-Cola Embonor B,accion,Chile,,CLP,1,,1
+AESANDES.SN,AES Andes,accion,Chile,,CLP,1,,1
+BESALCO.SN,Besalco,accion,Chile,,CLP,1,,1
+CINTAC.SN,Cintac,accion,Chile,,CLP,1,,1
+SECURITY.SN,Grupo Security,accion,Chile,,CLP,1,,1
 UCB.BR,UCB SA,accion,Bélgica,,EUR,1,XTB,1
 KBC.BR,KBC Group NV,accion,Bélgica,,EUR,1,XTB,1
 ELI.BR,Elia Group SA/NV,accion,Bélgica,,EUR,1,XTB,1
@@ -819,6 +847,115 @@ BANB.SW,Bachem Holding AG,accion,Suiza,,CHF,1,XTB,1
 EFGN.SW,EFG International AG,accion,Suiza,,CHF,1,XTB,1
 ADEN.SW,Adecco Group AG,accion,Suiza,,CHF,1,XTB,1
 GALE.SW,Galenica AG,accion,Suiza,,CHF,1,XTB,1
+NVDACL.SN,NVIDIA Corporation,accion,Chile,,CLP,1,,1
+AMDCL.SN,"Advanced Micro Devices, Inc.",accion,Chile,,CLP,1,,1
+IVVCL.SN,iShares Trust - iShares Core S&P 500 ETF,accion,Chile,,CLP,1,,1
+LQDCL.SN,iShares Trust - iShares iBoxx $ Investment Grade Corporate B,accion,Chile,,CLP,1,,1
+CHILE.SN,Banco de Chile,accion,Chile,,CLP,1,,1
+LTM.SN,LATAM Airlines Group S.A.,accion,Chile,,CLP,1,,1
+SQM-A.SN,Sociedad Química y Minera de Chile S.A.,accion,Chile,,CLP,1,,1
+BCI.SN,Banco de Crédito e Inversiones,accion,Chile,,CLP,1,,1
+COPEC.SN,Empresas Copec S.A.,accion,Chile,,CLP,1,,1
+ENELAM.SN,Enel Américas S.A.,accion,Chile,,CLP,1,,1
+IYWCL.SN,iShares Trust - iShares U.S. Technology ETF,accion,Chile,,CLP,1,,1
+ENELGXCH.SN,Enel Generación Chile S.A.,accion,Chile,,CLP,1,,1
+ITAUCL.SN,Banco Itaú Chile,accion,Chile,,CLP,1,,1
+CENCOSUD.SN,Cencosud S.A.,accion,Chile,,CLP,1,,1
+BICE.SN,Bicecorp S.A.,accion,Chile,,CLP,1,,1
+ANDINA-A.SN,Embotelladora Andina S.A.,accion,Chile,,CLP,1,,1
+PARAUCO.SN,Parque Arauco S.A.,accion,Chile,,CLP,1,,1
+ANTARCHILE.SN,AntarChile S.A.,accion,Chile,,CLP,1,,1
+ENAEX.SN,Enaex S.A.,accion,Chile,,CLP,1,,1
+CFIIMDLAT.SN,Moneda Deuda Latinoamericana fondo de inversion,accion,Chile,,CLP,1,,1
+COLBUN.SN,Colbún S.A.,accion,Chile,,CLP,1,,1
+CMPC.SN,Empresas CMPC S.A.,accion,Chile,,CLP,1,,1
+PUCOBRE.SN,Sociedad Punta del Cobre S.A.,accion,Chile,,CLP,1,,1
+ECL.SN,Engie Energia Chile S.A.,accion,Chile,,CLP,1,,1
+ENTEL.SN,Empresa Nacional de Telecomunicaciones S.A.,accion,Chile,,CLP,1,,1
+CCU.SN,Compañía Cervecerías Unidas S.A.,accion,Chile,,CLP,1,,1
+SK.SN,Sigdo Koppers S.A.,accion,Chile,,CLP,1,,1
+PEHUENCHE.SN,Empresa Eléctrica Pehuenche S.A.,accion,Chile,,CLP,1,,1
+NTGCLGAS.SN,Naturgy Chile Gas Natural S.A.,accion,Chile,,CLP,1,,1
+PROVIDA.SN,Administradora de Fondos de Pensiones Provida S.A.,accion,Chile,,CLP,1,,1
+MOLYMET.SN,Molibdenos y Metales S.A.,accion,Chile,,CLP,1,,1
+MINERA.SN,Minera Valparaiso S.A.,accion,Chile,,CLP,1,,1
+SMSAAM.SN,Sociedad Matriz SAAM S.A.,accion,Chile,,CLP,1,,1
+HABITAT.SN,Administradora de Fondos de Pensiones Habitat S.A.,accion,Chile,,CLP,1,,1
+LIPIGAS.SN,Empresas Lipigas S.A.,accion,Chile,,CLP,1,,1
+CUPRUM.SN,Administradora de Fondos de Pensiones Cuprum S.A.,accion,Chile,,CLP,1,,1
+ALMENDRAL.SN,Almendral S.A.,accion,Chile,,CLP,1,,1
+NUAM.SN,Nuam S.A.,accion,Chile,,CLP,1,,1
+SMU.SN,SMU S.A.,accion,Chile,,CLP,1,,1
+AAISA.SN,Administradora Americana de Inversiones S.A.,accion,Chile,,CLP,1,,1
+BINT.SN,Banco Internacional,accion,Chile,,CLP,1,,1
+PLANVITAL.SN,Administradora de Fondos de Pensiones PlanVital S.A.,accion,Chile,,CLP,1,,1
+CTC.SN,Telefónica Chile S.A.,accion,Chile,,CLP,1,,1
+CAP.SN,CAP S.A.,accion,Chile,,CLP,1,,1
+MULTI-X.SN,Multiexport Foods S.A.,accion,Chile,,CLP,1,,1
+OXIQUIM.SN,Oxiquim S.A.,accion,Chile,,CLP,1,,1
+SALMOCAM.SN,Salmones Camanchaca S.A.,accion,Chile,,CLP,1,,1
+VENTANAS.SN,Puerto Ventanas S.A.,accion,Chile,,CLP,1,,1
+LAS-CONDES.SN,Clínica Las Condes S.A.,accion,Chile,,CLP,1,,1
+TRICOT.SN,Empresas Tricot S.A.,accion,Chile,,CLP,1,,1
+INGEVEC.SN,Ingevec S.A.,accion,Chile,,CLP,1,,1
+GASCO.SN,Empresas Gasco S.A.,accion,Chile,,CLP,1,,1
+WATTS.SN,Watt's S.A.,accion,Chile,,CLP,1,,1
+INVERCAP.SN,Invercap S.A.,accion,Chile,,CLP,1,,1
+SCHWAGER.SN,Schwager S.A.,accion,Chile,,CLP,1,,1
+SOQUICOM.SN,Soquimich Comercial S.A.,accion,Chile,,CLP,1,,1
+FROWARD.SN,Portuaria Cabo Froward S.A.,accion,Chile,,CLP,1,,1
+ABC.SN,abc S.A.,accion,Chile,,CLP,1,,1
+MANQUEHUE.SN,Inmobiliaria Manquehue S.A.,accion,Chile,,CLP,1,,1
+MASISA.SN,Masisa S.A.,accion,Chile,,CLP,1,,1
+FEPASA.SN,Ferrocarril del Pacífico S.A.,accion,Chile,,CLP,1,,1
+EDELPA.SN,Envases del Pacifico S.A.,accion,Chile,,CLP,1,,1
+GASCOINV.SN,Gasco Inversiones S.A.,accion,Chile,,CLP,1,,1
+ARTYCL.SN,iShares Trust - iShares Future AI & Tech ETF,accion,Chile,,CLP,1,,1
+CATCL.SN,Caterpillar Inc.,accion,Chile,,CLP,1,,1
+CFI4060ETF.SN,Singular Asset Management ADM GEN FD SA - FI Singular Core E,accion,Chile,,CLP,1,,1
+CFIALBIONA.SN,FYNSA Administradora General DE Fundos SA - Fundo Inversion ,accion,Chile,,CLP,1,,1
+CFIAMDVAMA.SN,Compass Group Chile S.A. Administradora General de Fondos - ,accion,Chile,,CLP,1,,1
+CFIAMDVASC.SN,Ameris Capital Administradora General De Fondos S.A. - Ameri,accion,Chile,,CLP,1,,1
+CFIAMDVATA.SN,Ameris Capital Administradora General de Fondos S.A - Ameris,accion,Chile,,CLP,1,,1
+CFIAMSLPA.SN,Ameris Capital Administradora General De Fondos S.A. - Ameri,accion,Chile,,CLP,1,,1
+CFIBCHDCPA.SN,Fondo De Inversion Banchile Deuda Dolar Corto Plazo,accion,Chile,,CLP,1,,1
+CFIBCHDLPA.SN,Banchile Administradora General - Fondo De Inversion Banchil,accion,Chile,,CLP,1,,1
+CFIBCHMPGB.SN,Banchile Administradora General - Fondo de Inversion MarketP,accion,Chile,,CLP,1,,1
+CFIBCHMPUS.SN,Banchile Administradora General - Fondo de Inversion MarketP,accion,Chile,,CLP,1,,1
+CFIBMPEM-E.SN,Banchile Administradora General - Fondo de Inversion MarketP,accion,Chile,,CLP,1,,1
+CFIBMPEU-E.SN,Banchile Administradora General - Fondo de Inversion MarketP,accion,Chile,,CLP,1,,1
+CFIBTETFMP.SN,BTG Pactual Chile S.A. Administradora General De Fondos - Cu,accion,Chile,,CLP,1,,1
+CFIBTETFTW.SN,BTG Pactual Chile S.A. Administradora General De Fondos - Cu,accion,Chile,,CLP,1,,1
+CFIBTGDAPA.SN,BTG Pactual Chile S.A. Administradora General De Fondos - BT,accion,Chile,,CLP,1,,1
+CFIBTGIPSA.SN,BTG Pactual Chile SA Administradora General De Fondos - ETF ,accion,Chile,,CLP,1,,1
+CFIBTGPLAA.SN,BTG Pactual Chile S.A. Administradora General De Fondos - Li,accion,Chile,,CLP,1,,1
+CFIBTGRCA.SN,BTG Pactual Renta Comercial F. I,accion,Chile,,CLP,1,,1
+CFIBTGRE.SN,BTG Pactual Chile S.A. Administradora General De Fondos - Li,accion,Chile,,CLP,1,,1
+CFICCACB-E.SN,Credicorp Capital Asset Management SA ADM - FI Credicorp  In,accion,Chile,,CLP,1,,1
+CFICCRSB-E.SN,Credicorp Capital Asset Management S.A. Administradora Gener,accion,Chile,,CLP,1,,1
+CFIDHS2-A.SN,Larrain Vial Activos S A Administradora General De Fondos - ,accion,Chile,,CLP,1,,1
+CFIETFBRL.SN,Singular Asset Management Admgral De Fondos Sa - Cuota Fondo,accion,Chile,,CLP,1,,1
+CFIETFCC.SN,Fondo De Inversion ETF Singular Chile Corporativo,accion,Chile,,CLP,1,,1
+CFIETFCD.SN,Fondo de Inversion ETF Singular Chile Corta Duracion,accion,Chile,,CLP,1,,1
+CFIETFGE.SN,Fondo de Inversión ETF Singular Global Equities Unica,accion,Chile,,CLP,1,,1
+CFIETFIPSA.SN,Singular Asset Management Admgral De Fondos Sa - Fondo de In,accion,Chile,,CLP,1,,1
+CFIETFLAT.SN,BTG Pactual Chile SA Administradora General De Fondos - ETF ,accion,Chile,,CLP,1,,1
+CFIETFLP.SN,ETF Singular Chile Largo Plazo UNICA,accion,Chile,,CLP,1,,1
+CFIETFRFLP.SN,BTG Pactual Chile S.A. Administradora General De Fondos - Cu,accion,Chile,,CLP,1,,1
+CFIETFUSA.SN,Btg Pactual Chile Sa Administradora General De Fon - Cuota F,accion,Chile,,CLP,1,,1
+CFIFALCDCW.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
+CFIFALCFIG.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
+CFIFALCFIW.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
+CFIFALCGLA.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
+CFIFALCSDW.SN,Falcom Administradora General De Fondos S.A. - Fondo De Inve,accion,Chile,,CLP,1,,1
+CFIFALCTAC.SN,Fondo De Inversion Falcom Tactical Chilean Equities,accion,Chile,,CLP,1,,1
+CFIFTCLP-E.SN,Frontal Trust Adm. Gen De Fondos SA - Cordada Rendimiento Co,accion,Chile,,CLP,1,,1
+CFIFTMPP-E.SN,Frontal Trust Administradora General De Fondos S.A. - Mercad,accion,Chile,,CLP,1,,1
+CFIGC.SN,Singular Asset Management Adm Gen Fondos SA - Fondo de Inver,accion,Chile,,CLP,1,,1
+CFIHYUF-A.SN,Larrainvial Asset Management ADM GE - Fundo De Inversion Lar,accion,Chile,,CLP,1,,1
+CFILVCOR-A.SN,Larrain Vial Deuda Corporativa Chile Fondo de Inversion,accion,Chile,,CLP,1,,1
+CFILVCOR-I.SN,Larrain Vial Deuda Corporativa Chile Fondo de Inversion,accion,Chile,,CLP,1,,1
+CFILVCOR-O.SN,Fondo De Inversion Larrainvial Deuda Corporativa Fund,accion,Chile,,CLP,1,,1
 DANSKE.CO,Danske Bank A/S,accion,Dinamarca,,DKK,1,XTB,1
 ORSTED.CO,Ørsted A/S,accion,Dinamarca,,DKK,1,XTB,1
 CARL-A.CO,Carlsberg A/S,accion,Dinamarca,,DKK,1,XTB,1
@@ -4642,9 +4779,7 @@ BNBR.JK,Bakrie & Brother,accion,Indonesia,,IDR,1,,1
 HDFCB.NS,Hdfc Bank Ltd,accion,India,,INR,1,XTB?,1
 064760.KS,Tokai Carbon Kor,accion,Corea del Sur,,KRW,1,XTB?,1
 PGAS.JK,Perusahaan Gas N,accion,Indonesia,,IDR,1,,1
-LTM.SN,Latam Airlines,accion,Chile,,CLP,1,,1
 ARCI.JK,Archi Indonesia,accion,Indonesia,,IDR,1,,1
-CHILE.SN,Banco De Chile,accion,Chile,,CLP,1,,1
 CPIN.JK,Charoen Pok Indo,accion,Indonesia,,IDR,1,,1
 NXSN.TA,Next Vision Stab,accion,Israel,,ILS,100,,1
 6274.TW,Taiwan Union,accion,Taiwán,,TWD,1,XTB?,1
@@ -4751,7 +4886,6 @@ KALYANKJ.NS,Kalyan Jewellers,accion,India,,INR,1,XTB?,1
 PMR.JO,Premier Group,accion,Sudáfrica,,ZAR,100,,1
 THYAO.IS,Thy,accion,Turquía,,TRY,1,,1
 383310.KS,Ecopro Hn Co Ltd,accion,Corea del Sur,,KRW,1,XTB?,1
-COPEC.SN,Empresas Copec,accion,Chile,,CLP,1,,1
 603259.SS,Wuxi Apptec Co-A,accion,China,,CNY,1,,1
 KFH.KW,Kuwait Finance,accion,Kuwait,,KWD,1000,,1
 600183.SS,Shengyi Tech C-A,accion,China,,CNY,1,,1
@@ -4762,8 +4896,6 @@ NG-.L,National Grid Pl,accion,Reino Unido,,GBP,100,XTB,1
 5483.TW,Sino-American,accion,Taiwán,,TWD,1,XTB?,1
 KPIG.JK,Mnc Tourism Indo,accion,Indonesia,,IDR,1,,1
 NETWEB.NS,Netweb Technolog,accion,India,,INR,1,XTB?,1
-CMPC.SN,Cmpc,accion,Chile,,CLP,1,,1
-BCI.SN,Banco Cred Inver,accion,Chile,,CLP,1,,1
 688008.SS,Montage Techno-A,accion,China,,CNY,1,,1
 TTAN.NS,Titan Co Ltd,accion,India,,INR,1,XTB?,1
 600176.SS,China Jushi Co-A,accion,China,,CNY,1,,1
@@ -4774,7 +4906,6 @@ BBKP.JK,Bank Kb Indonesi,accion,Indonesia,,IDR,1,,1
 MSIL.NS,Maruti Suzuki In,accion,India,,INR,1,XTB?,1
 ACES.JK,Aspirasi Hidup,accion,Indonesia,,IDR,1,,1
 000725.SZ,Boe Technology-A,accion,China,,CNY,1,,1
-CENCOSUD.SN,Cencosud Sa,accion,Chile,,CLP,1,,1
 003570.KS,Snt Dynamics Co,accion,Corea del Sur,,KRW,1,XTB?,1
 3324.TW,Auras Technology,accion,Taiwán,,TWD,1,XTB?,1
 MAPA.JK,Map Aktif Adiper,accion,Indonesia,,IDR,1,,1
@@ -4785,7 +4916,6 @@ ADANIGR.NS,Adani Green Ener,accion,India,,INR,1,XTB?,1
 TUPRS.IS,Tupras,accion,Turquía,,TRY,1,,1
 SCMA.JK,Surya Citra Medi,accion,Indonesia,,IDR,1,,1
 6187.TW,All Ring Tech,accion,Taiwán,,TWD,1,XTB?,1
-ENELAM.SN,Enel Americas Sa,accion,Chile,,CLP,1,,1
 TASE.TA,Tel Aviv Stock E,accion,Israel,,ILS,100,,1
 TKIM.JK,Tjiwi Kimia,accion,Indonesia,,IDR,1,,1
 SHFL.NS,Shriram Finance,accion,India,,INR,1,XTB?,1
@@ -4827,7 +4957,6 @@ WLCO.NS,Welspun Corp Ltd,accion,India,,INR,1,XTB?,1
 INTP.JK,Indocement Tungg,accion,Indonesia,,IDR,1,,1
 002487.SZ,Dajin Heavy In-A,accion,China,,CNY,1,,1
 ENELCHIL.SN,Enel Chile Sa,accion,Chile,,CLP,1,,1
-PARAUCO.SN,Parque Arauco,accion,Chile,,CLP,1,,1
 KCHOL.IS,Koc Holding,accion,Turquía,,TRY,1,,1
 000636.SZ,Guangdong Feng-A,accion,China,,CNY,1,,1
 6941.T,Yamaichi Electro,accion,Japón,,JPY,1,XTB?,1
@@ -4843,7 +4972,6 @@ SIDO.JK,Industri Jamu Da,accion,Indonesia,,IDR,1,,1
 MALLPLAZ.SN,Plaza Sa,accion,Chile,,CLP,1,,1
 603186.SS,Zhejiang Wazam N,accion,China,,CNY,1,,1
 002371.SZ,Naura Tech Gr -A,accion,China,,CNY,1,,1
-ITAUCL.SN,Banco Itau Chile,accion,Chile,,CLP,1,,1
 MOL.BD,Mol,accion,Hungría,,HUF,1,,1
 601869.SS,Yangtze Optica-A,accion,China,,CNY,1,,1
 300604.SZ,Hangzhou Chang-A,accion,China,,CNY,1,,1
@@ -5026,7 +5154,6 @@ PIK.JO,Pick'N Pay Store,accion,Sudáfrica,,ZAR,100,,1
 060250.KS,Nhn Kcp Corp,accion,Corea del Sur,,KRW,1,XTB?,1
 600498.SS,Fiberhome Tele-A,accion,China,,CNY,1,,1
 2340.TW,Taiwan-Asia Semi,accion,Taiwán,,TWD,1,XTB?,1
-COLBUN.SN,Colbun Sa,accion,Chile,,CLP,1,,1
 SMSM.JK,Selamat Sempurna,accion,Indonesia,,IDR,1,,1
 NUVAMA.NS,Nuvama Wealth Ma,accion,India,,INR,1,XTB?,1
 600186.SS,Lotus Holdings C,accion,China,,CNY,1,,1
@@ -5055,10 +5182,8 @@ RDCK.NS,Radico Khaitan L,accion,India,,INR,1,XTB?,1
 BBAS3.SA,Banco Do Brasil,accion,Brasil,,BRL,1,,1
 600330.SS,Tdg Holdings Co,accion,China,,CNY,1,,1
 7721.T,Tokyo Keiki,accion,Japón,,JPY,1,XTB?,1
-SMU.SN,Smu Sa,accion,Chile,,CLP,1,,1
 ADVANC.BK,Advanced Info,accion,Tailandia,,THB,1,,1
 688146.SS,Peric Special Ga,accion,China,,CNY,1,,1
-ECL.SN,Engie Energia Ch,accion,Chile,,CLP,1,,1
 002407.SZ,Do-Fluoride Ne-A,accion,China,,CNY,1,,1
 4478.T,Freee Kk,accion,Japón,,JPY,1,XTB?,1
 3260.TW,A-Data Tech,accion,Taiwán,,TWD,1,XTB?,1
@@ -5128,7 +5253,6 @@ KECI.NS,Kec Intl Ltd,accion,India,,INR,1,XTB?,1
 PTTEP.BK,Ptt Expl & Prod,accion,Tailandia,,THB,1,,1
 600460.SS,Hangzhou Silan-A,accion,China,,CNY,1,,1
 300142.SZ,Walvax Biotech-A,accion,China,,CNY,1,,1
-ENTEL.SN,Entel,accion,Chile,,CLP,1,,1
 002396.SZ,Fujian Star-A,accion,China,,CNY,1,,1
 1515.T,Nittetsu Mining,accion,Japón,,JPY,1,XTB?,1
 6366.T,Chiyoda Corp,accion,Japón,,JPY,1,XTB?,1
@@ -5156,7 +5280,6 @@ TRUE.BK,True Corp Pcl,accion,Tailandia,,THB,1,,1
 AAOI,Applied Optoelec,accion,EE.UU.,,USD,1,XTB|Fintual,1
 002815.SZ,Suntak Technol-A,accion,China,,CNY,1,,1
 IDFCFB.NS,Idfc First Bank,accion,India,,INR,1,XTB?,1
-CCU.SN,Cervezas,accion,Chile,,CLP,1,,1
 COCHIN.NS,Cochin Shipyard,accion,India,,INR,1,XTB?,1
 UU-.L,United Utilities,accion,Reino Unido,,GBP,100,XTB,1
 MPHL.NS,Mphasis Ltd,accion,India,,INR,1,XTB?,1
@@ -5560,7 +5683,6 @@ SHOP.TO,Shopify Inc - A,accion,Canadá,,CAD,1,,1
 300671.SZ,Shenzhen Fine -A,accion,China,,CNY,1,,1
 KPITTECH.NS,Kpit Technologie,accion,India,,INR,1,XTB?,1
 000737.SZ,North Copper C-A,accion,China,,CNY,1,,1
-CAP.SN,Cap,accion,Chile,,CLP,1,,1
 NJCC.NS,Ncc Ltd,accion,India,,INR,1,XTB?,1
 GPL.NS,Godrej Propertie,accion,India,,INR,1,XTB?,1
 301018.SZ,Guangdong Shen-A,accion,China,,CNY,1,,1
