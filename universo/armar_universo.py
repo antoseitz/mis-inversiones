@@ -90,10 +90,10 @@ WIKI = [
 # Es la fuente principal; Wikipedia y la lista WLS completan lo que falte.
 YAHOO_PAISES = {"us": 1500, "gb": 250, "de": 200, "fr": 150, "ch": 100, "nl": 60, "es": 80, "it": 100,
                 "se": 120, "dk": 50, "no": 60, "fi": 50, "be": 40, "pt": 20, "pl": 40, "ie": 20,
-                "jp": 600, "kr": 300, "tw": 300, "hk": 250, "in": 400}
+                "jp": 600, "kr": 300, "tw": 300, "hk": 250, "in": 400, "cl": 150}
 BOLSAS_EEUU = {"NMS", "NYQ", "NGM", "NCM", "ASE", "BTS", "PCX", "NYS", "NAS"}   # sin OTC
 # sufijo de la bolsa local de cada pais (Yahoo tambien lista, por ejemplo, Apple en Frankfurt: se descarta)
-SUF_PAIS = {"gb": {".L"}, "de": {".DE"}, "fr": {".PA"}, "ch": {".SW"}, "nl": {".AS"}, "es": {".MC"}, "it": {".MI"},
+SUF_PAIS = {"cl": {".SN"}, "gb": {".L"}, "de": {".DE"}, "fr": {".PA"}, "ch": {".SW"}, "nl": {".AS"}, "es": {".MC"}, "it": {".MI"},
             "se": {".ST"}, "dk": {".CO"}, "no": {".OL"}, "fi": {".HE"}, "be": {".BR"}, "pt": {".LS"}, "pl": {".WA"},
             "ie": {".IR"}, "jp": {".T"}, "kr": {".KS", ".KQ"}, "tw": {".TW"}, "hk": {".HK"}, "in": {".NS"}}
 MONEDA_CENTAVOS = {"GBp": ("GBP", 100), "GBX": ("GBP", 100), "ZAc": ("ZAR", 100), "ILA": ("ILS", 100)}
@@ -122,7 +122,9 @@ def bajar_yahoo():
                         continue
                     fin = (x.get("financialCurrency") or "").upper()
                     local = MONEDA_CENTAVOS.get(cur, (cur.upper(),))[0]
-                    if pais not in ("us", "gb", "nl", "ch", "hk") and fin and fin != local:
+                    if pais == "cl" and cur.upper() != "CLP":
+                        continue      # en Santiago: solo las que transan en pesos (muchas reportan en dolares)
+                    if pais not in ("us", "gb", "nl", "ch", "hk", "cl") and fin and fin != local:
                         continue      # empresa extranjera listada en otra bolsa (ej. Apple en Alemania)
                     if pais == "gb" and (sym.startswith("0") or cur.upper() not in ("GBP", "GBP", "GBX", "USD")):
                         continue      # 0HN0.L etc.: listados cruzados de empresas extranjeras en Londres

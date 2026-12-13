@@ -115,7 +115,7 @@ def evaluar(senales: pd.DataFrame, hechos: pd.DataFrame, p, instr, acciones) -> 
         i = pos.get(d)
         if i is None:
             continue
-        c = costo_lado(donde.get(s.ticker, ""))
+        c = config.COSTO_CHILE if sufijo(s.ticker) == ".SN" else costo_lado(donde.get(s.ticker, ""))
         imp = config.IMPUESTO_POR_BOLSA.get(sufijo(s.ticker), 0.0)
         for h in config.HORIZONTES:
             if (s.id, h) in ya or i + h > len(cal) - 1:

@@ -28,6 +28,13 @@ export default {
         headers: { ...cors, "Content-Type": "application/json" },
       });
     }
+    // modo noticias en espanol (Google News, Chile): ?gn=Falabella
+    const gn = params.get("gn");
+    if (gn && /^[\p{L}0-9.\-& ]{1,60}$/u.test(gn)) {
+      return new Response(JSON.stringify(await noticiasGoogle(gn)), {
+        headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "max-age=900" },
+      });
+    }
     const nt = params.get("n");
     if (nt && /^[A-Za-z0-9.\-=^ ]{1,60}$/.test(nt)) {
       return new Response(JSON.stringify(await noticias(nt)), {
@@ -78,6 +85,20 @@ async function listaYahoo(id) {
     } catch (e) { /* probar el otro servidor */ }
   }
   return { id, acciones: [] };
+}
+
+async function noticiasGoogle(q) {
+  try {
+    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=es-419&gl=CL&ceid=CL:es-419`;
+    const xml = await (await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } })).text();
+    const limpiar = s => (s || "").replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
+    const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 15).map(m => {
+      const x = m[1], tag = t => limpiar((x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)<\\/${t}>`)) || [])[1]);
+      const fuente = tag("source"), titulo = tag("title").replace(new RegExp(` - ${fuente.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), "");
+      return { titulo, link: tag("link"), fuente, ts: Math.round(new Date(tag("pubDate")).getTime() / 1000) || null };
+    });
+    return items;
+  } catch (e) { return []; }
 }
 
 async function noticias(q) {

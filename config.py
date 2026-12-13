@@ -27,7 +27,7 @@ APERTURA_UTC_EEUU = 14.5
 
 # Plazo FIJO con que se juzga cada tipo de senal. Se decide de antemano y no se cambia segun los
 # resultados: elegir "el plazo que mejor salio" despues de verlos infla la evidencia.
-PLAZO = {"ola_resultados": 20, "ola_aprendida": 5, "preola_aprendida": 20, "grandes": 60, "corto": 20, "mercado": 60, "lista": 60, "recomendada": 60, "ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
+PLAZO = {"chile": 60, "ola_resultados": 20, "ola_aprendida": 5, "preola_aprendida": 20, "grandes": 60, "corto": 20, "mercado": 60, "lista": 60, "recomendada": 60, "ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
 MIN_PERIODOS = 20                  # periodos independientes minimos para tomarse en serio un resultado
 BENCHMARK = "SPY"                   # S&P 500: "lo que habria ganado sin hacer nada"
 MONEDA_BASE = "CLP"
@@ -40,8 +40,8 @@ DIAS_RETRO_MAX = 520               # en la primera corrida se reconstruyen senal
 LIQ_MIN_USD_MM = 2.0               # volumen transado minimo (millones de USD al dia, promedio 20 dias)
 LIQ_MIN_RECOMENDACION = 10.0       # para la recomendacion: solo acciones muy transadas (precio estable, poco spread)
 LIQ_MIN_GRANDES = 100.0            # lista "grandes y liquidas": empresas que se transan US$100 millones o mas al dia
-MAX_POR_DIA = {"ola_resultados": 5, "ola_aprendida": 5, "preola_aprendida": 5, "grandes": 10, "corto": 5, "mercado": 3, "lista": 10, "recomendada": 10, "ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
-ENFRIAMIENTO = {"ola_resultados": 40, "ola_aprendida": 5, "preola_aprendida": 10, "grandes": 1, "corto": 20, "mercado": 1, "lista": 1, "recomendada": 21, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
+MAX_POR_DIA = {"chile": 8, "ola_resultados": 5, "ola_aprendida": 5, "preola_aprendida": 5, "grandes": 10, "corto": 5, "mercado": 3, "lista": 10, "recomendada": 10, "ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
+ENFRIAMIENTO = {"chile": 1, "ola_resultados": 40, "ola_aprendida": 5, "preola_aprendida": 10, "grandes": 1, "corto": 20, "mercado": 1, "lista": 1, "recomendada": 21, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
 
 # ---------------- Recomendacion del mes ----------------
 # Se calcula cada dia. Se registran solo las que ENTRAN a la lista (una accion no se vuelve a
@@ -65,7 +65,15 @@ UMBRAL_VENTA_MOMENTUM = 0.35               # el momentum ha sido debil en Japon 
 CORTO_LIQ_MIN = 10.0
 CORTO_RSI_MAX = 80
 
+# ---------------- Chile (Bolsa de Santiago) ----------------
+# Se compran en pesos con una corredora chilena: sin cambio de moneda. Comision tipica ~0,3% por lado
+# (varia segun corredora). Misma regla de momentum que la recomendacion, rankeada solo entre acciones
+# chilenas, con liquidez minima mas baja (la bolsa chilena transa mucho menos).
+COSTO_CHILE = 0.003
+LIQ_MIN_CHILE = 0.3                # millones de US$ al dia
+
 NOMBRES_SENAL = {
+    "chile": "Chile: lista del día",
     "ola_resultados": "Ola de resultados",
     "ola_aprendida": "Ola aprendida",
     "preola_aprendida": "Pre-ola aprendida",
@@ -80,6 +88,9 @@ NOMBRES_SENAL = {
     "tendencia": "Tendencia larga",
 }
 DESCRIPCION_SENAL = {
+    "chile": "Acciones de la Bolsa de Santiago con la misma regla de la recomendación (momentum 12 meses, cerca "
+             "del máximo, volumen semanal, sobre su promedio de 200 días, sin recalentadas), comparadas solo "
+             "entre chilenas. Se mide comprando la lista de cualquier día y manteniéndola ~3 meses.",
     "ola_resultados": "El día que publicó sus resultados trimestrales subió 4% o más con al menos el doble de su "
                       "volumen normal (señal de sorpresa positiva). Los estudios (deriva post-resultados, Bernard y "
                       "Thomas 1989) muestran que estas acciones tienden a seguir subiendo semanas. Se mantiene ~20 "

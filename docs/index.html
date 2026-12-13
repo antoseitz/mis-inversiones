@@ -107,6 +107,7 @@ details summary{cursor:pointer;font-weight:600}
 .barra-mk{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
 footer{margin-top:36px;color:var(--faint);font-size:12px}
 .bases li{margin:5px 0}
+.hechos{margin:2px 0;padding-left:0;list-style:none;font-size:13px;display:flex;flex-direction:column;gap:3px}
 .titulares{margin:4px 0 0;padding-left:18px;font-size:13px}.titulares li{margin:3px 0}.titulares a{color:inherit}
 </style>
 </head>
@@ -126,11 +127,13 @@ footer{margin-top:36px;color:var(--faint);font-size:12px}
     <a class="tab" href="#acierta" data-v="acierta">⑥ ¿Acierta?</a>
     <a class="tab" href="#corto" data-v="corto">⑦ Corto plazo (1 mes) <span class="n" id="n-corto"></span></a>
     <a class="tab" href="#explorar" data-v="explorar">⑧ Explorar <span class="n" id="n-explorar"></span></a>
+    <a class="tab" href="#chile" data-v="chile">⑨ Chile 🇨🇱 <span class="n" id="n-chile"></span></a>
   </nav>
   <div id="aviso"></div>
 
   <section id="v-hoy"></section>
   <section id="v-comprar" hidden></section>
+  <section id="v-chile" hidden></section>
   <section id="v-cartera" hidden>
     <div class="panel"><header><h2>Mi cartera</h2><span class="sub">Se guarda <b>solo en este navegador</b>: no se sube a GitHub ni a ningún servidor. Para verla en otro aparato: Exportar → Importar.</span></header>
       <div id="mc-resumen"></div></div>
@@ -336,6 +339,8 @@ function clpAhora(t) {
 let EX_VISIBLES = [], EX_T = null;
 function tickersVivos() {
   const s = new Set([...TIRA.map(x => x[0]), ...BOLSAS.map(x => x[0]), ...MACRO.map(x => x[0])]), C = H?.cartera || {};
+  if ((location.hash || "") === "#chile") { ["^IPSA", "CLP=X", "HG=F"].forEach(t => s.add(t)); (C.chile || []).forEach(a => s.add(a.ticker));
+    chilenas().filter(([t, u]) => !CL_ST.q || t.toLowerCase().includes(CL_ST.q.toLowerCase()) || (u.n || "").toLowerCase().includes(CL_ST.q.toLowerCase())).slice(0, 50).forEach(([t]) => s.add(t)); }
   ((ORIG.hoy || [])[1] || []).forEach(a => s.add(a.ticker));   // reserva: para rellenar "Para comprar hoy"
   [...(C.hoy || []), ...(C.grandes || []), ...(C.anteriores || []), ...(C.acciones || []), ...(H?.senales || []), ...(H?.mercados || [])].forEach(a => s.add(a.ticker));
   const mon = new Set(["CLP"]);
@@ -985,6 +990,7 @@ function tarjetaPreOla(s, st) {
       <span class="mono" style="font-size:12px">Día ${pctS(p100(s.r1d))} · Sem ${pctS(p100(s.r1s))} · Mes ${pctS(p100(s.r1m))}</span></div>
     <div data-lv="spark" data-tk="${esc(s.ticker)}" data-h="44"></div>
     <b style="font-size:13px">Posible próxima ola: todavía no sube, pero tiene las señales que suelen venir antes. Entrar con una posición chica y aumentar solo si confirma (sube ≥ 3% con volumen alto).</b>
+    <div data-aprendido="${esc(s.ticker)}" data-base="pre_ola">${cajaAprendido(s, "pre_ola")}</div>
     <span class="faint" style="font-size:11px;letter-spacing:.06em">POR QUÉ</span>
     <ul class="razones">${(s.razones || []).map(r => `<li>${esc(r)}</li>`).join("")}${(s.alertas || []).map(a => `<li class="al">⚠ ${esc(a)}</li>`).join("")}
       ${redTxt ? `<li class="${avisoRed ? "al" : ""}">${avisoRed ? "⚠ " : ""}${esc(redTxt)}${avisoRed ? " y ya subió hoy: riesgo de que se devuelva" : ""}</li>` : ""}
@@ -1035,6 +1041,7 @@ function renderCorto() {
   const PO = (por.pre_ola || []).slice().sort((a, b) => (b.pts || 0) - (a.pts || 0));
   const st5 = M.tipos?.pre_ola?.["5"]?.todas || {}, st20 = M.tipos?.pre_ola?.["20"]?.todas || {}, base5 = M.tipos?.ola_hoy?.["5"]?.todas || {};
   h += `<div class="panel"><header><h2>Anticipar: posibles próximas olas</h2><span class="sub">el embudo de la Mesa: cerca del máximo, volumen despertando, precio aún quieto, tendencia de fondo, resultados y analistas</span></header>
+    <div class="box-info" style="font-size:12.5px">🧠 <b>Cómo usa lo aprendido:</b> cada tarjeta muestra qué % de pre-olas parecidas funcionaron, según los patrones confirmados en el Historial de olas (más abajo). Las que lo aprendido marca como mejores se registran aparte como <b>"Pre-ola aprendida"</b> y se miden en vivo contra estas, en ⑥ ¿Acierta?.</div>
     <div class="kpis">
       <div class="kpi"><div class="l">¿Se hizo ola en los 5 días siguientes?</div><div class="v">${pct(st5.pct_ola_5d, 0)}</div><div class="s">subió ≥3% en un día con volumen ≥1,5× · ${num(st5.n)} casos</div></div>
       <div class="kpi"><div class="l">Una acción cualquiera, misma pregunta</div><div class="v">${pct(base5.pct_ola_5d, 0)}</div><div class="s">base de comparación (olas ya iniciadas)</div></div>
@@ -1056,11 +1063,14 @@ function renderCorto() {
         <div class="row" style="justify-content:space-between;align-items:baseline"><span><span class="precio" data-lv="px" data-tk="${esc(s.ticker)}" data-div="${s.divisor}">${num(s.precio, dec(s.precio))}</span> <span class="faint">${esc(s.moneda)}</span></span><span class="mono" data-lv="dia" data-tk="${esc(s.ticker)}"></span></div>
         <div data-lv="spark" data-tk="${esc(s.ticker)}" data-h="50"></div>
         <div class="met"><div><span>Día señal</span><b>${pctS(p100(s.r1d))}</b></div><div><span>5 días</span><b>${pctS(p100(s.r1s))}</b></div><div><span>Vol. vs normal</span><b>${s.volx == null ? "–" : num(s.volx, 1) + "x"}</b></div><div><span>RSI</span><b>${num(s.rsi)}</b></div></div>
+        ${tipo === "ola_hoy" || tipo === "ola_semana" ? `<div data-aprendido="${esc(s.ticker)}" data-base="${tipo}">${cajaAprendido(s, tipo)}</div>` : ""}
         ${/aprendida/.test(tipo) ? `<div class="box-info" style="font-size:12.5px;padding:8px 10px">🧠 Se parece a las que funcionaron: según lo aprendido, olas así funcionaron <b>~${pct(s.puntaje, 0)}</b> de las veces${OL?.analisis?.[tipo === "ola_aprendida" ? "ola_hoy" : "pre_ola"]?.pct ? ` (vs ${pct(OL.analisis[tipo === "ola_aprendida" ? "ola_hoy" : "pre_ola"].pct, 0)} del promedio)` : ""}. Es una estimación: se está midiendo en vivo.</div>` : ""}
         ${s.hist_n ? `<span class="faint" style="font-size:12px">Antes: ${pctS(s.hist_media_neta)} neto prom. a ${s.plazo_sugerido} días, positiva ${pct(s.hist_pct_ganadoras, 0)} (${num(s.hist_n)} casos)</span>` : ""}
         <div class="row"><button class="btn small" data-graf="${esc(s.ticker)}" data-nom="${esc(s.nombre)}">📈 Gráfico</button><button class="btn small" data-not="${esc(s.ticker)}" data-nom="${esc(s.nombre)}">📰 Noticias</button></div></div></div>`).join("")}</div>` : `<p class="vacio">Sin señales de este tipo hoy.</p>`) + `</div>`;
   }
-  $("#v-corto").innerHTML = h + panelOlas(); pintarVivo(); pintarOlas();
+  $("#v-corto").innerHTML = h + panelOlas(); pintarVivo();
+  pintarOlas().then(() => document.querySelectorAll("[data-aprendido]").forEach(el => {
+    const s = (H.senales || []).find(x => x.ticker === el.dataset.aprendido); if (s) el.innerHTML = cajaAprendido(s, el.dataset.base); }));
 }
 
 /* ---------------- ⑧ Explorar: todas las acciones ---------------- */
@@ -1391,8 +1401,141 @@ async function pintarOlas() {
   $("#ol-ant").onclick = () => { S.pag--; pintarOlas(); }; $("#ol-sig").onclick = () => { S.pag++; pintarOlas(); };
 }
 
+
+/* ---------------- usar lo aprendido en las tarjetas de olas ---------------- */
+const SUF_MK = { ".T": "Japón", ".HK": "Hong Kong", ".KS": "Corea", ".KQ": "Corea", ".TW": "Taiwán", ".NS": "India", ".BO": "India", ".SN": "Chile" };
+const SUF_EU = [".L", ".DE", ".PA", ".SW", ".AS", ".MC", ".MI", ".ST", ".CO", ".OL", ".HE", ".BR", ".LS", ".WA", ".IR", ".VI"];
+function mercadoDe(t, sector) { const i = t.lastIndexOf("."), suf = i > 0 ? t.slice(i) : "";
+  if (!suf) return sector === "Asia (ADR)" ? "Asia (ADR en Nueva York)" : "EE.UU."; return SUF_EU.includes(suf) ? "Europa" : (SUF_MK[suf] || "Otros"); }
+// Estimacion con los patrones confirmados del Historial de olas (misma formula que el motor: mitad de la suma, tope +-20 pts)
+function aprendido(s, base) {
+  const A = OL?.analisis?.[base]; if (!A || A.pct == null) return null;
+  const pat = (A.patrones || []).filter(p => p.estado === "se repite" || p.estado === "se repite (en contra)");
+  const u = U?.i[s.ticker] || {}, dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const v = { rsi: s.rsi, r1d: s.r1d, r1s: s.r1s, volx: s.volx, dist52: s.dist52, liq: u.lq, vol20: null, momr: null,
+    ma: u.ma == null ? null : (u.ma ? "sí" : "no"), reg: H.cartera?.regimen ? (H.cartera.regimen.spy_sobre_ma200 ? "en alza" : "en baja") : null,
+    mercado: mercadoDe(s.ticker, s.sector || ""), sector: s.sector || null, dia: dias[new Date(H.fecha + "T12:00:00").getDay()] };
+  const T = { rsi: [["bajo 50", -1, 50], ["50 a 60", 50, 60], ["60 a 70", 60, 70], ["70 a 80", 70, 80], ["80 o más", 80, 101]],
+    r1d: [["menos de 3%", -99, 3], ["3% a 5%", 3, 5], ["5% a 10%", 5, 10], ["10% o más", 10, 999]],
+    r1s: [["cayó", -99, 0], ["0% a 5%", 0, 5], ["5% a 10%", 5, 10], ["10% a 20%", 10, 20], ["20% o más", 20, 999]],
+    volx: [["menos de 1,5x", 0, 1.5], ["1,5x a 2x", 1.5, 2], ["2x a 3x", 2, 3], ["3x a 5x", 3, 5], ["5x o más", 5, 1e9]],
+    dist52: [["más de 30% abajo", -101, -30], ["15% a 30% abajo", -30, -15], ["5% a 15% abajo", -15, -5], ["a menos de 5%", -5, 1]],
+    liq: [["menos de 5", 0, 5], ["5 a 20", 5, 20], ["20 a 100", 20, 100], ["100 o más", 100, 1e12]] };
+  const cumple = p => { if (T[p.col]) { const r = T[p.col].find(x => x[0] === p.tramo), x = v[p.col]; return r && x != null && x >= r[1] && x < r[2]; } return v[p.col] != null && String(v[p.col]) === p.tramo; };
+  const si = pat.filter(cumple), suma = si.reduce((a, p) => a + p.dif, 0);
+  return { est: Math.min(0.98, Math.max(0.02, A.pct + Math.max(-0.2, Math.min(0.2, 0.5 * suma)))), base: A.pct, si, n: pat.length };
+}
+function cajaAprendido(s, base) {
+  const r = aprendido(s, base); if (!r) return "";
+  if (!r.n) return `<div class="note" style="font-size:12px">🧠 Lo aprendido: todavía no hay patrones confirmados para este tipo de ola.</div>`;
+  const d = r.est - r.base, cls = d >= 0.04 ? "box-bien" : d <= -0.04 ? "box-mal" : "note";
+  return `<div class="${cls}" style="font-size:12.5px;padding:8px 10px">🧠 <b>Lo aprendido: ~${pct(r.est, 0)} de olas así funcionaron</b> (promedio ${pct(r.base, 0)}).
+    ${r.si.length ? r.si.map(p => `${p.dif > 0 ? "✅" : "❌"} ${esc(p.car)}: ${esc(p.tramo)} (${pct(p.pct, 0)})`).join(" · ") : "No calza con ningún patrón confirmado: sin ventaja ni desventaja."}</div>`;
+}
+
+
+/* ---------------- ⑨ Chile: Bolsa de Santiago ---------------- */
+const NOT_GN = {};
+async function noticiasGN(q) {
+  if (!VIVO) return [];
+  if (NOT_GN[q] && Date.now() - NOT_GN[q].hora < 900000) return NOT_GN[q].n;
+  try { const r = await fetch(`${VIVO}?gn=${encodeURIComponent(q)}`).then(r => r.json()); NOT_GN[q] = { n: Array.isArray(r) ? r : [], hora: Date.now() }; }
+  catch (e) { NOT_GN[q] = { n: [], hora: Date.now() }; }
+  return NOT_GN[q].n;
+}
+const nombreCorto = n => String(n || "").replace(/\b(S\.?A\.?|Sa|Corp|Inc)\b\.?/gi, "").replace(/-?\s*(Pref|Serie)?\s*[AB]$/i, "").trim();
+function listaGN(L, n = 3) {
+  const F = (L || []).filter(x => x.titulo).slice(0, n);
+  return F.length ? `<ul class="titulares">${F.map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titulo)}</a> <span class="faint">${esc(x.fuente || "")}${x.ts ? " · " + hace(x.ts) : ""}</span></li>`).join("")}</ul>` : `<span class="faint" style="font-size:12px">Sin noticias recientes.</span>`;
+}
+let CL_ST = { q: "", ord: "y1", dir: -1 };
+function chilenas() { return Object.entries(U?.i || {}).filter(([t, u]) => t.endsWith(".SN") && u.px != null); }
+function veredictoChile() {
+  const L = chilenas().filter(([, u]) => (u.lq || 0) >= 0.3); if (!L.length) return null;
+  const sobre = L.filter(([, u]) => u.ma).length / L.length, y1 = L.map(([, u]) => u.y1).filter(x => x != null).sort((a, b) => a - b);
+  const med = y1.length ? y1[Math.floor(y1.length / 2)] : null;
+  const v = sobre >= 0.55 && med > 0 ? ["favorable", "good", "La mayoría de las acciones chilenas está sobre su promedio de 200 días y la típica sube en el año."]
+    : sobre <= 0.4 || med < 0 ? ["desfavorable", "bad", "Pocas acciones chilenas están en tendencia: si inviertes, monto menor."]
+    : ["neutral", "warn", "Mitad y mitad: elige solo las más fuertes."];
+  return { sobre, med, n: L.length, v };
+}
+function tarjetaChile(a, rk, tot) {
+  const u = U?.i[a.ticker] || {}, clp = x => "$" + num(x, x < 100 ? 2 : 0);
+  const hechos = [
+    `📈 Subió <b>${pctS(a.mom, 0)}</b> en 12 meses${rk ? ` (puesto ${rk} de ${tot} chilenas)` : ""}`,
+    `🎯 A <b>${pct(-a.dist52, 0)}</b> de su máximo del año`,
+    `📊 Volumen de la semana <b>${num(a.volsem, 1)}×</b> lo normal`,
+    `✅ Sobre su promedio de 200 días${a.ma200 ? ` (${clp(a.ma200)})` : ""}`,
+    `🌡️ RSI <b>${num(a.rsi)}</b>${a.rsi >= 70 ? " — recalentada: entra por partes" : a.rsi < 45 ? " — tranquila" : ""}`,
+    `💧 Se transan ~<b>US$${num(u.lq || 0, 1)} millones</b> al día`];
+  return `<div class="dec"><div class="bar a-buy">COMPRAR · CHILE<span class="sc">~3 meses</span></div><div class="body">
+    <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(a.ticker.replace(".SN", ""))}</span> <span class="sub">${esc(a.nombre)}</span></div><span class="chip info">Corredora CL</span></div>
+    ${a.sector ? `<div class="sub" style="font-size:12px">${esc(a.sector)}</div>` : ""}
+    <div class="row" style="justify-content:space-between;align-items:baseline"><span><span class="precio" data-lv="px" data-tk="${esc(a.ticker)}" data-div="1">${clp(a.precio)}</span> <span class="faint">CLP</span></span><span class="mono" data-lv="dia" data-tk="${esc(a.ticker)}"></span></div>
+    <div data-lv="spark" data-tk="${esc(a.ticker)}" data-h="44"></div>
+    <ul class="hechos">${hechos.map(x => `<li>${x}</li>`).join("")}</ul>
+    <div data-fusion="${esc(a.ticker)}">${avisoFusion(a.ticker)}</div>
+    <div class="note" style="font-size:12.5px"><b>📰 Noticias</b><div data-gn="${esc(nombreCorto(a.nombre))}"><span class="faint" style="font-size:12px">Cargando…</span></div></div>
+    <div class="row"><button class="btn small" data-graf="${esc(a.ticker)}" data-nom="${esc(a.nombre)}">📈 Gráfico</button></div></div></div>`;
+}
+function tablaChile() {
+  const S = CL_ST, q = S.q.trim().toLowerCase();
+  let L = chilenas().filter(([t, u]) => !q || t.toLowerCase().includes(q) || (u.n || "").toLowerCase().includes(q));
+  const k = S.ord; L.sort((a, b) => { const x = a[1][k], y = b[1][k]; return (x == null) - (y == null) || ((x > y) - (x < y)) * S.dir; });
+  const th = (c, t) => `<th class="ord" data-clord="${c}">${t}${S.ord === c ? (S.dir > 0 ? " ↑" : " ↓") : ""}</th>`;
+  return `<div class="tabla"><table><thead><tr><th class="izq">Acción</th>${th("px", "Precio")}<th>Hoy</th>${th("m1", "1 mes")}${th("y1", "12 meses")}${th("rs", "RSI")}${th("dm", "Bajo máx.")}${th("lq", "Transado/día")}<th class="izq">Regla</th><th></th></tr></thead><tbody>
+    ${L.map(([t, u]) => `<tr><td class="izq"><span class="tk" style="font-size:13px">${esc(t.replace(".SN", ""))}</span> <span class="sub">${esc((u.n || "").slice(0, 28))}</span></td>
+      <td class="mono"><span data-lv="px" data-tk="${esc(t)}" data-div="1">$${num(u.px, u.px < 100 ? 2 : 0)}</span></td><td class="mono" data-lv="dia" data-tk="${esc(t)}">${pctS(u.d1)}</td>
+      <td class="mono">${pctS(u.m1, 1)}</td><td class="mono">${pctS(u.y1, 0)}</td><td class="mono">${u.rs == null ? "–" : num(u.rs)}</td><td class="mono">${u.dm == null ? "–" : pct(u.dm, 0)}</td>
+      <td class="mono">US$${num(u.lq || 0, 1)}M</td><td class="izq">${u.e ? `<span class="chip ${ESTADO[u.e] || ""}">${esc(u.e === "considerar vender" ? "débil" : u.e === "mantener" ? "fuerte" : u.e)}</span>` : ""}${u.cg ? ' <span class="chip warn">⚠️ ¿la compran?</span>' : ""}</td>
+      <td><button class="btn small" data-graf="${esc(t)}" data-nom="${esc(u.n)}">📈</button> <button class="btn small" data-gnmodal="${esc(nombreCorto(u.n))}" data-tk="${esc(t)}">📰</button></td></tr>`).join("") || `<tr><td colspan="10" class="vacio">Ninguna con "${esc(S.q)}".</td></tr>`}</tbody></table></div>`;
+}
+function renderChile() {
+  const C = H.cartera || {}, L = C.chile || [], E = C.evidencia_chile || {}, et = E.todas || {}, V = veredictoChile();
+  const tot = chilenas().filter(([, u]) => u.mo != null).length, rank = t => { const o = chilenas().filter(([, u]) => u.mo != null).sort((a, b) => b[1].mo - a[1].mo).map(x => x[0]); const i = o.indexOf(t); return i >= 0 ? i + 1 : null; };
+  $("#n-chile").textContent = L.length || "";
+  $("#v-chile").innerHTML = `
+  <div class="panel"><header><h2>🇨🇱 Bolsa de Santiago</h2><span class="sub">acciones chilenas: se compran en pesos con una corredora de bolsa chilena (no en XTB ni Fintual)</span></header>
+    <div class="kpis">
+      <div class="kpi"><div class="l">IPSA</div><div class="v" data-lv="dia" data-tk="^IPSA">–</div><div class="s"><span data-lv="px" data-tk="^IPSA" data-div="1">–</span> puntos</div></div>
+      <div class="kpi"><div class="l">Dólar</div><div class="v" data-lv="dia" data-tk="CLP=X">–</div><div class="s">$<span data-lv="px" data-tk="CLP=X" data-div="1">${num(H.usdclp, 1)}</span></div></div>
+      <div class="kpi"><div class="l">Cobre</div><div class="v" data-lv="dia" data-tk="HG=F">–</div><div class="s">US$<span data-lv="px" data-tk="HG=F" data-div="1">–</span> la libra</div></div>
+      <div class="kpi"><div class="l">Mercado chileno</div><div class="v"><span class="chip ${V?.v[1] || ""}">${V ? V.v[0] : "–"}</span></div><div class="s">${V ? `${pct(V.sobre, 0)} de ${V.n} acciones sobre su prom. 200 días · típica ${pctS(V.med, 0)} en 12 meses` : ""}</div></div></div>
+    ${V ? `<div class="${V.v[1] === "good" ? "box-bien" : V.v[1] === "bad" ? "box-mal" : "note"}">${esc(V.v[2])}</div>` : ""}
+    <div class="grid g4">
+      <div class="note"><b>Qué busca:</b> las chilenas que más subieron en 12 meses, cerca de su máximo, con más volumen esta semana y sobre su promedio de 200 días. Sin recalentadas.</div>
+      <div class="note"><b>Plazo:</b> ~3 meses. Revisa una vez al mes.</div>
+      <div class="note"><b>Costo:</b> sin cambio de moneda. Comisión de la corredora ~0,3% por lado (depende de cuál uses).</div>
+      <div class="note"><b>Cuándo:</b> la bolsa de Santiago abre 9:30 y cierra 16:00. Mejor cerca del cierre.</div></div></div>
+  <div class="panel"><header><h2>Recomendadas hoy</h2><span class="sub">${L.length} acciones · datos al cierre del ${esc(H.fecha)}</span></header>
+    ${et.n ? `<div class="kpis">
+      <div class="kpi"><div class="l">Comprando la lista de cualquier día, a 3 meses</div><div class="v">${pctS(et.media_neta)}</div><div class="s">ganancia neta promedio, con comisión</div></div>
+      <div class="kpi"><div class="l">Veces en ganancia</div><div class="v">${pct(et.pct_ganadoras, 0)}</div><div class="s">${num(et.n)} casos · ${num(et.periodos)} periodos${(et.periodos || 0) < 20 ? " (poca evidencia aún)" : ""}</div></div>
+      <div class="kpi"><div class="l">Peor caso</div><div class="v">${pctS(et.peor, 0)}</div><div class="s">mejor: ${pctS(et.mejor, 0)}</div></div></div>` : ""}
+    <div class="grid g3">${L.map(a => tarjetaChile(a, rank(a.ticker), tot)).join("") || `<p class="vacio">Hoy ninguna acción chilena cumple la regla${V?.v[0] === "desfavorable" ? " (el mercado chileno está débil)" : ""}. Esta lista aparece con la próxima corrida de "Diario".</p>`}</div></div>
+  <div class="panel"><header><h2>📰 Noticias del mercado chileno</h2></header><div data-gn="Bolsa de Santiago IPSA"><span class="faint">Cargando…</span></div></div>
+  <div class="panel"><header><h2>🔎 Buscar acciones chilenas</h2><span class="sub">${chilenas().length} acciones · clic en una columna para ordenar</span></header>
+    <div class="form"><label>Buscar<input id="cl-q" placeholder="ej. Falabella, SQM, banco" value="${esc(CL_ST.q)}"></label></div>
+    <div id="cl-tabla">${tablaChile()}</div></div>`;
+  const pintarTabla = () => { $("#cl-tabla").innerHTML = tablaChile(); enlazarTabla(); pintarVivo(); };
+  const enlazarTabla = () => document.querySelectorAll("[data-clord]").forEach(t => t.onclick = () => { const c = t.dataset.clord; CL_ST.dir = CL_ST.ord === c ? -CL_ST.dir : -1; CL_ST.ord = c; pintarTabla(); });
+  $("#cl-q").oninput = e => { CL_ST.q = e.target.value; pintarTabla(); };
+  enlazarTabla();
+  document.querySelectorAll("#v-chile [data-gn]").forEach(async el => { el.innerHTML = listaGN(await noticiasGN(el.dataset.gn), el.closest(".dec") ? 3 : 6); });
+  L.forEach(a => revisarFusion(a.ticker));
+  pintarVivo();
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-gnmodal]"); if (!b) return;
+  $("#modal").innerHTML = `<div class="modal" id="modal-fondo"><div class="panel"><header><h2>📰 ${esc(b.dataset.gnmodal)}</h2><button class="btn small" id="cerrar">Cerrar ✕</button></header>
+    <div id="nt-cuerpo"><p class="sub">Cargando…</p></div><span class="faint" style="font-size:12px">Noticias en español (Google Noticias, Chile).</span></div></div>`;
+  $("#cerrar").onclick = () => $("#modal").innerHTML = "";
+  $("#modal-fondo").onclick = ev => { if (ev.target.id === "modal-fondo") $("#modal").innerHTML = ""; };
+  $("#nt-cuerpo").innerHTML = avisoFusion(b.dataset.tk) + listaGN(await noticiasGN(b.dataset.gnmodal), 10);
+});
+
 /* ---------------- navegación ---------------- */
-const RENDER = { hoy: renderHoy, comprar: renderComprar, cartera: () => {}, dolar: renderDolar, mercados: renderMercados, acierta: renderAcierta, corto: renderCorto, explorar: renderExplorar };
+const RENDER = { hoy: renderHoy, comprar: renderComprar, cartera: () => {}, dolar: renderDolar, mercados: renderMercados, acierta: renderAcierta, corto: renderCorto, explorar: renderExplorar, chile: renderChile };
 const hechas = new Set();
 function mostrar() {
   const v = (location.hash || "#hoy").slice(1), vista = RENDER[v] ? v : "hoy";

@@ -4,3 +4,32 @@
 # 9532 JP | Osaka Gas
 # NVDA
 UEC
+# Chile (Bolsa de Santiago): principales del IPSA, por si el buscador de Yahoo no las trae
+FALABELLA.SN | Falabella
+SQM-B.SN | SQM serie B
+BSANTANDER.SN | Banco Santander Chile
+ENELCHILE.SN | Enel Chile
+MALLPLAZA.SN | Plaza S.A. (Mallplaza)
+CENCOMALLS.SN | Cencosud Shopping
+CONCHATORO.SN | Viña Concha y Toro
+ANDINA-B.SN | Embotelladora Andina B
+AGUAS-A.SN | Aguas Andinas
+VAPORES.SN | Compañía Sud Americana de Vapores
+QUINENCO.SN | Quiñenco
+RIPLEY.SN | Ripley Corp
+SONDA.SN | Sonda
+IAM.SN | Inversiones Aguas Metropolitanas
+ILC.SN | Inversiones La Construcción
+SALFACORP.SN | Salfacorp
+CAMANCHACA.SN | Camanchaca
+HITES.SN | Hites
+ZOFRI.SN | Zona Franca de Iquique
+FORUS.SN | Forus
+SOCOVESA.SN | Socovesa
+PAZ.SN | Paz Corp
+BLUMAR.SN | Blumar
+EMBONOR-B.SN | Coca-Cola Embonor B
+AESANDES.SN | AES Andes
+BESALCO.SN | Besalco
+CINTAC.SN | Cintac
+SECURITY.SN | Grupo Security

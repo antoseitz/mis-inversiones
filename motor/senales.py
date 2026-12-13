@@ -171,7 +171,7 @@ def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None, m
                     for tk, sc in lista:
                         elegidas.append({"fecha": d, "ticker": tk, "tipo": tipo, "puntaje": round(sc, 3)})
                 continue
-            if tipo in ("recomendada", "lista", "grandes"):
+            if tipo in ("recomendada", "lista", "grandes", "chile"):
                 # "lista": se registran las 10 del dia, todas. "recomendada": solo las que entran
                 # (no estuvieron en la lista en los ultimos ENFRIAMIENTO dias). No se rellena con
                 # otras mas abajo: lo registrado es exactamente lo que la pagina recomendo.
@@ -191,3 +191,16 @@ def elegir(cand: dict, fechas_nuevas, previas: pd.DataFrame, cal, grupos=None, m
                 if n >= config.MAX_POR_DIA[tipo]:
                     break
     return elegidas
+
+
+def candidatos_chile(f: dict, chile: list) -> pd.DataFrame:
+    """Regla de la recomendacion, rankeada solo entre acciones chilenas (bolsa chica: liquidez minima menor)."""
+    w = config.PESOS_RECOMENDACION
+    g = {k: f[k][chile] for k in ("liq", "sobre_ma200", "mom", "dist52", "r1s", "rsi", "volsem", "vol20")}
+    ok = ((g["liq"] >= config.LIQ_MIN_CHILE) & g["sobre_ma200"] & (g["mom"] > 0) & (g["dist52"] >= -15)
+          & ~(g["r1s"] >= 10) & ~(g["rsi"] >= 80) & ~(g["vol20"] < config.VOL_MIN_CONGELADA))
+    rk = lambda x: x.where(ok).rank(axis=1, pct=True)
+    rm = rk(g["mom"])
+    sc = (w["momentum_12_1"] * rm + w["cerca_maximo_52s"] * rk(g["dist52"])
+          + w["volumen_semanal"] * rk(g["volsem"].clip(upper=5)))
+    return sc.where(ok & (rm >= 0.5))

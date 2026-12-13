@@ -448,6 +448,10 @@ def main():
     except Exception as ex:
         print(f"GARCH fallo: {ex}")
     cand = senales.candidatos(f, acciones)
+    # Chile: acciones de la Bolsa de Santiago (se compran con corredora chilena, fuera de XTB/Fintual)
+    chile = [t for t in p.cierre.columns if t.endswith(".SN") and info.loc[t, "tipo"] == "accion" and activo[t] == 1]
+    if chile:
+        cand["chile"] = senales.candidatos_chile(f, chile)
     # ola de resultados: se activa cuando hay fechas de resultados de casi todas las acciones liquidas
     global COBERTURA_RES
     try:
@@ -474,6 +478,11 @@ def main():
               for t in acciones}
     mercados = {t: registro.mercado(t, info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else "")
                 for t in acciones}
+    # en Chile se limita por sector (si no hay sector, sin limite): son pocas acciones
+    for t in chile:
+        sec = info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) and info.loc[t, "sector"] else t
+        grupos[t] = "CL|" + sec
+        mercados[t] = "Chile"
     # olas "aprendidas": se puntuan con los patrones confirmados en las olas ya cerradas (hasta ayer).
     # Solo para fechas nuevas: no se reconstruyen hacia atras (eso usaria lo aprendido con el futuro).
     try:
@@ -561,6 +570,14 @@ def main():
                                     "veredicto": marc["veredicto"].get("grandes", {}),
                                     "por_mercado": marc["por_mercado"].get("grandes", {}),
                                     "por_rsi": marc["por_rsi"].get("grandes", {})}
+    # Chile
+    if "chile" in cand:
+        larga_cl = senales.lista_del_dia(cand["chile"], cal[-1], grupos, n=config.MAX_POR_DIA["chile"])
+        cartera["chile"] = seleccion_hoy(cand, p, f, info, grupos, larga_cl)
+        hc = config.PLAZO["chile"]
+        cartera["evidencia_chile"] = {"todas": marc["tipos"].get("chile", {}).get(str(hc), {}).get("todas", {}),
+                                      "vivo": marc["tipos"].get("chile", {}).get(str(hc), {}).get("vivo", {}),
+                                      "por_rsi": marc["por_rsi"].get("chile", {})}
     # corto plazo: las 5 mejores de hoy (misma funcion de seleccion, sin limite por grupo)
     fila_c = list(cand["corto"].loc[cal[-1]].dropna().sort_values(ascending=False).head(config.MAX_POR_DIA["corto"] + 10).items())
     cartera["corto"] = seleccion_hoy(cand, p, f, info, grupos, fila_c[:config.MAX_POR_DIA["corto"]])
@@ -581,7 +598,7 @@ def main():
                                     for mk in cartera["por_mercado"]}
     cartera["fecha_hoy"] = cal[-1]
     # proximas fechas de resultados de las empresas recomendadas (la "noticia" mas predecible)
-    todos = (cartera["hoy"] + cartera["reserva"] + cartera["grandes"] + cartera["grandes_reserva"] + cartera["corto"] + cartera["corto_reserva"]
+    todos = (cartera["hoy"] + cartera["reserva"] + cartera.get("chile", []) + cartera["grandes"] + cartera["grandes_reserva"] + cartera["corto"] + cartera["corto_reserva"]
              + [a for k in ("por_mercado", "por_mercado_reserva") for v in cartera[k].values() for a in v]
              + cartera.get("acciones", []) + cartera.get("anteriores", []))
     fechas_res = {} if sint else datos.proximos_resultados(sorted({a["ticker"] for a in todos}))
