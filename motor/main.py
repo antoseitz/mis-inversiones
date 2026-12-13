@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 import config
-from motor import olas, datos, dolar, fundamentales, modelos, redes, registro, senales
+from motor import olas, resultados, datos, dolar, fundamentales, modelos, redes, registro, senales
 
 GARCH = pd.DataFrame()      # volatilidad pronosticada por GARCH(1,1), por instrumento
 
@@ -43,6 +43,9 @@ def limpiar(x):
     if isinstance(x, pd.Timestamp):
         return x.strftime("%Y-%m-%d")
     return x
+
+
+COBERTURA_RES = 0.0
 
 
 def guardar(nombre, obj, compacto=False):
@@ -445,6 +448,18 @@ def main():
     except Exception as ex:
         print(f"GARCH fallo: {ex}")
     cand = senales.candidatos(f, acciones)
+    # ola de resultados: se activa cuando hay fechas de resultados de casi todas las acciones liquidas
+    global COBERTURA_RES
+    try:
+        liq_hoy = f["liq"].iloc[-1]
+        objetivo = [t for t in acciones if (liq_hoy.get(t) or 0) >= config.CORTO_LIQ_MIN]
+        tab_r = resultados.sintetico(acciones, cal) if sint else resultados.actualizar(objetivo)
+        COBERTURA_RES = resultados.cobertura(tab_r, objetivo)
+        print(f"Cobertura de fechas de resultados: {COBERTURA_RES:.0%} de {len(objetivo)}")
+        if COBERTURA_RES >= resultados.COBERTURA_MIN:
+            cand["ola_resultados"] = resultados.candidatos(f, acciones, tab_r)
+    except Exception as ex:
+        print(f"ola de resultados: no se pudo ({ex})")
 
     # ---- 1. senales nuevas ----
     prev = registro.leer(registro.F_SENALES, registro.COLS_SENAL)
@@ -526,7 +541,7 @@ def main():
     todas_m = completar_rsi(todas, f)
     marc = registro.marcador(todas_m, res, instr)
     try:
-        guardar("olas.json", olas.historial(todas_m, res, f, info), compacto=True)
+        guardar("olas.json", olas.historial(todas_m, res, f, info, p=p), compacto=True)
     except Exception as e:   # el historial de olas es un extra: no debe botar la corrida
         print(f"historial de olas: no se pudo ({e})")
     cartera = armar_cartera(todas, p, f, info, acciones, marc)
@@ -633,7 +648,7 @@ def main():
     spy_clp = p.cierre[bm] * p.a_clp[bm]
     guardar("hoy.json", {
         "fecha": hoy, "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
-        "sintetico": sint, "usdclp": p.usdclp.iloc[-1],
+        "sintetico": sint, "usdclp": p.usdclp.iloc[-1], "cobertura_resultados": COBERTURA_RES,
         "usdclp_r1m": p.usdclp.iloc[-1] / p.usdclp.iloc[-22] - 1,
         "spy_clp_r1m": spy_clp.iloc[-1] / spy_clp.iloc[-22] - 1,
         "costos": config.COSTO_POR_LADO,

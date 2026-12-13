@@ -1046,6 +1046,10 @@ function renderCorto() {
   <div class="box-mal" style="margin-top:8px"><b>Más abajo, solo para mirar:</b> las olas del día sin filtrar por tendencia ni liquidez. A su plazo corto, después de la comisión, en promedio <b>no han dejado ganancia</b> (ver ⑥). Sirven para ver qué se está moviendo.</div>`;
   for (const tipo of Object.keys(H.nombres)) {
     if (["recomendada", "pre_ola", "lista", "mercado", "corto", "grandes"].includes(tipo)) continue; const L = por[tipo] || [];
+    if (tipo === "ola_resultados" && !L.length && (H.cobertura_resultados ?? 0) < 0.9) {
+      h += `<div class="panel"><header><h3>${esc(H.nombres[tipo])}</h3><span class="sub">${esc(H.descripciones[tipo])}</span></header><p class="vacio">Juntando las fechas de resultados de cada empresa (${pct(H.cobertura_resultados || 0, 0)} listo; ~200 empresas por día). Se activa al llegar a 90%, con su historia reconstruida para medirla.</p></div>`;
+      continue;
+    }
     h += `<div class="panel"><header><h3>${esc(H.nombres[tipo])}</h3><span class="sub">${esc(H.descripciones[tipo])}</span></header>` +
       (L.length ? `<div class="grid g3">${L.map(s => `<div class="dec"><div class="bar a-watch">${esc(H.nombres[tipo].toUpperCase())}<span class="sc">plazo ${s.plazo_sugerido} días</span></div><div class="body">
         <div class="row" style="justify-content:space-between"><div><span class="tk">${esc(s.ticker)}</span> <span class="sub">${esc(s.nombre)}</span></div><div class="row">${s.donde.map(d => `<span class="chip info">${esc(d)}</span>`).join("")}</div></div>
@@ -1329,7 +1333,7 @@ function pintarFusion() { document.querySelectorAll("[data-fusion]").forEach(el 
 
 
 /* ---------------- historial de olas: cuáles funcionaron y qué tenían en común ---------------- */
-let OL = null, OL_ST = { tipo: "ola_hoy", res: "todas", mk: "todos", ord: "fecha", dir: -1, pag: 0 };
+let OL = null, OL_ST = { tipo: "ola_hoy", res: "todas", mk: "todos", ord: "fecha", dir: -1, pag: 0, usd: false };
 const OL_NOM = { ola_hoy: "Ola de hoy", ola_semana: "Ola de la semana", pre_ola: "Pre-ola", corto: "Corto plazo (regla)" };
 async function cargarOlas() {
   if (OL) return OL;
@@ -1340,8 +1344,11 @@ function panelOlas() { return `<div class="panel" id="olas-panel"><p class="sub"
 async function pintarOlas() {
   const el = $("#olas-panel"); if (!el) return; await cargarOlas();
   if (OL.error || !OL.cols?.length) { el.innerHTML = `<header><h2>📈 Historial de olas</h2></header><p class="vacio">Aparece después de la próxima corrida de "Diario".</p>`; return; }
-  const S = OL_ST, A = OL.analisis[S.tipo] || {}, h = OL.plazo[S.tipo], ix = Object.fromEntries(OL.cols.map((c, i) => [c, i]));
-  let F = OL.filas.filter(r => r[ix.tipo] === S.tipo);
+  if (OL_ST.usd && !OL.analisis_usd) OL_ST.usd = false;
+  const S = OL_ST, A = (S.usd ? OL.analisis_usd : OL.analisis)[S.tipo] || {}, h = OL.plazo[S.tipo], ix0 = Object.fromEntries(OL.cols.map((c, i) => [c, i]));
+  // en modo dolares, "neto" = retorno en US$ sin comision (Fintual con tus dolares), solo acciones de Nueva York
+  const ix = S.usd ? { ...ix0, neto: ix0.usd } : ix0;
+  let F = OL.filas.filter(r => r[ix.tipo] === S.tipo && (!S.usd || r[ix0.usd] != null));
   const mks = [...new Set(F.map(r => r[ix.mercado]))].sort();
   if (S.mk !== "todos") F = F.filter(r => r[ix.mercado] === S.mk);
   if (S.res !== "todas") F = F.filter(r => (r[ix.neto] > 0) === (S.res === "si"));
@@ -1351,12 +1358,13 @@ async function pintarOlas() {
   const P = (A.patrones || []), conf = P.filter(p => p.estado === "se repite").sort((a, b) => b.dif - a.dif), contra = P.filter(p => p.estado === "se repite (en contra)").sort((a, b) => a.dif - b.dif);
   const R = A.receta, linea = p => `<li><b>${esc(p.car)}: ${esc(p.tramo)}</b> → funcionaron <b>${pct(p.pct, 0)}</b> <span class="faint">(vs ${pct(A.pct, 0)} en total · ${num(p.n)} casos, ${num(p.per)} periodos · antes ${pct(p.pct_ent, 0)}, después ${pct(p.pct_prueba, 0)})</span></li>`;
   const th = (c, t, izq) => `<th class="ord${izq ? " izq" : ""}" data-olord="${c}">${t}${S.ord === c ? (S.dir > 0 ? " ↑" : " ↓") : ""}</th>`;
-  el.innerHTML = `<header><h2>📈 Historial de olas: ¿cuáles funcionaron?</h2><span class="sub">"funcionó" = ganó plata neta (en pesos, con comisión) al venderla a los ${h} días hábiles</span></header>
+  el.innerHTML = `<header><h2>📈 Historial de olas: ¿cuáles funcionaron?</h2><span class="sub">"funcionó" = ${S.usd ? "ganó dólares (sin comisión: compras con tus dólares en Fintual; solo acciones de EE.UU.)" : "ganó plata neta (en pesos, con ~1% de comisión de cambio)"} al venderla a los ${h} días hábiles</span></header>
+    <div class="seg" id="ol-mon" style="margin-bottom:6px"><button data-u="0" aria-selected="${!S.usd}">Pesos con comisión (XTB)</button><button data-u="1" aria-selected="${S.usd}">Mis dólares en Fintual (sin comisión)</button></div>
     <div class="seg" id="ol-tipo">${Object.keys(OL_NOM).map(t => `<button data-t="${t}" aria-selected="${S.tipo === t}">${OL_NOM[t]}</button>`).join("")}</div>
     <div class="kpis" style="margin-top:8px">
       <div class="kpi"><div class="l">Funcionaron</div><div class="v">${pct(A.pct, 0)}</div><div class="s">${num(A.n || 0)} olas cerradas · ${num(A.per || 0)} periodos</div></div>
-      <div class="kpi"><div class="l">Ganancia neta promedio</div><div class="v">${pctS(A.media)}</div><div class="s">mediana ${pctS(A.mediana)}</div></div>
-      <div class="kpi"><div class="l">vs S&amp;P 500</div><div class="v">${pctS(A.exceso)}</div><div class="s">mismas fechas</div></div>
+      <div class="kpi"><div class="l">${S.usd ? "Ganancia promedio en US$" : "Ganancia neta promedio"}</div><div class="v">${pctS(A.media)}</div><div class="s">mediana ${pctS(A.mediana)}</div></div>
+      ${S.usd ? `<div class="kpi"><div class="l">Con comisión (en pesos)</div><div class="v">${pct((OL.analisis[S.tipo] || {}).pct, 0)}</div><div class="s">funcionaban, todas las bolsas</div></div>` : `<div class="kpi"><div class="l">vs S&amp;P 500</div><div class="v">${pctS(A.exceso)}</div><div class="s">mismas fechas</div></div>`}
       <div class="kpi"><div class="l">Plazo</div><div class="v">${h} días</div><div class="s">compra al día siguiente, venta al cierre</div></div></div>
     <h3 style="margin:12px 0 4px">🧠 Qué tienen en común las que funcionaron</h3>
     <p class="sub" style="margin:0 0 6px">Cada patrón se buscó en las olas hasta el ${esc(A.corte || "–")} y se <b>comprobó</b> en las posteriores, que no se usaron para encontrarlo. Solo aparecen los que se repitieron en las dos partes: así la página aprende sin engañarse con casualidades. Se recalcula cada día con las olas nuevas.</p>
@@ -1369,13 +1377,14 @@ async function pintarOlas() {
     <div class="form"><div class="seg" id="ol-res"><button data-r="todas" aria-selected="${S.res === "todas"}">Todas</button><button data-r="si" aria-selected="${S.res === "si"}">✅ Funcionaron</button><button data-r="no" aria-selected="${S.res === "no"}">❌ No funcionaron</button></div>
       <label>Bolsa<select id="ol-mk"><option value="todos">Todas</option>${mks.map(m => `<option ${m === S.mk ? "selected" : ""}>${esc(m)}</option>`).join("")}</select></label>
       <span class="sub">${num(F.length)} olas · ${F.length ? pct(okN / F.length, 0) : "–"} funcionaron</span></div>
-    <div class="tabla"><table><thead><tr>${th("fecha", "Señal", 1)}${th("ticker", "Acción", 1)}${th("mercado", "Bolsa", 1)}${th("r1d", "Subió ese día")}${th("volx", "Volumen")}${th("rsi", "RSI")}${th("dist52", "Bajo máx.")}${th("neto", "Resultado neto")}${th("spy", "S&amp;P 500")}<th class="izq"></th></tr></thead><tbody>
+    <div class="tabla"><table><thead><tr>${th("fecha", "Señal", 1)}${th("ticker", "Acción", 1)}${th("mercado", "Bolsa", 1)}${th("r1d", "Subió ese día")}${th("volx", "Volumen")}${th("rsi", "RSI")}${th("dist52", "Bajo máx.")}${th("neto", S.usd ? "Resultado en US$" : "Resultado neto")}${th("spy", "S&amp;P 500")}<th class="izq"></th></tr></thead><tbody>
       ${V.map(r => `<tr><td class="mono izq">${esc(r[ix.fecha])}</td><td class="izq"><span class="tk" style="font-size:13px">${esc(r[ix.ticker])}</span> <span class="sub">${esc((r[ix.nombre] || "").slice(0, 26))}</span></td><td class="izq sub">${esc(r[ix.mercado])}</td>
         <td class="mono">${r[ix.r1d] == null ? "–" : pctS(r[ix.r1d] / 100, 1)}</td><td class="mono">${r[ix.volx] == null ? "–" : num(r[ix.volx], 1) + "x"}</td><td class="mono">${r[ix.rsi] == null ? "–" : num(r[ix.rsi])}</td><td class="mono">${r[ix.dist52] == null ? "–" : num(r[ix.dist52]) + "%"}</td>
         <td class="mono"><b>${pctS(r[ix.neto], 1)}</b></td><td class="mono">${pctS(r[ix.spy], 1)}</td><td class="izq">${r[ix.neto] > 0 ? "✅" : "❌"} <button class="btn small" data-graf="${esc(r[ix.ticker])}" data-nom="${esc(r[ix.nombre])}">📈</button></td></tr>`).join("") || `<tr><td colspan="10" class="vacio">Ninguna con estos filtros.</td></tr>`}</tbody></table></div>
     <div class="row" style="justify-content:center;gap:8px;margin-top:6px"><button class="btn small" id="ol-ant" ${S.pag ? "" : "disabled"}>‹</button><span class="sub">página ${S.pag + 1} de ${np}</span><button class="btn small" id="ol-sig" ${S.pag < np - 1 ? "" : "disabled"}>›</button></div>
     <span class="faint" style="font-size:12px">Casi todas son "retro" (reconstruidas hacia atrás con las mismas reglas). Una ola que funcionó no significa que la siguiente parecida funcione: mira el % y los periodos, no los casos sueltos.</span>`;
   el.querySelectorAll("#ol-tipo button").forEach(b => b.onclick = () => { S.tipo = b.dataset.t; S.mk = "todos"; S.pag = 0; pintarOlas(); });
+  el.querySelectorAll("#ol-mon button").forEach(b => b.onclick = () => { S.usd = b.dataset.u === "1"; S.mk = "todos"; S.pag = 0; pintarOlas(); });
   el.querySelectorAll("#ol-res button").forEach(b => b.onclick = () => { S.res = b.dataset.r; S.pag = 0; pintarOlas(); });
   $("#ol-mk").onchange = e => { S.mk = e.target.value; S.pag = 0; pintarOlas(); };
   el.querySelectorAll("[data-olord]").forEach(t => t.onclick = () => { const c = t.dataset.olord; S.dir = S.ord === c ? -S.dir : -1; S.ord = c; pintarOlas(); });

@@ -34,7 +34,24 @@ CATEGORIAS = [("ma", "Sobre su promedio de 200 días"), ("reg", "Mercado (S&P 50
               ("sector", "Sector"), ("dia", "Día de la semana")]
 
 
-def armar(senales, res, f, info) -> pd.DataFrame:
+def retorno_usd(d, p):
+    """Retorno bruto EN DOLARES (compra a la apertura de t+1, venta al cierre de t+h), sin comision:
+    es lo que ganas en Fintual comprando con dolares que ya tienes (sin cambio de moneda)."""
+    if p is None or getattr(p, "a_usd", None) is None:
+        return pd.Series(np.nan, index=d.index)
+    cl = (p.cierre_bruto * p.a_usd).bfill(limit=4)
+    ent = (p.apertura * p.a_usd).bfill(limit=4).shift(-1)
+    cache, out = {}, []
+    for fe, t, h in zip(d["fecha"], d["ticker"], d["h"]):
+        h = int(h)
+        if h not in cache:
+            cache[h] = cl.shift(-h) / ent - 1
+        tab = cache[h]
+        out.append(tab.at[fe, t] if (fe in tab.index and t in tab.columns) else np.nan)
+    return pd.Series(out, index=d.index, dtype=float)
+
+
+def armar(senales, res, f, info, p=None) -> pd.DataFrame:
     """Una fila por ola cerrada, con sus caracteristicas el dia de la senal y su resultado."""
     s = senales[senales["tipo"].isin(TIPOS)][["id", "fecha", "ticker", "nombre", "tipo", "origen"]]
     r = res[["id", "h", "fecha_salida", "ret_neto", "exceso_spy", "spy"]]
@@ -65,6 +82,8 @@ def armar(senales, res, f, info) -> pd.DataFrame:
     d["mercado"] = [registro.mercado(t, x or "") for t, x in zip(d["ticker"], d["sector"])]
     d["dia"] = [DIAS[fe.weekday()] if fe.weekday() < 5 else None for fe in d["fecha"]]
     d["ok"] = d["ret_neto"] > 0
+    # solo acciones de Nueva York (las que se compran en Fintual con dolares)
+    d["usd"] = retorno_usd(d, p).where(np.array([not registro.sufijo(t) for t in d["ticker"]]))
     return d.sort_values(["fecha", "ticker"])
 
 
@@ -151,21 +170,25 @@ def analizar(d, tipo):
             "exceso": float(g["exceso_spy"].mean()), "corte": str(corte.date()), "patrones": filas, "receta": receta}
 
 
-def historial(senales, res, f, info, dias_filas=400):
-    d = armar(senales, res, f, info)
+def historial(senales, res, f, info, dias_filas=400, p=None):
+    d = armar(senales, res, f, info, p)
     out = {"plazo": {t: config.PLAZO[t] for t in TIPOS}, "analisis": {}, "filas": [],
            "cols": ["fecha", "ticker", "nombre", "tipo", "mercado", "sector", "rsi", "r1d", "r1s", "volx", "dist52",
-                    "momr", "liq", "ma", "reg", "neto", "spy", "salida", "origen"]}
+                    "momr", "liq", "ma", "reg", "neto", "spy", "salida", "origen", "usd"]}
     if d.empty:
         return out
+    out["analisis_usd"] = {}
+    du = d[d["usd"].notna()].copy()
+    du["ret_neto"] = du["usd"]; du["ok"] = du["usd"] > 0      # en dolares, sin comision
     for t in TIPOS:
         out["analisis"][t] = analizar(d, t)
+        out["analisis_usd"][t] = analizar(du, t)
     r = lambda x, k=4: None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), k)
     desde = d["fecha"].max() - pd.Timedelta(days=dias_filas)
     for x in d[d["fecha"] >= desde].itertuples():
         out["filas"].append([str(x.fecha.date()), x.ticker, str(x.nombre)[:40], x.tipo, x.mercado, x.sector,
                              r(x.rsi, 1), r(x.r1d, 2), r(x.r1s, 2), r(x.volx, 2), r(x.dist52, 1), r(x.momr, 2),
-                             r(x.liq, 1), x.ma, x.reg, r(x.ret_neto), r(x.spy), str(x.fecha_salida)[:10], x.origen])
+                             r(x.liq, 1), x.ma, x.reg, r(x.ret_neto), r(x.spy), str(x.fecha_salida)[:10], x.origen, r(x.usd)])
     return out
 
 
