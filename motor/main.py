@@ -459,11 +459,22 @@ def main():
               for t in acciones}
     mercados = {t: registro.mercado(t, info.loc[t, "sector"] if isinstance(info.loc[t, "sector"], str) else "")
                 for t in acciones}
+    # olas "aprendidas": se puntuan con los patrones confirmados en las olas ya cerradas (hasta ayer).
+    # Solo para fechas nuevas: no se reconstruyen hacia atras (eso usaria lo aprendido con el futuro).
+    try:
+        if len(prev) and nuevas_f:
+            A = olas.aprender(completar_rsi(prev, f), registro.leer(registro.F_RESULT, registro.COLS_RES), f, info)
+            for tipo_a, base in olas.APRENDIDAS.items():
+                if base in cand:
+                    cand[tipo_a] = olas.puntuar(cand[base], nuevas_f, f, info, A.get(base, {}))
+                    print(f"{tipo_a}: {int(cand[tipo_a].notna().sum().sum())} candidatas")
+    except Exception as ex:
+        print(f"olas aprendidas: no se pudo ({ex})")
     elegidas = pd.DataFrame(senales.elegir(cand, nuevas_f, prev, cal, grupos, mercados))
     elegidas["_retro"] = False
     # tipos de senal nuevos (agregados despues): se reconstruye su historia hacia atras como "retro"
     if len(prev):
-        nuevos_tipos = [t for t in cand if t not in set(prev["tipo"])]
+        nuevos_tipos = [t for t in cand if t not in set(prev["tipo"]) and t not in olas.APRENDIDAS]
         if nuevos_tipos:
             atras = [d for d in cal[desde:] if d <= ult]
             extra = pd.DataFrame(senales.elegir({t: cand[t] for t in nuevos_tipos}, atras, prev, cal, grupos, mercados))

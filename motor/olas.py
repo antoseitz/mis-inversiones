@@ -79,6 +79,8 @@ def _grupos(d):
             yield col, nom, lab, _tramo(d[col], a, b)
     for col, nom in CATEGORIAS:
         for v in d[col].dropna().unique():
+            if col == "sector" and str(v).startswith("Asia"):
+                continue   # "Asia (ADR)" es lo mismo que la bolsa "Asia (ADR en Nueva York)": no contarlo dos veces
             yield col, nom, str(v), d[col] == v
 
 
@@ -164,4 +166,56 @@ def historial(senales, res, f, info, dias_filas=400):
         out["filas"].append([str(x.fecha.date()), x.ticker, str(x.nombre)[:40], x.tipo, x.mercado, x.sector,
                              r(x.rsi, 1), r(x.r1d, 2), r(x.r1s, 2), r(x.volx, 2), r(x.dist52, 1), r(x.momr, 2),
                              r(x.liq, 1), x.ma, x.reg, r(x.ret_neto), r(x.spy), str(x.fecha_salida)[:10], x.origen])
+    return out
+
+
+# ---------------- usar lo aprendido: "ola aprendida" ----------------
+# Se usan SOLO los patrones confirmados (se repitieron en la parte de prueba). La probabilidad estimada
+# de que funcione = % del total + la diferencia de cada patron confirmado que la ola cumple (suma simple).
+# Se registra como un tipo de senal aparte y se mide en vivo: si no le gana a la ola normal, se ve.
+APRENDIDAS = {"ola_aprendida": "ola_hoy", "preola_aprendida": "pre_ola"}
+MEJORA_MIN = 0.04   # solo olas que, segun lo aprendido, funcionarian 4 puntos mas que el promedio
+
+
+def aprender(senales, res, f, info):
+    d = armar(senales, res, f, info)
+    return {t: analizar(d, t) for t in set(APRENDIDAS.values())} if not d.empty else {}
+
+
+def puntuar(cand_tipo: pd.DataFrame, fechas, f, info, A: dict) -> pd.DataFrame:
+    """Probabilidad estimada (segun patrones confirmados) para las olas candidatas de las fechas dadas.
+    Devuelve una tabla como cand (fechas x tickers) con NaN donde no aplica."""
+    out = pd.DataFrame(np.nan, index=cand_tipo.index, columns=cand_tipo.columns)
+    pat = [p for p in (A or {}).get("patrones", []) if p["estado"] in ("se repite", "se repite (en contra)")]
+    if not pat or "pct" not in A:
+        return out
+    filas = [(fe, t) for fe in fechas if fe in cand_tipo.index for t in cand_tipo.columns[cand_tipo.loc[fe].notna()]]
+    if not filas:
+        return out
+    x = pd.DataFrame(filas, columns=["fecha", "ticker"])
+    x["tipo"] = "_"; x["id"] = range(len(x))
+    momr = f["mom"].rank(axis=1, pct=True)
+    g = lambda tab: [tab.at[fe, t] if (fe in tab.index and t in tab.columns) else np.nan for fe, t in filas]
+    for c in ["rsi", "r1d", "r1s", "volx", "dist52", "liq", "vol20"]:
+        x[c] = pd.to_numeric(pd.Series(g(f[c])), errors="coerce")
+    x["momr"] = pd.to_numeric(pd.Series(g(momr)), errors="coerce")
+    ma = pd.Series(g(f["sobre_ma200"]))
+    x["ma"] = np.where(ma.isna(), None, np.where(ma.astype(float) > 0, "sí", "no"))
+    spy = f["sobre_ma200"][config.BENCHMARK] if config.BENCHMARK in f["sobre_ma200"] else None
+    x["reg"] = [None if spy is None or fe not in spy.index else ("en alza" if bool(spy.at[fe]) else "en baja") for fe, _ in filas]
+    sec = info["sector"] if "sector" in info else pd.Series(dtype=str)
+    x["sector"] = [sec.get(t) if isinstance(sec.get(t), str) and sec.get(t) else None for _, t in filas]
+    x["mercado"] = [registro.mercado(t, s or "") for (_, t), s in zip(filas, x["sector"])]
+    x["dia"] = [DIAS[fe.weekday()] if fe.weekday() < 5 else None for fe, _ in filas]
+    masc = {(c, l): m for c, _, l, m in _grupos(x)}
+    # suma de diferencias, a la mitad (los rasgos se pisan entre si y el pasado exagera) y con tope de +-20 puntos
+    suma = pd.Series(0.0, index=x.index)
+    for p in pat:
+        m = masc.get((p["col"], p["tramo"]))
+        if m is not None:
+            suma = suma + m.fillna(False).astype(float) * p["dif"]
+    est = (A["pct"] + (0.5 * suma).clip(-0.20, 0.20)).clip(0.02, 0.98)
+    for (fe, t), v in zip(filas, est):
+        if v >= A["pct"] + MEJORA_MIN:
+            out.at[fe, t] = round(float(v), 4)
     return out

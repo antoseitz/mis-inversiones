@@ -27,7 +27,7 @@ APERTURA_UTC_EEUU = 14.5
 
 # Plazo FIJO con que se juzga cada tipo de senal. Se decide de antemano y no se cambia segun los
 # resultados: elegir "el plazo que mejor salio" despues de verlos infla la evidencia.
-PLAZO = {"grandes": 60, "corto": 20, "mercado": 60, "lista": 60, "recomendada": 60, "ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
+PLAZO = {"ola_aprendida": 5, "preola_aprendida": 20, "grandes": 60, "corto": 20, "mercado": 60, "lista": 60, "recomendada": 60, "ola_hoy": 5, "ola_semana": 10, "pre_ola": 20, "tendencia": 60}
 MIN_PERIODOS = 20                  # periodos independientes minimos para tomarse en serio un resultado
 BENCHMARK = "SPY"                   # S&P 500: "lo que habria ganado sin hacer nada"
 MONEDA_BASE = "CLP"
@@ -40,8 +40,8 @@ DIAS_RETRO_MAX = 520               # en la primera corrida se reconstruyen senal
 LIQ_MIN_USD_MM = 2.0               # volumen transado minimo (millones de USD al dia, promedio 20 dias)
 LIQ_MIN_RECOMENDACION = 10.0       # para la recomendacion: solo acciones muy transadas (precio estable, poco spread)
 LIQ_MIN_GRANDES = 100.0            # lista "grandes y liquidas": empresas que se transan US$100 millones o mas al dia
-MAX_POR_DIA = {"grandes": 10, "corto": 5, "mercado": 3, "lista": 10, "recomendada": 10, "ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
-ENFRIAMIENTO = {"grandes": 1, "corto": 20, "mercado": 1, "lista": 1, "recomendada": 21, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
+MAX_POR_DIA = {"ola_aprendida": 5, "preola_aprendida": 5, "grandes": 10, "corto": 5, "mercado": 3, "lista": 10, "recomendada": 10, "ola_hoy": 10, "ola_semana": 10, "pre_ola": 10, "tendencia": 10}
+ENFRIAMIENTO = {"ola_aprendida": 5, "preola_aprendida": 10, "grandes": 1, "corto": 20, "mercado": 1, "lista": 1, "recomendada": 21, "ola_hoy": 5, "ola_semana": 5, "pre_ola": 10, "tendencia": 21}  # dias antes de repetir
 
 # ---------------- Recomendacion del mes ----------------
 # Se calcula cada dia. Se registran solo las que ENTRAN a la lista (una accion no se vuelve a
@@ -66,6 +66,8 @@ CORTO_LIQ_MIN = 10.0
 CORTO_RSI_MAX = 80
 
 NOMBRES_SENAL = {
+    "ola_aprendida": "Ola aprendida",
+    "preola_aprendida": "Pre-ola aprendida",
     "grandes": "Grandes y líquidas",
     "corto": "Corto plazo (1 mes)",
     "lista": "Lista completa del día",
@@ -77,6 +79,12 @@ NOMBRES_SENAL = {
     "tendencia": "Tendencia larga",
 }
 DESCRIPCION_SENAL = {
+    "ola_aprendida": "Olas de hoy que se parecen a las que funcionaron: se puntúan con los patrones que la página "
+                     "encontró y comprobó en las olas cerradas (ver Historial de olas). Se registran solo si su "
+                     "probabilidad estimada supera en 4 puntos al promedio. Se miden en vivo desde el 14-dic-2026 "
+                     "contra la ola de hoy normal: así se sabe si aprender sirve.",
+    "preola_aprendida": "Lo mismo para las pre-olas: las que se parecen a las pre-olas que funcionaron. Se mantienen "
+                        "~20 días hábiles. Medidas en vivo desde el 14-dic-2026.",
     "grandes": "La misma regla de la recomendación (momentum 12 meses, cerca del máximo, volumen semanal, sobre su "
                "promedio de 200 días, sin recalentadas), pero solo entre empresas que se transan US$100 millones o "
                "más al día. Las 10 del día; se mide comprando la lista de cualquier día y manteniéndola ~3 meses.",
