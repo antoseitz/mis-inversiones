@@ -207,7 +207,6 @@ FIVN,"Five9, Inc.",Information Technology
 FIZZ,National Beverage Corp.,Consumer Staples
 FLO,Flowers Foods,Consumer Staples
 FMC,FMC Corporation,Materials
-FORM,"FormFactor, Inc.",Information Technology
 FOXF,Fox Factory,Consumer Discretionary
 FRSH,Freshworks,Information Technology
 FRPT,Freshpet,Consumer Staples
@@ -390,6 +389,7 @@ OFG,OFG Bancorp,Financials
 OGN,Organon & Co.,Health Care
 OI,"O-I Glass, Inc.",Materials
 OII,"Oceaneering International, Inc.",Energy
+OLN,Olin Corporation,Materials
 OMCL,Omnicell,Health Care
 OPLN,"OPENLANE, Inc.",Industrials
 OSIS,"OSI Systems, Inc.",Information Technology
@@ -443,7 +443,6 @@ PTON,"Peloton Interactive, Inc.",Consumer Discretionary
 PZZA,Papa John's Pizza,Consumer Discretionary
 QDEL,QuidelOrtho,Health Care
 QNST,"QuinStreet, Inc.",Communication Services
-QRVO,Qorvo,Information Technology
 QTWO,"Q2 Holdings, Inc.",Information Technology
 RAMP,"LiveRamp Holdings, Inc.",Information Technology
 RAL,Ralliant Corp,Information Technology
@@ -583,6 +582,7 @@ WERN,Werner Enterprises,Industrials
 WGO,"Winnebago Industries, Inc.",Consumer Discretionary
 WHD,"Cactus, Inc.",Energy
 WINA,Winmark,Consumer Discretionary
+WK,Workiva,Information Technology
 WKC,World Kinect Corporation,Energy
 WLY,John Wiley & Sons,Communication Services
 WOR,Worthington Enterprises,Industrials
