@@ -1,9 +1,9 @@
 {
  "fecha": "2026-12-14",
- "generado_utc": "2026-12-15 16:19",
+ "generado_utc": "2026-12-16 10:07",
  "sintetico": false,
  "usdclp": 1008.758118,
- "cobertura_resultados": 0.182234,
+ "cobertura_resultados": 0.242757,
  "proximos_resultados": {
   "ACN": {
    "dia": "2026-12-17",
@@ -64,7 +64,7 @@
   "MU": {
    "dia": "2026-12-18",
    "n": 8,
-   "mov": 0.075987,
+   "mov": 0.075988,
    "sube": 3,
    "ultimo": 0.030307
   },
@@ -75,12 +75,12 @@
    "sube": 3,
    "ultimo": -0.036415
   },
-  "ORCL": {
-   "dia": "2026-12-15",
+  "PAYX": {
+   "dia": "2026-12-22",
    "n": 8,
-   "mov": 0.111644,
+   "mov": 0.039572,
    "sube": 3,
-   "ultimo": -0.017392
+   "ultimo": -0.087663
   }
  },
  "usdclp_r1m": 0.025797,
@@ -134,12 +134,12 @@
    "precio": 22967.0,
    "precio_clp": 22967.0,
    "divisor": 1.0,
-   "r1d": 1.176211,
+   "r1d": 0.0,
    "r1s": 0.437311,
    "r1m": 1.13166,
    "r12": 34.009708,
    "volx": 0.0,
-   "rsi": 51.734296,
+   "rsi": 51.235469,
    "dist52": -5.095041,
    "plazo_sugerido": 60,
    "hist_media_neta": 0.080279,
@@ -169,11 +169,11 @@
     "upside": null,
     "resultados": null
    },
-   "corr": 0.218557,
+   "corr": 0.245848,
    "relS": 3.447786,
    "relM": 6.472239,
    "redes": null,
-   "mov_tipico": 0.104312
+   "mov_tipico": 0.106567
   },
   {
    "ticker": "ECL.SN",
@@ -189,12 +189,12 @@
    "precio": 2050.0,
    "precio_clp": 2050.0,
    "divisor": 1.0,
-   "r1d": -2.101242,
+   "r1d": 0.0,
    "r1s": -3.755869,
    "r1m": 2.5,
    "r12": 50.96265,
    "volx": 0.0,
-   "rsi": 53.99774,
+   "rsi": 54.607988,
    "dist52": -3.755869,
    "plazo_sugerido": 60,
    "hist_media_neta": 0.080279,
@@ -224,7 +224,7 @@
     "upside": null,
     "resultados": null
    },
-   "corr": 0.241019,
+   "corr": 0.213951,
    "relS": -0.733813,
    "relM": 7.806168,
    "redes": null,
@@ -244,12 +244,12 @@
    "precio": 85.0,
    "precio_clp": 85.0,
    "divisor": 1.0,
-   "r1d": -0.468386,
+   "r1d": 0.0,
    "r1s": -2.298851,
    "r1m": 3.268136,
    "r12": 21.848112,
    "volx": 0.0,
-   "rsi": 53.595384,
+   "rsi": 53.91176,
    "dist52": -2.298851,
    "plazo_sugerido": 60,
    "hist_media_neta": 0.080279,
@@ -279,11 +279,11 @@
     "upside": null,
     "resultados": null
    },
-   "corr": 0.11828,
+   "corr": 0.100623,
    "relS": 0.719181,
    "relM": 8.554987,
    "redes": null,
-   "mov_tipico": 0.090927
+   "mov_tipico": 0.088276
   },
   {
    "ticker": "EMBONOR-B.SN",
@@ -299,12 +299,12 @@
    "precio": 1798.9,
    "precio_clp": 1798.9,
    "divisor": 1.0,
-   "r1d": 1.604068,
+   "r1d": 0.0,
    "r1s": -0.06111,
    "r1m": 3.705391,
    "r12": 35.784066,
    "volx": 0.0,
-   "rsi": 63.059842,
+   "rsi": 63.017668,
    "dist52": -0.06111,
    "plazo_sugerido": 60,
    "hist_media_neta": 0.080279,
@@ -334,11 +334,11 @@
     "upside": null,
     "resultados": null
    },
-   "corr": 0.048489,
+   "corr": 0.027256,
    "relS": 2.950742,
    "relM": 8.981246,
    "redes": null,
-   "mov_tipico": 0.10246
+   "mov_tipico": 0.103284
   },
   {
    "ticker": "ILC.SN",
@@ -354,12 +354,12 @@
    "precio": 25772.0,
    "precio_clp": 25772.0,
    "divisor": 1.0,
-   "r1d": 0.17102,
+   "r1d": 0.0,
    "r1s": -2.728817,
    "r1m": 13.884224,
    "r12": 60.913134,
    "volx": 0.0,
-   "rsi": 64.118464,
+   "rsi": 64.32035,
    "dist52": -2.728817,
    "plazo_sugerido": 60,
    "hist_media_neta": 0.080279,
@@ -389,11 +389,11 @@
     "upside": null,
     "resultados": null
    },
-   "corr": 0.164358,
+   "corr": 0.149853,
    "relS": 0.290402,
    "relM": 18.904104,
    "redes": null,
-   "mov_tipico": 0.179432
+   "mov_tipico": 0.176281
   },
   {
    "ticker": "ANDINA-B.SN",
@@ -409,12 +409,12 @@
    "precio": 4780.0,
    "precio_clp": 4780.0,
    "divisor": 1.0,
-   "r1d": 0.95037,
+   "r1d": 0.0,
    "r1s": -1.480404,
    "r1m": 1.01092,
    "r12": 19.871247,
    "volx": 0.0,
-   "rsi": 52.631423,
+   "rsi": 52.908805,
    "dist52": -2.708931,
    "plazo_sugerido": 60,
    "hist_media_neta": 0.080279,
@@ -444,11 +444,11 @@
     "upside": null,
     "resultados": null
    },
-   "corr": 0.043517,
+   "corr": 0.008989,
    "relS": 1.535367,
    "relM": 6.354536,
    "redes": null,
-   "mov_tipico": 0.119324
+   "mov_tipico": 0.114571
   },
   {
    "ticker": "PUCOBRE.SN",
@@ -464,12 +464,12 @@
    "precio": 18484.0,
    "precio_clp": 18484.0,
    "divisor": 1.0,
-   "r1d": 0.730245,
+   "r1d": 0.0,
    "r1s": 1.104912,
    "r1m": 2.688889,
    "r12": 94.708848,
    "volx": 0.0,
-   "rsi": 60.383543,
+   "rsi": 58.398801,
    "dist52": -13.029172,
    "plazo_sugerido": 60,
    "hist_media_neta": 0.080279,
@@ -499,11 +499,11 @@
     "upside": null,
     "resultados": null
    },
-   "corr": 0.177003,
+   "corr": 0.218438,
    "relS": 4.113543,
    "relM": 7.990307,
    "redes": null,
-   "mov_tipico": 0.094457
+   "mov_tipico": 0.097611
   },
   {
    "ticker": "BSANTANDER.SN",
@@ -519,12 +519,12 @@
    "precio": 78.75,
    "precio_clp": 78.75,
    "divisor": 1.0,
-   "r1d": -0.781155,
+   "r1d": 0.0,
    "r1s": -0.943396,
    "r1m": -1.623989,
    "r12": 16.196633,
    "volx": 0.0,
-   "rsi": 44.732025,
+   "rsi": 45.320227,
    "dist52": -6.115877,
    "plazo_sugerido": 60,
    "hist_media_neta": 0.080279,
@@ -554,11 +554,11 @@
     "upside": null,
     "resultados": null
    },
-   "corr": 0.203658,
+   "corr": 0.211633,
    "relS": 2.070892,
    "relM": 3.785889,
    "redes": null,
-   "mov_tipico": 0.110053
+   "mov_tipico": 0.112911
   },
   {
    "ticker": "MSI",
@@ -690,7 +690,7 @@
    "r1d": 1.059277,
    "r1s": 0.545326,
    "r1m": 5.304063,
-   "r12": 36.079377,
+   "r12": 36.079386,
    "volx": 0.691523,
    "rsi": 57.677687,
    "dist52": -2.735466,
@@ -1519,9 +1519,9 @@
    "r1s": 20.186331,
    "r1m": 1.97628,
    "r12": -44.167373,
-   "volx": 2.588302,
+   "volx": 2.59061,
    "rsi": 62.862539,
-   "dist52": -43.648559,
+   "dist52": -43.648551,
    "plazo_sugerido": 10,
    "hist_media_neta": -0.000287,
    "hist_pct_ganadoras": 0.444673,
@@ -2433,7 +2433,7 @@
    "r1d": 0.009624,
    "r1s": 0.086667,
    "r1m": 0.501014,
-   "r12": 38.630683,
+   "r12": 38.630669,
    "volx": 1.16827,
    "rsi": 63.541958,
    "dist52": -0.182459,
@@ -3234,7 +3234,7 @@
     "mom": 0.497606,
     "dist52": -0.009983,
     "volsem": 1.969403,
-    "vol": 0.696811,
+    "vol": 0.695832,
     "peso": 0.25,
     "resultados": null
    },
@@ -3259,7 +3259,7 @@
     "mom": 0.44395,
     "dist52": 0.0,
     "volsem": 1.438739,
-    "vol": 0.203537,
+    "vol": 0.203637,
     "peso": 0.25,
     "resultados": null
    },
@@ -3284,7 +3284,7 @@
     "mom": 0.444261,
     "dist52": -0.010204,
     "volsem": 2.702073,
-    "vol": 0.317384,
+    "vol": 0.317225,
     "peso": 0.25,
     "resultados": null
    }
@@ -3312,7 +3312,7 @@
     "mom": 0.464473,
     "dist52": -0.021144,
     "volsem": 2.008939,
-    "vol": 0.517192,
+    "vol": 0.517076,
     "resultados": null
    },
    {
@@ -3336,7 +3336,7 @@
     "mom": 0.606464,
     "dist52": 0.0,
     "volsem": 1.153001,
-    "vol": 0.256635,
+    "vol": 0.256422,
     "resultados": null
    },
    {
@@ -3361,7 +3361,7 @@
     "mom": 1.082621,
     "dist52": -0.012327,
     "volsem": 2.15313,
-    "vol": 0.489577,
+    "vol": 0.489637,
     "resultados": null
    },
    {
@@ -3385,7 +3385,7 @@
     "mom": 0.881008,
     "dist52": -0.056126,
     "volsem": 0.991494,
-    "vol": 0.366913,
+    "vol": 0.367141,
     "resultados": null
    },
    {
@@ -3409,7 +3409,7 @@
     "mom": 0.558797,
     "dist52": -0.017082,
     "volsem": 1.2259,
-    "vol": 0.372163,
+    "vol": 0.371285,
     "resultados": null
    },
    {
@@ -3434,7 +3434,7 @@
     "mom": 0.475786,
     "dist52": -0.040868,
     "volsem": 1.10827,
-    "vol": 0.247524,
+    "vol": 0.247575,
     "resultados": null
    },
    {
@@ -3459,7 +3459,7 @@
     "mom": 0.873946,
     "dist52": -0.068871,
     "volsem": 1.189977,
-    "vol": 0.376939,
+    "vol": 0.376927,
     "resultados": null
    },
    {
@@ -3484,7 +3484,7 @@
     "mom": 0.548021,
     "dist52": -0.047754,
     "volsem": 0.834679,
-    "vol": 0.375186,
+    "vol": 0.375181,
     "resultados": null
    },
    {
@@ -3509,7 +3509,7 @@
     "mom": 0.957241,
     "dist52": 0.0,
     "volsem": 1.604303,
-    "vol": 0.535518,
+    "vol": 0.535834,
     "resultados": null
    },
    {
@@ -3533,7 +3533,7 @@
     "mom": 0.502367,
     "dist52": -0.083789,
     "volsem": 0.461138,
-    "vol": 0.364826,
+    "vol": 0.364697,
     "resultados": null
    },
    {
@@ -3557,7 +3557,7 @@
     "mom": 0.529363,
     "dist52": -0.046953,
     "volsem": 0.763523,
-    "vol": 0.235923,
+    "vol": 0.236018,
     "resultados": null
    },
    {
@@ -3582,7 +3582,7 @@
     "mom": 0.445181,
     "dist52": -0.094953,
     "volsem": 0.924433,
-    "vol": 0.329712,
+    "vol": 0.329878,
     "resultados": null
    },
    {
@@ -3606,7 +3606,7 @@
     "mom": 0.826408,
     "dist52": -0.055414,
     "volsem": 0.966206,
-    "vol": 0.318502,
+    "vol": 0.319158,
     "resultados": null
    },
    {
@@ -3630,7 +3630,7 @@
     "mom": 0.548926,
     "dist52": -0.033749,
     "volsem": 0.681064,
-    "vol": 0.302958,
+    "vol": 0.305583,
     "resultados": null
    },
    {
@@ -3654,7 +3654,7 @@
     "mom": 0.717187,
     "dist52": -0.038246,
     "volsem": 1.002158,
-    "vol": 0.283024,
+    "vol": 0.282744,
     "resultados": null
    },
    {
@@ -3702,7 +3702,7 @@
     "mom": 0.793524,
     "dist52": 0.0,
     "volsem": 0.671363,
-    "vol": 0.263148,
+    "vol": 0.263054,
     "resultados": null
    },
    {
@@ -3726,7 +3726,7 @@
     "mom": 0.462462,
     "dist52": -0.030812,
     "volsem": 0.740425,
-    "vol": 0.291221,
+    "vol": 0.291319,
     "resultados": null
    },
    {
@@ -3751,7 +3751,7 @@
     "mom": 0.365976,
     "dist52": -0.121332,
     "volsem": 1.120468,
-    "vol": 0.253391,
+    "vol": 0.253521,
     "resultados": null
    },
    {
@@ -3775,7 +3775,7 @@
     "mom": 0.37965,
     "dist52": -0.14982,
     "volsem": 0.552837,
-    "vol": 0.193804,
+    "vol": 0.193877,
     "resultados": null
    },
    {
@@ -3800,7 +3800,7 @@
     "mom": 0.632768,
     "dist52": -0.036032,
     "volsem": 0.941576,
-    "vol": 0.322606,
+    "vol": 0.3228,
     "resultados": null
    },
    {
@@ -3850,7 +3850,7 @@
     "mom": 0.007608,
     "dist52": -0.176536,
     "volsem": 0.907494,
-    "vol": 0.715224,
+    "vol": 0.715554,
     "resultados": null
    },
    {
@@ -3874,7 +3874,7 @@
     "mom": 1.248914,
     "dist52": 0.0,
     "volsem": 0.866399,
-    "vol": 0.662208,
+    "vol": 0.662411,
     "resultados": null
    },
    {
@@ -3899,7 +3899,7 @@
     "mom": 1.353133,
     "dist52": -0.132855,
     "volsem": 1.128788,
-    "vol": 0.570868,
+    "vol": 0.570916,
     "resultados": null
    },
    {
@@ -3924,7 +3924,7 @@
     "mom": 0.260872,
     "dist52": -0.146388,
     "volsem": 1.139411,
-    "vol": 0.576746,
+    "vol": 0.576933,
     "resultados": null
    },
    {
@@ -3949,7 +3949,7 @@
     "mom": 0.467686,
     "dist52": -0.03417,
     "volsem": 1.29327,
-    "vol": 0.218455,
+    "vol": 0.219101,
     "resultados": null
    },
    {
@@ -3997,7 +3997,7 @@
     "mom": 0.867166,
     "dist52": 0.0,
     "volsem": 1.358569,
-    "vol": 1.674288,
+    "vol": 1.746445,
     "resultados": null
    },
    {
@@ -4022,7 +4022,7 @@
     "mom": 0.367441,
     "dist52": -0.109249,
     "volsem": 0.808031,
-    "vol": 0.417932,
+    "vol": 0.418095,
     "resultados": null
    },
    {
@@ -4046,7 +4046,7 @@
     "mom": 0.422803,
     "dist52": -0.061208,
     "volsem": 0.374703,
-    "vol": 0.491785,
+    "vol": 0.493083,
     "resultados": null
    },
    {
@@ -4071,7 +4071,7 @@
     "mom": 0.71698,
     "dist52": -0.088584,
     "volsem": 0.911424,
-    "vol": 0.348661,
+    "vol": 0.348888,
     "resultados": null
    },
    {
@@ -4119,7 +4119,7 @@
     "mom": 0.646762,
     "dist52": -0.029675,
     "volsem": 1.782904,
-    "vol": 0.378309,
+    "vol": 0.378528,
     "resultados": null
    },
    {
@@ -4144,7 +4144,7 @@
     "mom": 0.824629,
     "dist52": -0.012158,
     "volsem": 1.293428,
-    "vol": 0.612971,
+    "vol": 0.613287,
     "resultados": null
    },
    {
@@ -4193,7 +4193,7 @@
     "mom": 0.859711,
     "dist52": -0.018519,
     "volsem": 0.89756,
-    "vol": 0.245481,
+    "vol": 0.245283,
     "resultados": null
    },
    {
@@ -4218,7 +4218,7 @@
     "mom": 0.874346,
     "dist52": -0.028258,
     "volsem": 0.533844,
-    "vol": 0.510788,
+    "vol": 0.511056,
     "resultados": null
    },
    {
@@ -4243,7 +4243,7 @@
     "mom": 1.616609,
     "dist52": -0.123454,
     "volsem": 0.782814,
-    "vol": 0.656889,
+    "vol": 0.656571,
     "resultados": null
    },
    {
@@ -4267,7 +4267,7 @@
     "mom": 0.502678,
     "dist52": -0.006936,
     "volsem": 0.806659,
-    "vol": 0.235831,
+    "vol": 0.235959,
     "resultados": null
    },
    {
@@ -4291,7 +4291,7 @@
     "mom": 0.57585,
     "dist52": -0.031017,
     "volsem": 0.880721,
-    "vol": 0.355026,
+    "vol": 0.3553,
     "resultados": null
    },
    {
@@ -4339,7 +4339,7 @@
     "mom": 0.712758,
     "dist52": -0.195568,
     "volsem": 0.807132,
-    "vol": 0.256472,
+    "vol": 0.256196,
     "resultados": null
    },
    {
@@ -4364,7 +4364,7 @@
     "mom": 0.686627,
     "dist52": -0.113669,
     "volsem": 0.8188,
-    "vol": 0.451032,
+    "vol": 0.451307,
     "resultados": null
    },
    {
@@ -4388,7 +4388,7 @@
     "mom": 1.805687,
     "dist52": -0.013305,
     "volsem": 0.897764,
-    "vol": 0.396081,
+    "vol": 0.395216,
     "resultados": null
    },
    {
@@ -4412,7 +4412,7 @@
     "mom": 0.906662,
     "dist52": -0.010204,
     "volsem": 1.496822,
-    "vol": 0.309851,
+    "vol": 0.310009,
     "resultados": null
    },
    {
@@ -4437,7 +4437,7 @@
     "mom": 0.404509,
     "dist52": -0.086643,
     "volsem": 0.973632,
-    "vol": 0.325051,
+    "vol": 0.324761,
     "resultados": null
    },
    {
@@ -4462,7 +4462,7 @@
     "mom": 1.093195,
     "dist52": -0.002719,
     "volsem": 0.885282,
-    "vol": 0.526008,
+    "vol": 0.526402,
     "resultados": null
    },
    {
@@ -4487,7 +4487,7 @@
     "mom": 0.988983,
     "dist52": -0.119334,
     "volsem": 1.29312,
-    "vol": 0.365984,
+    "vol": 0.366058,
     "resultados": null
    },
    {
@@ -4512,7 +4512,7 @@
     "mom": 0.455699,
     "dist52": -0.097181,
     "volsem": 0.774073,
-    "vol": 0.643357,
+    "vol": 0.643284,
     "resultados": null
    },
    {
@@ -4537,7 +4537,7 @@
     "mom": 0.739039,
     "dist52": -0.054134,
     "volsem": 1.255722,
-    "vol": 0.243149,
+    "vol": 0.24327,
     "resultados": null
    },
    {
@@ -4562,7 +4562,7 @@
     "mom": 0.452201,
     "dist52": -0.029109,
     "volsem": 1.351277,
-    "vol": 0.336558,
+    "vol": 0.336571,
     "resultados": null
    },
    {
@@ -4586,7 +4586,7 @@
     "mom": 0.970386,
     "dist52": -0.047394,
     "volsem": 0.559671,
-    "vol": 0.31897,
+    "vol": 0.319062,
     "resultados": null
    },
    {
@@ -4610,7 +4610,7 @@
     "mom": 0.828125,
     "dist52": -0.004799,
     "volsem": 0.840497,
-    "vol": 0.395656,
+    "vol": 0.395783,
     "resultados": null
    },
    {
@@ -4635,7 +4635,7 @@
     "mom": 0.941397,
     "dist52": -0.14638,
     "volsem": 0.640365,
-    "vol": 0.38108,
+    "vol": 0.380676,
     "resultados": null
    },
    {
@@ -4659,7 +4659,7 @@
     "mom": 0.561301,
     "dist52": -0.019972,
     "volsem": 1.062993,
-    "vol": 0.375426,
+    "vol": 0.375611,
     "resultados": null
    },
    {
@@ -4684,7 +4684,7 @@
     "mom": 0.266387,
     "dist52": -0.075377,
     "volsem": 1.348339,
-    "vol": 0.3423,
+    "vol": 0.342319,
     "resultados": null
    },
    {
@@ -4734,7 +4734,7 @@
     "mom": 0.736777,
     "dist52": -0.209578,
     "volsem": 1.026988,
-    "vol": 0.536091,
+    "vol": 0.536092,
     "resultados": null
    },
    {
@@ -4758,7 +4758,7 @@
     "mom": 0.547555,
     "dist52": -0.007833,
     "volsem": 0.935457,
-    "vol": 0.270376,
+    "vol": 0.269942,
     "resultados": null
    },
    {
@@ -4806,7 +4806,7 @@
     "mom": 0.653167,
     "dist52": 0.0,
     "volsem": 1.250695,
-    "vol": 0.323579,
+    "vol": 0.323789,
     "resultados": null
    },
    {
@@ -4831,7 +4831,7 @@
     "mom": 0.758301,
     "dist52": -0.100363,
     "volsem": 3.387713,
-    "vol": 0.382115,
+    "vol": 0.38215,
     "resultados": null
    },
    {
@@ -4856,7 +4856,7 @@
     "mom": 1.0175,
     "dist52": -0.09038,
     "volsem": 0.968382,
-    "vol": 0.445961,
+    "vol": 0.448316,
     "resultados": null
    },
    {
@@ -4881,7 +4881,7 @@
     "mom": 0.379396,
     "dist52": -0.001825,
     "volsem": 1.347567,
-    "vol": 0.281592,
+    "vol": 0.018319,
     "resultados": null
    },
    {
@@ -4905,7 +4905,7 @@
     "mom": 1.357906,
     "dist52": 0.0,
     "volsem": 0.843301,
-    "vol": 0.334407,
+    "vol": 0.33451,
     "resultados": null
    },
    {
@@ -4930,7 +4930,7 @@
     "mom": 0.927671,
     "dist52": -0.094501,
     "volsem": 1.217039,
-    "vol": 0.447355,
+    "vol": 0.447456,
     "resultados": null
    },
    {
@@ -4955,7 +4955,7 @@
     "mom": 0.514693,
     "dist52": -0.115695,
     "volsem": 0.585993,
-    "vol": 0.355228,
+    "vol": 0.355406,
     "resultados": null
    },
    {
@@ -4980,7 +4980,7 @@
     "mom": 0.420172,
     "dist52": -0.11189,
     "volsem": 1.094588,
-    "vol": 0.479595,
+    "vol": 0.479464,
     "resultados": null
    },
    {
@@ -5004,7 +5004,7 @@
     "mom": 0.676301,
     "dist52": -0.197425,
     "volsem": 0.608235,
-    "vol": 0.420066,
+    "vol": 0.4196,
     "resultados": null
    },
    {
@@ -5029,7 +5029,7 @@
     "mom": 0.406673,
     "dist52": -0.107681,
     "volsem": 0.886233,
-    "vol": 0.336155,
+    "vol": 0.336296,
     "resultados": null
    },
    {
@@ -5054,7 +5054,7 @@
     "mom": 0.285311,
     "dist52": -0.041262,
     "volsem": 0.755286,
-    "vol": 0.266476,
+    "vol": 0.266521,
     "resultados": null
    },
    {
@@ -5103,7 +5103,7 @@
     "mom": 1.755894,
     "dist52": -0.05814,
     "volsem": 0.587411,
-    "vol": 0.553095,
+    "vol": 0.552514,
     "resultados": null
    },
    {
@@ -5125,10 +5125,10 @@
     "desde_senal_clp": -0.124723,
     "estado": "mantener",
     "puntaje": 0.872,
-    "mom": 1.202102,
+    "mom": 1.202103,
     "dist52": -0.194919,
     "volsem": 1.163587,
-    "vol": 0.398878,
+    "vol": 0.403936,
     "resultados": null
    },
    {
@@ -5153,7 +5153,7 @@
     "mom": 0.595387,
     "dist52": -0.178571,
     "volsem": 0.989809,
-    "vol": 0.431466,
+    "vol": 0.431501,
     "resultados": null
    },
    {
@@ -5177,7 +5177,7 @@
     "mom": 1.268156,
     "dist52": -0.470698,
     "volsem": 0.321612,
-    "vol": 0.779828,
+    "vol": 0.772599,
     "resultados": null
    },
    {
@@ -5202,7 +5202,7 @@
     "mom": 0.583728,
     "dist52": -0.118098,
     "volsem": 0.867514,
-    "vol": 0.3644,
+    "vol": 0.364397,
     "resultados": null
    },
    {
@@ -5219,14 +5219,14 @@
     "moneda": "EUR",
     "divisor": 1.0,
     "precio": 27.3409,
-    "precio_clp": 29668.869718,
+    "precio_clp": 29668.867609,
     "desde_senal_clp": -0.144687,
     "estado": "mantener",
     "puntaje": 0.878,
     "mom": 0.656791,
     "dist52": -0.130754,
     "volsem": 1.003928,
-    "vol": 0.245347,
+    "vol": 0.245324,
     "resultados": null
    },
    {
@@ -5250,7 +5250,7 @@
     "mom": 0.802232,
     "dist52": -0.178143,
     "volsem": 0.675564,
-    "vol": 0.328366,
+    "vol": 0.328594,
     "resultados": null
    },
    {
@@ -5275,7 +5275,7 @@
     "mom": 0.62538,
     "dist52": -0.063526,
     "volsem": 1.08262,
-    "vol": 0.3587,
+    "vol": 0.358088,
     "resultados": null
    },
    {
@@ -5300,7 +5300,7 @@
     "mom": 0.889137,
     "dist52": -0.250095,
     "volsem": 1.096637,
-    "vol": 0.452423,
+    "vol": 0.452675,
     "resultados": null
    },
    {
@@ -5324,7 +5324,7 @@
     "mom": 1.439448,
     "dist52": -0.532331,
     "volsem": 0.414524,
-    "vol": 0.764446,
+    "vol": 0.763862,
     "resultados": null
    },
    {
@@ -5342,14 +5342,14 @@
     "moneda": "USD",
     "divisor": 1.0,
     "precio": 58.4814,
-    "precio_clp": 55924.662588,
-    "desde_senal_clp": -0.099914,
+    "precio_clp": 55924.65887,
+    "desde_senal_clp": -0.099913,
     "estado": "considerar vender",
     "puntaje": 0.858,
-    "mom": 0.570516,
+    "mom": 0.570517,
     "dist52": -0.170556,
     "volsem": 0.936858,
-    "vol": 0.257703,
+    "vol": 0.257727,
     "resultados": null
    },
    {
@@ -5374,7 +5374,7 @@
     "mom": 0.926129,
     "dist52": -0.073661,
     "volsem": 0.666948,
-    "vol": 0.359502,
+    "vol": 0.359436,
     "resultados": null
    },
    {
@@ -5399,7 +5399,7 @@
     "mom": 0.388358,
     "dist52": -0.285714,
     "volsem": 0.946052,
-    "vol": 0.484334,
+    "vol": 0.484441,
     "resultados": null
    },
    {
@@ -5424,7 +5424,7 @@
     "mom": 0.650301,
     "dist52": -0.031683,
     "volsem": 0.950415,
-    "vol": 0.262588,
+    "vol": 0.262764,
     "resultados": null
    },
    {
@@ -5449,7 +5449,7 @@
     "mom": 1.467732,
     "dist52": -0.213136,
     "volsem": 0.852413,
-    "vol": 0.544902,
+    "vol": 0.544979,
     "resultados": null
    },
    {
@@ -5474,7 +5474,7 @@
     "mom": 0.453049,
     "dist52": -0.007347,
     "volsem": 0.671755,
-    "vol": 0.425964,
+    "vol": 0.466278,
     "resultados": null
    },
    {
@@ -5498,7 +5498,7 @@
     "mom": 0.735783,
     "dist52": -0.273189,
     "volsem": 1.092964,
-    "vol": 0.332381,
+    "vol": 0.331325,
     "resultados": null
    },
    {
@@ -5522,7 +5522,7 @@
     "mom": 1.050037,
     "dist52": -0.209809,
     "volsem": 0.601613,
-    "vol": 0.370043,
+    "vol": 0.369913,
     "resultados": null
    },
    {
@@ -5546,7 +5546,7 @@
     "mom": 0.829698,
     "dist52": -0.417182,
     "volsem": 0.192736,
-    "vol": 0.611431,
+    "vol": 0.60931,
     "resultados": null
    },
    {
@@ -5595,7 +5595,7 @@
     "mom": 1.235065,
     "dist52": -0.369328,
     "volsem": 0.850811,
-    "vol": 0.736628,
+    "vol": 0.736216,
     "resultados": null
    },
    {
@@ -5619,7 +5619,7 @@
     "mom": 0.734723,
     "dist52": -0.356026,
     "volsem": 0.559037,
-    "vol": 0.57612,
+    "vol": 0.577847,
     "resultados": null
    },
    {
@@ -5644,7 +5644,7 @@
     "mom": 0.434204,
     "dist52": -0.400577,
     "volsem": 0.88784,
-    "vol": 0.358999,
+    "vol": 0.358551,
     "resultados": null
    },
    {
@@ -5668,7 +5668,7 @@
     "mom": 1.58542,
     "dist52": -0.42099,
     "volsem": 0.885856,
-    "vol": 0.698383,
+    "vol": 0.69624,
     "resultados": null
    },
    {
@@ -5717,7 +5717,7 @@
     "mom": 0.861379,
     "dist52": -0.51284,
     "volsem": 0.277519,
-    "vol": 0.88252,
+    "vol": 0.881701,
     "resultados": null
    },
    {
@@ -5742,7 +5742,7 @@
     "mom": 0.423841,
     "dist52": -0.304748,
     "volsem": 1.301192,
-    "vol": 0.404774,
+    "vol": 0.404908,
     "resultados": null
    },
    {
@@ -5767,7 +5767,7 @@
     "mom": 6.807965,
     "dist52": -0.155483,
     "volsem": 0.446246,
-    "vol": 0.713989,
+    "vol": 0.714136,
     "resultados": null
    },
    {
@@ -5791,7 +5791,7 @@
     "mom": 2.003362,
     "dist52": -0.684512,
     "volsem": 0.563584,
-    "vol": 0.890179,
+    "vol": 1.089318,
     "resultados": null
    },
    {
@@ -5815,8 +5815,8 @@
     "puntaje": 0.866,
     "mom": 1.080867,
     "dist52": -0.433707,
-    "volsem": 1.00462,
-    "vol": 0.556914,
+    "volsem": 1.004755,
+    "vol": 0.555669,
     "resultados": null
    },
    {
@@ -5865,7 +5865,7 @@
     "mom": 3.131596,
     "dist52": -0.441578,
     "volsem": 1.146368,
-    "vol": 1.20015,
+    "vol": 1.20366,
     "resultados": null
    },
    {
@@ -5890,7 +5890,7 @@
     "mom": 0.806503,
     "dist52": -0.479232,
     "volsem": 0.629739,
-    "vol": 0.858304,
+    "vol": 0.855982,
     "resultados": null
    },
    {
@@ -5938,7 +5938,7 @@
     "mom": 1.377717,
     "dist52": -0.484992,
     "volsem": 0.430997,
-    "vol": 1.028849,
+    "vol": 1.025454,
     "resultados": null
    },
    {
@@ -5962,7 +5962,7 @@
     "mom": 0.564524,
     "dist52": -0.075647,
     "volsem": 0.665417,
-    "vol": 0.435101,
+    "vol": 0.434592,
     "resultados": null
    },
    {
@@ -5987,7 +5987,7 @@
     "mom": 0.828054,
     "dist52": -0.278857,
     "volsem": 0.861327,
-    "vol": 0.663233,
+    "vol": 0.663587,
     "resultados": null
    },
    {
@@ -6012,7 +6012,7 @@
     "mom": 0.720486,
     "dist52": -0.31069,
     "volsem": 0.778551,
-    "vol": 0.453433,
+    "vol": 0.491317,
     "resultados": null
    },
    {
@@ -6037,7 +6037,7 @@
     "mom": 1.299938,
     "dist52": -0.365918,
     "volsem": 0.775851,
-    "vol": 0.606718,
+    "vol": 0.606933,
     "resultados": null
    },
    {
@@ -6061,7 +6061,7 @@
     "mom": 0.74562,
     "dist52": -0.54007,
     "volsem": 0.56469,
-    "vol": 0.781675,
+    "vol": 0.782515,
     "resultados": null
    },
    {
@@ -6086,7 +6086,7 @@
     "mom": 1.17103,
     "dist52": -0.207673,
     "volsem": 0.94067,
-    "vol": 0.434329,
+    "vol": 0.434463,
     "resultados": null
    },
    {
@@ -6110,7 +6110,7 @@
     "mom": 2.807193,
     "dist52": -0.518894,
     "volsem": 0.784779,
-    "vol": 1.030505,
+    "vol": 1.027612,
     "resultados": null
    },
    {
@@ -6159,7 +6159,7 @@
     "mom": 1.246211,
     "dist52": -0.197242,
     "volsem": 0.941508,
-    "vol": 0.4945,
+    "vol": 0.49457,
     "resultados": null
    },
    {
@@ -6183,7 +6183,7 @@
     "mom": 0.928405,
     "dist52": -0.003863,
     "volsem": 0.536814,
-    "vol": 0.330857,
+    "vol": 0.330799,
     "resultados": null
    },
    {
@@ -6232,7 +6232,7 @@
     "mom": 0.53584,
     "dist52": -0.31615,
     "volsem": 0.534937,
-    "vol": 0.467596,
+    "vol": 0.468162,
     "resultados": null
    },
    {
@@ -6257,7 +6257,7 @@
     "mom": 0.446322,
     "dist52": -0.133034,
     "volsem": 2.981024,
-    "vol": 0.400406,
+    "vol": 0.400575,
     "resultados": null
    },
    {
@@ -6282,7 +6282,7 @@
     "mom": 0.580825,
     "dist52": -0.437813,
     "volsem": 0.746436,
-    "vol": 0.576516,
+    "vol": 0.576784,
     "resultados": null
    },
    {
@@ -6307,7 +6307,7 @@
     "mom": 0.718867,
     "dist52": -0.318927,
     "volsem": 0.762118,
-    "vol": 0.394631,
+    "vol": 0.39387,
     "resultados": null
    },
    {
@@ -6332,7 +6332,7 @@
     "mom": 0.752867,
     "dist52": -0.145281,
     "volsem": 1.08109,
-    "vol": 0.467206,
+    "vol": 0.4675,
     "resultados": null
    },
    {
@@ -6357,7 +6357,7 @@
     "mom": 0.289177,
     "dist52": -0.264795,
     "volsem": 1.105383,
-    "vol": 0.465966,
+    "vol": 0.465945,
     "resultados": null
    },
    {
@@ -6381,7 +6381,7 @@
     "mom": 0.968481,
     "dist52": -0.396154,
     "volsem": 0.801333,
-    "vol": 0.596742,
+    "vol": 0.597248,
     "resultados": null
    },
    {
@@ -6406,7 +6406,7 @@
     "mom": 0.497305,
     "dist52": -0.457201,
     "volsem": 0.399584,
-    "vol": 0.956167,
+    "vol": 0.953627,
     "resultados": null
    },
    {
@@ -6454,7 +6454,7 @@
     "mom": 0.482078,
     "dist52": -0.130754,
     "volsem": 0.877032,
-    "vol": 0.348982,
+    "vol": 0.349181,
     "resultados": null
    },
    {
@@ -6479,7 +6479,7 @@
     "mom": 0.555869,
     "dist52": -0.245944,
     "volsem": 0.776215,
-    "vol": 0.350412,
+    "vol": 0.35031,
     "resultados": null
    },
    {
@@ -6504,7 +6504,7 @@
     "mom": 0.290032,
     "dist52": -0.224884,
     "volsem": 0.756522,
-    "vol": 0.715802,
+    "vol": 0.715544,
     "resultados": null
    },
    {
@@ -6529,7 +6529,7 @@
     "mom": 0.397706,
     "dist52": -0.335665,
     "volsem": 0.744208,
-    "vol": 0.474621,
+    "vol": 0.474673,
     "resultados": null
    },
    {
@@ -6546,14 +6546,14 @@
     "moneda": "EUR",
     "divisor": 1.0,
     "precio": 3.5836,
-    "precio_clp": 3869.018161,
+    "precio_clp": 3869.017898,
     "desde_senal_clp": -0.126673,
     "estado": "mantener",
     "puntaje": 0.876,
     "mom": 0.355723,
     "dist52": -0.125758,
     "volsem": 0.884843,
-    "vol": 0.270544,
+    "vol": 0.270661,
     "resultados": null
    },
    {
@@ -6578,7 +6578,7 @@
     "mom": 0.871386,
     "dist52": -0.207737,
     "volsem": 1.480418,
-    "vol": 0.323632,
+    "vol": 0.323475,
     "resultados": null
    },
    {
@@ -6603,7 +6603,7 @@
     "mom": 0.771429,
     "dist52": -0.108696,
     "volsem": 0.72176,
-    "vol": 0.364015,
+    "vol": 0.363967,
     "resultados": null
    },
    {
@@ -6627,7 +6627,7 @@
     "mom": 1.107773,
     "dist52": -0.441176,
     "volsem": 0.620738,
-    "vol": 0.805073,
+    "vol": 0.799128,
     "resultados": null
    },
    {
@@ -6651,7 +6651,7 @@
     "mom": 0.401615,
     "dist52": -0.035433,
     "volsem": 0.829556,
-    "vol": 0.245058,
+    "vol": 0.244971,
     "resultados": null
    },
    {
@@ -6675,7 +6675,7 @@
     "mom": 0.975904,
     "dist52": -0.162968,
     "volsem": 1.441509,
-    "vol": 0.327422,
+    "vol": 0.326555,
     "resultados": null
    },
    {
@@ -6699,7 +6699,7 @@
     "mom": 1.057616,
     "dist52": -0.068933,
     "volsem": 0.758896,
-    "vol": 0.476065,
+    "vol": 0.476359,
     "resultados": null
    },
    {
@@ -6723,7 +6723,7 @@
     "mom": 2.363932,
     "dist52": -0.4375,
     "volsem": 1.00818,
-    "vol": 1.05599,
+    "vol": 1.058196,
     "resultados": null
    },
    {
@@ -6748,7 +6748,7 @@
     "mom": 0.941962,
     "dist52": -0.247158,
     "volsem": 0.765699,
-    "vol": 0.379348,
+    "vol": 0.37936,
     "resultados": null
    },
    {
@@ -6773,7 +6773,7 @@
     "mom": 0.74847,
     "dist52": -0.185166,
     "volsem": 0.930295,
-    "vol": 0.365578,
+    "vol": 0.365437,
     "resultados": null
    },
    {
@@ -6798,7 +6798,7 @@
     "mom": 1.015013,
     "dist52": -0.15437,
     "volsem": 0.879591,
-    "vol": 0.584235,
+    "vol": 0.584599,
     "resultados": null
    },
    {
@@ -6823,7 +6823,7 @@
     "mom": 0.657614,
     "dist52": -0.243219,
     "volsem": 1.306633,
-    "vol": 0.353794,
+    "vol": 0.35387,
     "resultados": null
    },
    {
@@ -6847,7 +6847,7 @@
     "mom": 0.152889,
     "dist52": -0.26933,
     "volsem": 0.746557,
-    "vol": 0.344913,
+    "vol": 0.338701,
     "resultados": null
    },
    {
@@ -6872,7 +6872,7 @@
     "mom": 0.661214,
     "dist52": -0.117051,
     "volsem": 0.540423,
-    "vol": 0.472308,
+    "vol": 0.47218,
     "resultados": null
    },
    {
@@ -6896,7 +6896,7 @@
     "mom": 0.373443,
     "dist52": -0.144026,
     "volsem": 0.920983,
-    "vol": 0.308403,
+    "vol": 0.308442,
     "resultados": null
    },
    {
@@ -7106,78 +7106,78 @@
    },
    "por_rsi": {
     "<60": {
-     "n": 93,
+     "n": 92,
      "sin_precio": 0,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.066672,
-     "mediana_neta": 0.015884,
-     "pct_ganadoras": 0.516129,
-     "media_spy": 0.050502,
-     "exceso_spy": 0.016169,
-     "pct_gana_a_spy": 0.44086,
-     "exceso_base": -0.04232,
-     "media_apertura": 0.07797,
-     "media_cierre": 0.075153,
+     "media_neta": 0.067141,
+     "mediana_neta": 0.012459,
+     "pct_ganadoras": 0.51087,
+     "media_spy": 0.051381,
+     "exceso_spy": 0.01576,
+     "pct_gana_a_spy": 0.434783,
+     "exceso_base": -0.043373,
+     "media_apertura": 0.07845,
+     "media_cierre": 0.076174,
      "peor": -0.426835,
      "mejor": 1.39425,
-     "t": 2.472515
+     "t": 2.463392
     },
     "60-70": {
-     "n": 722,
+     "n": 713,
      "sin_precio": 1,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.035817,
-     "mediana_neta": -0.001091,
-     "pct_ganadoras": 0.495845,
-     "media_spy": 0.03691,
-     "exceso_spy": -0.001093,
-     "pct_gana_a_spy": 0.418283,
-     "exceso_base": -0.038336,
-     "media_apertura": 0.046988,
-     "media_cierre": 0.04858,
+     "media_neta": 0.031694,
+     "mediana_neta": -0.001832,
+     "pct_ganadoras": 0.493689,
+     "media_spy": 0.037013,
+     "exceso_spy": -0.005319,
+     "pct_gana_a_spy": 0.415147,
+     "exceso_base": -0.042046,
+     "media_apertura": 0.042789,
+     "media_cierre": 0.044263,
      "peor": -0.513415,
      "mejor": 2.8851,
-     "t": 3.263161
+     "t": 2.945135
     },
     ">=70": {
-     "n": 469,
+     "n": 466,
      "sin_precio": 2,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.084301,
-     "mediana_neta": 0.035763,
-     "pct_ganadoras": 0.560768,
-     "media_spy": 0.041806,
-     "exceso_spy": 0.042495,
-     "pct_gana_a_spy": 0.484009,
-     "exceso_base": 0.008508,
-     "media_apertura": 0.096104,
-     "media_cierre": 0.098023,
+     "media_neta": 0.085624,
+     "mediana_neta": 0.036447,
+     "pct_ganadoras": 0.564378,
+     "media_spy": 0.041957,
+     "exceso_spy": 0.043667,
+     "pct_gana_a_spy": 0.487124,
+     "exceso_base": 0.009795,
+     "media_apertura": 0.097427,
+     "media_cierre": 0.099431,
      "peor": -0.557651,
      "mejor": 1.80336,
-     "t": 5.840044
+     "t": 5.903996
     }
    },
    "por_dist52": {
     "a menos de 2%": {
-     "n": 1126,
+     "n": 1113,
      "sin_precio": 3,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.052022,
-     "mediana_neta": 0.010314,
-     "pct_ganadoras": 0.515098,
-     "media_spy": 0.036789,
-     "exceso_spy": 0.015233,
-     "pct_gana_a_spy": 0.443162,
-     "exceso_base": -0.021413,
-     "media_apertura": 0.063359,
-     "media_cierre": 0.064234,
+     "media_neta": 0.050004,
+     "mediana_neta": 0.010286,
+     "pct_ganadoras": 0.514825,
+     "media_spy": 0.036963,
+     "exceso_spy": 0.013041,
+     "pct_gana_a_spy": 0.442049,
+     "exceso_base": -0.023264,
+     "media_apertura": 0.061294,
+     "media_cierre": 0.062168,
      "peor": -0.557651,
      "mejor": 2.8851,
-     "t": 5.896411
+     "t": 5.717854
     },
     "2% a 5% abajo": {
      "n": 136,
@@ -7398,114 +7398,114 @@
    },
    "por_rsi": {
     "<60": {
-     "n": 440,
+     "n": 438,
      "sin_precio": 0,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.077633,
+     "media_neta": 0.077422,
      "mediana_neta": 0.082424,
-     "pct_ganadoras": 0.581818,
-     "media_spy": 0.04937,
-     "exceso_spy": 0.028262,
-     "pct_gana_a_spy": 0.515909,
-     "exceso_base": -0.034692,
-     "media_apertura": 0.08904,
-     "media_cierre": 0.086755,
+     "pct_ganadoras": 0.579909,
+     "media_spy": 0.049753,
+     "exceso_spy": 0.027669,
+     "pct_gana_a_spy": 0.513699,
+     "exceso_base": -0.035328,
+     "media_apertura": 0.088826,
+     "media_cierre": 0.086597,
      "peor": -0.487076,
      "mejor": 1.39425,
-     "t": 5.889289
+     "t": 5.848713
     },
     "60-70": {
-     "n": 2301,
+     "n": 2282,
      "sin_precio": 1,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.033164,
-     "mediana_neta": 0.010391,
-     "pct_ganadoras": 0.516297,
-     "media_spy": 0.039691,
-     "exceso_spy": -0.006528,
-     "pct_gana_a_spy": 0.441113,
-     "exceso_base": -0.046055,
-     "media_apertura": 0.044265,
-     "media_cierre": 0.045133,
-     "peor": -0.58164,
+     "media_neta": 0.032849,
+     "mediana_neta": 0.011468,
+     "pct_ganadoras": 0.517528,
+     "media_spy": 0.040007,
+     "exceso_spy": -0.007158,
+     "pct_gana_a_spy": 0.441718,
+     "exceso_base": -0.045896,
+     "media_apertura": 0.04392,
+     "media_cierre": 0.044746,
+     "peor": -0.528051,
      "mejor": 2.8851,
-     "t": 5.932799
+     "t": 5.915085
     },
     ">=70": {
-     "n": 1608,
+     "n": 1607,
      "sin_precio": 3,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.070889,
-     "mediana_neta": 0.028976,
-     "pct_ganadoras": 0.559701,
-     "media_spy": 0.040572,
-     "exceso_spy": 0.030317,
-     "pct_gana_a_spy": 0.482587,
-     "exceso_base": -0.006195,
-     "media_apertura": 0.082446,
-     "media_cierre": 0.08395,
+     "media_neta": 0.071093,
+     "mediana_neta": 0.030124,
+     "pct_ganadoras": 0.561294,
+     "media_spy": 0.040364,
+     "exceso_spy": 0.030729,
+     "pct_gana_a_spy": 0.484132,
+     "exceso_base": -0.006306,
+     "media_apertura": 0.082639,
+     "media_cierre": 0.084075,
      "peor": -0.578335,
      "mejor": 2.39869,
-     "t": 9.615969
+     "t": 9.624203
     }
    },
    "por_dist52": {
     "a menos de 2%": {
-     "n": 3763,
+     "n": 3742,
      "sin_precio": 4,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.051165,
-     "mediana_neta": 0.022852,
-     "pct_ganadoras": 0.541855,
-     "media_spy": 0.039961,
-     "exceso_spy": 0.011204,
-     "pct_gana_a_spy": 0.467446,
-     "exceso_base": -0.0266,
-     "media_apertura": 0.062441,
-     "media_cierre": 0.063352,
+     "media_neta": 0.050775,
+     "mediana_neta": 0.022887,
+     "pct_ganadoras": 0.542758,
+     "media_spy": 0.040014,
+     "exceso_spy": 0.010761,
+     "pct_gana_a_spy": 0.467932,
+     "exceso_base": -0.026888,
+     "media_apertura": 0.062026,
+     "media_cierre": 0.062901,
      "peor": -0.578335,
      "mejor": 2.8851,
-     "t": 11.389679
+     "t": 11.318761
     },
     "2% a 5% abajo": {
-     "n": 513,
+     "n": 511,
      "sin_precio": 0,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.061838,
-     "mediana_neta": 0.02134,
-     "pct_ganadoras": 0.522417,
-     "media_spy": 0.042846,
-     "exceso_spy": 0.018992,
-     "pct_gana_a_spy": 0.454191,
-     "exceso_base": -0.039176,
-     "media_apertura": 0.073409,
-     "media_cierre": 0.074929,
-     "peor": -0.58164,
+     "media_neta": 0.065129,
+     "mediana_neta": 0.025046,
+     "pct_ganadoras": 0.526419,
+     "media_spy": 0.043772,
+     "exceso_spy": 0.021358,
+     "pct_gana_a_spy": 0.457926,
+     "exceso_base": -0.0354,
+     "media_apertura": 0.076721,
+     "media_cierre": 0.078226,
+     "peor": -0.487076,
      "mejor": 1.80336,
-     "t": 4.435714
+     "t": 4.685035
     },
     "5% a 15% abajo": {
-     "n": 73,
+     "n": 74,
      "sin_precio": 0,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.002755,
-     "mediana_neta": 0.006115,
-     "pct_ganadoras": 0.506849,
-     "media_spy": 0.081366,
-     "exceso_spy": -0.078611,
-     "pct_gana_a_spy": 0.356164,
-     "exceso_base": -0.150762,
-     "media_apertura": 0.013454,
-     "media_cierre": 0.002513,
+     "media_neta": -0.002196,
+     "mediana_neta": 0.001008,
+     "pct_ganadoras": 0.5,
+     "media_spy": 0.07908,
+     "exceso_spy": -0.081276,
+     "pct_gana_a_spy": 0.351351,
+     "exceso_base": -0.157294,
+     "media_apertura": 0.008463,
+     "media_cierre": -0.002723,
      "peor": -0.451051,
      "mejor": 0.586888,
-     "t": 0.098719
+     "t": -0.078525
     },
     "más de 15% abajo": {
      "n": 0,
@@ -7517,7 +7517,7 @@
    {
     "ticker": "VSTS",
     "nombre": "Vestis",
-    "puntaje": 0.975495,
+    "puntaje": 0.976038,
     "mercado": "EE.UU.",
     "sector": "Industrials",
     "region": "EE.UU.",
@@ -7532,21 +7532,21 @@
     "mom": 0.957241,
     "dist52": 0.0,
     "volsem": 1.604303,
-    "vol": 0.535518,
-    "rango_3m": 0.261306,
+    "vol": 0.535834,
+    "rango_3m": 0.26146,
     "r1s": 0.034653,
     "rsi": 66.188054,
     "volx": 1.937395,
     "ma200": 12.5953,
     "vol_prom": 1718080.0,
-    "peso": 0.069867,
+    "peso": 0.069811,
     "resultados": null,
     "nueva": false
    },
    {
     "ticker": "NAVINFLUOR.NS",
     "nombre": "Navin Fluorine International Limited",
-    "puntaje": 0.934901,
+    "puntaje": 0.935524,
     "mercado": "India",
     "sector": "",
     "region": "India",
@@ -7560,21 +7560,21 @@
     "mom": 0.653167,
     "dist52": 0.0,
     "volsem": 1.250695,
-    "vol": 0.323579,
-    "rango_3m": 0.15789,
+    "vol": 0.323789,
+    "rango_3m": 0.157993,
     "r1s": 0.061273,
     "rsi": 77.501846,
     "volx": 0.876546,
     "ma200": 7830.057224,
     "vol_prom": 215424.052632,
-    "peso": 0.115628,
+    "peso": 0.11553,
     "resultados": null,
     "nueva": false
    },
    {
     "ticker": "RXO",
     "nombre": "RXO, Inc.",
-    "puntaje": 0.933663,
+    "puntaje": 0.934536,
     "mercado": "EE.UU.",
     "sector": "Industrials",
     "region": "EE.UU.",
@@ -7589,21 +7589,21 @@
     "mom": 0.824629,
     "dist52": -0.012158,
     "volsem": 1.293428,
-    "vol": 0.612971,
-    "rango_3m": 0.299099,
+    "vol": 0.613287,
+    "rango_3m": 0.299253,
     "r1s": -0.010152,
     "rsi": 57.407933,
     "volx": 1.414157,
     "ma200": 23.05525,
     "vol_prom": 3909255.0,
-    "peso": 0.061038,
+    "peso": 0.060995,
     "resultados": null,
     "nueva": false
    },
    {
     "ticker": "GKOS",
     "nombre": "Glaukos",
-    "puntaje": 0.927228,
+    "puntaje": 0.927619,
     "mercado": "EE.UU.",
     "sector": "Health Care",
     "region": "EE.UU.",
@@ -7625,14 +7625,14 @@
     "volx": 0.986574,
     "ma200": 161.2347,
     "vol_prom": 1298940.0,
-    "peso": 0.052842,
+    "peso": 0.052831,
     "resultados": null,
     "nueva": true
    },
    {
     "ticker": "DSFIR.AS",
     "nombre": "DSM-Firmenich AG",
-    "puntaje": 0.915842,
+    "puntaje": 0.915761,
     "mercado": "Europa",
     "sector": "",
     "region": "Países Bajos",
@@ -7646,21 +7646,21 @@
     "mom": 0.606464,
     "dist52": 0.0,
     "volsem": 1.153001,
-    "vol": 0.256635,
-    "rango_3m": 0.125225,
+    "vol": 0.256422,
+    "rango_3m": 0.125121,
     "r1s": 0.023934,
     "rsi": 74.507618,
     "volx": 1.126915,
     "ma200": 83.800064,
     "vol_prom": 501245.25,
-    "peso": 0.14579,
+    "peso": 0.145882,
     "resultados": null,
     "nueva": false
    },
    {
     "ticker": "MAHABANK.NS",
     "nombre": "Bank of Maharashtra",
-    "puntaje": 0.90099,
+    "puntaje": 0.901927,
     "mercado": "India",
     "sector": "",
     "region": "India",
@@ -7674,21 +7674,21 @@
     "mom": 0.646762,
     "dist52": -0.029675,
     "volsem": 1.782904,
-    "vol": 0.378309,
-    "rango_3m": 0.184596,
+    "vol": 0.378528,
+    "rango_3m": 0.184703,
     "r1s": 0.051365,
     "rsi": 65.220083,
     "volx": 1.193586,
     "ma200": 80.852258,
     "vol_prom": 25328171.526316,
-    "peso": 0.0989,
+    "peso": 0.098823,
     "resultados": null,
     "nueva": false
    },
    {
     "ticker": "LSCC",
     "nombre": "Lattice Semiconductor Corporation",
-    "puntaje": 0.898267,
+    "puntaje": 0.898221,
     "mercado": "EE.UU.",
     "sector": "",
     "region": "EE.UU.",
@@ -7703,21 +7703,21 @@
     "mom": 0.497606,
     "dist52": -0.009983,
     "volsem": 1.969403,
-    "vol": 0.696811,
-    "rango_3m": 0.340009,
+    "vol": 0.695832,
+    "rango_3m": 0.339531,
     "r1s": 0.098549,
     "rsi": 69.051016,
     "volx": 2.560722,
     "ma200": 120.0079,
     "vol_prom": 3747615.0,
-    "peso": 0.053694,
+    "peso": 0.053759,
     "resultados": null,
     "nueva": true
    },
    {
     "ticker": "BAMNB.AS",
     "nombre": "Koninklijke BAM Groep nv",
-    "puntaje": 0.884158,
+    "puntaje": 0.884387,
     "mercado": "Europa",
     "sector": "",
     "region": "Países Bajos",
@@ -7731,21 +7731,21 @@
     "mom": 0.558797,
     "dist52": -0.017082,
     "volsem": 1.2259,
-    "vol": 0.372163,
-    "rango_3m": 0.181597,
+    "vol": 0.371285,
+    "rango_3m": 0.181169,
     "r1s": -0.007902,
     "rsi": 60.386188,
     "volx": 0.663657,
     "ma200": 11.088179,
     "vol_prom": 725498.1,
-    "peso": 0.100533,
+    "peso": 0.100751,
     "resultados": null,
     "nueva": false
    },
    {
     "ticker": "ENG.MC",
     "nombre": "Enagás, S.A.",
-    "puntaje": 0.884158,
+    "puntaje": 0.883893,
     "mercado": "Europa",
     "sector": "",
     "region": "España",
@@ -7759,21 +7759,21 @@
     "mom": 0.44395,
     "dist52": 0.0,
     "volsem": 1.438739,
-    "vol": 0.203537,
-    "rango_3m": 0.099316,
+    "vol": 0.203637,
+    "rango_3m": 0.099365,
     "r1s": 0.01552,
     "rsi": 73.285376,
     "volx": 0.731225,
     "ma200": 16.355626,
     "vol_prom": 1427697.2,
-    "peso": 0.183823,
+    "peso": 0.183696,
     "resultados": null,
     "nueva": true
    },
    {
     "ticker": "JDW.L",
     "nombre": "Wetherspoons",
-    "puntaje": 0.87599,
+    "puntaje": 0.875988,
     "mercado": "Europa",
     "sector": "",
     "region": "Reino Unido",
@@ -7787,14 +7787,14 @@
     "mom": 0.444261,
     "dist52": -0.010204,
     "volsem": 2.702073,
-    "vol": 0.317384,
-    "rango_3m": 0.154868,
+    "vol": 0.317225,
+    "rango_3m": 0.15479,
     "r1s": 0.032914,
     "rsi": 64.605127,
     "volx": 0.406384,
     "ma200": 7.792527,
     "vol_prom": 822404.75,
-    "peso": 0.117885,
+    "peso": 0.117921,
     "resultados": null,
     "nueva": true
    }
@@ -7803,7 +7803,7 @@
    {
     "ticker": "HSX.L",
     "nombre": "Hiscox Ltd",
-    "puntaje": 0.868317,
+    "puntaje": 0.86833,
     "mercado": "Europa",
     "sector": "",
     "region": "Reino Unido",
@@ -7817,20 +7817,20 @@
     "mom": 0.452921,
     "dist52": -0.014342,
     "volsem": 1.584703,
-    "vol": 0.247649,
-    "rango_3m": 0.120841,
+    "vol": 0.247792,
+    "rango_3m": 0.12091,
     "r1s": -0.009443,
     "rsi": 56.832043,
     "volx": 2.096082,
     "ma200": 17.761059,
     "vol_prom": 1283766.35,
-    "peso": 0.086322,
+    "peso": 0.08631,
     "resultados": null
    },
    {
     "ticker": "CHEF",
     "nombre": "Chefs' Warehouse, Inc.",
-    "puntaje": 0.863614,
+    "puntaje": 0.864377,
     "mercado": "EE.UU.",
     "sector": "Consumer Staples",
     "region": "EE.UU.",
@@ -7845,20 +7845,20 @@
     "mom": 0.695221,
     "dist52": -0.032297,
     "volsem": 1.139885,
-    "vol": 0.364418,
-    "rango_3m": 0.177818,
+    "vol": 0.364791,
+    "rango_3m": 0.178,
     "r1s": 0.056254,
     "rsi": 62.156813,
     "volx": 1.137364,
     "ma200": 92.7962,
     "vol_prom": 353185.0,
-    "peso": 0.058662,
+    "peso": 0.058628,
     "resultados": null
    },
    {
     "ticker": "BTSG",
     "nombre": "BrightSpring Health Services",
-    "puntaje": 0.861139,
+    "puntaje": 0.86166,
     "mercado": "EE.UU.",
     "sector": "Health Care",
     "region": "EE.UU.",
@@ -7880,13 +7880,13 @@
     "volx": 1.16315,
     "ma200": 58.92555,
     "vol_prom": 3420710.0,
-    "peso": 0.047441,
+    "peso": 0.047462,
     "resultados": null
    },
    {
     "ticker": "YUBICO.ST",
     "nombre": "Yubico AB (publ)",
-    "puntaje": 0.85198,
+    "puntaje": 0.851532,
     "mercado": "Europa",
     "sector": "",
     "region": "Suecia",
@@ -7900,20 +7900,20 @@
     "mom": 1.248914,
     "dist52": 0.0,
     "volsem": 0.866399,
-    "vol": 0.662208,
-    "rango_3m": 0.323125,
+    "vol": 0.662411,
+    "rango_3m": 0.323223,
     "r1s": 0.008382,
     "rsi": 72.100604,
     "volx": 0.559926,
     "ma200": 89.31885,
     "vol_prom": 842557.5,
-    "peso": 0.032282,
+    "peso": 0.032286,
     "resultados": null
    },
    {
     "ticker": "003490.KS",
     "nombre": "Korean Airlines Co.,Ltd.",
-    "puntaje": 0.848515,
+    "puntaje": 0.847826,
     "mercado": "Corea",
     "sector": "",
     "region": "Corea del Sur",
@@ -7927,20 +7927,20 @@
     "mom": 0.475878,
     "dist52": 0.0,
     "volsem": 1.031556,
-    "vol": 0.507796,
-    "rango_3m": 0.247779,
+    "vol": 0.508236,
+    "rango_3m": 0.247994,
     "r1s": 0.031348,
     "rsi": 60.006549,
     "volx": 2.818821,
     "ma200": 27278.967432,
     "vol_prom": 1946501.6,
-    "peso": 0.042099,
+    "peso": 0.042081,
     "resultados": null
    },
    {
     "ticker": "BAYN.DE",
     "nombre": "Bayer",
-    "puntaje": 0.847525,
+    "puntaje": 0.847579,
     "mercado": "Europa",
     "sector": "",
     "region": "Alemania",
@@ -7954,20 +7954,20 @@
     "mom": 0.561301,
     "dist52": -0.019972,
     "volsem": 1.062993,
-    "vol": 0.375426,
-    "rango_3m": 0.183189,
+    "vol": 0.375611,
+    "rango_3m": 0.183279,
     "r1s": 0.02043,
     "rsi": 60.359464,
     "volx": 1.870006,
     "ma200": 44.952866,
     "vol_prom": 2615228.4,
-    "peso": 0.056942,
+    "peso": 0.056939,
     "resultados": null
    },
    {
     "ticker": "LNG",
     "nombre": "Cheniere Energy, Inc.",
-    "puntaje": 0.836881,
+    "puntaje": 0.837451,
     "mercado": "EE.UU.",
     "sector": "",
     "region": "EE.UU.",
@@ -7979,23 +7979,23 @@
     "divisor": 1.0,
     "precio": 314.0,
     "precio_clp": 316750.04895,
-    "mom": 0.630453,
+    "mom": 0.630452,
     "dist52": -0.047264,
     "volsem": 1.251532,
-    "vol": 0.307351,
-    "rango_3m": 0.149972,
+    "vol": 0.310747,
+    "rango_3m": 0.151629,
     "r1s": -0.020464,
     "rsi": 53.724846,
     "volx": 1.434483,
-    "ma200": 269.1519,
+    "ma200": 269.151899,
     "vol_prom": 2151785.0,
-    "peso": 0.069554,
+    "peso": 0.068824,
     "resultados": null
    },
    {
     "ticker": "APLE",
     "nombre": "Apple Hospitality REIT, Inc.",
-    "puntaje": 0.835891,
+    "puntaje": 0.836709,
     "mercado": "EE.UU.",
     "sector": "Real Estate",
     "region": "EE.UU.",
@@ -8010,20 +8010,20 @@
     "mom": 0.739039,
     "dist52": -0.054134,
     "volsem": 1.255722,
-    "vol": 0.243149,
-    "rango_3m": 0.118644,
+    "vol": 0.24327,
+    "rango_3m": 0.118703,
     "r1s": -0.047572,
     "rsi": 46.716097,
     "volx": 0.729335,
     "ma200": 15.443727,
     "vol_prom": 3177550.0,
-    "peso": 0.08792,
+    "peso": 0.087914,
     "resultados": null
    },
    {
     "ticker": "OUT",
     "nombre": "Outfront Media",
-    "puntaje": 0.833911,
+    "puntaje": 0.833992,
     "mercado": "EE.UU.",
     "sector": "Real Estate",
     "region": "EE.UU.",
@@ -8038,20 +8038,20 @@
     "mom": 0.452201,
     "dist52": -0.029109,
     "volsem": 1.351277,
-    "vol": 0.336558,
-    "rango_3m": 0.164224,
+    "vol": 0.336571,
+    "rango_3m": 0.16423,
     "r1s": 0.003038,
     "rsi": 56.344124,
     "volx": 1.324965,
     "ma200": 30.020572,
     "vol_prom": 1356640.0,
-    "peso": 0.063518,
+    "peso": 0.063544,
     "resultados": null
    },
    {
     "ticker": "CNK",
     "nombre": "Cinemark Holdings, Inc.",
-    "puntaje": 0.832673,
+    "puntaje": 0.833004,
     "mercado": "EE.UU.",
     "sector": "Communication Services",
     "region": "EE.UU.",
@@ -8066,20 +8066,20 @@
     "mom": 0.669858,
     "dist52": -0.017285,
     "volsem": 0.945649,
-    "vol": 0.352575,
-    "rango_3m": 0.172039,
+    "vol": 0.352512,
+    "rango_3m": 0.172008,
     "r1s": 0.078822,
     "rsi": 59.845176,
     "volx": 1.156236,
     "ma200": 33.328703,
     "vol_prom": 1609100.0,
-    "peso": 0.060633,
+    "peso": 0.06067,
     "resultados": null
    },
    {
     "ticker": "PNDORA.CO",
     "nombre": "Pandora A/S",
-    "puntaje": 0.828465,
+    "puntaje": 0.828557,
     "mercado": "Europa",
     "sector": "",
     "region": "Dinamarca",
@@ -8093,20 +8093,20 @@
     "mom": 0.391156,
     "dist52": -0.005208,
     "volsem": 1.263693,
-    "vol": 0.45998,
-    "rango_3m": 0.224447,
+    "vol": 0.460858,
+    "rango_3m": 0.224876,
     "r1s": 0.017039,
     "rsi": 59.948534,
     "volx": 1.003353,
     "ma200": 709.434173,
     "vol_prom": 271109.05,
-    "peso": 0.046475,
+    "peso": 0.046407,
     "resultados": null
    },
    {
     "ticker": "LOTB.BR",
     "nombre": "Lotus Bakeries NV",
-    "puntaje": 0.82401,
+    "puntaje": 0.824358,
     "mercado": "Europa",
     "sector": "",
     "region": "Bélgica",
@@ -8120,20 +8120,20 @@
     "mom": 0.859711,
     "dist52": -0.018519,
     "volsem": 0.89756,
-    "vol": 0.245481,
-    "rango_3m": 0.119783,
+    "vol": 0.245283,
+    "rango_3m": 0.119686,
     "r1s": -0.014608,
     "rsi": 66.224036,
     "volx": 0.688309,
     "ma200": 11733.969995,
     "vol_prom": 819.4,
-    "peso": 0.087084,
+    "peso": 0.087193,
     "resultados": null
    },
    {
     "ticker": "ORNBV.HE",
     "nombre": "Orion Oyj",
-    "puntaje": 0.816089,
+    "puntaje": 0.816453,
     "mercado": "Europa",
     "sector": "",
     "region": "Finlandia",
@@ -8147,20 +8147,20 @@
     "mom": 0.717187,
     "dist52": -0.038246,
     "volsem": 1.002158,
-    "vol": 0.283024,
-    "rango_3m": 0.138101,
+    "vol": 0.282744,
+    "rango_3m": 0.137965,
     "r1s": -0.038246,
     "rsi": 54.55552,
     "volx": 0.997917,
     "ma200": 78.659409,
     "vol_prom": 230963.05,
-    "peso": 0.075533,
+    "peso": 0.075641,
     "resultados": null
    },
    {
     "ticker": "KESKOB.HE",
     "nombre": "Kesko Oyj",
-    "puntaje": 0.804703,
+    "puntaje": 0.803854,
     "mercado": "Europa",
     "sector": "",
     "region": "Finlandia",
@@ -8174,20 +8174,20 @@
     "mom": 0.414641,
     "dist52": 0.0,
     "volsem": 1.004303,
-    "vol": 0.208266,
-    "rango_3m": 0.101623,
+    "vol": 0.208402,
+    "rango_3m": 0.10169,
     "r1s": 0.001529,
     "rsi": 62.822003,
     "volx": 1.067116,
     "ma200": 21.483048,
     "vol_prom": 899149.25,
-    "peso": 0.102646,
+    "peso": 0.102623,
     "resultados": null
    },
    {
     "ticker": "MSI",
     "nombre": "Motorola Solutions",
-    "puntaje": 0.803713,
+    "puntaje": 0.80336,
     "mercado": "EE.UU.",
     "sector": "Information Technology",
     "region": "EE.UU.",
@@ -8202,14 +8202,14 @@
     "mom": 0.457831,
     "dist52": -0.021835,
     "volsem": 1.035954,
-    "vol": 0.257905,
-    "rango_3m": 0.125845,
+    "vol": 0.256194,
+    "rango_3m": 0.12501,
     "r1s": -0.000252,
     "rsi": 64.728096,
     "volx": 0.733753,
-    "ma200": 454.196451,
+    "ma200": 454.196452,
     "vol_prom": 1142755.0,
-    "peso": 0.082889,
+    "peso": 0.083479,
     "resultados": null
    }
   ],
@@ -8232,14 +8232,14 @@
     "mom": 0.824629,
     "dist52": -0.012158,
     "volsem": 1.293428,
-    "vol": 0.612971,
-    "rango_3m": 0.299099,
+    "vol": 0.613287,
+    "rango_3m": 0.299253,
     "r1s": -0.010152,
     "rsi": 57.407933,
     "volx": 1.414157,
     "ma200": 23.05525,
     "vol_prom": 3909255.0,
-    "peso": 0.06504,
+    "peso": 0.065029,
     "resultados": null
    },
    {
@@ -8267,7 +8267,7 @@
     "volx": 0.986574,
     "ma200": 161.2347,
     "vol_prom": 1298940.0,
-    "peso": 0.056306,
+    "peso": 0.056325,
     "resultados": null
    },
    {
@@ -8288,14 +8288,14 @@
     "mom": 0.497606,
     "dist52": -0.009983,
     "volsem": 1.969403,
-    "vol": 0.696811,
-    "rango_3m": 0.340009,
+    "vol": 0.695832,
+    "rango_3m": 0.339531,
     "r1s": 0.098549,
     "rsi": 69.051016,
     "volx": 2.560722,
     "ma200": 120.0079,
     "vol_prom": 3747615.0,
-    "peso": 0.057214,
+    "peso": 0.057314,
     "resultados": null
    },
    {
@@ -8323,7 +8323,7 @@
     "volx": 1.16315,
     "ma200": 58.92555,
     "vol_prom": 3420710.0,
-    "peso": 0.088473,
+    "peso": 0.088504,
     "resultados": null
    },
    {
@@ -8341,17 +8341,17 @@
     "divisor": 1.0,
     "precio": 314.0,
     "precio_clp": 316750.04895,
-    "mom": 0.630453,
+    "mom": 0.630452,
     "dist52": -0.047264,
     "volsem": 1.251532,
-    "vol": 0.307351,
-    "rango_3m": 0.149972,
+    "vol": 0.310747,
+    "rango_3m": 0.151629,
     "r1s": -0.020464,
     "rsi": 53.724846,
     "volx": 1.434483,
-    "ma200": 269.1519,
+    "ma200": 269.151899,
     "vol_prom": 2151785.0,
-    "peso": 0.129713,
+    "peso": 0.12834,
     "resultados": null
    },
    {
@@ -8371,14 +8371,14 @@
     "mom": 0.561301,
     "dist52": -0.019972,
     "volsem": 1.062993,
-    "vol": 0.375426,
-    "rango_3m": 0.183189,
+    "vol": 0.375611,
+    "rango_3m": 0.183279,
     "r1s": 0.02043,
     "rsi": 60.359464,
     "volx": 1.870006,
     "ma200": 44.952866,
     "vol_prom": 2615228.4,
-    "peso": 0.106193,
+    "peso": 0.106177,
     "resultados": null
    },
    {
@@ -8399,14 +8399,14 @@
     "mom": 0.479808,
     "dist52": -0.045069,
     "volsem": 1.248565,
-    "vol": 0.318515,
-    "rango_3m": 0.155419,
+    "vol": 0.318726,
+    "rango_3m": 0.155523,
     "r1s": 0.032357,
     "rsi": 56.778098,
     "volx": 0.868998,
     "ma200": 94.513208,
     "vol_prom": 2466405.0,
-    "peso": 0.125167,
+    "peso": 0.125127,
     "resultados": null
    },
    {
@@ -8427,14 +8427,14 @@
     "mom": 0.457831,
     "dist52": -0.021835,
     "volsem": 1.035954,
-    "vol": 0.257905,
-    "rango_3m": 0.125845,
+    "vol": 0.256194,
+    "rango_3m": 0.12501,
     "r1s": -0.000252,
     "rsi": 64.728096,
     "volx": 0.733753,
-    "ma200": 454.196451,
+    "ma200": 454.196452,
     "vol_prom": 1142755.0,
-    "peso": 0.154582,
+    "peso": 0.155667,
     "resultados": null
    },
    {
@@ -8455,14 +8455,14 @@
     "mom": 0.415078,
     "dist52": -0.024777,
     "volsem": 1.096247,
-    "vol": 0.375512,
-    "rango_3m": 0.183231,
+    "vol": 0.37572,
+    "rango_3m": 0.183332,
     "r1s": 0.008687,
     "rsi": 55.401338,
     "volx": 0.941348,
     "ma200": 154.671325,
     "vol_prom": 4739270.0,
-    "peso": 0.106168,
+    "peso": 0.106146,
     "resultados": null
    },
    {
@@ -8483,14 +8483,14 @@
     "mom": 0.62538,
     "dist52": -0.063526,
     "volsem": 1.08262,
-    "vol": 0.3587,
-    "rango_3m": 0.175028,
+    "vol": 0.358088,
+    "rango_3m": 0.174729,
     "r1s": -0.046545,
     "rsi": 49.122766,
     "volx": 1.10373,
     "ma200": 270.09135,
     "vol_prom": 1409765.0,
-    "peso": 0.111144,
+    "peso": 0.111372,
     "resultados": null
    }
   ],
@@ -8513,14 +8513,14 @@
     "mom": 0.410511,
     "dist52": -0.041555,
     "volsem": 1.160988,
-    "vol": 0.253856,
-    "rango_3m": 0.123869,
+    "vol": 0.253954,
+    "rango_3m": 0.123917,
     "r1s": -0.01061,
     "rsi": 48.906404,
     "volx": 1.14342,
-    "ma200": 300.235,
+    "ma200": 300.235002,
     "vol_prom": 314670.0,
-    "peso": 0.06356,
+    "peso": 0.063565,
     "resultados": null
    },
    {
@@ -8540,14 +8540,14 @@
     "mom": 0.360967,
     "dist52": -0.049578,
     "volsem": 1.553891,
-    "vol": 0.182584,
-    "rango_3m": 0.089092,
+    "vol": 0.182684,
+    "rango_3m": 0.089141,
     "r1s": -0.019214,
     "rsi": 48.59841,
     "volx": 1.207425,
     "ma200": 40.600362,
     "vol_prom": 2529373.75,
-    "peso": 0.088371,
+    "peso": 0.088364,
     "resultados": null
    },
    {
@@ -8568,14 +8568,14 @@
     "mom": 0.496128,
     "dist52": -0.052381,
     "volsem": 1.005419,
-    "vol": 0.46156,
-    "rango_3m": 0.225218,
+    "vol": 0.461303,
+    "rango_3m": 0.225093,
     "r1s": -0.038066,
     "rsi": 50.309552,
     "volx": 0.978144,
     "ma200": 27.541808,
     "vol_prom": 3755070.0,
-    "peso": 0.034958,
+    "peso": 0.034994,
     "resultados": null
    },
    {
@@ -8595,14 +8595,14 @@
     "mom": 0.367366,
     "dist52": -0.052205,
     "volsem": 1.229113,
-    "vol": 0.179439,
-    "rango_3m": 0.087557,
+    "vol": 0.179524,
+    "rango_3m": 0.087599,
     "r1s": -0.052205,
     "rsi": 40.28608,
     "volx": 0.953961,
     "ma200": 169.805305,
     "vol_prom": 1022727.65,
-    "peso": 0.08992,
+    "peso": 0.089919,
     "resultados": null
    },
    {
@@ -8623,14 +8623,14 @@
     "mom": 0.694999,
     "dist52": -0.086986,
     "volsem": 1.099635,
-    "vol": 0.504386,
-    "rango_3m": 0.246115,
+    "vol": 0.505142,
+    "rango_3m": 0.246484,
     "r1s": -0.05495,
     "rsi": 58.543872,
     "volx": 0.621737,
     "ma200": 301.0079,
     "vol_prom": 9642180.0,
-    "peso": 0.03199,
+    "peso": 0.031957,
     "resultados": null
    },
    {
@@ -8651,14 +8651,14 @@
     "mom": 0.519514,
     "dist52": -0.062428,
     "volsem": 0.975999,
-    "vol": 0.255946,
-    "rango_3m": 0.124889,
+    "vol": 0.255961,
+    "rango_3m": 0.124896,
     "r1s": -0.052998,
     "rsi": 41.154724,
     "volx": 1.160887,
     "ma200": 22.349011,
     "vol_prom": 7126965.0,
-    "peso": 0.063041,
+    "peso": 0.063067,
     "resultados": null
    },
    {
@@ -8679,14 +8679,14 @@
     "mom": 0.441701,
     "dist52": -0.066254,
     "volsem": 1.103169,
-    "vol": 0.324756,
-    "rango_3m": 0.158465,
+    "vol": 0.324915,
+    "rango_3m": 0.158542,
     "r1s": -0.064225,
     "rsi": 42.814087,
     "volx": 1.798713,
     "ma200": 373.41895,
     "vol_prom": 476285.0,
-    "peso": 0.049684,
+    "peso": 0.049683,
     "resultados": null
    },
    {
@@ -8706,14 +8706,14 @@
     "mom": 0.362865,
     "dist52": -0.027151,
     "volsem": 0.967175,
-    "vol": 0.156634,
-    "rango_3m": 0.076429,
+    "vol": 0.156671,
+    "rango_3m": 0.076448,
     "r1s": -0.027151,
     "rsi": 55.235317,
     "volx": 1.145881,
     "ma200": 20.582945,
     "vol_prom": 9073933.5,
-    "peso": 0.103012,
+    "peso": 0.103035,
     "resultados": null
    },
    {
@@ -8734,14 +8734,14 @@
     "mom": 0.548021,
     "dist52": -0.047754,
     "volsem": 0.834679,
-    "vol": 0.375186,
-    "rango_3m": 0.183072,
+    "vol": 0.375181,
+    "rango_3m": 0.18307,
     "r1s": -0.030267,
     "rsi": 52.384548,
     "volx": 0.270569,
     "ma200": 49.660104,
     "vol_prom": 2424150.0,
-    "peso": 0.043006,
+    "peso": 0.043026,
     "resultados": null
    },
    {
@@ -8762,14 +8762,14 @@
     "mom": 0.41672,
     "dist52": -0.042634,
     "volsem": 0.935919,
-    "vol": 0.223027,
-    "rango_3m": 0.108826,
+    "vol": 0.223044,
+    "rango_3m": 0.108834,
     "r1s": -0.041909,
     "rsi": 47.409505,
     "volx": 1.368557,
     "ma200": 69.487894,
     "vol_prom": 7208980.0,
-    "peso": 0.072346,
+    "peso": 0.072374,
     "resultados": null
    },
    {
@@ -8789,14 +8789,14 @@
     "mom": 0.380518,
     "dist52": -0.064413,
     "volsem": 1.084162,
-    "vol": 0.175444,
-    "rango_3m": 0.085608,
+    "vol": 0.175525,
+    "rango_3m": 0.085647,
     "r1s": -0.027172,
     "rsi": 39.543763,
     "volx": 1.216788,
     "ma200": 392.701387,
     "vol_prom": 2978333.5,
-    "peso": 0.091967,
+    "peso": 0.091968,
     "resultados": null
    },
    {
@@ -8816,14 +8816,14 @@
     "mom": 0.546717,
     "dist52": -0.056901,
     "volsem": 0.840119,
-    "vol": 0.223229,
-    "rango_3m": 0.108924,
+    "vol": 0.224348,
+    "rango_3m": 0.109471,
     "r1s": -0.020742,
     "rsi": 45.818272,
     "volx": 1.140464,
     "ma200": 271.889763,
     "vol_prom": 381171.25,
-    "peso": 0.072281,
+    "peso": 0.071953,
     "resultados": null
    },
    {
@@ -8844,12 +8844,12 @@
     "mom": 0.44135,
     "dist52": -0.081008,
     "volsem": 1.092587,
-    "vol": 0.224914,
-    "rango_3m": 0.109747,
+    "vol": 0.22502,
+    "rango_3m": 0.109799,
     "r1s": -0.079839,
     "rsi": 33.498767,
     "volx": 1.134081,
-    "ma200": 343.805346,
+    "ma200": 343.805345,
     "vol_prom": 1445135.0,
     "peso": 0.071739,
     "resultados": null
@@ -8871,15 +8871,15 @@
     "precio_clp": 94248.271242,
     "mom": 0.437312,
     "dist52": -0.055599,
-    "volsem": 0.924458,
-    "vol": 0.17611,
-    "rango_3m": 0.085933,
+    "volsem": 0.924678,
+    "vol": 0.175757,
+    "rango_3m": 0.085761,
     "r1s": -0.030205,
     "rsi": 42.32229,
-    "volx": 1.000789,
-    "ma200": 84.129524,
+    "volx": 1.001797,
+    "ma200": 84.129523,
     "vol_prom": 20326765.0,
-    "peso": 0.09162,
+    "peso": 0.091846,
     "resultados": null
    },
    {
@@ -8899,14 +8899,14 @@
     "mom": 0.832853,
     "dist52": -0.087601,
     "volsem": 1.412915,
-    "vol": 0.496348,
-    "rango_3m": 0.242193,
+    "vol": 0.49653,
+    "rango_3m": 0.242282,
     "r1s": -0.057865,
     "rsi": 58.008499,
     "volx": 1.182345,
     "ma200": 7546.535791,
     "vol_prom": 1908326.315789,
-    "peso": 0.032508,
+    "peso": 0.032511,
     "resultados": null
    }
   ],
@@ -9143,58 +9143,58 @@
    },
    "por_dist52": {
     "a menos de 2%": {
-     "n": 3078,
+     "n": 3085,
      "sin_precio": 6,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.053907,
-     "mediana_neta": 0.015311,
-     "pct_ganadoras": 0.530539,
-     "media_spy": 0.039902,
-     "exceso_spy": 0.014005,
-     "pct_gana_a_spy": 0.446069,
-     "exceso_base": -0.022204,
-     "media_apertura": 0.064847,
-     "media_cierre": 0.066266,
+     "media_neta": 0.054161,
+     "mediana_neta": 0.015345,
+     "pct_ganadoras": 0.530956,
+     "media_spy": 0.039788,
+     "exceso_spy": 0.014373,
+     "pct_gana_a_spy": 0.446677,
+     "exceso_base": -0.0218,
+     "media_apertura": 0.065099,
+     "media_cierre": 0.066496,
      "peor": -0.687421,
      "mejor": 2.39869,
-     "t": 10.652708
+     "t": 10.722906
     },
     "2% a 5% abajo": {
-     "n": 949,
+     "n": 951,
      "sin_precio": 0,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.07539,
-     "mediana_neta": 0.013463,
-     "pct_ganadoras": 0.525817,
-     "media_spy": 0.041334,
-     "exceso_spy": 0.034056,
-     "pct_gana_a_spy": 0.461538,
-     "exceso_base": -0.012465,
-     "media_apertura": 0.08677,
-     "media_cierre": 0.085147,
+     "media_neta": 0.076293,
+     "mediana_neta": 0.014634,
+     "pct_ganadoras": 0.527865,
+     "media_spy": 0.041207,
+     "exceso_spy": 0.035085,
+     "pct_gana_a_spy": 0.463722,
+     "exceso_base": -0.011356,
+     "media_apertura": 0.087675,
+     "media_cierre": 0.086086,
      "peor": -0.64121,
      "mejor": 1.82644,
-     "t": 7.313778
+     "t": 7.420031
     },
     "5% a 15% abajo": {
      "n": 310,
      "sin_precio": 0,
      "periodos": 9,
      "pct_ola_5d": null,
-     "media_neta": 0.07627,
+     "media_neta": 0.076688,
      "mediana_neta": 0.032741,
      "pct_ganadoras": 0.570968,
-     "media_spy": 0.066701,
-     "exceso_spy": 0.009568,
+     "media_spy": 0.066683,
+     "exceso_spy": 0.010005,
      "pct_gana_a_spy": 0.393548,
-     "exceso_base": -0.036893,
-     "media_apertura": 0.087521,
-     "media_cierre": 0.087278,
+     "exceso_base": -0.036463,
+     "media_apertura": 0.087927,
+     "media_cierre": 0.08728,
      "peor": -0.531495,
      "mejor": 1.72253,
-     "t": 4.176344
+     "t": 4.195532
     },
     "más de 15% abajo": {
      "n": 0,
@@ -9203,60 +9203,6 @@
    }
   },
   "chile": [
-   {
-    "ticker": "ITAUCL.SN",
-    "nombre": "Banco Itaú Chile",
-    "puntaje": 0.733333,
-    "mercado": "Chile",
-    "sector": "",
-    "region": "Chile",
-    "donde": [
-     ""
-    ],
-    "moneda": "CLP",
-    "divisor": 1.0,
-    "precio": 22967.0,
-    "precio_clp": 22967.0,
-    "mom": 0.325101,
-    "dist52": -0.05095,
-    "volsem": 0.412529,
-    "vol": 0.307015,
-    "rango_3m": 0.149808,
-    "r1s": 0.004373,
-    "rsi": 51.734296,
-    "volx": 0.0,
-    "ma200": 20514.35874,
-    "vol_prom": 89615.421053,
-    "peso": 0.097446,
-    "resultados": null
-   },
-   {
-    "ticker": "ECL.SN",
-    "nombre": "Engie Energia Chile S.A.",
-    "puntaje": 0.716667,
-    "mercado": "Chile",
-    "sector": "",
-    "region": "Chile",
-    "donde": [
-     ""
-    ],
-    "moneda": "CLP",
-    "divisor": 1.0,
-    "precio": 2050.0,
-    "precio_clp": 2050.0,
-    "mom": 0.472806,
-    "dist52": -0.037559,
-    "volsem": 0.197436,
-    "vol": 0.225683,
-    "rango_3m": 0.110122,
-    "r1s": -0.037559,
-    "rsi": 53.99774,
-    "volx": 0.0,
-    "ma200": 1785.742004,
-    "vol_prom": 906248.526316,
-    "peso": 0.132564,
-    "resultados": null
-   },
    {
     "ticker": "ENELCHILE.SN",
     "nombre": "Enel Chile",
@@ -9273,15 +9219,96 @@
     "precio_clp": 85.0,
     "mom": 0.17992,
     "dist52": -0.022989,
-    "volsem": 0.543736,
-    "vol": 0.219876,
-    "rango_3m": 0.107288,
+    "volsem": 1.257418,
+    "vol": 0.218757,
+    "rango_3m": 0.106743,
     "r1s": -0.022989,
-    "rsi": 53.595384,
+    "rsi": 53.91176,
     "volx": 0.0,
-    "ma200": 79.325096,
-    "vol_prom": 42338883.473684,
-    "peso": 0.136065,
+    "ma200": 79.320346,
+    "vol_prom": 47657633.894737,
+    "peso": 0.136085,
+    "resultados": null
+   },
+   {
+    "ticker": "ILC.SN",
+    "nombre": "Inversiones La Construcción",
+    "puntaje": 0.683333,
+    "mercado": "Chile",
+    "sector": "",
+    "region": "Chile",
+    "donde": [
+     ""
+    ],
+    "moneda": "CLP",
+    "divisor": 1.0,
+    "precio": 25772.0,
+    "precio_clp": 25772.0,
+    "mom": 0.412954,
+    "dist52": -0.027288,
+    "volsem": 0.402384,
+    "vol": 0.242887,
+    "rango_3m": 0.118517,
+    "r1s": -0.027288,
+    "rsi": 64.32035,
+    "volx": 0.0,
+    "ma200": 22003.830664,
+    "vol_prom": 61355.473684,
+    "peso": 0.122566,
+    "resultados": null
+   },
+   {
+    "ticker": "ITAUCL.SN",
+    "nombre": "Banco Itaú Chile",
+    "puntaje": 0.683333,
+    "mercado": "Chile",
+    "sector": "",
+    "region": "Chile",
+    "donde": [
+     ""
+    ],
+    "moneda": "CLP",
+    "divisor": 1.0,
+    "precio": 22967.0,
+    "precio_clp": 22967.0,
+    "mom": 0.325101,
+    "dist52": -0.05095,
+    "volsem": 0.998187,
+    "vol": 0.307708,
+    "rango_3m": 0.150146,
+    "r1s": 0.004373,
+    "rsi": 51.235469,
+    "volx": 0.0,
+    "ma200": 20516.35874,
+    "vol_prom": 101235.263158,
+    "peso": 0.096746,
+    "resultados": null
+   },
+   {
+    "ticker": "ECL.SN",
+    "nombre": "Engie Energia Chile S.A.",
+    "puntaje": 0.666667,
+    "mercado": "Chile",
+    "sector": "",
+    "region": "Chile",
+    "donde": [
+     ""
+    ],
+    "moneda": "CLP",
+    "divisor": 1.0,
+    "precio": 2050.0,
+    "precio_clp": 2050.0,
+    "mom": 0.472806,
+    "dist52": -0.037559,
+    "volsem": 0.636942,
+    "vol": 0.224962,
+    "rango_3m": 0.10977,
+    "r1s": -0.037559,
+    "rsi": 54.607988,
+    "volx": 0.0,
+    "ma200": 1785.522004,
+    "vol_prom": 992997.684211,
+    "peso": 0.132332,
     "resultados": null
    },
    {
@@ -9300,48 +9327,21 @@
     "precio_clp": 1798.900024,
     "mom": 0.309325,
     "dist52": -0.000611,
-    "volsem": 0.047056,
-    "vol": 0.238383,
-    "rango_3m": 0.116319,
+    "volsem": 0.106526,
+    "vol": 0.237706,
+    "rango_3m": 0.115989,
     "r1s": -0.000611,
-    "rsi": 63.059842,
+    "rsi": 63.017668,
     "volx": 0.0,
-    "ma200": 1564.727946,
-    "vol_prom": 417936.263158,
-    "peso": 0.125501,
-    "resultados": null
-   },
-   {
-    "ticker": "ILC.SN",
-    "nombre": "Inversiones La Construcción",
-    "puntaje": 0.633333,
-    "mercado": "Chile",
-    "sector": "",
-    "region": "Chile",
-    "donde": [
-     ""
-    ],
-    "moneda": "CLP",
-    "divisor": 1.0,
-    "precio": 25772.0,
-    "precio_clp": 25772.0,
-    "mom": 0.412954,
-    "dist52": -0.027288,
-    "volsem": 0.088014,
-    "vol": 0.243681,
-    "rango_3m": 0.118904,
-    "r1s": -0.027288,
-    "rsi": 64.118464,
-    "volx": 0.0,
-    "ma200": 22004.835664,
-    "vol_prom": 57803.789474,
-    "peso": 0.122773,
+    "ma200": 1564.708942,
+    "vol_prom": 420226.052632,
+    "peso": 0.125237,
     "resultados": null
    },
    {
     "ticker": "ANDINA-B.SN",
     "nombre": "Embotelladora Andina B",
-    "puntaje": 0.6,
+    "puntaje": 0.633333,
     "mercado": "Chile",
     "sector": "",
     "region": "Chile",
@@ -9354,15 +9354,15 @@
     "precio_clp": 4780.0,
     "mom": 0.186716,
     "dist52": -0.027089,
-    "volsem": 0.191732,
-    "vol": 0.169107,
-    "rango_3m": 0.082516,
+    "volsem": 0.661665,
+    "vol": 0.166134,
+    "rango_3m": 0.081065,
     "r1s": -0.014804,
-    "rsi": 52.631423,
+    "rsi": 52.908805,
     "volx": 0.0,
-    "ma200": 4398.03698,
-    "vol_prom": 641135.789474,
-    "peso": 0.176914,
+    "ma200": 4397.718672,
+    "vol_prom": 709234.0,
+    "peso": 0.179191,
     "resultados": null
    },
    {
@@ -9381,21 +9381,21 @@
     "precio_clp": 18484.0,
     "mom": 0.896104,
     "dist52": -0.130292,
-    "volsem": 0.007752,
-    "vol": 0.506299,
-    "rango_3m": 0.247048,
+    "volsem": 0.051277,
+    "vol": 0.506711,
+    "rango_3m": 0.24725,
     "r1s": 0.011049,
-    "rsi": 60.383543,
+    "rsi": 58.398801,
     "volx": 0.0,
-    "ma200": 16332.969131,
-    "vol_prom": 40409.578947,
-    "peso": 0.05909,
+    "ma200": 16334.724131,
+    "vol_prom": 40608.157895,
+    "peso": 0.058751,
     "resultados": null
    },
    {
     "ticker": "BSANTANDER.SN",
     "nombre": "Banco Santander Chile",
-    "puntaje": 0.516667,
+    "puntaje": 0.483333,
     "mercado": "Chile",
     "sector": "",
     "region": "Chile",
@@ -9408,15 +9408,15 @@
     "precio_clp": 78.75,
     "mom": 0.181148,
     "dist52": -0.061159,
-    "volsem": 0.279358,
-    "vol": 0.199919,
-    "rango_3m": 0.09755,
+    "volsem": 0.716316,
+    "vol": 0.199673,
+    "rango_3m": 0.097431,
     "r1s": -0.009434,
-    "rsi": 44.732025,
+    "rsi": 45.320227,
     "volx": 0.0,
-    "ma200": 76.354804,
-    "vol_prom": 132769160.421053,
-    "peso": 0.149648,
+    "ma200": 76.355404,
+    "vol_prom": 142045836.631579,
+    "peso": 0.149092,
     "resultados": null
    }
   ],
@@ -9564,7 +9564,7 @@
    {
     "ticker": "457190.KS",
     "nombre": "ISU Specialty Chemical Co., Ltd.",
-    "puntaje": 33.578435,
+    "puntaje": 33.574598,
     "mercado": "Corea",
     "sector": "",
     "region": "Corea del Sur",
@@ -9578,8 +9578,8 @@
     "mom": 0.170579,
     "dist52": -0.325903,
     "volsem": 1.577475,
-    "vol": 0.833199,
-    "rango_3m": 0.406559,
+    "vol": 0.833528,
+    "rango_3m": 0.40672,
     "r1s": 0.206327,
     "rsi": 57.238893,
     "volx": 0.993111,
@@ -9591,7 +9591,7 @@
    {
     "ticker": "VAC",
     "nombre": "Marriott Vacations Worldwide",
-    "puntaje": 31.903172,
+    "puntaje": 31.912009,
     "mercado": "EE.UU.",
     "sector": "Consumer Discretionary",
     "region": "EE.UU.",
@@ -9606,8 +9606,8 @@
     "mom": 1.082621,
     "dist52": -0.012327,
     "volsem": 2.15313,
-    "vol": 0.489577,
-    "rango_3m": 0.238889,
+    "vol": 0.489637,
+    "rango_3m": 0.238919,
     "r1s": 0.147405,
     "rsi": 66.102821,
     "volx": 1.444044,
@@ -9619,7 +9619,7 @@
    {
     "ticker": "UNFI",
     "nombre": "United Natural Foods Inc",
-    "puntaje": 28.066546,
+    "puntaje": 28.069594,
     "mercado": "EE.UU.",
     "sector": "Consumer Staples",
     "region": "EE.UU.",
@@ -9634,8 +9634,8 @@
     "mom": 0.464473,
     "dist52": -0.021144,
     "volsem": 2.008939,
-    "vol": 0.517192,
-    "rango_3m": 0.252364,
+    "vol": 0.517076,
+    "rango_3m": 0.252307,
     "r1s": 0.132374,
     "rsi": 62.619949,
     "volx": 1.339842,
@@ -9647,7 +9647,7 @@
    {
     "ticker": "2395.TW",
     "nombre": "Advantech Co., Ltd.",
-    "puntaje": 25.225756,
+    "puntaje": 25.234557,
     "mercado": "Taiwán",
     "sector": "",
     "region": "Taiwán",
@@ -9661,8 +9661,8 @@
     "mom": 1.188165,
     "dist52": -0.086486,
     "volsem": 1.76004,
-    "vol": 0.492415,
-    "rango_3m": 0.240274,
+    "vol": 0.490083,
+    "rango_3m": 0.239136,
     "r1s": 0.117355,
     "rsi": 58.766977,
     "volx": 2.306669,
@@ -9674,7 +9674,7 @@
    {
     "ticker": "LSCC",
     "nombre": "Lattice Semiconductor Corporation",
-    "puntaje": 21.292781,
+    "puntaje": 21.300056,
     "mercado": "EE.UU.",
     "sector": "",
     "region": "EE.UU.",
@@ -9689,8 +9689,8 @@
     "mom": 0.497606,
     "dist52": -0.009983,
     "volsem": 1.969403,
-    "vol": 0.696811,
-    "rango_3m": 0.340009,
+    "vol": 0.695832,
+    "rango_3m": 0.339531,
     "r1s": 0.098549,
     "rsi": 69.051016,
     "volx": 2.560722,
@@ -9704,7 +9704,7 @@
    {
     "ticker": "VOD",
     "nombre": "Vodafone Group Public Limited Company",
-    "puntaje": 18.093949,
+    "puntaje": 18.093719,
     "mercado": "EE.UU.",
     "sector": "",
     "region": "EE.UU.",
@@ -9719,8 +9719,8 @@
     "mom": 0.25833,
     "dist52": -0.119962,
     "volsem": 1.692632,
-    "vol": 0.284498,
-    "rango_3m": 0.138821,
+    "vol": 0.284331,
+    "rango_3m": 0.138739,
     "r1s": 0.088319,
     "rsi": 62.649119,
     "volx": 1.940041,
@@ -9907,58 +9907,58 @@
    },
    "por_rsi": {
     "<60": {
-     "n": 228,
+     "n": 222,
      "sin_precio": 0,
      "periodos": 26,
      "pct_ola_5d": null,
-     "media_neta": 0.009578,
-     "mediana_neta": -0.020217,
-     "pct_ganadoras": 0.45614,
-     "media_spy": 0.01864,
-     "exceso_spy": -0.009063,
-     "pct_gana_a_spy": 0.429825,
-     "exceso_base": -0.021243,
-     "media_apertura": 0.020409,
-     "media_cierre": 0.025765,
+     "media_neta": 0.011897,
+     "mediana_neta": -0.017982,
+     "pct_ganadoras": 0.459459,
+     "media_spy": 0.018868,
+     "exceso_spy": -0.006971,
+     "pct_gana_a_spy": 0.432432,
+     "exceso_base": -0.019261,
+     "media_apertura": 0.022775,
+     "media_cierre": 0.027843,
      "peor": -0.506695,
      "mejor": 1.33177,
-     "t": 0.662982
+     "t": 0.813229
     },
     "60-70": {
-     "n": 767,
+     "n": 754,
      "sin_precio": 1,
      "periodos": 26,
      "pct_ola_5d": null,
-     "media_neta": 0.026115,
-     "mediana_neta": 0.001556,
-     "pct_ganadoras": 0.505867,
-     "media_spy": 0.011914,
-     "exceso_spy": 0.014201,
-     "pct_gana_a_spy": 0.461538,
-     "exceso_base": -0.003918,
-     "media_apertura": 0.03724,
-     "media_cierre": 0.04086,
+     "media_neta": 0.025633,
+     "mediana_neta": 0.001129,
+     "pct_ganadoras": 0.503979,
+     "media_spy": 0.012188,
+     "exceso_spy": 0.013445,
+     "pct_gana_a_spy": 0.458886,
+     "exceso_base": -0.00443,
+     "media_apertura": 0.036757,
+     "media_cierre": 0.040734,
      "peor": -0.57215,
      "mejor": 1.44756,
-     "t": 3.2964
+     "t": 3.213842
     },
     ">=70": {
-     "n": 1319,
+     "n": 1300,
      "sin_precio": 2,
      "periodos": 26,
      "pct_ola_5d": null,
-     "media_neta": 0.006194,
-     "mediana_neta": -0.016139,
-     "pct_ganadoras": 0.448825,
-     "media_spy": 0.007746,
-     "exceso_spy": -0.001552,
-     "pct_gana_a_spy": 0.431387,
-     "exceso_base": -0.018318,
-     "media_apertura": 0.017065,
-     "media_cierre": 0.017742,
+     "media_neta": 0.0071,
+     "mediana_neta": -0.016128,
+     "pct_ganadoras": 0.45,
+     "media_spy": 0.007718,
+     "exceso_spy": -0.000619,
+     "pct_gana_a_spy": 0.433077,
+     "exceso_base": -0.017579,
+     "media_apertura": 0.017965,
+     "media_cierre": 0.018912,
      "peor": -0.677539,
      "mejor": 1.71168,
-     "t": 1.083585
+     "t": 1.229678
     }
    }
   },
@@ -9967,7 +9967,7 @@
     {
      "ticker": "VSTS",
      "nombre": "Vestis",
-     "puntaje": 0.975495,
+     "puntaje": 0.976038,
      "mercado": "EE.UU.",
      "sector": "Industrials",
      "region": "EE.UU.",
@@ -9982,8 +9982,8 @@
      "mom": 0.957241,
      "dist52": 0.0,
      "volsem": 1.604303,
-     "vol": 0.535518,
-     "rango_3m": 0.261306,
+     "vol": 0.535834,
+     "rango_3m": 0.26146,
      "r1s": 0.034653,
      "rsi": 66.188054,
      "volx": 1.937395,
@@ -9995,7 +9995,7 @@
     {
      "ticker": "RXO",
      "nombre": "RXO, Inc.",
-     "puntaje": 0.933663,
+     "puntaje": 0.934536,
      "mercado": "EE.UU.",
      "sector": "Industrials",
      "region": "EE.UU.",
@@ -10010,8 +10010,8 @@
      "mom": 0.824629,
      "dist52": -0.012158,
      "volsem": 1.293428,
-     "vol": 0.612971,
-     "rango_3m": 0.299099,
+     "vol": 0.613287,
+     "rango_3m": 0.299253,
      "r1s": -0.010152,
      "rsi": 57.407933,
      "volx": 1.414157,
@@ -10023,7 +10023,7 @@
     {
      "ticker": "GKOS",
      "nombre": "Glaukos",
-     "puntaje": 0.927228,
+     "puntaje": 0.927619,
      "mercado": "EE.UU.",
      "sector": "Health Care",
      "region": "EE.UU.",
@@ -10053,7 +10053,7 @@
     {
      "ticker": "NAVINFLUOR.NS",
      "nombre": "Navin Fluorine International Limited",
-     "puntaje": 0.934901,
+     "puntaje": 0.935524,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -10067,8 +10067,8 @@
      "mom": 0.653167,
      "dist52": 0.0,
      "volsem": 1.250695,
-     "vol": 0.323579,
-     "rango_3m": 0.15789,
+     "vol": 0.323789,
+     "rango_3m": 0.157993,
      "r1s": 0.061273,
      "rsi": 77.501846,
      "volx": 0.876546,
@@ -10080,7 +10080,7 @@
     {
      "ticker": "MAHABANK.NS",
      "nombre": "Bank of Maharashtra",
-     "puntaje": 0.90099,
+     "puntaje": 0.901927,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -10094,8 +10094,8 @@
      "mom": 0.646762,
      "dist52": -0.029675,
      "volsem": 1.782904,
-     "vol": 0.378309,
-     "rango_3m": 0.184596,
+     "vol": 0.378528,
+     "rango_3m": 0.184703,
      "r1s": 0.051365,
      "rsi": 65.220083,
      "volx": 1.193586,
@@ -10107,7 +10107,7 @@
     {
      "ticker": "MOTILALOFS.NS",
      "nombre": "Motilal Oswal Financial Services Limited",
-     "puntaje": 0.895297,
+     "puntaje": 0.89501,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -10121,8 +10121,8 @@
      "mom": 0.473419,
      "dist52": 0.0,
      "volsem": 1.324288,
-     "vol": 0.399838,
-     "rango_3m": 0.195101,
+     "vol": 0.406074,
+     "rango_3m": 0.198144,
      "r1s": 0.06994,
      "rsi": 74.508315,
      "volx": 1.217607,
@@ -10136,7 +10136,7 @@
     {
      "ticker": "DSFIR.AS",
      "nombre": "DSM-Firmenich AG",
-     "puntaje": 0.915842,
+     "puntaje": 0.915761,
      "mercado": "Europa",
      "sector": "",
      "region": "Países Bajos",
@@ -10150,8 +10150,8 @@
      "mom": 0.606464,
      "dist52": 0.0,
      "volsem": 1.153001,
-     "vol": 0.256635,
-     "rango_3m": 0.125225,
+     "vol": 0.256422,
+     "rango_3m": 0.125121,
      "r1s": 0.023934,
      "rsi": 74.507618,
      "volx": 1.126915,
@@ -10163,7 +10163,7 @@
     {
      "ticker": "BAMNB.AS",
      "nombre": "Koninklijke BAM Groep nv",
-     "puntaje": 0.884158,
+     "puntaje": 0.884387,
      "mercado": "Europa",
      "sector": "",
      "region": "Países Bajos",
@@ -10177,8 +10177,8 @@
      "mom": 0.558797,
      "dist52": -0.017082,
      "volsem": 1.2259,
-     "vol": 0.372163,
-     "rango_3m": 0.181597,
+     "vol": 0.371285,
+     "rango_3m": 0.181169,
      "r1s": -0.007902,
      "rsi": 60.386188,
      "volx": 0.663657,
@@ -10190,7 +10190,7 @@
     {
      "ticker": "ENG.MC",
      "nombre": "Enagás, S.A.",
-     "puntaje": 0.884158,
+     "puntaje": 0.883893,
      "mercado": "Europa",
      "sector": "",
      "region": "España",
@@ -10204,8 +10204,8 @@
      "mom": 0.44395,
      "dist52": 0.0,
      "volsem": 1.438739,
-     "vol": 0.203537,
-     "rango_3m": 0.099316,
+     "vol": 0.203637,
+     "rango_3m": 0.099365,
      "r1s": 0.01552,
      "rsi": 73.285376,
      "volx": 0.731225,
@@ -10219,7 +10219,7 @@
     {
      "ticker": "003490.KS",
      "nombre": "Korean Airlines Co.,Ltd.",
-     "puntaje": 0.848515,
+     "puntaje": 0.847826,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -10233,8 +10233,8 @@
      "mom": 0.475878,
      "dist52": 0.0,
      "volsem": 1.031556,
-     "vol": 0.507796,
-     "rango_3m": 0.247779,
+     "vol": 0.508236,
+     "rango_3m": 0.247994,
      "r1s": 0.031348,
      "rsi": 60.006549,
      "volx": 2.818821,
@@ -10246,7 +10246,7 @@
     {
      "ticker": "192820.KS",
      "nombre": "Cosmax, Inc.",
-     "puntaje": 0.77104,
+     "puntaje": 0.771492,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -10260,8 +10260,8 @@
      "mom": 0.731439,
      "dist52": 0.0,
      "volsem": 0.751271,
-     "vol": 0.544162,
-     "rango_3m": 0.265524,
+     "vol": 0.544454,
+     "rango_3m": 0.265666,
      "r1s": 0.055976,
      "rsi": 68.910287,
      "volx": 0.719407,
@@ -10273,7 +10273,7 @@
     {
      "ticker": "028050.KS",
      "nombre": "Samsung E&A Co., Ltd.",
-     "puntaje": 0.631931,
+     "puntaje": 0.631917,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -10287,8 +10287,8 @@
      "mom": 1.755894,
      "dist52": -0.05814,
      "volsem": 0.587411,
-     "vol": 0.553095,
-     "rango_3m": 0.269883,
+     "vol": 0.552514,
+     "rango_3m": 0.269599,
      "r1s": -0.038576,
      "rsi": 54.295239,
      "volx": 0.689601,
@@ -10302,7 +10302,7 @@
     {
      "ticker": "2319.HK",
      "nombre": "China Mengniu Dairy Company Limited",
-     "puntaje": 0.741337,
+     "puntaje": 0.741107,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -10316,8 +10316,8 @@
      "mom": 0.585914,
      "dist52": -0.031924,
      "volsem": 0.840286,
-     "vol": 0.375719,
-     "rango_3m": 0.183332,
+     "vol": 0.376268,
+     "rango_3m": 0.1836,
      "r1s": -0.031924,
      "rsi": 55.626658,
      "volx": 0.63225,
@@ -10329,7 +10329,7 @@
     {
      "ticker": "0019.HK",
      "nombre": "Swire Pacific Limited",
-     "puntaje": 0.693812,
+     "puntaje": 0.693923,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -10343,8 +10343,8 @@
      "mom": 0.838649,
      "dist52": -0.070804,
      "volsem": 0.865411,
-     "vol": 0.230239,
-     "rango_3m": 0.112345,
+     "vol": 0.230289,
+     "rango_3m": 0.112369,
      "r1s": -0.004682,
      "rsi": 41.925534,
      "volx": 0.480125,
@@ -10356,7 +10356,7 @@
     {
      "ticker": "1997.HK",
      "nombre": "Wharf Real Estate Investment Company Limited",
-     "puntaje": 0.680446,
+     "puntaje": 0.679842,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -10370,8 +10370,8 @@
      "mom": 0.405136,
      "dist52": -0.060955,
      "volsem": 1.027249,
-     "vol": 0.326242,
-     "rango_3m": 0.15919,
+     "vol": 0.325419,
+     "rango_3m": 0.158788,
      "r1s": -0.020983,
      "rsi": 50.944394,
      "volx": 0.793304,
@@ -10385,7 +10385,7 @@
     {
      "ticker": "2466.TW",
      "nombre": "Cosmo Electronics Corporation",
-     "puntaje": 0.717327,
+     "puntaje": 0.717144,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -10412,7 +10412,7 @@
     {
      "ticker": "6526.TW",
      "nombre": "Airoha Technology Corp.",
-     "puntaje": 0.693317,
+     "puntaje": 0.693676,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -10426,8 +10426,8 @@
      "mom": 0.564796,
      "dist52": -0.138955,
      "volsem": 1.376633,
-     "vol": 0.586834,
-     "rango_3m": 0.286346,
+     "vol": 0.583836,
+     "rango_3m": 0.284883,
      "r1s": -0.001377,
      "rsi": 52.85682,
      "volx": 1.152578,
@@ -10439,7 +10439,7 @@
     {
      "ticker": "2618.TW",
      "nombre": "EVA Airways Corp.",
-     "puntaje": 0.654208,
+     "puntaje": 0.65415,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -10453,8 +10453,8 @@
      "mom": 0.384579,
      "dist52": -0.102102,
      "volsem": 1.599831,
-     "vol": 0.345437,
-     "rango_3m": 0.168556,
+     "vol": 0.344643,
+     "rango_3m": 0.168169,
      "r1s": 0.002235,
      "rsi": 49.254351,
      "volx": 2.171349,
@@ -10468,7 +10468,7 @@
     {
      "ticker": "7552.T",
      "nombre": "Happinet Corporation",
-     "puntaje": 0.686522,
+     "puntaje": 0.686425,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -10482,8 +10482,8 @@
      "mom": 1.242713,
      "dist52": -0.041841,
      "volsem": 0.940529,
-     "vol": 0.415273,
-     "rango_3m": 0.202633,
+     "vol": 0.415448,
+     "rango_3m": 0.202718,
      "r1s": 0.087025,
      "rsi": 57.947011,
      "volx": 0.801459,
@@ -10495,7 +10495,7 @@
     {
      "ticker": "6532.T",
      "nombre": "Baycurrent, Inc.",
-     "puntaje": 0.669691,
+     "puntaje": 0.670257,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -10509,8 +10509,8 @@
      "mom": 0.832853,
      "dist52": -0.087601,
      "volsem": 1.412915,
-     "vol": 0.496348,
-     "rango_3m": 0.242193,
+     "vol": 0.49653,
+     "rango_3m": 0.242282,
      "r1s": -0.057865,
      "rsi": 58.008499,
      "volx": 1.182345,
@@ -10522,7 +10522,7 @@
     {
      "ticker": "4912.T",
      "nombre": "Lion Corporation",
-     "puntaje": 0.668428,
+     "puntaje": 0.667947,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -10536,8 +10536,8 @@
      "mom": 0.381318,
      "dist52": 0.0,
      "volsem": 1.023486,
-     "vol": 0.329497,
-     "rango_3m": 0.160778,
+     "vol": 0.328731,
+     "rango_3m": 0.160404,
      "r1s": 0.034556,
      "rsi": 70.983404,
      "volx": 0.905177,
@@ -10553,7 +10553,7 @@
     {
      "ticker": "LSCC",
      "nombre": "Lattice Semiconductor Corporation",
-     "puntaje": 0.898267,
+     "puntaje": 0.898221,
      "mercado": "EE.UU.",
      "sector": "",
      "region": "EE.UU.",
@@ -10568,20 +10568,20 @@
      "mom": 0.497606,
      "dist52": -0.009983,
      "volsem": 1.969403,
-     "vol": 0.696811,
-     "rango_3m": 0.340009,
+     "vol": 0.695832,
+     "rango_3m": 0.339531,
      "r1s": 0.098549,
      "rsi": 69.051016,
      "volx": 2.560722,
      "ma200": 120.0079,
      "vol_prom": 3747615.0,
-     "peso": 0.190699,
+     "peso": 0.190756,
      "resultados": null
     },
     {
      "ticker": "CHEF",
      "nombre": "Chefs' Warehouse, Inc.",
-     "puntaje": 0.863614,
+     "puntaje": 0.864377,
      "mercado": "EE.UU.",
      "sector": "Consumer Staples",
      "region": "EE.UU.",
@@ -10596,20 +10596,20 @@
      "mom": 0.695221,
      "dist52": -0.032297,
      "volsem": 1.139885,
-     "vol": 0.364418,
-     "rango_3m": 0.177818,
+     "vol": 0.364791,
+     "rango_3m": 0.178,
      "r1s": 0.056254,
      "rsi": 62.156813,
      "volx": 1.137364,
      "ma200": 92.7962,
      "vol_prom": 353185.0,
-     "peso": 0.202325,
+     "peso": 0.202311,
      "resultados": null
     },
     {
      "ticker": "BTSG",
      "nombre": "BrightSpring Health Services",
-     "puntaje": 0.861139,
+     "puntaje": 0.86166,
      "mercado": "EE.UU.",
      "sector": "Health Care",
      "region": "EE.UU.",
@@ -10631,13 +10631,13 @@
      "volx": 1.16315,
      "ma200": 58.92555,
      "vol_prom": 3420710.0,
-     "peso": 0.202325,
+     "peso": 0.202311,
      "resultados": null
     },
     {
      "ticker": "LFST",
      "nombre": "Lifestance Health",
-     "puntaje": 0.852723,
+     "puntaje": 0.853014,
      "mercado": "EE.UU.",
      "sector": "Health Care",
      "region": "EE.UU.",
@@ -10652,20 +10652,20 @@
      "mom": 1.093195,
      "dist52": -0.002719,
      "volsem": 0.885282,
-     "vol": 0.526008,
-     "rango_3m": 0.256665,
+     "vol": 0.526402,
+     "rango_3m": 0.256858,
      "r1s": 0.002734,
      "rsi": 57.229247,
      "volx": 0.440536,
      "ma200": 10.389625,
      "vol_prom": 10096340.0,
-     "peso": 0.202325,
+     "peso": 0.202311,
      "resultados": null
     },
     {
      "ticker": "ALKS",
      "nombre": "Alkermes plc",
-     "puntaje": 0.841832,
+     "puntaje": 0.842144,
      "mercado": "EE.UU.",
      "sector": "Health Care",
      "region": "EE.UU.",
@@ -10680,14 +10680,14 @@
      "mom": 0.610559,
      "dist52": -0.034046,
      "volsem": 1.105812,
-     "vol": 0.38466,
-     "rango_3m": 0.187695,
+     "vol": 0.384897,
+     "rango_3m": 0.187811,
      "r1s": 0.018328,
      "rsi": 63.272239,
      "volx": 1.0085,
      "ma200": 42.81215,
      "vol_prom": 1667130.0,
-     "peso": 0.202325,
+     "peso": 0.202311,
      "resultados": null
     }
    ],
@@ -10695,7 +10695,7 @@
     {
      "ticker": "BBOX.NS",
      "nombre": "Black Box Ltd",
-     "puntaje": 0.856931,
+     "puntaje": 0.857708,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -10709,20 +10709,20 @@
      "mom": 0.722623,
      "dist52": -0.053817,
      "volsem": 2.828723,
-     "vol": 0.523337,
-     "rango_3m": 0.255362,
+     "vol": 0.522693,
+     "rango_3m": 0.255048,
      "r1s": 0.017962,
      "rsi": 65.521812,
      "volx": 1.743655,
      "ma200": 787.244936,
      "vol_prom": 2352305.0,
-     "peso": 0.190475,
+     "peso": 0.191235,
      "resultados": null
     },
     {
      "ticker": "LAURUSLABS.NS",
      "nombre": "Laurus Labs Limited",
-     "puntaje": 0.844059,
+     "puntaje": 0.843379,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -10736,20 +10736,20 @@
      "mom": 1.357906,
      "dist52": 0.0,
      "volsem": 0.843301,
-     "vol": 0.334407,
-     "rango_3m": 0.163174,
+     "vol": 0.33451,
+     "rango_3m": 0.163224,
      "r1s": 0.008358,
      "rsi": 71.927593,
      "volx": 0.729319,
-     "ma200": 1676.096585,
+     "ma200": 1676.096587,
      "vol_prom": 2529589.736842,
-     "peso": 0.202381,
+     "peso": 0.202191,
      "resultados": null
     },
     {
      "ticker": "FLUOROCHEM.NS",
      "nombre": "Gujarat Fluorochemicals Limited",
-     "puntaje": 0.827475,
+     "puntaje": 0.827569,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -10763,47 +10763,20 @@
      "mom": 0.384687,
      "dist52": -0.014239,
      "volsem": 1.963296,
-     "vol": 0.33726,
-     "rango_3m": 0.164566,
+     "vol": 0.337266,
+     "rango_3m": 0.164569,
      "r1s": 0.035109,
      "rsi": 71.125038,
      "volx": 0.618919,
      "ma200": 4117.834855,
      "vol_prom": 175588.368421,
-     "peso": 0.202381,
-     "resultados": null
-    },
-    {
-     "ticker": "SAILIFE.NS",
-     "nombre": "Sai Life Science",
-     "puntaje": 0.825743,
-     "mercado": "India",
-     "sector": "",
-     "region": "India",
-     "donde": [
-      "XTB?"
-     ],
-     "moneda": "INR",
-     "divisor": 1.0,
-     "precio": 2029.5,
-     "precio_clp": 22161.209262,
-     "mom": 1.108222,
-     "dist52": -0.001181,
-     "volsem": 0.831757,
-     "vol": 0.375235,
-     "rango_3m": 0.183096,
-     "r1s": 0.023811,
-     "rsi": 74.846696,
-     "volx": 0.873467,
-     "ma200": 1343.803747,
-     "vol_prom": 884935.947368,
-     "peso": 0.202381,
+     "peso": 0.202191,
      "resultados": null
     },
     {
      "ticker": "AUROPHARMA.NS",
      "nombre": "Aurobindo Pharma Limited",
-     "puntaje": 0.819307,
+     "puntaje": 0.81917,
      "mercado": "India",
      "sector": "",
      "region": "India",
@@ -10817,14 +10790,41 @@
      "mom": 0.547555,
      "dist52": -0.007833,
      "volsem": 0.935457,
-     "vol": 0.270376,
-     "rango_3m": 0.13193,
+     "vol": 0.269942,
+     "rango_3m": 0.131718,
      "r1s": -0.007833,
      "rsi": 61.946905,
      "volx": 0.81502,
      "ma200": 1556.428674,
      "vol_prom": 1235571.421053,
-     "peso": 0.202381,
+     "peso": 0.202191,
+     "resultados": null
+    },
+    {
+     "ticker": "MCX.NS",
+     "nombre": "Mcx India Ltd",
+     "puntaje": 0.816206,
+     "mercado": "India",
+     "sector": "",
+     "region": "India",
+     "donde": [
+      "XTB?"
+     ],
+     "moneda": "INR",
+     "divisor": 1.0,
+     "precio": 4127.0,
+     "precio_clp": 45064.94734,
+     "mom": 0.828125,
+     "dist52": -0.004799,
+     "volsem": 0.840497,
+     "vol": 0.395783,
+     "rango_3m": 0.193122,
+     "r1s": 0.013507,
+     "rsi": 67.37706,
+     "volx": 0.841116,
+     "ma200": 3056.525325,
+     "vol_prom": 2250927.052632,
+     "peso": 0.202191,
      "resultados": null
     }
    ],
@@ -10832,7 +10832,7 @@
     {
      "ticker": "JDW.L",
      "nombre": "Wetherspoons",
-     "puntaje": 0.87599,
+     "puntaje": 0.875988,
      "mercado": "Europa",
      "sector": "",
      "region": "Reino Unido",
@@ -10846,20 +10846,20 @@
      "mom": 0.444261,
      "dist52": -0.010204,
      "volsem": 2.702073,
-     "vol": 0.317384,
-     "rango_3m": 0.154868,
+     "vol": 0.317225,
+     "rango_3m": 0.15479,
      "r1s": 0.032914,
      "rsi": 64.605127,
      "volx": 0.406384,
      "ma200": 7.792527,
      "vol_prom": 822404.75,
-     "peso": 0.20331,
+     "peso": 0.203304,
      "resultados": null
     },
     {
      "ticker": "HSX.L",
      "nombre": "Hiscox Ltd",
-     "puntaje": 0.868317,
+     "puntaje": 0.86833,
      "mercado": "Europa",
      "sector": "",
      "region": "Reino Unido",
@@ -10873,20 +10873,20 @@
      "mom": 0.452921,
      "dist52": -0.014342,
      "volsem": 1.584703,
-     "vol": 0.247649,
-     "rango_3m": 0.120841,
+     "vol": 0.247792,
+     "rango_3m": 0.12091,
      "r1s": -0.009443,
      "rsi": 56.832043,
      "volx": 2.096082,
      "ma200": 17.761059,
      "vol_prom": 1283766.35,
-     "peso": 0.20331,
+     "peso": 0.203304,
      "resultados": null
     },
     {
      "ticker": "YUBICO.ST",
      "nombre": "Yubico AB (publ)",
-     "puntaje": 0.85198,
+     "puntaje": 0.851532,
      "mercado": "Europa",
      "sector": "",
      "region": "Suecia",
@@ -10900,20 +10900,20 @@
      "mom": 1.248914,
      "dist52": 0.0,
      "volsem": 0.866399,
-     "vol": 0.662208,
-     "rango_3m": 0.323125,
+     "vol": 0.662411,
+     "rango_3m": 0.323223,
      "r1s": 0.008382,
      "rsi": 72.100604,
      "volx": 0.559926,
      "ma200": 89.31885,
      "vol_prom": 842557.5,
-     "peso": 0.186758,
+     "peso": 0.186783,
      "resultados": null
     },
     {
      "ticker": "BAYN.DE",
      "nombre": "Bayer",
-     "puntaje": 0.847525,
+     "puntaje": 0.847579,
      "mercado": "Europa",
      "sector": "",
      "region": "Alemania",
@@ -10927,20 +10927,20 @@
      "mom": 0.561301,
      "dist52": -0.019972,
      "volsem": 1.062993,
-     "vol": 0.375426,
-     "rango_3m": 0.183189,
+     "vol": 0.375611,
+     "rango_3m": 0.183279,
      "r1s": 0.02043,
      "rsi": 60.359464,
      "volx": 1.870006,
      "ma200": 44.952866,
      "vol_prom": 2615228.4,
-     "peso": 0.20331,
+     "peso": 0.203304,
      "resultados": null
     },
     {
      "ticker": "PNDORA.CO",
      "nombre": "Pandora A/S",
-     "puntaje": 0.828465,
+     "puntaje": 0.828557,
      "mercado": "Europa",
      "sector": "",
      "region": "Dinamarca",
@@ -10954,14 +10954,14 @@
      "mom": 0.391156,
      "dist52": -0.005208,
      "volsem": 1.263693,
-     "vol": 0.45998,
-     "rango_3m": 0.224447,
+     "vol": 0.460858,
+     "rango_3m": 0.224876,
      "r1s": 0.017039,
      "rsi": 59.948534,
      "volx": 1.003353,
      "ma200": 709.434173,
      "vol_prom": 271109.05,
-     "peso": 0.20331,
+     "peso": 0.203304,
      "resultados": null
     }
    ],
@@ -10969,7 +10969,7 @@
     {
      "ticker": "161890.KS",
      "nombre": "Kolmar Korea Co., Ltd.",
-     "puntaje": 0.526733,
+     "puntaje": 0.527421,
      "mercado": "Corea",
      "sector": "",
      "region": "Corea del Sur",
@@ -10983,8 +10983,8 @@
      "mom": 0.657489,
      "dist52": -0.132344,
      "volsem": 0.74253,
-     "vol": 0.546148,
-     "rango_3m": 0.266493,
+     "vol": 0.545652,
+     "rango_3m": 0.266251,
      "r1s": 0.029347,
      "rsi": 61.462552,
      "volx": 0.494158,
@@ -10998,7 +10998,7 @@
     {
      "ticker": "0669.HK",
      "nombre": "Techtronic Industries Company Limited",
-     "puntaje": 0.665594,
+     "puntaje": 0.665267,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -11012,20 +11012,20 @@
      "mom": 0.605492,
      "dist52": -0.084182,
      "volsem": 0.903207,
-     "vol": 0.350038,
-     "rango_3m": 0.170801,
+     "vol": 0.350031,
+     "rango_3m": 0.170798,
      "r1s": -0.066436,
      "rsi": 42.596582,
      "volx": 1.494579,
-     "ma200": 125.171432,
+     "ma200": 125.171431,
      "vol_prom": 5726706.7,
-     "peso": 0.205153,
+     "peso": 0.205157,
      "resultados": null
     },
     {
      "ticker": "0939.HK",
      "nombre": "China Construction Bank",
-     "puntaje": 0.663366,
+     "puntaje": 0.662796,
      "mercado": "Hong Kong",
      "sector": "Asia (bolsa local)",
      "region": "Hong Kong",
@@ -11039,20 +11039,20 @@
      "mom": 0.418484,
      "dist52": -0.072485,
      "volsem": 1.013661,
-     "vol": 0.221736,
-     "rango_3m": 0.108196,
+     "vol": 0.221852,
+     "rango_3m": 0.108253,
      "r1s": -0.01576,
      "rsi": 37.781592,
      "volx": 1.218947,
      "ma200": 8.778813,
      "vol_prom": 255948228.9,
-     "peso": 0.205153,
+     "peso": 0.205157,
      "resultados": null
     },
     {
      "ticker": "0293.HK",
      "nombre": "Cathay Pacific Airways Limited",
-     "puntaje": 0.659158,
+     "puntaje": 0.658597,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -11066,20 +11066,20 @@
      "mom": 0.396403,
      "dist52": -0.06875,
      "volsem": 1.029808,
-     "vol": 0.264311,
-     "rango_3m": 0.12897,
+     "vol": 0.264383,
+     "rango_3m": 0.129006,
      "r1s": 0.0,
      "rsi": 52.501054,
      "volx": 0.460019,
      "ma200": 13.217093,
      "vol_prom": 29145400.45,
-     "peso": 0.205153,
+     "peso": 0.205157,
      "resultados": null
     },
     {
      "ticker": "1038.HK",
      "nombre": "CK Infrastructure Holdings Limited",
-     "puntaje": 0.656188,
+     "puntaje": 0.656126,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -11093,20 +11093,20 @@
      "mom": 0.403842,
      "dist52": -0.0271,
      "volsem": 0.807819,
-     "vol": 0.202576,
-     "rango_3m": 0.098847,
+     "vol": 0.202684,
+     "rango_3m": 0.0989,
      "r1s": -0.025119,
      "rsi": 50.534706,
      "volx": 0.569554,
      "ma200": 63.975498,
      "vol_prom": 2236726.15,
-     "peso": 0.205153,
+     "peso": 0.205157,
      "resultados": null
     },
     {
      "ticker": "3759.HK",
      "nombre": "Pharmaron Beijing Co., Ltd.",
-     "puntaje": 0.587624,
+     "puntaje": 0.587204,
      "mercado": "Hong Kong",
      "sector": "",
      "region": "Hong Kong",
@@ -11120,14 +11120,14 @@
      "mom": 0.417717,
      "dist52": -0.066745,
      "volsem": 0.827031,
-     "vol": 0.623819,
-     "rango_3m": 0.304392,
+     "vol": 0.62423,
+     "rango_3m": 0.304593,
      "r1s": 0.030659,
      "rsi": 60.503365,
      "volx": 0.413622,
      "ma200": 23.905542,
      "vol_prom": 4986743.95,
-     "peso": 0.179389,
+     "peso": 0.179373,
      "resultados": null
     }
    ],
@@ -11135,7 +11135,7 @@
     {
      "ticker": "9933.TW",
      "nombre": "CTCI Corporation",
-     "puntaje": 0.643317,
+     "puntaje": 0.642787,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -11156,13 +11156,13 @@
      "volx": 0.841451,
      "ma200": 40.648817,
      "vol_prom": 21632001.45,
-     "peso": 0.20108,
+     "peso": 0.200986,
      "resultados": null
     },
     {
      "ticker": "2603.TW",
      "nombre": "Evergreen Marine Corporation (Taiwan) Ltd.",
-     "puntaje": 0.504455,
+     "puntaje": 0.5042,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -11176,20 +11176,20 @@
      "mom": 0.502367,
      "dist52": -0.083789,
      "volsem": 0.461138,
-     "vol": 0.364826,
-     "rango_3m": 0.178017,
+     "vol": 0.364697,
+     "rango_3m": 0.177954,
      "r1s": -0.032692,
      "rsi": 46.744358,
      "volx": 0.456929,
      "ma200": 218.155353,
      "vol_prom": 18276198.15,
-     "peso": 0.20108,
+     "peso": 0.200986,
      "resultados": null
     },
     {
      "ticker": "5876.TW",
      "nombre": "The Shanghai Commercial & Savings Bank, Ltd.",
-     "puntaje": 0.448515,
+     "puntaje": 0.44837,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -11203,20 +11203,20 @@
      "mom": 0.386792,
      "dist52": -0.084838,
      "volsem": 0.596229,
-     "vol": 0.209607,
-     "rango_3m": 0.102278,
+     "vol": 0.209722,
+     "rango_3m": 0.102334,
      "r1s": -0.003929,
      "rsi": 47.01301,
      "volx": 0.441492,
      "ma200": 43.79237,
      "vol_prom": 11184915.35,
-     "peso": 0.20108,
+     "peso": 0.200986,
      "resultados": null
     },
     {
      "ticker": "2027.TW",
      "nombre": "Ta Chen Stainless Pipe Co., Ltd.",
-     "puntaje": 0.383168,
+     "puntaje": 0.383152,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -11230,20 +11230,20 @@
      "mom": 0.383614,
      "dist52": -0.12549,
      "volsem": 0.397419,
-     "vol": 0.536846,
-     "rango_3m": 0.261954,
+     "vol": 0.533148,
+     "rango_3m": 0.260149,
      "r1s": -0.035676,
      "rsi": 43.776413,
      "volx": 0.253811,
      "ma200": 42.779013,
      "vol_prom": 21342519.8,
-     "peso": 0.195679,
+     "peso": 0.196054,
      "resultados": null
     },
     {
      "ticker": "2886.TW",
      "nombre": "Mega Financial Holding Co., Ltd.",
-     "puntaje": 0.365594,
+     "puntaje": 0.365366,
      "mercado": "Taiwán",
      "sector": "",
      "region": "Taiwán",
@@ -11257,14 +11257,14 @@
      "mom": 0.37965,
      "dist52": -0.14982,
      "volsem": 0.552837,
-     "vol": 0.193804,
-     "rango_3m": 0.094567,
+     "vol": 0.193877,
+     "rango_3m": 0.094602,
      "r1s": 0.015086,
      "rsi": 41.554086,
      "volx": 0.373202,
      "ma200": 45.156131,
      "vol_prom": 49377755.75,
-     "peso": 0.20108,
+     "peso": 0.200986,
      "resultados": null
     }
    ],
@@ -11272,7 +11272,7 @@
     {
      "ticker": "7867.T",
      "nombre": "TOMY Company, Ltd.",
-     "puntaje": 0.661064,
+     "puntaje": 0.661648,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -11286,20 +11286,20 @@
      "mom": 1.02924,
      "dist52": -0.017065,
      "volsem": 0.796087,
-     "vol": 0.351699,
-     "rango_3m": 0.171611,
+     "vol": 0.352803,
+     "rango_3m": 0.17215,
      "r1s": 0.050781,
      "rsi": 61.270296,
      "volx": 0.630756,
      "ma200": 3603.828118,
      "vol_prom": 757821.052632,
-     "peso": 0.201804,
+     "peso": 0.201795,
      "resultados": null
     },
     {
      "ticker": "4680.T",
      "nombre": "Round One Corporation",
-     "puntaje": 0.65854,
+     "puntaje": 0.658288,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -11313,20 +11313,20 @@
      "mom": 0.417645,
      "dist52": -0.027027,
      "volsem": 1.053984,
-     "vol": 0.447439,
-     "rango_3m": 0.218328,
+     "vol": 0.447625,
+     "rango_3m": 0.218418,
      "r1s": 0.038578,
      "rsi": 62.610938,
      "volx": 0.780353,
-     "ma200": 1140.249717,
+     "ma200": 1140.249718,
      "vol_prom": 2089952.631579,
-     "peso": 0.192786,
+     "peso": 0.192821,
      "resultados": null
     },
     {
      "ticker": "7832.T",
      "nombre": "BANDAI NAMCO Holdings Inc.",
-     "puntaje": 0.656015,
+     "puntaje": 0.655978,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -11340,20 +11340,20 @@
      "mom": 0.596444,
      "dist52": -0.028745,
      "volsem": 0.88311,
-     "vol": 0.337219,
-     "rango_3m": 0.164546,
+     "vol": 0.33737,
+     "rango_3m": 0.16462,
      "r1s": 0.009255,
      "rsi": 56.583481,
      "volx": 0.603311,
      "ma200": 4907.383162,
      "vol_prom": 2850436.842105,
-     "peso": 0.201804,
+     "peso": 0.201795,
      "resultados": null
     },
     {
      "ticker": "9831.T",
      "nombre": "Yamada Holdings Co., Ltd.",
-     "puntaje": 0.654963,
+     "puntaje": 0.654928,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -11367,20 +11367,20 @@
      "mom": 0.604584,
      "dist52": -0.03502,
      "volsem": 0.911677,
-     "vol": 0.211431,
-     "rango_3m": 0.103168,
+     "vol": 0.211328,
+     "rango_3m": 0.103118,
      "r1s": -0.03502,
      "rsi": 61.800815,
      "volx": 0.728049,
      "ma200": 663.683849,
      "vol_prom": 4679494.736842,
-     "peso": 0.201804,
+     "peso": 0.201795,
      "resultados": null
     },
     {
      "ticker": "4612.T",
      "nombre": "Nippon Paint Holdings Co., Ltd.",
-     "puntaje": 0.624455,
+     "puntaje": 0.623641,
      "mercado": "Japón",
      "sector": "",
      "region": "Japón",
@@ -11394,14 +11394,14 @@
      "mom": 0.41026,
      "dist52": 0.0,
      "volsem": 0.85525,
-     "vol": 0.322883,
-     "rango_3m": 0.157551,
+     "vol": 0.323005,
+     "rango_3m": 0.15761,
      "r1s": 0.014324,
      "rsi": 64.568601,
      "volx": 1.043166,
      "ma200": 1145.312631,
      "vol_prom": 3531557.894737,
-     "peso": 0.201804,
+     "peso": 0.201795,
      "resultados": null
     }
    ]
@@ -11559,7 +11559,7 @@
      "32% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "SPY",
-    "amplitud": 0.323353,
+    "amplitud": 0.323724,
     "dif_cierre_vs_apertura": -0.001108
    },
    "India": {
@@ -11568,10 +11568,10 @@
     "razones": [
      "el mercado (India) está sobre su promedio de 200 días: tendencia al alza",
      "en 12 meses subió 9% medido en pesos",
-     "44% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "45% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "INDA",
-    "amplitud": 0.443478,
+    "amplitud": 0.450216,
     "dif_cierre_vs_apertura": 0.001226
    },
    "Europa": {
@@ -11583,7 +11583,7 @@
      "51% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "VGK",
-    "amplitud": 0.514605,
+    "amplitud": 0.513841,
     "dif_cierre_vs_apertura": -0.000319
    },
    "Corea": {
@@ -11596,7 +11596,7 @@
      "14% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "EWY",
-    "amplitud": 0.136111,
+    "amplitud": 0.13881,
     "dif_cierre_vs_apertura": -0.000685
    },
    "Hong Kong": {
@@ -11605,10 +11605,10 @@
     "razones": [
      "el mercado (China grandes empresas) está bajo su promedio de 200 días: tendencia a la baja",
      "en 12 meses bajó 12% medido en pesos",
-     "28% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
+     "29% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "FXI",
-    "amplitud": 0.284444,
+    "amplitud": 0.286364,
     "dif_cierre_vs_apertura": -0.000594
    },
    "Taiwán": {
@@ -11621,7 +11621,7 @@
      "20% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "EWT",
-    "amplitud": 0.19788,
+    "amplitud": 0.2,
     "dif_cierre_vs_apertura": 0.001612
    },
    "Japón": {
@@ -11633,7 +11633,7 @@
      "40% de sus acciones cumplen la regla (sobre su promedio y con fuerza)"
     ],
     "etf": "EWJ",
-    "amplitud": 0.397321,
+    "amplitud": 0.395894,
     "dif_cierre_vs_apertura": 9.9e-05
    }
   }
@@ -11649,8 +11649,8 @@
    "vol": 0.150633,
    "sobre_ma200": true,
    "dist52": -0.023094,
-   "vol_3m": 0.149607,
-   "vol_larga": 0.14971
+   "vol_3m": 0.149552,
+   "vol_larga": 0.149643
   },
   {
    "ticker": "XLV",
@@ -11658,12 +11658,12 @@
    "region": "Sector",
    "r1m": -0.025704,
    "r3m": 0.128316,
-   "r12": 0.290291,
+   "r12": 0.29029,
    "vol": 0.213384,
    "sobre_ma200": true,
    "dist52": -0.059369,
-   "vol_3m": 0.170708,
-   "vol_larga": 0.161532
+   "vol_3m": 0.170566,
+   "vol_larga": 0.161601
   },
   {
    "ticker": "TLT",
@@ -11675,8 +11675,8 @@
    "vol": 0.110946,
    "sobre_ma200": true,
    "dist52": -0.05763,
-   "vol_3m": 0.111608,
-   "vol_larga": 0.113363
+   "vol_3m": 0.111511,
+   "vol_larga": 0.113127
   },
   {
    "ticker": "EWU",
@@ -11688,8 +11688,8 @@
    "vol": 0.193427,
    "sobre_ma200": false,
    "dist52": -0.069852,
-   "vol_3m": 0.148526,
-   "vol_larga": 0.147531
+   "vol_3m": 0.14857,
+   "vol_larga": 0.147583
   },
   {
    "ticker": "XLF",
@@ -11701,8 +11701,8 @@
    "vol": 0.182729,
    "sobre_ma200": false,
    "dist52": -0.093581,
-   "vol_3m": 0.16332,
-   "vol_larga": 0.160818
+   "vol_3m": 0.163365,
+   "vol_larga": 0.160863
   },
   {
    "ticker": "EWQ",
@@ -11714,8 +11714,8 @@
    "vol": 0.196167,
    "sobre_ma200": false,
    "dist52": -0.127975,
-   "vol_3m": 0.177567,
-   "vol_larga": 0.175211
+   "vol_3m": 0.17757,
+   "vol_larga": 0.175229
   },
   {
    "ticker": "EWW",
@@ -11727,8 +11727,8 @@
    "vol": 0.241017,
    "sobre_ma200": false,
    "dist52": -0.130565,
-   "vol_3m": 0.231481,
-   "vol_larga": 0.230694
+   "vol_3m": 0.23152,
+   "vol_larga": 0.23074
   },
   {
    "ticker": "VGK",
@@ -11740,8 +11740,8 @@
    "vol": 0.19848,
    "sobre_ma200": false,
    "dist52": -0.102933,
-   "vol_3m": 0.166998,
-   "vol_larga": 0.15963
+   "vol_3m": 0.166874,
+   "vol_larga": 0.159577
   },
   {
    "ticker": "SPY",
@@ -11753,8 +11753,8 @@
    "vol": 0.278612,
    "sobre_ma200": false,
    "dist52": -0.104815,
-   "vol_3m": 0.169688,
-   "vol_larga": 0.154211
+   "vol_3m": 0.169684,
+   "vol_larga": 0.154219
   },
   {
    "ticker": "EWG",
@@ -11766,8 +11766,8 @@
    "vol": 0.214022,
    "sobre_ma200": false,
    "dist52": -0.121328,
-   "vol_3m": 0.198602,
-   "vol_larga": 0.18588
+   "vol_3m": 0.198557,
+   "vol_larga": 0.185817
   },
   {
    "ticker": "VT",
@@ -11779,8 +11779,8 @@
    "vol": 0.266329,
    "sobre_ma200": false,
    "dist52": -0.106955,
-   "vol_3m": 0.167199,
-   "vol_larga": 0.150989
+   "vol_3m": 0.167195,
+   "vol_larga": 0.150985
   },
   {
    "ticker": "IWM",
@@ -11792,8 +11792,8 @@
    "vol": 0.25015,
    "sobre_ma200": false,
    "dist52": -0.142543,
-   "vol_3m": 0.208599,
-   "vol_larga": 0.20804
+   "vol_3m": 0.208547,
+   "vol_larga": 0.207992
   },
   {
    "ticker": "FXI",
@@ -11805,8 +11805,8 @@
    "vol": 0.185424,
    "sobre_ma200": false,
    "dist52": -0.232633,
-   "vol_3m": 0.258167,
-   "vol_larga": 0.26055
+   "vol_3m": 0.25792,
+   "vol_larga": 0.26028
   },
   {
    "ticker": "QQQ",
@@ -11818,8 +11818,8 @@
    "vol": 0.420202,
    "sobre_ma200": false,
    "dist52": -0.168312,
-   "vol_3m": 0.25731,
-   "vol_larga": 0.224671
+   "vol_3m": 0.257302,
+   "vol_larga": 0.224707
   },
   {
    "ticker": "EWJ",
@@ -11831,8 +11831,8 @@
    "vol": 0.291261,
    "sobre_ma200": false,
    "dist52": -0.130487,
-   "vol_3m": 0.206027,
-   "vol_larga": 0.203116
+   "vol_3m": 0.205986,
+   "vol_larga": 0.203155
   },
   {
    "ticker": "ECH",
@@ -11844,8 +11844,8 @@
    "vol": 0.299596,
    "sobre_ma200": false,
    "dist52": -0.252902,
-   "vol_3m": 0.240074,
-   "vol_larga": 0.227608
+   "vol_3m": 0.241924,
+   "vol_larga": 0.228238
   },
   {
    "ticker": "XLE",
@@ -11857,8 +11857,8 @@
    "vol": 0.248485,
    "sobre_ma200": false,
    "dist52": -0.167666,
-   "vol_3m": 0.220936,
-   "vol_larga": 0.216918
+   "vol_3m": 0.220993,
+   "vol_larga": 0.217005
   },
   {
    "ticker": "VWO",
@@ -11870,8 +11870,8 @@
    "vol": 0.337752,
    "sobre_ma200": false,
    "dist52": -0.14502,
-   "vol_3m": 0.190516,
-   "vol_larga": 0.180684
+   "vol_3m": 0.190599,
+   "vol_larga": 0.180819
   },
   {
    "ticker": "MCHI",
@@ -11883,8 +11883,8 @@
    "vol": 0.221899,
    "sobre_ma200": false,
    "dist52": -0.266569,
-   "vol_3m": 0.24317,
-   "vol_larga": 0.253793
+   "vol_3m": 0.242965,
+   "vol_larga": 0.253477
   },
   {
    "ticker": "GLD",
@@ -11896,8 +11896,8 @@
    "vol": 0.32764,
    "sobre_ma200": false,
    "dist52": -0.323735,
-   "vol_3m": 0.316997,
-   "vol_larga": 0.304101
+   "vol_3m": 0.315979,
+   "vol_larga": 0.301349
   },
   {
    "ticker": "XLK",
@@ -11909,8 +11909,8 @@
    "vol": 0.537194,
    "sobre_ma200": false,
    "dist52": -0.241634,
-   "vol_3m": 0.356958,
-   "vol_larga": 0.295258
+   "vol_3m": 0.357455,
+   "vol_larga": 0.295572
   },
   {
    "ticker": "EWY",
@@ -11922,8 +11922,8 @@
    "vol": 0.712729,
    "sobre_ma200": false,
    "dist52": -0.363732,
-   "vol_3m": 0.664282,
-   "vol_larga": 0.828542
+   "vol_3m": 0.666321,
+   "vol_larga": 0.870202
   },
   {
    "ticker": "EWZ",
@@ -11948,8 +11948,8 @@
    "vol": 0.873996,
    "sobre_ma200": false,
    "dist52": -0.379767,
-   "vol_3m": 0.537059,
-   "vol_larga": 0.428872
+   "vol_3m": 0.536894,
+   "vol_larga": 0.4289
   },
   {
    "ticker": "EWT",
@@ -11961,8 +11961,8 @@
    "vol": 0.953842,
    "sobre_ma200": false,
    "dist52": -0.317203,
-   "vol_3m": 0.58561,
-   "vol_larga": 0.392771
+   "vol_3m": 0.586241,
+   "vol_larga": 0.393259
   }
  ]
 }
