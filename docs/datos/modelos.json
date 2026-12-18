@@ -5,208 +5,208 @@
    "lags": [
     {
      "k": 0,
-     "efecto": 0.276718,
-     "p": 0.649708
+     "efecto": 0.277307,
+     "p": 0.649019
     },
     {
      "k": 1,
-     "efecto": -0.301337,
-     "p": 0.622148
+     "efecto": -0.303621,
+     "p": 0.619482
     },
     {
      "k": 2,
-     "efecto": 0.852032,
-     "p": 0.158045
+     "efecto": 0.849605,
+     "p": 0.159063
     },
     {
      "k": 3,
-     "efecto": 0.369874,
-     "p": 0.508339
+     "efecto": 0.371097,
+     "p": 0.507158
     },
     {
      "k": 4,
-     "efecto": -0.740694,
-     "p": 0.222298
+     "efecto": -0.735736,
+     "p": 0.225317
     },
     {
      "k": 5,
-     "efecto": 0.57481,
-     "p": 0.329121
+     "efecto": 0.577483,
+     "p": 0.328204
     },
     {
      "k": 6,
-     "efecto": 0.581502,
-     "p": 0.369032
+     "efecto": 0.583084,
+     "p": 0.367636
     },
     {
      "k": 7,
-     "efecto": 1.085067,
-     "p": 0.043369
+     "efecto": 1.083525,
+     "p": 0.043711
     },
     {
      "k": 8,
-     "efecto": 0.500042,
-     "p": 0.365505
+     "efecto": 0.493928,
+     "p": 0.3714
     },
     {
      "k": 9,
-     "efecto": 0.483577,
-     "p": 0.399628
+     "efecto": 0.483623,
+     "p": 0.399603
     },
     {
      "k": 10,
-     "efecto": -0.14499,
-     "p": 0.80427
+     "efecto": -0.148861,
+     "p": 0.79915
     },
     {
      "k": 11,
-     "efecto": 0.197301,
-     "p": 0.721102
+     "efecto": 0.200585,
+     "p": 0.717089
     },
     {
      "k": 12,
-     "efecto": -0.030442,
-     "p": 0.955368
+     "efecto": -0.027815,
+     "p": 0.959234
     },
     {
      "k": 13,
-     "efecto": 0.184972,
-     "p": 0.752076
+     "efecto": 0.181914,
+     "p": 0.755947
     },
     {
      "k": 14,
-     "efecto": -1.198992,
-     "p": 0.054872
+     "efecto": -1.205722,
+     "p": 0.053568
     },
     {
      "k": 15,
-     "efecto": -0.577983,
-     "p": 0.2774
+     "efecto": -0.575626,
+     "p": 0.279356
     },
     {
      "k": 16,
-     "efecto": -0.58004,
-     "p": 0.266725
+     "efecto": -0.580013,
+     "p": 0.267162
     },
     {
      "k": 17,
-     "efecto": -0.253906,
-     "p": 0.599566
+     "efecto": -0.247199,
+     "p": 0.609199
     },
     {
      "k": 18,
-     "efecto": 0.134735,
-     "p": 0.795426
+     "efecto": 0.138895,
+     "p": 0.789426
     },
     {
      "k": 19,
-     "efecto": -0.654749,
-     "p": 0.198058
+     "efecto": -0.66069,
+     "p": 0.194219
     },
     {
      "k": 20,
-     "efecto": -0.418503,
-     "p": 0.479965
+     "efecto": -0.409009,
+     "p": 0.490126
     },
     {
      "k": 21,
-     "efecto": -0.015946,
-     "p": 0.977216
+     "efecto": -0.025643,
+     "p": 0.963314
     },
     {
      "k": 22,
-     "efecto": 0.431625,
-     "p": 0.39192
+     "efecto": 0.429693,
+     "p": 0.394074
     },
     {
      "k": 23,
-     "efecto": -0.154017,
-     "p": 0.774986
+     "efecto": -0.164734,
+     "p": 0.760299
     },
     {
      "k": 24,
-     "efecto": 0.847264,
-     "p": 0.143226
+     "efecto": 0.851088,
+     "p": 0.143045
     },
     {
      "k": 25,
-     "efecto": -0.209577,
-     "p": 0.721798
+     "efecto": -0.200073,
+     "p": 0.733619
     },
     {
      "k": 26,
-     "efecto": 0.478181,
-     "p": 0.423511
+     "efecto": 0.492509,
+     "p": 0.409293
     },
     {
      "k": 27,
-     "efecto": -0.341647,
-     "p": 0.531847
+     "efecto": -0.337104,
+     "p": 0.538888
     },
     {
      "k": 28,
-     "efecto": -0.320652,
-     "p": 0.563989
+     "efecto": -0.324266,
+     "p": 0.559556
     },
     {
      "k": 29,
-     "efecto": 1.061114,
-     "p": 0.0719
+     "efecto": 1.050567,
+     "p": 0.074566
     },
     {
      "k": 30,
-     "efecto": -0.268818,
-     "p": 0.589241
+     "efecto": -0.273136,
+     "p": 0.583325
     }
    ],
    "tramos": [
     {
      "desde": 0,
      "hasta": 0,
-     "efecto": 0.276718,
-     "p": 0.649708
+     "efecto": 0.277307,
+     "p": 0.649019
     },
     {
      "desde": 1,
      "hasta": 4,
-     "efecto": 0.179875,
-     "p": 0.854741
+     "efecto": 0.181345,
+     "p": 0.85361
     },
     {
      "desde": 5,
      "hasta": 5,
-     "efecto": 0.57481,
-     "p": 0.329121
+     "efecto": 0.577483,
+     "p": 0.328204
     },
     {
      "desde": 6,
      "hasta": 10,
-     "efecto": 2.505199,
-     "p": 0.022632
+     "efecto": 2.4953,
+     "p": 0.02317
     },
     {
      "desde": 11,
      "hasta": 20,
-     "efecto": -3.197608,
-     "p": 0.015212
+     "efecto": -3.184679,
+     "p": 0.015732
     },
     {
      "desde": 21,
      "hasta": 30,
-     "efecto": 1.507527,
-     "p": 0.261009
+     "efecto": 1.498901,
+     "p": 0.264317
     },
     {
      "desde": 0,
      "hasta": 30,
-     "efecto": 1.846521,
-     "p": 0.412273
+     "efecto": 1.845657,
+     "p": 0.412812
     }
    ],
    "n": 1957
   },
-  "fecha": "2026-12-17",
-  "tc": 1009.79,
+  "fecha": "2026-12-18",
+  "tc": 1012.7,
   "fuentes": {
    "tc": "BCCh F073.TCO.PRE.Z.D (dólar observado)",
    "depuc": "BCCh F029.IDIE.IND.TOT.D (Índice diario de incertidumbre económica | IDIE)",
@@ -225,76 +225,76 @@
     "D_lcobre_L1"
    ]
   },
-  "r1m": 0.00861,
+  "r1m": 0.016073,
   "impulsos": {
    "depuc": {
     "nombre": "incertidumbre (DEPUC)",
-    "antes": 154.744965,
+    "antes": 153.368713,
     "ahora": 153.368713,
-    "cambio": -0.008894
+    "cambio": 0.0
    },
    "tasa10": {
     "nombre": "tasa a 10 años",
-    "antes": 6.05,
+    "antes": 6.04,
     "ahora": 6.02,
-    "cambio": -0.03
+    "cambio": -0.02
    },
    "cobre": {
     "nombre": "cobre",
-    "antes": 5.4986,
-    "ahora": 5.236,
-    "cambio": -0.047758
+    "antes": 5.5832,
+    "ahora": 5.245,
+    "cambio": -0.060575
    },
-   "empuje_exogenas_20d": -0.022523,
-   "empuje_inercia_20d": 2.585096
+   "empuje_exogenas_20d": -0.020902,
+   "empuje_inercia_20d": 4.95717
   },
   "pronostico": [
    {
     "h": 5,
-    "varx": 1009.938583,
-    "lo80": 988.409258,
-    "hi80": 1031.936856
+    "varx": 1015.186359,
+    "lo80": 994.109704,
+    "hi80": 1036.709871
    },
    {
     "h": 20,
-    "varx": 1012.352573,
-    "lo80": 969.193767,
-    "hi80": 1057.433268
+    "varx": 1017.636269,
+    "lo80": 975.199249,
+    "hi80": 1061.919988
    }
   ],
   "garch": {
-   "vol_hoy": 0.107497,
-   "vol_larga": 0.128396,
-   "alfa": 0.066062,
-   "beta": 0.913107
+   "vol_hoy": 0.118928,
+   "vol_larga": 0.128314,
+   "alfa": 0.066082,
+   "beta": 0.913192
   },
   "garch_x": {
-   "gamma": 0.008598,
-   "alfa": 0.054372,
-   "beta": 0.924044,
-   "lr": 2.53974,
-   "p": 0.055507,
+   "gamma": 0.008467,
+   "alfa": 0.054169,
+   "beta": 0.92439,
+   "lr": 2.47489,
+   "p": 0.057839,
    "mejora": false
   },
   "efectos": {
-   "depuc_sube_10": 0.784045,
-   "cobre_baja_10": 1.267591
+   "depuc_sube_10": 0.780568,
+   "cobre_baja_10": 1.282327
   },
   "coeficientes": {
    "D_ldepuc_L5": {
-    "coef": 7.135472,
-    "p": 0.212894
+    "coef": 7.112493,
+    "p": 0.214409
    },
    "D_lcobre_L1": {
-    "coef": -10.356955,
-    "p": 0.395556
+    "coef": -10.487019,
+    "p": 0.38963
    },
    "L1.D_tc": {
-    "coef": 0.173667,
+    "coef": 0.172969,
     "p": 0.0
    },
    "L1.D_tasa": {
-    "coef": 13.547059,
+    "coef": 13.554786,
     "p": 0.0
    }
   },
@@ -323,26 +323,26 @@
    },
    "vivo": {
     "5": {
-     "n": 2,
-     "rmse_varx": 11.385071,
-     "rmse_rw": 10.795418,
-     "ratio": 1.054621,
-     "pct_mas_cerca": 0.5,
-     "direccion": 0.5,
+     "n": 3,
+     "rmse_varx": 13.908823,
+     "rmse_rw": 12.932056,
+     "ratio": 1.075531,
+     "pct_mas_cerca": 0.333333,
+     "direccion": 0.333333,
      "cobertura80": 1.0,
      "dm_p": null
     }
    },
    "todas": {
     "5": {
-     "n": 62,
-     "rmse_varx": 13.636103,
-     "rmse_rw": 13.806944,
-     "ratio": 0.987626,
-     "pct_mas_cerca": 0.564516,
-     "direccion": 0.580645,
-     "cobertura80": 0.83871,
-     "dm_p": 0.132833
+     "n": 63,
+     "rmse_varx": 13.714557,
+     "rmse_rw": 13.851707,
+     "ratio": 0.990099,
+     "pct_mas_cerca": 0.555556,
+     "direccion": 0.571429,
+     "cobertura80": 0.84127,
+     "dm_p": 0.190652
     },
     "20": {
      "n": 58,
@@ -357,10 +357,6 @@
    }
   },
   "serie": [
-   {
-    "f": "2025-12-03",
-    "tc": 925.37
-   },
    {
     "f": "2025-12-04",
     "tc": 919.46
@@ -1396,105 +1392,109 @@
    {
     "f": "2026-12-17",
     "tc": 1009.79
+   },
+   {
+    "f": "2026-12-18",
+    "tc": 1012.7
    }
   ]
  },
  "contagio": {
   "^BSESN": {
    "nombre": "India (Sensex)",
-   "b": 0.239978,
+   "b": 0.240552,
    "p": 0.0,
-   "a": -0.071477,
-   "r2": 0.081574,
-   "n": 1230,
-   "acierto_direccion": 0.531707,
+   "a": -0.069365,
+   "r2": 0.081885,
+   "n": 1229,
+   "acierto_direccion": 0.526829,
    "acierto_base": 0.491057,
-   "mejora_error": 0.009955,
+   "mejora_error": 0.010092,
    "tras_caida_ny": -0.613689,
    "n_caidas": 86,
-   "pronostico_manana": 0.388777,
-   "ny_ultimo": 1.16273,
-   "fecha_ny": "2026-12-16"
+   "pronostico_manana": 0.862081,
+   "ny_ultimo": 3.140828,
+   "fecha_ny": "2026-12-17"
   },
   "^HSI": {
    "nombre": "Hong Kong (Hang Seng)",
-   "b": 0.420791,
+   "b": 0.421639,
    "p": 0.0,
-   "a": -0.0142,
-   "r2": 0.082393,
-   "n": 1227,
-   "acierto_direccion": 0.581433,
-   "acierto_base": 0.480456,
-   "mejora_error": 0.061047,
+   "a": -0.01342,
+   "r2": 0.083175,
+   "n": 1226,
+   "acierto_direccion": 0.582382,
+   "acierto_base": 0.474715,
+   "mejora_error": 0.061763,
    "tras_caida_ny": -0.867953,
    "n_caidas": 85,
-   "pronostico_manana": 0.475959,
-   "ny_ultimo": 1.16273,
-   "fecha_ny": "2026-12-16"
+   "pronostico_manana": 1.293865,
+   "ny_ultimo": 3.140828,
+   "fecha_ny": "2026-12-17"
   },
   "^KS11": {
    "nombre": "Corea (KOSPI)",
-   "b": 0.660269,
+   "b": 0.66065,
    "p": 0.0,
-   "a": -0.110178,
-   "r2": 0.135341,
-   "n": 1219,
-   "acierto_direccion": 0.627869,
-   "acierto_base": 0.552459,
-   "mejora_error": 0.112037,
+   "a": -0.109928,
+   "r2": 0.136073,
+   "n": 1218,
+   "acierto_direccion": 0.625616,
+   "acierto_base": 0.551724,
+   "mejora_error": 0.112674,
    "tras_caida_ny": -1.434795,
    "n_caidas": 84,
-   "pronostico_manana": 0.607488,
-   "ny_ultimo": 1.16273,
-   "fecha_ny": "2026-12-16"
+   "pronostico_manana": 1.856595,
+   "ny_ultimo": 3.140828,
+   "fecha_ny": "2026-12-17"
   },
   "^N225": {
    "nombre": "Japón (Nikkei)",
-   "b": 0.701783,
+   "b": 0.706287,
    "p": 0.0,
-   "a": -0.140221,
-   "r2": 0.252558,
-   "n": 1219,
-   "acierto_direccion": 0.632787,
-   "acierto_base": 0.536066,
-   "mejora_error": 0.214169,
+   "a": -0.138608,
+   "r2": 0.256274,
+   "n": 1218,
+   "acierto_direccion": 0.633826,
+   "acierto_base": 0.535304,
+   "mejora_error": 0.217536,
    "tras_caida_ny": -1.60878,
    "n_caidas": 81,
-   "pronostico_manana": 0.504486,
-   "ny_ultimo": 1.16273,
-   "fecha_ny": "2026-12-16"
+   "pronostico_manana": 1.692808,
+   "ny_ultimo": 3.140828,
+   "fecha_ny": "2026-12-17"
   },
   "^STOXX50E": {
    "nombre": "Europa (Euro Stoxx 50)",
-   "b": 0.320428,
+   "b": 0.32125,
    "p": 0.0,
-   "a": -0.187254,
-   "r2": 0.081197,
-   "n": 1254,
+   "a": -0.186083,
+   "r2": 0.081624,
+   "n": 1253,
    "acierto_direccion": 0.545455,
    "acierto_base": 0.515152,
-   "mejora_error": 0.099311,
+   "mejora_error": 0.099445,
    "tras_caida_ny": -0.711368,
    "n_caidas": 86,
-   "pronostico_manana": 0.58338,
-   "ny_ultimo": 1.16273,
-   "fecha_ny": "2026-12-16"
+   "pronostico_manana": 1.217183,
+   "ny_ultimo": 3.140828,
+   "fecha_ny": "2026-12-17"
   },
   "^TWII": {
    "nombre": "Taiwán (TAIEX)",
-   "b": 0.691808,
+   "b": 0.697464,
    "p": 0.0,
-   "a": -0.04172,
-   "r2": 0.249397,
-   "n": 1210,
-   "acierto_direccion": 0.684298,
+   "a": -0.041392,
+   "r2": 0.253309,
+   "n": 1209,
+   "acierto_direccion": 0.682645,
    "acierto_base": 0.552066,
-   "mejora_error": 0.237222,
+   "mejora_error": 0.241965,
    "tras_caida_ny": -1.472541,
    "n_caidas": 79,
-   "pronostico_manana": 0.705505,
-   "ny_ultimo": 1.16273,
-   "fecha_ny": "2026-12-16"
+   "pronostico_manana": 2.014367,
+   "ny_ultimo": 3.140828,
+   "fecha_ny": "2026-12-17"
   }
  },
  "shock": {
@@ -1503,17 +1503,17 @@
   "1": {
    "tras_caida": -0.000498,
    "pct_sube": 0.463415,
-   "normal": 0.000389
+   "normal": 0.000423
   },
   "5": {
-   "tras_caida": 0.00659,
-   "pct_sube": 0.625,
-   "normal": 0.001904
+   "tras_caida": 0.006948,
+   "pct_sube": 0.634146,
+   "normal": 0.001891
   },
   "20": {
    "tras_caida": 0.01842,
    "pct_sube": 0.684211,
-   "normal": 0.007814
+   "normal": 0.007808
   }
  },
  "contagio_fuente": "indices oficiales (Yahoo)",
