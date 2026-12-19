@@ -109,6 +109,7 @@ HOC,Hochschild Mining,Basic Resources
 BOWL,Hollywood Bowl Group,Travel and leisure
 HTG,Hunting,"Oil, Gas and Coal"
 ICGT,ICG Enterprise Trust,Investment Trusts
+IGG,IG Group,Investment Banking and Brokerage Services
 INCH,Inchcape,Retailers
 IHP,IntegraFin Holdings,Financial Services
 INPP,International Public Partnerships,Financial Services
@@ -167,7 +168,6 @@ PAF,Pan African Resources,Precious Metals and Mining
 PINT,Pantheon Infrastructure,Investment Trusts
 PIN,Pantheon International,Equity Investments
 PAG,Paragon Banking Group,Financial Services
-PEY,Partners Group Private Equity,Investment Trusts
 PPET,Patria Private Equity Trust,Financial Services
 PNN,Pennon Group,"Gas, Water & Multiutilities"
 PSN,Persimmon,Household goods & home construction
@@ -203,10 +203,10 @@ ATR,Schroder Asian Total Return Investment Company,Investment Trusts
 SDP,Schroder AsiaPacific Fund,Investment Trusts
 SOI,Schroder Oriental Income Fund,Financial Services
 SAIN,Scottish American Investment Company,Investment Trusts
-SEIT,SDCL Efficiency Income Trust,Energy
 SEQI,Sequoia Economic Infrastructure Income Fund,Financial Services
 SSIT,Seraphim Space Investment Trust,Investment Trusts
 SRP,Serco,Support Services
+SER,Serica Energy,Non-Renewable Energy
 SHC,Shaftesbury Capital,Real Estate Investment Trusts
 SHAW,Shawbrook Bank,Banking
 SRE,Sirius Real Estate,Real Estate
@@ -221,6 +221,7 @@ TBCG,TBC Bank,Banks
 TEP,Telecom Plus,Telecomms
 TMPL,Temple Bar Investment Trust,Collective Investments
 TEM,Templeton Emerging Markets Investment Trust,Investment Trusts
+TBTG,The Beauty Tech Group,"Personal Care, Drug and Grocery Stores"
 TRIG,The Renewables Infrastructure Group,Investment Trusts
 THG,THG,Personal Products
 TCAP,TP ICAP,Support Services
@@ -235,7 +236,6 @@ VSVS,Vesuvius,General Industrials
 VCT,Victrex,Chemicals
 VEIL,Vietnam Enterprise Investments,General Financial
 VOF,VinaCapital Vietnam Opportunity Fund,General Financial
-VTY,Vistry Group,Home Construction
 VLX,Volex,Industrial Goods and Services
 FAN,Volution Group,Construction & Materials
 WOSG,Watches of Switzerland,Personal Goods
