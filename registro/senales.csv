@@ -48856,3 +48856,199 @@ id,fecha,ticker,nombre,tipo,puntaje,cierre_local,moneda,cierre_clp,origen,regist
 2026-12-17|9933.TW|tendencia,2026-12-17,9933.TW,CTCI Corporation,tendencia,86.122,55.4,TWD,1700.06,tardia,2026-12-19 01:43,51.4
 2026-12-17|6285.TW|tendencia,2026-12-17,6285.TW,WNC Corporation,tendencia,85.249,255.5,TWD,7840.55,tardia,2026-12-19 01:43,65.1
 2026-12-17|DEC.PA|tendencia,2026-12-17,DEC.PA,JCDecaux SE,tendencia,83.186,26.38,EUR,28566.6,tardia,2026-12-19 01:43,45.3
+2026-12-18|ITAUCL.SN|chile,2026-12-18,ITAUCL.SN,Banco Itaú Chile,chile,0.857,23891,CLP,23891,tardia,2026-12-22 03:34,62.1
+2026-12-18|ECL.SN|chile,2026-12-18,ECL.SN,Engie Energia Chile S.A.,chile,0.804,2150,CLP,2150,tardia,2026-12-22 03:34,59.2
+2026-12-18|ANDINA-B.SN|chile,2026-12-18,ANDINA-B.SN,Embotelladora Andina B,chile,0.696,4786.5,CLP,4786.5,tardia,2026-12-22 03:34,51.1
+2026-12-18|CHILE.SN|chile,2026-12-18,CHILE.SN,Banco de Chile,chile,0.661,190.51,CLP,190.51,tardia,2026-12-22 03:34,48.8
+2026-12-18|ILC.SN|chile,2026-12-18,ILC.SN,Inversiones La Construcción,chile,0.607,26454,CLP,26454,tardia,2026-12-22 03:34,60.4
+2026-12-18|EMBONOR-B.SN|chile,2026-12-18,EMBONOR-B.SN,Coca-Cola Embonor B,chile,0.571,1765.8,CLP,1765.8,tardia,2026-12-22 03:34,53.4
+2026-12-18|BSANTANDER.SN|chile,2026-12-18,BSANTANDER.SN,Banco Santander Chile,chile,0.554,79.49,CLP,79.49,tardia,2026-12-22 03:34,49.9
+2026-12-18|ENTEL.SN|chile,2026-12-18,ENTEL.SN,Empresa Nacional de Telecomunicaciones S.A.,chile,0.554,5755,CLP,5755,tardia,2026-12-22 03:34,60
+2026-12-18|6285.TW|corto,2026-12-18,6285.TW,WNC Corporation,corto,44.92,252,TWD,7708.72,tardia,2026-12-22 03:34,63.7
+2026-12-18|2049.TW|corto,2026-12-18,2049.TW,Hiwin Technologies Corporation,corto,34.43,348,TWD,10645.4,tardia,2026-12-22 03:34,63.3
+2026-12-18|3661.TW|corto,2026-12-18,3661.TW,"Alchip Technologies, Limited",corto,32.754,4585,TWD,140256,tardia,2026-12-22 03:34,61.7
+2026-12-18|ATEN|corto,2026-12-18,ATEN,"A10 Networks, Inc.",corto,31.143,44.19,USD,44742.4,tardia,2026-12-22 03:34,77.1
+2026-12-18|001450.KS|corto,2026-12-18,001450.KS,"Hyundai Marine & Fire Insurance Co., Ltd.",corto,30.151,43700,KRW,33049.2,tardia,2026-12-22 03:34,65.4
+2026-12-18|CPAY|grandes,2026-12-18,CPAY,Corpay,grandes,0.924,471.49,USD,477384,tardia,2026-12-22 03:34,62.8
+2026-12-18|TENB|grandes,2026-12-18,TENB,"Tenable, Inc.",grandes,0.884,57.18,USD,57894.8,tardia,2026-12-22 03:34,66
+2026-12-18|FTNT|grandes,2026-12-18,FTNT,Fortinet,grandes,0.874,189.82,USD,192193,tardia,2026-12-22 03:34,68.3
+2026-12-18|RXO|grandes,2026-12-18,RXO,"RXO, Inc.",grandes,0.873,29.4,USD,29767.5,tardia,2026-12-22 03:34,56.9
+2026-12-18|NUE|grandes,2026-12-18,NUE,Nucor,grandes,0.853,266.66,USD,269993,tardia,2026-12-22 03:34,56.9
+2026-12-18|TGTX|grandes,2026-12-18,TGTX,"TG Therapeutics, Inc.",grandes,0.849,65.02,USD,65832.7,tardia,2026-12-22 03:34,49.9
+2026-12-18|AMGN|grandes,2026-12-18,AMGN,Amgen,grandes,0.829,475.54,USD,481484,tardia,2026-12-22 03:34,56.1
+2026-12-18|BSE.NS|grandes,2026-12-18,BSE.NS,BSE Limited,grandes,0.826,4317.1,INR,47359.7,tardia,2026-12-22 03:34,67.8
+2026-12-18|LNG|grandes,2026-12-18,LNG,"Cheniere Energy, Inc.",grandes,0.824,306.63,USD,310463,tardia,2026-12-22 03:34,48.9
+2026-12-18|NDSN|grandes,2026-12-18,NDSN,Nordson Corporation,grandes,0.802,324.57,USD,328627,tardia,2026-12-22 03:34,50.3
+2026-12-18|HONASA.NS|lista,2026-12-18,HONASA.NS,Honasa Consumer,lista,0.981,572.3,INR,6278.27,tardia,2026-12-22 03:34,66.8
+2026-12-18|VSTS|lista,2026-12-18,VSTS,Vestis,lista,0.952,16.82,USD,17030.2,tardia,2026-12-22 03:34,61.8
+2026-12-18|BRAV.ST|lista,2026-12-18,BRAV.ST,Bravida Holding AB (publ),lista,0.935,156.7,SEK,15049.2,tardia,2026-12-22 03:34,61.7
+2026-12-18|BBOX.NS|lista,2026-12-18,BBOX.NS,Black Box Ltd,lista,0.926,1101.55,INR,12084.3,tardia,2026-12-22 03:34,65.5
+2026-12-18|CPAY|lista,2026-12-18,CPAY,Corpay,lista,0.911,471.49,USD,477384,tardia,2026-12-22 03:34,62.8
+2026-12-18|VAC|lista,2026-12-18,VAC,Marriott Vacations Worldwide,lista,0.898,123.74,USD,125287,tardia,2026-12-22 03:34,59.7
+2026-12-18|CHEF|lista,2026-12-18,CHEF,"Chefs' Warehouse, Inc.",lista,0.89,118,USD,119475,tardia,2026-12-22 03:34,69.7
+2026-12-18|CON|lista,2026-12-18,CON,"Concentra Group Holdings Parent, Inc.",lista,0.89,44.64,USD,45198,tardia,2026-12-22 03:34,61.4
+2026-12-18|DSFIR.AS|lista,2026-12-18,DSFIR.AS,DSM-Firmenich AG,lista,0.888,116.75,EUR,126846,tardia,2026-12-22 03:34,68.3
+2026-12-18|TENB|lista,2026-12-18,TENB,"Tenable, Inc.",lista,0.887,57.18,USD,57894.8,tardia,2026-12-22 03:34,66
+2026-12-18|HONASA.NS|mercado,2026-12-18,HONASA.NS,Honasa Consumer,mercado,0.981,572.3,INR,6278.27,tardia,2026-12-22 03:34,66.8
+2026-12-18|BBOX.NS|mercado,2026-12-18,BBOX.NS,Black Box Ltd,mercado,0.926,1101.55,INR,12084.3,tardia,2026-12-22 03:34,65.5
+2026-12-18|SANSERA.NS|mercado,2026-12-18,SANSERA.NS,Sansera Engineer,mercado,0.921,5263.6,INR,57743,tardia,2026-12-22 03:34,63.6
+2026-12-18|VSTS|mercado,2026-12-18,VSTS,Vestis,mercado,0.952,16.82,USD,17030.2,tardia,2026-12-22 03:34,61.8
+2026-12-18|CPAY|mercado,2026-12-18,CPAY,Corpay,mercado,0.911,471.49,USD,477384,tardia,2026-12-22 03:34,62.8
+2026-12-18|VAC|mercado,2026-12-18,VAC,Marriott Vacations Worldwide,mercado,0.898,123.74,USD,125287,tardia,2026-12-22 03:34,59.7
+2026-12-18|BRAV.ST|mercado,2026-12-18,BRAV.ST,Bravida Holding AB (publ),mercado,0.935,156.7,SEK,15049.2,tardia,2026-12-22 03:34,61.7
+2026-12-18|DSFIR.AS|mercado,2026-12-18,DSFIR.AS,DSM-Firmenich AG,mercado,0.888,116.75,EUR,126846,tardia,2026-12-22 03:34,68.3
+2026-12-18|VPK.AS|mercado,2026-12-18,VPK.AS,Koninklijke Vopak N.V.,mercado,0.885,59.1,EUR,64210.9,tardia,2026-12-22 03:34,67.2
+2026-12-18|3328.HK|mercado,2026-12-18,3328.HK,"Bank of Communications Co., Ltd.",mercado,0.752,8.32,HKD,1075.29,tardia,2026-12-22 03:34,48
+2026-12-18|0939.HK|mercado,2026-12-18,0939.HK,China Construction Bank,mercado,0.717,10.04,HKD,1297.58,tardia,2026-12-22 03:34,55.2
+2026-12-18|2319.HK|mercado,2026-12-18,2319.HK,China Mengniu Dairy Company Limited,mercado,0.685,22.18,HKD,2866.57,tardia,2026-12-22 03:34,52.1
+2026-12-18|2466.TW|mercado,2026-12-18,2466.TW,Cosmo Electronics Corporation,mercado,0.723,405,TWD,12389,tardia,2026-12-22 03:34,55.1
+2026-12-18|2618.TW|mercado,2026-12-18,2618.TW,EVA Airways Corp.,mercado,0.656,45.05,TWD,1378.09,tardia,2026-12-22 03:34,50.3
+2026-12-18|9933.TW|mercado,2026-12-18,9933.TW,CTCI Corporation,mercado,0.586,56.9,TWD,1740.58,tardia,2026-12-22 03:34,54.1
+2026-12-18|192820.KS|mercado,2026-12-18,192820.KS,"Cosmax, Inc.",mercado,0.696,348000,KRW,263183,tardia,2026-12-22 03:34,64.6
+2026-12-18|003490.KS|mercado,2026-12-18,003490.KS,"Korean Airlines Co.,Ltd.",mercado,0.605,29500,KRW,22310.1,tardia,2026-12-22 03:34,44
+2026-12-18|086450.KQ|mercado,2026-12-18,086450.KQ,"DongKook Pharmaceutical Co., Ltd.",mercado,0.398,26700,KRW,20192.5,tardia,2026-12-22 03:34,53.2
+2026-12-18|6532.T|mercado,2026-12-18,6532.T,"Baycurrent, Inc.",mercado,0.639,14850,JPY,93102.1,tardia,2026-12-22 03:34,64.6
+2026-12-18|7552.T|mercado,2026-12-18,7552.T,Happinet Corporation,mercado,0.602,6640,JPY,41629.5,tardia,2026-12-22 03:34,51.2
+2026-12-18|7832.T|mercado,2026-12-18,7832.T,BANDAI NAMCO Holdings Inc.,mercado,0.585,7162,JPY,44902.2,tardia,2026-12-22 03:34,54.7
+2026-12-18|9921.TW|ola_hoy,2026-12-18,9921.TW,"Giant Manufacturing Co., Ltd.",ola_hoy,28.128,93.3,TWD,2854.06,tardia,2026-12-22 03:34,68.6
+2026-12-18|ANT|ola_hoy,2026-12-18,ANT,"Anthropic, PBC Class A Common Stock",ola_hoy,25.907,155.07,USD,157008,tardia,2026-12-22 03:34,59.1
+2026-12-18|7750.TW|ola_hoy,2026-12-18,7750.TW,"Syntec Technology Co., Ltd.",ola_hoy,24.375,1630,TWD,49861.9,tardia,2026-12-22 03:34,62.3
+2026-12-18|DAN|ola_hoy,2026-12-18,DAN,Dana Incorporated,ola_hoy,23.994,20.95,USD,21211.9,tardia,2026-12-22 03:34,48.3
+2026-12-18|BSE.NS|ola_hoy,2026-12-18,BSE.NS,BSE Limited,ola_hoy,21.661,4317.1,INR,47359.7,tardia,2026-12-22 03:34,67.8
+2026-12-18|ATEN|ola_hoy,2026-12-18,ATEN,"A10 Networks, Inc.",ola_hoy,21.461,44.19,USD,44742.4,tardia,2026-12-22 03:34,77.1
+2026-12-18|2395.TW|ola_hoy,2026-12-18,2395.TW,"Advantech Co., Ltd.",ola_hoy,21.453,776,TWD,23737.9,tardia,2026-12-22 03:34,69.8
+2026-12-18|2464.TW|ola_hoy,2026-12-18,2464.TW,Mirle Automation Corporation,ola_hoy,21.151,198.5,TWD,6072.14,tardia,2026-12-22 03:34,63.9
+2026-12-18|2049.TW|ola_hoy,2026-12-18,2049.TW,Hiwin Technologies Corporation,ola_hoy,20.818,348,TWD,10645.4,tardia,2026-12-22 03:34,63.3
+2026-12-18|6414.TW|ola_hoy,2026-12-18,6414.TW,Ennoconn Corporation,ola_hoy,20.234,341.5,TWD,10446.5,tardia,2026-12-22 03:34,57.6
+2026-12-18|1795.TW|ola_semana,2026-12-18,1795.TW,"Lotus Pharmaceutical Co., Ltd.",ola_semana,64.681,176.5,TWD,5399.16,tardia,2026-12-22 03:34,73.9
+2026-12-18|053800.KQ|ola_semana,2026-12-18,053800.KQ,"AhnLab, Inc.",ola_semana,60.183,325000,KRW,245789,tardia,2026-12-22 03:34,80
+2026-12-18|1519.TW|ola_semana,2026-12-18,1519.TW,"Fortune Electric Co., Ltd.",ola_semana,35.847,617,TWD,18874.1,tardia,2026-12-22 03:34,64.7
+2026-12-18|8033.TW|ola_semana,2026-12-18,8033.TW,Thunder Tiger,ola_semana,35.78,128.5,TWD,3930.83,tardia,2026-12-22 03:34,53.1
+2026-12-18|6285.TW|ola_semana,2026-12-18,6285.TW,WNC Corporation,ola_semana,35.179,252,TWD,7708.72,tardia,2026-12-22 03:34,63.7
+2026-12-18|347850.KQ|ola_semana,2026-12-18,347850.KQ,D&D Pharmatech Inc.,ola_semana,35.068,39650,KRW,29986.3,tardia,2026-12-22 03:34,53
+2026-12-18|4576.TW|ola_semana,2026-12-18,4576.TW,Hiwin Mikrosystem Corporation,ola_semana,32.406,288,TWD,8809.96,tardia,2026-12-22 03:34,68.6
+2026-12-18|9880.HK|ola_semana,2026-12-18,9880.HK,Ubtech Robotics Corp Ltd,ola_semana,31.293,79,HKD,10210,tardia,2026-12-22 03:34,65.9
+2026-12-18|3036.TW|ola_semana,2026-12-18,3036.TW,"WT Microelectronics Co., Ltd.",ola_semana,30.886,194,TWD,5934.49,tardia,2026-12-22 03:34,61.4
+2026-12-18|2395.TW|ola_semana,2026-12-18,2395.TW,"Advantech Co., Ltd.",ola_semana,30.733,776,TWD,23737.9,tardia,2026-12-22 03:34,69.8
+2026-12-18|YUM|pre_ola,2026-12-18,YUM,Yum! Brands,pre_ola,6.169,165.65,USD,167721,tardia,2026-12-22 03:34,53.5
+2026-12-18|GIVN.SW|pre_ola,2026-12-18,GIVN.SW,Givaudan SA,pre_ola,6.161,4220,CHF,4.92945e+06,tardia,2026-12-22 03:34,57
+2026-12-18|CARL-B.CO|pre_ola,2026-12-18,CARL-B.CO,Carlsberg A/S,pre_ola,6.151,1029,DKK,149571,tardia,2026-12-22 03:34,59.8
+2026-12-18|ADEN.SW|pre_ola,2026-12-18,ADEN.SW,Adecco Group AG,pre_ola,6.145,26.52,CHF,30978.5,tardia,2026-12-22 03:34,64
+2026-12-18|PG|pre_ola,2026-12-18,PG,Procter & Gamble,pre_ola,6.145,174.28,USD,176458,tardia,2026-12-22 03:34,59.1
+2026-12-18|IDXX|pre_ola,2026-12-18,IDXX,Idexx Laboratories,pre_ola,6.144,710.73,USD,719614,tardia,2026-12-22 03:34,58
+2026-12-18|CCI|pre_ola,2026-12-18,CCI,Crown Castle,pre_ola,6.134,90.03,USD,91155.4,tardia,2026-12-22 03:34,66.6
+2026-12-18|SCR.PA|pre_ola,2026-12-18,SCR.PA,SCOR SE,pre_ola,5.712,38.12,EUR,41416.6,tardia,2026-12-22 03:34,66.5
+2026-12-18|RDN|pre_ola,2026-12-18,RDN,"Radian Group, Inc.",pre_ola,5.7,36.46,USD,36915.7,tardia,2026-12-22 03:34,53.7
+2026-12-18|WWH.L|pre_ola,2026-12-18,WWH.L,Worldwide Healthcare Trust,pre_ola,5.694,404,GBP,5232.69,tardia,2026-12-22 03:34,55.8
+2026-12-18|TDY|preola_aprendida,2026-12-18,TDY,Teledyne Technologies,preola_aprendida,0.538,665.99,USD,674315,tardia,2026-12-22 03:34,56.4
+2026-12-18|TEL|preola_aprendida,2026-12-18,TEL,TE Connectivity,preola_aprendida,0.538,214.4,USD,217080,tardia,2026-12-22 03:34,53.7
+2026-12-18|DOCU|preola_aprendida,2026-12-18,DOCU,Docusign,preola_aprendida,0.538,80.64,USD,81648,tardia,2026-12-22 03:34,50.3
+2026-12-18|DXC|preola_aprendida,2026-12-18,DXC,DXC Technology,preola_aprendida,0.538,14.84,USD,15025.5,tardia,2026-12-22 03:34,52.8
+2026-12-18|ITRI|preola_aprendida,2026-12-18,ITRI,"Itron, Inc.",preola_aprendida,0.538,101.78,USD,103052,tardia,2026-12-22 03:34,54.7
+2026-12-18|BBOX.NS|recomendada,2026-12-18,BBOX.NS,Black Box Ltd,recomendada,0.926,1101.55,INR,12084.3,tardia,2026-12-22 03:34,65.5
+2026-12-18|CON|recomendada,2026-12-18,CON,"Concentra Group Holdings Parent, Inc.",recomendada,0.89,44.64,USD,45198,tardia,2026-12-22 03:34,61.4
+2026-12-18|TENB|recomendada,2026-12-18,TENB,"Tenable, Inc.",recomendada,0.887,57.18,USD,57894.8,tardia,2026-12-22 03:34,66
+2026-12-18|AMD|tendencia,2026-12-18,AMD,Advanced Micro Devices,tendencia,167.599,512.84,USD,519251,tardia,2026-12-22 03:34,57.6
+2026-12-18|PBF|tendencia,2026-12-18,PBF,PBF Energy,tendencia,139.913,60.17,USD,60922.1,tardia,2026-12-22 03:34,47.3
+2026-12-18|SAGA.L|tendencia,2026-12-18,SAGA.L,Saga,tendencia,139.891,940,GBP,12175.1,tardia,2026-12-22 03:34,56.9
+2026-12-18|LAURUSLABS.NS|tendencia,2026-12-18,LAURUSLABS.NS,Laurus Labs Limited,tendencia,130.278,2719.7,INR,29835.8,tardia,2026-12-22 03:34,60.6
+2026-12-18|SYRMA.NS|tendencia,2026-12-18,SYRMA.NS,Syrma Sgs Techno,tendencia,105.8,1708.5,INR,18742.7,tardia,2026-12-22 03:34,63.3
+2026-12-18|DINO|tendencia,2026-12-18,DINO,HF Sinclair,tendencia,96.552,86.88,USD,87966,tardia,2026-12-22 03:34,42.7
+2026-12-18|PSX|tendencia,2026-12-18,PSX,Phillips 66,tendencia,90.345,246.47,USD,249551,tardia,2026-12-22 03:34,49.6
+2026-12-18|FIA1S.HE|tendencia,2026-12-18,FIA1S.HE,Finnair Oyj,tendencia,82.458,5.98,EUR,6497.14,tardia,2026-12-22 03:34,62.2
+2026-12-21|ITAUCL.SN|chile,2026-12-21,ITAUCL.SN,Banco Itaú Chile,chile,0.857,23891,CLP,23891,vivo,2026-12-22 03:34,62.1
+2026-12-21|ECL.SN|chile,2026-12-21,ECL.SN,Engie Energia Chile S.A.,chile,0.804,2150,CLP,2150,vivo,2026-12-22 03:34,59.2
+2026-12-21|ANDINA-B.SN|chile,2026-12-21,ANDINA-B.SN,Embotelladora Andina B,chile,0.679,4786.5,CLP,4786.5,vivo,2026-12-22 03:34,51.1
+2026-12-21|CHILE.SN|chile,2026-12-21,CHILE.SN,Banco de Chile,chile,0.661,190.51,CLP,190.51,vivo,2026-12-22 03:34,48.8
+2026-12-21|ILC.SN|chile,2026-12-21,ILC.SN,Inversiones La Construcción,chile,0.607,26454,CLP,26454,vivo,2026-12-22 03:34,60.4
+2026-12-21|BSANTANDER.SN|chile,2026-12-21,BSANTANDER.SN,Banco Santander Chile,chile,0.554,79.49,CLP,79.49,vivo,2026-12-22 03:34,49.9
+2026-12-21|ENTEL.SN|chile,2026-12-21,ENTEL.SN,Empresa Nacional de Telecomunicaciones S.A.,chile,0.554,5755,CLP,5755,vivo,2026-12-22 03:34,60
+2026-12-21|EMBONOR-B.SN|chile,2026-12-21,EMBONOR-B.SN,Coca-Cola Embonor B,chile,0.536,1765.8,CLP,1765.8,vivo,2026-12-22 03:34,53.4
+2026-12-21|2451.TW|corto,2026-12-21,2451.TW,"Transcend Information, Inc.",corto,47.682,280.5,TWD,8368.34,tardia,2026-12-22 03:34,64.8
+2026-12-21|WOR|corto,2026-12-21,WOR,Worthington Enterprises,corto,41.771,66.61,USD,65784.5,vivo,2026-12-22 03:34,67
+2026-12-21|8996.TW|corto,2026-12-21,8996.TW,"Kaori Heat Treatment Co., Ltd.",corto,33.67,1395,TWD,41617.9,tardia,2026-12-22 03:34,58.7
+2026-12-21|2379.TW|corto,2026-12-21,2379.TW,Realtek Semiconductor Corp.,corto,32.816,773,TWD,23061.4,tardia,2026-12-22 03:34,60.5
+2026-12-21|EXTR|corto,2026-12-21,EXTR,"Extreme Networks, Inc.",corto,32.774,33.15,USD,32739.2,vivo,2026-12-22 03:34,70
+2026-12-21|LNG|grandes,2026-12-21,LNG,"Cheniere Energy, Inc.",grandes,0.887,315.28,USD,311373,vivo,2026-12-22 03:34,55.1
+2026-12-21|NUE|grandes,2026-12-21,NUE,Nucor,grandes,0.869,265.7,USD,262407,vivo,2026-12-22 03:34,56.2
+2026-12-21|CPAY|grandes,2026-12-21,CPAY,Corpay,grandes,0.866,458.63,USD,452946,vivo,2026-12-22 03:34,55
+2026-12-21|TGTX|grandes,2026-12-21,TGTX,"TG Therapeutics, Inc.",grandes,0.839,65.225,USD,64416.7,vivo,2026-12-22 03:34,50.4
+2026-12-21|RXO|grandes,2026-12-21,RXO,"RXO, Inc.",grandes,0.832,29.48,USD,29114.7,vivo,2026-12-22 03:34,57.8
+2026-12-21|BSE.NS|grandes,2026-12-21,BSE.NS,BSE Limited,grandes,0.819,4288,INR,45880,vivo,2026-12-22 03:34,65.9
+2026-12-21|NDSN|grandes,2026-12-21,NDSN,Nordson Corporation,grandes,0.816,328.12,USD,324054,vivo,2026-12-22 03:34,52.8
+2026-12-21|BIIB|grandes,2026-12-21,BIIB,Biogen,grandes,0.813,297.38,USD,293695,vivo,2026-12-22 03:34,62.8
+2026-12-21|TENB|grandes,2026-12-21,TENB,"Tenable, Inc.",grandes,0.779,55.64,USD,54950.5,vivo,2026-12-22 03:34,61.6
+2026-12-21|ROIV|grandes,2026-12-21,ROIV,Roivant Sciences Ltd.,grandes,0.774,42,USD,41479.5,vivo,2026-12-22 03:34,47.6
+2026-12-21|HONASA.NS|lista,2026-12-21,HONASA.NS,Honasa Consumer,lista,0.984,572.3,INR,6123.39,vivo,2026-12-22 03:34,66.8
+2026-12-21|BBOX.NS|lista,2026-12-21,BBOX.NS,Black Box Ltd,lista,0.95,1122.6,INR,12011.4,vivo,2026-12-22 03:34,67.2
+2026-12-21|VSTS|lista,2026-12-21,VSTS,Vestis,lista,0.949,16.83,USD,16621.4,vivo,2026-12-22 03:34,61.8
+2026-12-21|DSFIR.AS|lista,2026-12-21,DSFIR.AS,DSM-Firmenich AG,lista,0.903,116.75,EUR,123150,vivo,2026-12-22 03:34,68.3
+2026-12-21|UNFI|lista,2026-12-21,UNFI,United Natural Foods Inc,lista,0.901,55.77,USD,55078.8,vivo,2026-12-22 03:34,61.4
+2026-12-21|CHEF|lista,2026-12-21,CHEF,"Chefs' Warehouse, Inc.",lista,0.892,117.86,USD,116399,vivo,2026-12-22 03:34,69.3
+2026-12-21|CON|lista,2026-12-21,CON,"Concentra Group Holdings Parent, Inc.",lista,0.891,44.54,USD,43988,vivo,2026-12-22 03:34,60.7
+2026-12-21|VPK.AS|lista,2026-12-21,VPK.AS,Koninklijke Vopak N.V.,lista,0.886,59.1,EUR,62339.9,vivo,2026-12-22 03:34,67.2
+2026-12-21|ORNBV.HE|lista,2026-12-21,ORNBV.HE,Orion Oyj,lista,0.886,104.4,EUR,110123,vivo,2026-12-22 03:34,57.2
+2026-12-21|TEN.MI|lista,2026-12-21,TEN.MI,Tenaris,lista,0.884,27.95,EUR,29482.2,vivo,2026-12-22 03:34,62
+2026-12-21|HONASA.NS|mercado,2026-12-21,HONASA.NS,Honasa Consumer,mercado,0.984,572.3,INR,6123.39,vivo,2026-12-22 03:34,66.8
+2026-12-21|BBOX.NS|mercado,2026-12-21,BBOX.NS,Black Box Ltd,mercado,0.95,1122.6,INR,12011.4,vivo,2026-12-22 03:34,67.2
+2026-12-21|SANSERA.NS|mercado,2026-12-21,SANSERA.NS,Sansera Engineer,mercado,0.929,5263.6,INR,56318.5,vivo,2026-12-22 03:34,63.6
+2026-12-21|VSTS|mercado,2026-12-21,VSTS,Vestis,mercado,0.949,16.83,USD,16621.4,vivo,2026-12-22 03:34,61.8
+2026-12-21|UNFI|mercado,2026-12-21,UNFI,United Natural Foods Inc,mercado,0.901,55.77,USD,55078.8,vivo,2026-12-22 03:34,61.4
+2026-12-21|CHEF|mercado,2026-12-21,CHEF,"Chefs' Warehouse, Inc.",mercado,0.892,117.86,USD,116399,vivo,2026-12-22 03:34,69.3
+2026-12-21|DSFIR.AS|mercado,2026-12-21,DSFIR.AS,DSM-Firmenich AG,mercado,0.903,116.75,EUR,123150,vivo,2026-12-22 03:34,68.3
+2026-12-21|VPK.AS|mercado,2026-12-21,VPK.AS,Koninklijke Vopak N.V.,mercado,0.886,59.1,EUR,62339.9,vivo,2026-12-22 03:34,67.2
+2026-12-21|ORNBV.HE|mercado,2026-12-21,ORNBV.HE,Orion Oyj,mercado,0.886,104.4,EUR,110123,vivo,2026-12-22 03:34,57.2
+2026-12-21|2466.TW|mercado,2026-12-21,2466.TW,Cosmo Electronics Corporation,mercado,0.777,414,TWD,12351.1,tardia,2026-12-22 03:34,56.7
+2026-12-21|2618.TW|mercado,2026-12-21,2618.TW,EVA Airways Corp.,mercado,0.758,47.65,TWD,1421.57,tardia,2026-12-22 03:34,57.5
+2026-12-21|2603.TW|mercado,2026-12-21,2603.TW,Evergreen Marine Corporation (Taiwan) Ltd.,mercado,0.597,262,TWD,7816.42,tardia,2026-12-22 03:34,55.7
+2026-12-21|3328.HK|mercado,2026-12-21,3328.HK,"Bank of Communications Co., Ltd.",mercado,0.776,8.425,HKD,1062.06,tardia,2026-12-22 03:34,52.7
+2026-12-21|0939.HK|mercado,2026-12-21,0939.HK,China Construction Bank,mercado,0.69,10.07,HKD,1269.43,tardia,2026-12-22 03:34,56.4
+2026-12-21|0019.HK|mercado,2026-12-21,0019.HK,Swire Pacific Limited,mercado,0.666,101.6,HKD,12807.7,tardia,2026-12-22 03:34,32.8
+2026-12-21|192820.KS|mercado,2026-12-21,192820.KS,"Cosmax, Inc.",mercado,0.675,344500,KRW,253450,tardia,2026-12-22 03:34,62.2
+2026-12-21|003490.KS|mercado,2026-12-21,003490.KS,"Korean Airlines Co.,Ltd.",mercado,0.554,29650,KRW,21813.6,tardia,2026-12-22 03:34,44.8
+2026-12-21|9766.T|mercado,2026-12-21,9766.T,Konami Group Corporation,mercado,0.637,32100,JPY,196067,tardia,2026-12-22 03:34,62.1
+2026-12-21|7832.T|mercado,2026-12-21,7832.T,BANDAI NAMCO Holdings Inc.,mercado,0.611,7275,JPY,44435.6,tardia,2026-12-22 03:34,57.7
+2026-12-21|7552.T|mercado,2026-12-21,7552.T,Happinet Corporation,mercado,0.609,6730,JPY,41106.8,tardia,2026-12-22 03:34,53.6
+2026-12-21|BELRISE.NS|ola_hoy,2026-12-21,BELRISE.NS,Belrise Industri,ola_hoy,41.553,279.67,INR,2992.36,vivo,2026-12-22 03:34,80
+2026-12-21|ASTS|ola_hoy,2026-12-21,ASTS,Ast Spacemobile,ola_hoy,39.237,32.83,USD,32423.1,vivo,2026-12-22 03:34,58.8
+2026-12-21|005380.KS|ola_hoy,2026-12-21,005380.KS,Hyundai Motor,ola_hoy,36.44,314000,KRW,231011,tardia,2026-12-22 03:34,68.1
+2026-12-21|AMSF|ola_hoy,2026-12-21,AMSF,"Amerisafe, Inc.",ola_hoy,32.279,19.38,USD,19139.8,vivo,2026-12-22 03:34,61.9
+2026-12-21|9412.T|ola_hoy,2026-12-21,9412.T,SKY Perfect JSAT Corporation,ola_hoy,27.299,2082,JPY,12716.8,tardia,2026-12-22 03:34,74
+2026-12-21|3596.TW|ola_hoy,2026-12-21,3596.TW,Arcadyan Technology Corporation,ola_hoy,24.909,172.5,TWD,5146.3,tardia,2026-12-22 03:34,75.1
+2026-12-21|307950.KS|ola_hoy,2026-12-21,307950.KS,Hyundai Autoever Corporation,ola_hoy,24.273,473500,KRW,348355,tardia,2026-12-22 03:34,71.3
+2026-12-21|4576.TW|ola_hoy,2026-12-21,4576.TW,Hiwin Mikrosystem Corporation,ola_hoy,22.595,311,TWD,9278.26,tardia,2026-12-22 03:34,72.2
+2026-12-21|9868.HK|ola_hoy,2026-12-21,9868.HK,XPeng Inc.,ola_hoy,22.168,39.72,HKD,5007.11,tardia,2026-12-22 03:34,64.1
+2026-12-21|3005.TW|ola_hoy,2026-12-21,3005.TW,Getac Holdings Corporation,ola_hoy,22.131,121,TWD,3609.87,tardia,2026-12-22 03:34,69.2
+2026-12-21|2049.TW|ola_semana,2026-12-21,2049.TW,Hiwin Technologies Corporation,ola_semana,51.74,382.5,TWD,11411.4,tardia,2026-12-22 03:34,69.2
+2026-12-21|ASTS|ola_semana,2026-12-21,ASTS,Ast Spacemobile,ola_semana,46.879,32.83,USD,32423.1,vivo,2026-12-22 03:34,58.8
+2026-12-21|2464.TW|ola_semana,2026-12-21,2464.TW,Mirle Automation Corporation,ola_semana,43.852,195.5,TWD,5832.48,tardia,2026-12-22 03:34,62.4
+2026-12-21|2451.TW|ola_semana,2026-12-21,2451.TW,"Transcend Information, Inc.",ola_semana,40.946,280.5,TWD,8368.34,tardia,2026-12-22 03:34,64.8
+2026-12-21|BELRISE.NS|ola_semana,2026-12-21,BELRISE.NS,Belrise Industri,ola_semana,36.928,279.67,INR,2992.36,vivo,2026-12-22 03:34,80
+2026-12-21|NAVI|ola_semana,2026-12-21,NAVI,Navient,ola_semana,31.489,6.45,USD,6370.07,vivo,2026-12-22 03:34,57.3
+2026-12-21|001450.KS|ola_semana,2026-12-21,001450.KS,"Hyundai Marine & Fire Insurance Co., Ltd.",ola_semana,31.196,44950,KRW,33069.8,tardia,2026-12-22 03:34,67.9
+2026-12-21|IQMX.HE|ola_semana,2026-12-21,IQMX.HE,IQM Quantum Computers Oyj,ola_semana,30.93,12.6,EUR,13290.7,vivo,2026-12-22 03:34,76.2
+2026-12-21|3596.TW|ola_semana,2026-12-21,3596.TW,Arcadyan Technology Corporation,ola_semana,30.757,172.5,TWD,5146.3,tardia,2026-12-22 03:34,75.1
+2026-12-21|ATEN|ola_semana,2026-12-21,ATEN,"A10 Networks, Inc.",ola_semana,30.42,45.69,USD,45123.8,vivo,2026-12-22 03:34,78.9
+2026-12-21|4095.T|pre_ola,2026-12-21,4095.T,Nihon Parker Co,pre_ola,5.686,1802,JPY,11006.6,tardia,2026-12-22 03:34,67.8
+2026-12-21|PBA|pre_ola,2026-12-21,PBA,Pembina Pipeline Corporation,pre_ola,5.657,51.44,USD,50802.5,vivo,2026-12-22 03:34,59.9
+2026-12-21|VCEL|pre_ola,2026-12-21,VCEL,Vericel,pre_ola,5.133,61.59,USD,60826.7,vivo,2026-12-22 03:34,58.7
+2026-12-21|6592.T|pre_ola,2026-12-21,6592.T,"Mabuchi Motor Co., Ltd.",pre_ola,5.131,1862,JPY,11373.1,tardia,2026-12-22 03:34,63.3
+2026-12-21|ZIG.L|pre_ola,2026-12-21,ZIG.L,Zigup,pre_ola,4.784,485,GBP,6123.15,vivo,2026-12-22 03:34,62.2
+2026-12-21|HNI|pre_ola,2026-12-21,HNI,HNI Corporation,pre_ola,4.718,49.98,USD,49360.6,vivo,2026-12-22 03:34,53.7
+2026-12-21|ASTERDM.NS|pre_ola,2026-12-21,ASTERDM.NS,Aster DM Quality Care Limited,pre_ola,4.71,854.55,INR,9143.36,vivo,2026-12-22 03:34,64.8
+2026-12-21|CAMX.ST|pre_ola,2026-12-21,CAMX.ST,Camurus AB (publ),pre_ola,4.7,826,SEK,77446.8,vivo,2026-12-22 03:34,62.4
+2026-12-21|REL.L|pre_ola,2026-12-21,REL.L,RELX,pre_ola,4.698,3252,GBP,41056.7,vivo,2026-12-22 03:34,62.1
+2026-12-21|GXI.DE|pre_ola,2026-12-21,GXI.DE,Gerresheimer,pre_ola,4.688,37.72,EUR,39787.8,vivo,2026-12-22 03:34,67.8
+2026-12-21|PLUS|preola_aprendida,2026-12-21,PLUS,"ePlus, Inc.",preola_aprendida,0.538,102.71,USD,101437,vivo,2026-12-22 03:34,60.2
+2026-12-21|VPK.AS|recomendada,2026-12-21,VPK.AS,Koninklijke Vopak N.V.,recomendada,0.886,59.1,EUR,62339.9,vivo,2026-12-22 03:34,67.2
+2026-12-21|TEN.MI|recomendada,2026-12-21,TEN.MI,Tenaris,recomendada,0.884,27.95,EUR,29482.2,vivo,2026-12-22 03:34,62
+2026-12-21|6672.TW|tendencia,2026-12-21,6672.TW,"Ventec International Group Co.,Ltd.",tendencia,323.324,350,TWD,10441.8,tardia,2026-12-22 03:34,42
+2026-12-21|2454.TW|tendencia,2026-12-21,2454.TW,MediaTek,tendencia,168.646,3830,TWD,114263,tardia,2026-12-22 03:34,52
+2026-12-21|ACHC|tendencia,2026-12-21,ACHC,Acadia Healthcare,tendencia,138.877,36.32,USD,35869.9,vivo,2026-12-22 03:34,55.9
+2026-12-21|OKTA|tendencia,2026-12-21,OKTA,"Okta, Inc.",tendencia,129.247,224.23,USD,221451,vivo,2026-12-22 03:34,58.4
+2026-12-21|181710.KS|tendencia,2026-12-21,181710.KS,NHN Corporation,tendencia,122.938,70800,KRW,52087.7,tardia,2026-12-22 03:34,58.7
+2026-12-21|BME.L|tendencia,2026-12-21,BME.L,B&M,tendencia,110.342,339.8,GBP,4289.99,vivo,2026-12-22 03:34,51.5
+2026-12-21|1326.TW|tendencia,2026-12-21,1326.TW,Formosa Chemicals & Fibre Corporation,tendencia,100.052,59.7,TWD,1781.07,tardia,2026-12-22 03:34,45.4
+2026-12-21|6532.T|tendencia,2026-12-21,6532.T,"Baycurrent, Inc.",tendencia,97.001,15730,JPY,96078.7,tardia,2026-12-22 03:34,71.4
+2026-12-21|REP.MC|tendencia,2026-12-21,REP.MC,"Repsol, S.A.",tendencia,96.26,27.27,EUR,28764.9,vivo,2026-12-22 03:34,44.4
+2026-12-21|PANW|tendencia,2026-12-21,PANW,Palo Alto Networks,tendencia,94.604,493.26,USD,487147,vivo,2026-12-22 03:34,70.9
