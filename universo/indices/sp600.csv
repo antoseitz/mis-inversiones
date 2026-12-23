@@ -5,7 +5,6 @@ AAT,American Assets Trust,Real Estate
 ABCB,Ameris Bancorp,Financials
 ABG,Asbury Automotive Group,Consumer Discretionary
 ABM,"ABM Industries, Inc.",Industrials
-ABR,Arbor Realty Trust,Financials
 ACAD,Acadia Pharmaceuticals,Health Care
 ACHC,Acadia Healthcare,Health Care
 ACIW,ACI Worldwide,Information Technology
@@ -58,6 +57,7 @@ ATEN,"A10 Networks, Inc.",Information Technology
 ATMU,Atmus Filtration Technologies Inc.,Industrials
 AUB,"Atlantic Union Bankshares, Corp.",Financials
 AVA,Avista Corporation,Utilities
+AVPT,AvePoint,Information Technology
 AWI,"Armstrong World Industries, Inc.",Industrials
 AWR,American States Water Company,Utilities
 AX,"Axos Financial, Inc.",Financials
@@ -219,7 +219,6 @@ GBX,"The Greenbrier Companies, Inc.",Industrials
 GEO,"GEO Group, Inc.",Industrials
 GFF,Griffon Corporation,Industrials
 GIII,"G-III Apparel Group, Ltd.",Consumer Discretionary
-GKOS,Glaukos Corp.,Health Care
 GNL,"Global Net Lease, Inc.",Real Estate
 GNW,"Genworth Financial, Inc.",Financials
 GO,Grocery Outlet,Consumer Staples
@@ -255,6 +254,7 @@ HTH,Hilltop Holdings Inc.,Financials
 HTLD,"Heartland Express, Inc.",Industrials
 HTO,H2O America,Utilities
 HUBG,"Hub Group, Inc.",Industrials
+HURN,Huron Consulting Group,Industrials
 HWKN,"Hawkins, Inc.",Materials
 HZO,"MarineMax, Inc.",Consumer Discretionary
 IART,Integra Lifesciences Holdings,Health Care
@@ -263,7 +263,6 @@ ICHR,"Ichor Holdings, Ltd.",Information Technology
 ICUI,ICU Medical,Health Care
 IIPR,"Innovative Industrial Properties, Inc.",Real Estate
 INDB,Independent Bank Corp.,Financials
-INDV,Indivior,Health Care
 INSP,"Inspire Medical Systems, Inc.",Health Care
 INSW,"International Seaways, Inc.",Energy
 INVA,"Innoviva, Inc.",Health Care
@@ -310,6 +309,7 @@ LKQ,LKQ Corporation,Consumer Discretionary
 LMAT,LeMaitre Vascular,Health Care
 LNC,Lincoln Financial,Financials
 LNN,Lindsay Corporation,Materials
+LOAR,"Loar Holdings, Inc.",Industrials
 LPG,Dorian LPG Ltd.,Energy
 LQDA,Liquidia Corporation,Health Care
 LQDT,"Liquidity Services, Inc.",Industrials
@@ -318,7 +318,6 @@ LTC,"LTC Properties, Inc.",Real Estate
 LTH,"Life Time Group Holdings, Inc.",Consumer Discretionary
 LUMN,Lumen Technologies,Communication Services
 LW,Lamb Weston,Consumer Staples
-LXP,Lexington Realty Trust,Real Estate
 LYFT,"Lyft, Inc.",Industrials
 LZ,"LegalZoom.com, Inc.",Industrials
 LZB,"La-Z-Boy, Inc.",Consumer Discretionary
@@ -337,6 +336,7 @@ MD,Pediatrix Medical Group,Health Care
 MDU,"MDU Resources Group, Inc.",Utilities
 MFP,"Midera Food Processing, Inc.",Industrials
 MGEE,"MGE Energy, Inc.",Utilities
+MGRC,McGrath RentCorp,Industrials
 MGY,"Magnolia Oil & Gas, Corp.",Energy
 MHK,Mohawk Industries,Consumer Discretionary
 MHO,"M/I Homes, Inc.",Consumer Discretionary
@@ -351,6 +351,7 @@ MRP,"Millrose Properties, Inc.",Real Estate
 MRTN,"Marten Transport, Ltd.",Industrials
 MSEX,Middlesex Water Company,Utilities
 MSGK,MSG Knickerbockers Corp.,Communication Services
+MSGR,MSG Rangers Corp.,Communication Services
 MTCH,Match Group,Communication Services
 MTH,Meritage Homes Corporation,Consumer Discretionary
 MTRN,Materion Corp.,Materials
@@ -444,7 +445,6 @@ PZZA,Papa John's Pizza,Consumer Discretionary
 QDEL,QuidelOrtho,Health Care
 QNST,"QuinStreet, Inc.",Communication Services
 QTWO,"Q2 Holdings, Inc.",Information Technology
-RAMP,"LiveRamp Holdings, Inc.",Information Technology
 RAL,Ralliant Corp,Information Technology
 RCUS,"Arcus Biosciences, Inc.",Health Care
 RDN,"Radian Group, Inc.",Financials
@@ -509,7 +509,7 @@ STBA,"S&T Bancorp, Inc.",Financials
 STC,Stewart Information Services Corporation,Financials
 STEP,StepStone Group,Financials
 STRA,"Strategic Education, Inc.",Consumer Discretionary
-SUPN,"Supernus, Inc.",Health Care
+SUPN,"Supernus, Inc",Health Care
 SXI,Standex International Corporation,Industrials
 SXT,Sensient Technologies,Materials
 TALO,"Talos Energy, Inc.",Energy
