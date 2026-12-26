@@ -258,7 +258,7 @@
    {
     "h": 20,
     "varx": 1020.421963,
-    "lo80": 979.048633,
+    "lo80": 979.048632,
     "hi80": 1063.543677
    }
   ],
@@ -1450,17 +1450,17 @@
   },
   "^N225": {
    "nombre": "Japón (Nikkei)",
-   "b": 0.703834,
+   "b": 0.703781,
    "p": 0.0,
-   "a": -0.138481,
-   "r2": 0.2541,
+   "a": -0.138503,
+   "r2": 0.254054,
    "n": 1219,
    "acierto_direccion": 0.634426,
    "acierto_base": 0.532787,
-   "mejora_error": 0.214931,
+   "mejora_error": 0.21487,
    "tras_caida_ny": -1.60878,
    "n_caidas": 81,
-   "pronostico_manana": 0.608747,
+   "pronostico_manana": 0.625005,
    "ny_ultimo": 0.708882,
    "fecha_ny": "2026-12-24"
   },
@@ -1477,6 +1477,22 @@
    "tras_caida_ny": -0.711368,
    "n_caidas": 86,
    "pronostico_manana": 0.204758,
+   "ny_ultimo": 0.708882,
+   "fecha_ny": "2026-12-24"
+  },
+  "^TWII": {
+   "nombre": "Taiwán (TAIEX)",
+   "b": 0.69441,
+   "p": 0.0,
+   "a": -0.044149,
+   "r2": 0.24886,
+   "n": 1209,
+   "acierto_direccion": 0.687603,
+   "acierto_base": 0.552066,
+   "mejora_error": 0.236703,
+   "tras_caida_ny": -1.472541,
+   "n_caidas": 79,
+   "pronostico_manana": 0.432861,
    "ny_ultimo": 0.708882,
    "fecha_ny": "2026-12-24"
   }

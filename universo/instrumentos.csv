@@ -720,6 +720,7 @@ SECURITY.SN,Grupo Security,accion,Chile,,CLP,1,,1
 UCB.BR,UCB SA,accion,Bélgica,,EUR,1,XTB,1
 KBC.BR,KBC Group NV,accion,Bélgica,,EUR,1,XTB,1
 ELI.BR,Elia Group SA/NV,accion,Bélgica,,EUR,1,XTB,1
+AGS.BR,ageas SA/NV,accion,Bélgica,,EUR,1,XTB,1
 LOTB.BR,Lotus Bakeries NV,accion,Bélgica,,EUR,1,XTB,1
 TUB.BR,Financière de Tubize SA,accion,Bélgica,,EUR,1,XTB,1
 SOF.BR,Sofina Société Anonyme,accion,Bélgica,,EUR,1,XTB,1
@@ -753,7 +754,6 @@ SPA.BR,Spadel SA,accion,Bélgica,,EUR,1,XTB,1
 KIN.BR,Kinepolis Group NV,accion,Bélgica,,EUR,1,XTB,1
 FLUX.BR,Fluxys Belgium SA,accion,Bélgica,,EUR,1,XTB,1
 ENRGY.BR,EnergyVision NV,accion,Bélgica,,EUR,1,XTB,1
-XIOR.BR,Xior Student Housing NV,accion,Bélgica,,EUR,1,XTB,1
 AAPL.SW,Apple Inc.,accion,Suiza,,CHF,1,XTB,1
 GOOGL.SW,Alphabet Inc.,accion,Suiza,,CHF,1,XTB,1
 MSFT.SW,Microsoft Corporation,accion,Suiza,,CHF,1,XTB,1
@@ -764,7 +764,6 @@ SPCX.SW,Space Exploration Technologies Corp.,accion,Suiza,,CHF,1,XTB,1
 BRK.SW,Berkshire Hathaway Inc.,accion,Suiza,,CHF,1,XTB,1
 LLY.SW,Eli Lilly and Company,accion,Suiza,,CHF,1,XTB,1
 MU.SW,"Micron Technology, Inc.",accion,Suiza,,CHF,1,XTB,1
-AMD.SW,"Advanced Micro Devices, Inc.",accion,Suiza,,CHF,1,XTB,1
 ASML.SW,ASML Holding N.V.,accion,Suiza,,CHF,1,XTB,1
 PLTR.SW,Palantir Technologies Inc.,accion,Suiza,,CHF,1,XTB,1
 RO.SW,Roche Holding AG,accion,Suiza,,CHF,1,XTB,1
@@ -774,7 +773,6 @@ NOVNEE.SW,Novartis AG,accion,Suiza,,CHF,1,XTB,1
 MC.SW,"LVMH Moët Hennessy - Louis Vuitton, Société Européenne",accion,Suiza,,CHF,1,XTB,1
 PEP.SW,"PepsiCo, Inc.",accion,Suiza,,CHF,1,XTB,1
 ABBNE.SW,ABB Ltd,accion,Suiza,,CHF,1,XTB,1
-PFE.SW,Pfizer Inc.,accion,Suiza,,CHF,1,XTB,1
 SAF.SW,SAF.SW,accion,Suiza,,CHF,1,XTB,1
 ENR.SW,Siemens Energy AG,accion,Suiza,,CHF,1,XTB,1
 MDT.SW,Medtronic plc,accion,Suiza,,CHF,1,XTB,1
@@ -786,7 +784,6 @@ MRNA.SW,"Moderna, Inc.",accion,Suiza,,CHF,1,XTB,1
 GLW.SW,Corning Incorporated,accion,Suiza,,CHF,1,XTB,1
 IFX.SW,Infineon Technologies AG,accion,Suiza,,CHF,1,XTB,1
 DG.SW,"VINCI S.A. INH.   EO 2,50",accion,Suiza,,CHF,1,XTB,1
-DBK.SW,Deutsche Bank Aktiengesellschaft,accion,Suiza,,CHF,1,XTB,1
 OXY.SW,Occidental Petroleum Corporation,accion,Suiza,,CHF,1,XTB,1
 SREN.SW,Swiss Re AG,accion,Suiza,,CHF,1,XTB,1
 GALD.SW,Galderma Group AG,accion,Suiza,,CHF,1,XTB,1
@@ -803,7 +800,6 @@ SIKA.SW,Sika AG,accion,Suiza,,CHF,1,XTB,1
 SLHN.SW,Swiss Life Holding AG,accion,Suiza,,CHF,1,XTB,1
 DSFIR.SW,DSM-Firmenich AG,accion,Suiza,,CHF,1,XTB,1
 KNIN.SW,Kuehne + Nagel International AG,accion,Suiza,,CHF,1,XTB,1
-ADYEN.SW,Adyen N.V.,accion,Suiza,,CHF,1,XTB,1
 HBAN.SW,Helvetia Baloise Holding AG,accion,Suiza,,CHF,1,XTB,1
 SGSN.SW,SGS SA,accion,Suiza,,CHF,1,XTB,1
 AMRZ.SW,Amrize AG,accion,Suiza,,CHF,1,XTB,1
@@ -847,10 +843,13 @@ GF.SW,Georg Fischer AG,accion,Suiza,,CHF,1,XTB,1
 TEMN.SW,Temenos AG,accion,Suiza,,CHF,1,XTB,1
 BANB.SW,Bachem Holding AG,accion,Suiza,,CHF,1,XTB,1
 IOS.SW,IONOS Group SE,accion,Suiza,,CHF,1,XTB,1
+VONN.SW,Vontobel Holding AG,accion,Suiza,,CHF,1,XTB,1
+EFGN.SW,EFG International AG,accion,Suiza,,CHF,1,XTB,1
+ADEN.SW,Adecco Group AG,accion,Suiza,,CHF,1,XTB,1
+GALE.SW,Galenica AG,accion,Suiza,,CHF,1,XTB,1
 NVDACL.SN,NVIDIA Corporation,accion,Chile,,CLP,1,,1
 METACL.SN,"Meta Platforms, Inc.",accion,Chile,,CLP,1,,1
 AVGOCL.SN,Broadcom Inc.,accion,Chile,,CLP,1,,1
-AMDCL.SN,"Advanced Micro Devices, Inc.",accion,Chile,,CLP,1,,1
 IVVCL.SN,iShares Trust - iShares Core S&P 500 ETF,accion,Chile,,CLP,1,,1
 CHILE.SN,Banco de Chile,accion,Chile,,CLP,1,,1
 LTM.SN,LATAM Airlines Group S.A.,accion,Chile,,CLP,1,,1
@@ -899,7 +898,6 @@ SALMOCAM.SN,Salmones Camanchaca S.A.,accion,Chile,,CLP,1,,1
 EISA.SN,Echeverría Izquierdo S.A.,accion,Chile,,CLP,1,,1
 VENTANAS.SN,Puerto Ventanas S.A.,accion,Chile,,CLP,1,,1
 LAS-CONDES.SN,Clínica Las Condes S.A.,accion,Chile,,CLP,1,,1
-TRICOT.SN,Empresas Tricot S.A.,accion,Chile,,CLP,1,,1
 ESSBIO-C.SN,Essbio S.A.,accion,Chile,,CLP,1,,1
 INGEVEC.SN,Ingevec S.A.,accion,Chile,,CLP,1,,1
 WATTS.SN,Watt's S.A.,accion,Chile,,CLP,1,,1
@@ -912,13 +910,11 @@ EDELMAG.SN,Empresa Eléctrica de Magallanes S.A.,accion,Chile,,CLP,1,,1
 FROWARD.SN,Portuaria Cabo Froward S.A.,accion,Chile,,CLP,1,,1
 ABC.SN,abc S.A.,accion,Chile,,CLP,1,,1
 MANQUEHUE.SN,Inmobiliaria Manquehue S.A.,accion,Chile,,CLP,1,,1
-TRICAHUE.SN,Inversiones Tricahue S.A.,accion,Chile,,CLP,1,,1
 MASISA.SN,Masisa S.A.,accion,Chile,,CLP,1,,1
 GASCOINV.SN,Gasco Inversiones S.A.,accion,Chile,,CLP,1,,1
 CRUZADOS.SN,Cruzados SADP,accion,Chile,,CLP,1,,1
 EMILIANA.SN,Viñedos Emiliana S.A.,accion,Chile,,CLP,1,,1
 ENJOY.SN,Enjoy S.A.,accion,Chile,,CLP,1,,1
-AAXJCL.SN,iShares Trust - iShares MSCI All Country Asia ex Japan ETF,accion,Chile,,CLP,1,,1
 ADPCL.SN,"Automatic Data Processing, Inc.",accion,Chile,,CLP,1,,1
 AMZNCL.SN,"Amazon.com, Inc.",accion,Chile,,CLP,1,,1
 CFI4060ETF.SN,Singular Asset Management ADM GEN FD SA - FI Singular Core E,accion,Chile,,CLP,1,,1
@@ -954,6 +950,14 @@ CFIETFCC.SN,Fondo De Inversion ETF Singular Chile Corporativo,accion,Chile,,CLP,
 CFIETFCD.SN,Fondo de Inversion ETF Singular Chile Corta Duracion,accion,Chile,,CLP,1,,1
 CFIETFGE.SN,Fondo de Inversión ETF Singular Global Equities Unica,accion,Chile,,CLP,1,,1
 CFIETFIPSA.SN,Singular Asset Management Admgral De Fondos Sa - Fondo de In,accion,Chile,,CLP,1,,1
+CFIETFLAT.SN,BTG Pactual Chile SA Administradora General De Fondos - ETF ,accion,Chile,,CLP,1,,1
+CFIETFLP.SN,ETF Singular Chile Largo Plazo UNICA,accion,Chile,,CLP,1,,1
+CFIETFRFLP.SN,BTG Pactual Chile S.A. Administradora General De Fondos - Cu,accion,Chile,,CLP,1,,1
+CFIETFUSA.SN,Btg Pactual Chile Sa Administradora General De Fon - Cuota F,accion,Chile,,CLP,1,,1
+CFIFALCDCW.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
+CFIFALCFIA.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
+CFIFALCFIG.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
+CFIFALCFIW.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
 DANSKE.CO,Danske Bank A/S,accion,Dinamarca,,DKK,1,XTB,1
 ORSTED.CO,Ørsted A/S,accion,Dinamarca,,DKK,1,XTB,1
 CARL-A.CO,Carlsberg A/S,accion,Dinamarca,,DKK,1,XTB,1
@@ -1051,6 +1055,7 @@ YGMP.MC,"GMP Property SOCIMI, S.A.",accion,España,,EUR,1,XTB,1
 AEDAS.MC,"Aedas Homes, S.A.",accion,España,,EUR,1,XTB,1
 PHM.MC,"Pharma Mar, S.A.",accion,España,,EUR,1,XTB,1
 CASH.MC,"Prosegur Cash, S.A.",accion,España,,EUR,1,XTB,1
+R4.MC,"Renta 4 Banco, S.A.",accion,España,,EUR,1,XTB,1
 NDA-FI.HE,Nordea Bank Abp,accion,Finlandia,,EUR,1,XTB,1
 NOKIA.HE,Nokia Oyj,accion,Finlandia,,EUR,1,XTB,1
 KNEBV.HE,KONE Oyj,accion,Finlandia,,EUR,1,XTB,1
@@ -1112,12 +1117,14 @@ BN.PA,Danone S.A.,accion,Francia,,EUR,1,XTB,1
 LR.PA,Legrand SA,accion,Francia,,EUR,1,XTB,1
 SGO.PA,Compagnie de Saint-Gobain S.A.,accion,Francia,,EUR,1,XTB,1
 AM.PA,Dassault Aviation société anonyme,accion,Francia,,EUR,1,XTB,1
+PUB.PA,Publicis Groupe S.A.,accion,Francia,,EUR,1,XTB,1
 VIE.PA,Veolia Environnement SA,accion,Francia,,EUR,1,XTB,1
 DIM.PA,Sartorius Stedim Biotech S.A.,accion,Francia,,EUR,1,XTB,1
 ML.PA,Compagnie Générale des Établissements Michelin Société en co,accion,Francia,,EUR,1,XTB,1
 CAP.PA,Capgemini SE,accion,Francia,,EUR,1,XTB,1
 AMUN.PA,Amundi S.A.,accion,Francia,,EUR,1,XTB,1
 EN.PA,Bouygues SA,accion,Francia,,EUR,1,XTB,1
+ENX.PA,Euronext N.V.,accion,Francia,,EUR,1,XTB,1
 RI.PA,Pernod Ricard SA,accion,Francia,,EUR,1,XTB,1
 ERF.PA,Eurofins Scientific SE,accion,Francia,,EUR,1,XTB,1
 IPN.PA,Ipsen S.A.,accion,Francia,,EUR,1,XTB,1
@@ -1224,8 +1231,6 @@ NRO.PA,Neurones S.A.,accion,Francia,,EUR,1,XTB,1
 VETO.PA,Vetoquinol SA,accion,Francia,,EUR,1,XTB,1
 NANO.PA,Nanobiotix S.A.,accion,Francia,,EUR,1,XTB,1
 MRN.PA,Mersen S.A.,accion,Francia,,EUR,1,XTB,1
-AUB.PA,Aubay Société Anonyme,accion,Francia,,EUR,1,XTB,1
-CDA.PA,Compagnie des Alpes SA,accion,Francia,,EUR,1,XTB,1
 BHP.L,BHP Group Limited,accion,Reino Unido,,GBP,100,XTB,1
 BNC.L,"Banco Santander, S.A.",accion,Reino Unido,,GBP,100,XTB,1
 BP-A.L,BP p.l.c.,accion,Reino Unido,,GBP,100,XTB,1
@@ -1256,6 +1261,7 @@ AIBG.L,AIB Group plc,accion,Reino Unido,,GBP,100,XTB,1
 CKI.L,CK Infrastructure Holdings Limited,accion,Reino Unido,,GBP,100,XTB,1
 CCH.L,Coca-Cola HBC AG,accion,Reino Unido,,GBP,100,XTB,1
 NXT.L,NEXT plc,accion,Reino Unido,,GBP,100,XTB,1
+FRES.L,Fresnillo plc,accion,Reino Unido,,GBP,100,XTB,1
 SMT.L,Scottish Mortgage Ord,accion,Reino Unido,,GBP,100,XTB,1
 LGEN.L,Legal & General Group Plc,accion,Reino Unido,,GBP,100,XTB,1
 HLMA.L,Halma plc,accion,Reino Unido,,GBP,100,XTB,1
@@ -1268,14 +1274,15 @@ IPC.L,International Paper Company,accion,Reino Unido,,GBP,100,XTB,1
 UU.L,United Utilities Group PLC,accion,Reino Unido,,GBP,100,XTB,1
 AAF.L,Airtel Africa Plc,accion,Reino Unido,,GBP,100,XTB,1
 S32.L,South32 Limited,accion,Reino Unido,,GBP,100,XTB,1
-SN.L,Smith & Nephew plc,accion,Reino Unido,,GBP,100,XTB,1
 SGE.L,The Sage Group plc,accion,Reino Unido,,GBP,100,XTB,1
+SN.L,Smith & Nephew plc,accion,Reino Unido,,GBP,100,XTB,1
 DPLM.L,Diploma PLC,accion,Reino Unido,,GBP,100,XTB,1
 SVT.L,Severn Trent PLC,accion,Reino Unido,,GBP,100,XTB,1
 MICC.L,The Magnum Ice Cream Company N.V.,accion,Reino Unido,,GBP,100,XTB,1
 RTO.L,Rentokil Initial plc,accion,Reino Unido,,GBP,100,XTB,1
 WISE.L,Wise Group plc,accion,Reino Unido,,GBP,100,XTB,1
 BNZL.L,Bunzl plc,accion,Reino Unido,,GBP,100,XTB,1
+ITRK.L,Intertek Group plc,accion,Reino Unido,,GBP,100,XTB,1
 MKS.L,Marks and Spencer Group plc,accion,Reino Unido,,GBP,100,XTB,1
 SDLF.L,Standard Life plc,accion,Reino Unido,,GBP,100,XTB,1
 EDV.L,Endeavour Mining plc,accion,Reino Unido,,GBP,100,XTB,1
@@ -1291,13 +1298,14 @@ HSX.L,Hiscox Ltd,accion,Reino Unido,,GBP,100,XTB,1
 PCT.L,Polar Capital Technology Ord,accion,Reino Unido,,GBP,100,XTB,1
 FCIT.L,F&C Investment Trust Ord,accion,Reino Unido,,GBP,100,XTB,1
 INVR.L,Investec Plc,accion,Reino Unido,,GBP,100,XTB,1
-AMC.L,Airtel Mobile Commerce N.V.,accion,Reino Unido,,GBP,100,XTB,1
 WEIR.L,Weir PLC,accion,Reino Unido,,GBP,100,XTB,1
+AMC.L,Airtel Mobile Commerce N.V.,accion,Reino Unido,,GBP,100,XTB,1
 BAB.L,Babcock International Group PLC,accion,Reino Unido,,GBP,100,XTB,1
 LAND.L,Land Securities Group Plc,accion,Reino Unido,,GBP,100,XTB,1
 BGEO.L,Lion Finance Group PLC,accion,Reino Unido,,GBP,100,XTB,1
 SPX.L,Spirax Group plc,accion,Reino Unido,,GBP,100,XTB,1
 KGF.L,Kingfisher plc,accion,Reino Unido,,GBP,100,XTB,1
+CRDA.L,Croda International Plc,accion,Reino Unido,,GBP,100,XTB,1
 CTEC.L,Convatec Group PLC,accion,Reino Unido,,GBP,100,XTB,1
 DCC.L,DCC Energy plc,accion,Reino Unido,,GBP,100,XTB,1
 STJ.L,St. James's Place plc,accion,Reino Unido,,GBP,100,XTB,1
@@ -1673,6 +1681,7 @@ SBIFUNDS.NS,SBI Funds Management Limited,accion,India,,INR,1,XTB?,1
 TATAPOWER.NS,The Tata Power Company Limited,accion,India,,INR,1,XTB?,1
 IRFC.NS,Indian Railway Finance Corporation Limited,accion,India,,INR,1,XTB?,1
 PFC.NS,Power Finance Corporation Limited,accion,India,,INR,1,XTB?,1
+MCX.NS,Multi Commodity Exchange of India Limited,accion,India,,INR,1,XTB?,1
 PERSISTENT.NS,Persistent Systems Limited,accion,India,,INR,1,XTB?,1
 MUTHOOTFIN.NS,Muthoot Finance Limited,accion,India,,INR,1,XTB?,1
 GMRAIRPORT.NS,GMR Airports Limited,accion,India,,INR,1,XTB?,1
@@ -1685,13 +1694,13 @@ TMPV.NS,Tata Motors Passenger Vehicles Limited,accion,India,,INR,1,XTB?,1
 BHARATFORG.NS,Bharat Forge Limited,accion,India,,INR,1,XTB?,1
 LLOYDSME.NS,Lloyds Metals and Energy Limited,accion,India,,INR,1,XTB?,1
 JSWENERGY.NS,JSW Energy Limited,accion,India,,INR,1,XTB?,1
-MAHACOAL.NS,MAHANADI COALFIELDS LTD,accion,India,,INR,1,XTB?,1
 GODREJCP.NS,Godrej Consumer Products Limited,accion,India,,INR,1,XTB?,1
 VEDL.NS,Vedanta Limited,accion,India,,INR,1,XTB?,1
 ATHERENERG.NS,Ather Energy Limited,accion,India,,INR,1,XTB?,1
 FEDERALBNK.NS,The Federal Bank Limited,accion,India,,INR,1,XTB?,1
 HINDPETRO.NS,Hindustan Petroleum Corporation Limited,accion,India,,INR,1,XTB?,1
 ICICIGI.NS,ICICI Lombard General Insurance Company Limited,accion,India,,INR,1,XTB?,1
+ASHOKLEY.NS,Ashok Leyland Limited,accion,India,,INR,1,XTB?,1
 PHOENIXLTD.NS,The Phoenix Mills Limited,accion,India,,INR,1,XTB?,1
 OFSS.NS,Oracle Financial Services Software Limited,accion,India,,INR,1,XTB?,1
 AMBUJACEM.NS,Ambuja Cements Limited,accion,India,,INR,1,XTB?,1
@@ -1756,7 +1765,6 @@ ATGL.NS,Adani Total Gas Limited,accion,India,,INR,1,XTB?,1
 CPPLUS.NS,Aditya Infotech Limited,accion,India,,INR,1,XTB?,1
 GODREJPROP.NS,Godrej Properties Limited,accion,India,,INR,1,XTB?,1
 NATIONALUM.NS,National Aluminium Company Limited,accion,India,,INR,1,XTB?,1
-360ONE.NS,360 One Wam Limited,accion,India,,INR,1,XTB?,1
 G.MI,Assicurazioni Generali S.p.A.,accion,Italia,,EUR,1,XTB,1
 PST.MI,Poste Italiane S.p.A.,accion,Italia,,EUR,1,XTB,1
 LDO.MI,Leonardo S.p.a.,accion,Italia,,EUR,1,XTB,1
@@ -1803,6 +1811,7 @@ DIA.MI,DiaSorin S.p.A.,accion,Italia,,EUR,1,XTB,1
 IVG.MI,Iveco Group N.V.,accion,Italia,,EUR,1,XTB,1
 ERG.MI,ERG S.p.A.,accion,Italia,,EUR,1,XTB,1
 CRL.MI,Carel Industries S.p.A.,accion,Italia,,EUR,1,XTB,1
+BRE.MI,Brembo N.V.,accion,Italia,,EUR,1,XTB,1
 ENAV.MI,ENAV S.p.A.,accion,Italia,,EUR,1,XTB,1
 TGYM.MI,Technogym S.p.A.,accion,Italia,,EUR,1,XTB,1
 IRE.MI,Iren SpA,accion,Italia,,EUR,1,XTB,1
@@ -1846,7 +1855,6 @@ PIA.MI,Piaggio & C. SpA,accion,Italia,,EUR,1,XTB,1
 SFL.MI,Safilo Group S.p.A.,accion,Italia,,EUR,1,XTB,1
 NXT.MI,Next Geosolutions Europe SpA,accion,Italia,,EUR,1,XTB,1
 CIR.MI,CIR S.p.A. - Compagnie Industriali Riunite,accion,Italia,,EUR,1,XTB,1
-REVO.MI,REVO Insurance S.p.A.,accion,Italia,,EUR,1,XTB,1
 TXT.MI,TXT e-solutions S.p.A.,accion,Italia,,EUR,1,XTB,1
 ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 8316.T,"Sumitomo Mitsui Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
@@ -1877,18 +1885,18 @@ ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 8591.T,ORIX Corporation,accion,Japón,,JPY,1,XTB?,1
 4661.T,"Oriental Land Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6954.T,Fanuc Corporation,accion,Japón,,JPY,1,XTB?,1
-6301.T,Komatsu Ltd.,accion,Japón,,JPY,1,XTB?,1
 5108.T,Bridgestone Corporation,accion,Japón,,JPY,1,XTB?,1
+6301.T,Komatsu Ltd.,accion,Japón,,JPY,1,XTB?,1
 3382.T,"Seven & i Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-4901.T,FUJIFILM Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 8802.T,"Mitsubishi Estate Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+4901.T,FUJIFILM Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 6762.T,TDK Corporation,accion,Japón,,JPY,1,XTB?,1
 6146.T,Disco Corporation,accion,Japón,,JPY,1,XTB?,1
 4503.T,Astellas Pharma Inc.,accion,Japón,,JPY,1,XTB?,1
 5802.T,"Sumitomo Electric Industries, Ltd.",accion,Japón,,JPY,1,XTB?,1
 7832.T,BANDAI NAMCO Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
-9020.T,East Japan Railway Company,accion,Japón,,JPY,1,XTB?,1
 6723.T,Renesas Electronics Corporation,accion,Japón,,JPY,1,XTB?,1
+9020.T,East Japan Railway Company,accion,Japón,,JPY,1,XTB?,1
 8309.T,"Sumitomo Mitsui Trust Group, Inc.",accion,Japón,,JPY,1,XTB?,1
 8801.T,"Mitsui Fudosan Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9766.T,Konami Group Corporation,accion,Japón,,JPY,1,XTB?,1
@@ -1899,12 +1907,12 @@ ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 4307.T,"Nomura Research Institute, Ltd.",accion,Japón,,JPY,1,XTB?,1
 8604.T,"Nomura Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 4543.T,Terumo Corporation,accion,Japón,,JPY,1,XTB?,1
-6273.T,SMC Corporation,accion,Japón,,JPY,1,XTB?,1
 2802.T,"Ajinomoto Co., Inc.",accion,Japón,,JPY,1,XTB?,1
+6273.T,SMC Corporation,accion,Japón,,JPY,1,XTB?,1
 5803.T,Fujikura Ltd.,accion,Japón,,JPY,1,XTB?,1
 1605.T,Inpex Corporation,accion,Japón,,JPY,1,XTB?,1
-4452.T,Kao Corporation,accion,Japón,,JPY,1,XTB?,1
 5401.T,Nippon Steel Corporation,accion,Japón,,JPY,1,XTB?,1
+4452.T,Kao Corporation,accion,Japón,,JPY,1,XTB?,1
 6971.T,Kyocera Corporation,accion,Japón,,JPY,1,XTB?,1
 4689.T,LY Corporation,accion,Japón,,JPY,1,XTB?,1
 4612.T,"Nippon Paint Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
@@ -1912,8 +1920,8 @@ ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 6920.T,Lasertec Corporation,accion,Japón,,JPY,1,XTB?,1
 8267.T,"Aeon Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 5020.T,"ENEOS Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
-9503.T,"The Kansai Electric Power Company, Incorporated",accion,Japón,,JPY,1,XTB?,1
 4062.T,"Ibiden Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+9503.T,"The Kansai Electric Power Company, Incorporated",accion,Japón,,JPY,1,XTB?,1
 9735.T,"SECOM CO., LTD.",accion,Japón,,JPY,1,XTB?,1
 4684.T,"OBIC Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 1925.T,"Daiwa House Industry Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
@@ -1927,11 +1935,11 @@ ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 4091.T,Nippon Sanso Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 2502.T,"Asahi Group Holdings, Ltd.",accion,Japón,,JPY,1,XTB?,1
 1802.T,Obayashi Corporation,accion,Japón,,JPY,1,XTB?,1
-6594.T,Nidec Corporation,accion,Japón,,JPY,1,XTB?,1
 7453.T,"Ryohin Keikaku Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+6594.T,Nidec Corporation,accion,Japón,,JPY,1,XTB?,1
 9104.T,"Mitsui O.S.K. Lines, Ltd.",accion,Japón,,JPY,1,XTB?,1
-6988.T,Nitto Denko Corporation,accion,Japón,,JPY,1,XTB?,1
 8601.T,Daiwa Securities Group Inc.,accion,Japón,,JPY,1,XTB?,1
+6988.T,Nitto Denko Corporation,accion,Japón,,JPY,1,XTB?,1
 2503.T,"Kirin Holdings Company, Limited",accion,Japón,,JPY,1,XTB?,1
 1812.T,Kajima Corporation,accion,Japón,,JPY,1,XTB?,1
 6532.T,"Baycurrent, Inc.",accion,Japón,,JPY,1,XTB?,1
@@ -1945,32 +1953,32 @@ ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 1928.T,"Sekisui House, Ltd.",accion,Japón,,JPY,1,XTB?,1
 3402.T,"Toray Industries, Inc.",accion,Japón,,JPY,1,XTB?,1
 1801.T,Taisei Corporation,accion,Japón,,JPY,1,XTB?,1
-9502.T,"Chubu Electric Power Company, Incorporated",accion,Japón,,JPY,1,XTB?,1
 7270.T,Subaru Corporation,accion,Japón,,JPY,1,XTB?,1
+9502.T,"Chubu Electric Power Company, Incorporated",accion,Japón,,JPY,1,XTB?,1
 9697.T,"Capcom Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7181.T,"Japan Post Insurance Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9107.T,"Kawasaki Kisen Kaisha, Ltd.",accion,Japón,,JPY,1,XTB?,1
 9435.T,"Hikari Tsushin, Inc.",accion,Japón,,JPY,1,XTB?,1
-9843.T,"Nitori Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8593.T,Mitsubishi HC Capital Inc.,accion,Japón,,JPY,1,XTB?,1
+9843.T,"Nitori Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7550.T,"Zensho Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6504.T,"Fuji Electric Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8113.T,Unicharm Corporation,accion,Japón,,JPY,1,XTB?,1
-7309.T,Shimano Inc.,accion,Japón,,JPY,1,XTB?,1
 8473.T,"SBI Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
+7309.T,Shimano Inc.,accion,Japón,,JPY,1,XTB?,1
 6383.T,"Daifuku Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7186.T,"Yokohama Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
 7272.T,"Yamaha Motor Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-7259.T,Aisin Corporation,accion,Japón,,JPY,1,XTB?,1
 7012.T,"Kawasaki Heavy Industries, Ltd.",accion,Japón,,JPY,1,XTB?,1
-6361.T,Ebara Corporation,accion,Japón,,JPY,1,XTB?,1
+7259.T,Aisin Corporation,accion,Japón,,JPY,1,XTB?,1
 5016.T,JX Advanced Metals Corporation,accion,Japón,,JPY,1,XTB?,1
+6361.T,Ebara Corporation,accion,Japón,,JPY,1,XTB?,1
 2801.T,Kikkoman Corporation,accion,Japón,,JPY,1,XTB?,1
 8421.T,Shinkin Central Bank,accion,Japón,,JPY,1,XTB?,1
 4911.T,"Shiseido Company, Limited",accion,Japón,,JPY,1,XTB?,1
-5838.T,"Rakuten Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
 5713.T,"Sumitomo Metal Mining Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4768.T,Otsuka Corporation,accion,Japón,,JPY,1,XTB?,1
+5838.T,"Rakuten Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
 1803.T,Shimizu Corporation,accion,Japón,,JPY,1,XTB?,1
 2587.T,Suntory Beverage & Food Limited,accion,Japón,,JPY,1,XTB?,1
 9201.T,"Japan Airlines Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
@@ -1979,68 +1987,68 @@ ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 5334.T,"Niterra Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9021.T,West Japan Railway Company,accion,Japón,,JPY,1,XTB?,1
 9202.T,ANA Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
-7701.T,Shimadzu Corporation,accion,Japón,,JPY,1,XTB?,1
 3003.T,"Hulic Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+7701.T,Shimadzu Corporation,accion,Japón,,JPY,1,XTB?,1
 7202.T,Isuzu Motors Limited,accion,Japón,,JPY,1,XTB?,1
-6479.T,MINEBEA MITSUMI Inc.,accion,Japón,,JPY,1,XTB?,1
 5831.T,"Shizuoka Financial Group,Inc.",accion,Japón,,JPY,1,XTB?,1
 4523.T,"Eisai Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4716.T,Oracle Corporation Japan,accion,Japón,,JPY,1,XTB?,1
+6479.T,MINEBEA MITSUMI Inc.,accion,Japón,,JPY,1,XTB?,1
 4188.T,Mitsubishi Chemical Group Corporation,accion,Japón,,JPY,1,XTB?,1
 5801.T,"Furukawa Electric Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-4151.T,"Kyowa Kirin Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-5019.T,"Idemitsu Kosan Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 7735.T,"SCREEN Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+5019.T,"Idemitsu Kosan Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+4151.T,"Kyowa Kirin Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6869.T,Sysmex Corporation,accion,Japón,,JPY,1,XTB?,1
-5333.T,NGK Corporation,accion,Japón,,JPY,1,XTB?,1
 6586.T,Makita Corporation,accion,Japón,,JPY,1,XTB?,1
+5333.T,NGK Corporation,accion,Japón,,JPY,1,XTB?,1
 9147.T,"Nippon Express Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 8303.T,"SBI Shinsei Bank, Limited",accion,Japón,,JPY,1,XTB?,1
 2702.T,"McDonald's Holdings Company (Japan), Ltd.",accion,Japón,,JPY,1,XTB?,1
 4755.T,"Rakuten Group, Inc.",accion,Japón,,JPY,1,XTB?,1
-9684.T,"Square Enix Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8439.T,Tokyo Century Corporation,accion,Japón,,JPY,1,XTB?,1
+9684.T,"Square Enix Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 2269.T,"Meiji Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7167.T,"Mebuki Financial Group,Inc.",accion,Japón,,JPY,1,XTB?,1
+5411.T,"JFE Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 6963.T,"ROHM Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8354.T,"Fukuoka Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
-5411.T,"JFE Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 5101.T,"The Yokohama Rubber Company, Limited",accion,Japón,,JPY,1,XTB?,1
-1942.T,"Kandenko Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 8136.T,"Sanrio Company, Ltd.",accion,Japón,,JPY,1,XTB?,1
+1942.T,"Kandenko Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 3064.T,"MonotaRO Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-6448.T,"Brother Industries, Ltd.",accion,Japón,,JPY,1,XTB?,1
 9042.T,"Hankyu Hanshin Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
+6448.T,"Brother Industries, Ltd.",accion,Japón,,JPY,1,XTB?,1
 6841.T,Yokogawa Electric Corporation,accion,Japón,,JPY,1,XTB?,1
 6506.T,YASKAWA Electric Corporation,accion,Japón,,JPY,1,XTB?,1
 8951.T,Nippon Building Fund Inc.,accion,Japón,,JPY,1,XTB?,1
-7912.T,"Dai Nippon Printing Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4528.T,"Ono Pharmaceutical Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+7912.T,"Dai Nippon Printing Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7911.T,TOPPAN Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 1878.T,"Daito Trust Construction Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-1944.T,Kinden Corporation,accion,Japón,,JPY,1,XTB?,1
 3099.T,Isetan Mitsukoshi Holdings Ltd.,accion,Japón,,JPY,1,XTB?,1
-7747.T,"Asahi Intecc Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-2413.T,"M3, Inc.",accion,Japón,,JPY,1,XTB?,1
+1944.T,Kinden Corporation,accion,Japón,,JPY,1,XTB?,1
 3088.T,MatsukiyoCocokara & Co.,accion,Japón,,JPY,1,XTB?,1
-2768.T,Sojitz Corporation,accion,Japón,,JPY,1,XTB?,1
 6525.T,Kokusai Electric Corporation,accion,Japón,,JPY,1,XTB?,1
+7747.T,"Asahi Intecc Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+2768.T,Sojitz Corporation,accion,Japón,,JPY,1,XTB?,1
 4204.T,"Sekisui Chemical Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+2413.T,"M3, Inc.",accion,Japón,,JPY,1,XTB?,1
 6305.T,"Hitachi Construction Machinery Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-3563.T,Food & Life Companies Ltd.,accion,Japón,,JPY,1,XTB?,1
 3391.T,Tsuruha Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 4704.T,Trend Micro Incorporated,accion,Japón,,JPY,1,XTB?,1
+3563.T,Food & Life Companies Ltd.,accion,Japón,,JPY,1,XTB?,1
 5201.T,AGC Inc.,accion,Japón,,JPY,1,XTB?,1
 5844.T,"Kyoto Financial Group,Inc.",accion,Japón,,JPY,1,XTB?,1
 2875.T,"Toyo Suisan Kaisha, Ltd.",accion,Japón,,JPY,1,XTB?,1
 8729.T,Sony Financial Group Inc.,accion,Japón,,JPY,1,XTB?,1
-642A.T,KYUDEN Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 9401.T,"TBS Holdings,Inc.",accion,Japón,,JPY,1,XTB?,1
-9962.T,MISUMI Group Inc.,accion,Japón,,JPY,1,XTB?,1
+642A.T,KYUDEN Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 9143.T,"SG Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-6645.T,OMRON Corporation,accion,Japón,,JPY,1,XTB?,1
+9962.T,MISUMI Group Inc.,accion,Japón,,JPY,1,XTB?,1
 6976.T,"Taiyo Yuden Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7201.T,"Nissan Motor Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+6645.T,OMRON Corporation,accion,Japón,,JPY,1,XTB?,1
 3092.T,"ZOZO, Inc.",accion,Japón,,JPY,1,XTB?,1
 3626.T,TISI Inc.,accion,Japón,,JPY,1,XTB?,1
 8060.T,Canon Marketing Japan Inc.,accion,Japón,,JPY,1,XTB?,1
@@ -2051,341 +2059,341 @@ ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 9005.T,Tokyu Corporation,accion,Japón,,JPY,1,XTB?,1
 9024.T,Seibu Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 3289.T,Tokyu Fudosan Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
-6856.T,"HORIBA, Ltd.",accion,Japón,,JPY,1,XTB?,1
 4186.T,"Tokyo Ohka Kogyo Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+6856.T,"HORIBA, Ltd.",accion,Japón,,JPY,1,XTB?,1
+2212.T,"Yamazaki Baking Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+9023.T,"Tokyo Metro Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4021.T,Nissan Chemical Corporation,accion,Japón,,JPY,1,XTB?,1
 8334.T,"The Gunma Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
-9023.T,"Tokyo Metro Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3197.T,"Skylark Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-2212.T,"Yamazaki Baking Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 5332.T,TOTO LTD.,accion,Japón,,JPY,1,XTB?,1
 8952.T,Japan Real Estate Investment Corporation,accion,Japón,,JPY,1,XTB?,1
+4732.T,"USS Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 5929.T,Sanwa Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 6845.T,Azbil Corporation,accion,Japón,,JPY,1,XTB?,1
-2501.T,Sapporo Breweries Limited,accion,Japón,,JPY,1,XTB?,1
-4732.T,"USS Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8953.T,Japan Metropolitan Fund Investment Corporation,accion,Japón,,JPY,1,XTB?,1
 4506.T,"Sumitomo Pharma Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-2897.T,"Nissin Foods Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-2327.T,NS Solutions Corporation,accion,Japón,,JPY,1,XTB?,1
-3436.T,Sumco Corporation,accion,Japón,,JPY,1,XTB?,1
 4733.T,"OBIC Business Consultants Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+2897.T,"Nissin Foods Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+2501.T,Sapporo Breweries Limited,accion,Japón,,JPY,1,XTB?,1
+3436.T,Sumco Corporation,accion,Japón,,JPY,1,XTB?,1
+2327.T,NS Solutions Corporation,accion,Japón,,JPY,1,XTB?,1
 5830.T,"Iyogin Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 5406.T,"Kobe Steel, Ltd.",accion,Japón,,JPY,1,XTB?,1
 6806.T,"Hirose Electric Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-4005.T,"Sumitomo Chemical Company, Limited",accion,Japón,,JPY,1,XTB?,1
 2670.T,"ABC-Mart,Inc.",accion,Japón,,JPY,1,XTB?,1
-543A.T,Hino Motors Ltd.,accion,Japón,,JPY,1,XTB?,1
-9501.T,"Tokyo Electric Power Company Holdings, Incorporated",accion,Japón,,JPY,1,XTB?,1
-3288.T,"Open House Group Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+4005.T,"Sumitomo Chemical Company, Limited",accion,Japón,,JPY,1,XTB?,1
 3231.T,"Nomura Real Estate Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
-8377.T,"Hokuhoku Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
+543A.T,Hino Motors Ltd.,accion,Japón,,JPY,1,XTB?,1
+3288.T,"Open House Group Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+9501.T,"Tokyo Electric Power Company Holdings, Incorporated",accion,Japón,,JPY,1,XTB?,1
 4042.T,Tosoh Corporation,accion,Japón,,JPY,1,XTB?,1
+8377.T,"Hokuhoku Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
 2267.T,"Yakult Honsha Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 9513.T,"Electric Power Development Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 5076.T,INFRONEER Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 6465.T,Hoshizaki Corporation,accion,Japón,,JPY,1,XTB?,1
+3774.T,Internet Initiative Japan Inc.,accion,Japón,,JPY,1,XTB?,1
+2371.T,"Kakaku.com, Inc.",accion,Japón,,JPY,1,XTB?,1
 9009.T,"Keisei Electric Railway Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6113.T,"Amada Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-2371.T,"Kakaku.com, Inc.",accion,Japón,,JPY,1,XTB?,1
-3774.T,Internet Initiative Japan Inc.,accion,Japón,,JPY,1,XTB?,1
 9064.T,"Yamato Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8804.T,"Tokyo Tatemono Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3861.T,Oji Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 6473.T,JTEKT Corporation,accion,Japón,,JPY,1,XTB?,1
 9404.T,"Nippon Television Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 2331.T,"Alsok Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-8253.T,"Credit Saison Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3635.T,"Koei Tecmo Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+8253.T,"Credit Saison Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3283.T,"Nippon Prologis REIT, Inc.",accion,Japón,,JPY,1,XTB?,1
-4816.T,"Toei Animation Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+5706.T,"Mitsui Kinzoku Company, Limited",accion,Japón,,JPY,1,XTB?,1
 3086.T,"J. Front Retailing Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+4816.T,"Toei Animation Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 8572.T,"Acom Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8227.T,"SHIMAMURA Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-5706.T,"Mitsui Kinzoku Company, Limited",accion,Japón,,JPY,1,XTB?,1
 1808.T,HASEKO Corporation,accion,Japón,,JPY,1,XTB?,1
-7261.T,Mazda Motor Corporation,accion,Japón,,JPY,1,XTB?,1
 3281.T,GLP J-REIT,accion,Japón,,JPY,1,XTB?,1
+7261.T,Mazda Motor Corporation,accion,Japón,,JPY,1,XTB?,1
 5444.T,"Yamato Kogyo Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4203.T,Sumitomo Bakelite Company Limited,accion,Japón,,JPY,1,XTB?,1
 8341.T,"The 77 Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
 3132.T,"Macnica Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 2579.T,Coca-Cola Bottlers Japan Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
-7459.T,MediPal Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
-1721.T,COMSYS Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
-7276.T,"Koito Manufacturing Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-9041.T,"Kintetsu Group Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 1911.T,"Sumitomo Forestry Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+9041.T,"Kintetsu Group Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+1721.T,COMSYS Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
+7459.T,MediPal Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
+7276.T,"Koito Manufacturing Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6302.T,"Sumitomo Heavy Industries, Ltd.",accion,Japón,,JPY,1,XTB?,1
-1969.T,"Takasago Thermal Engineering Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 2002.T,Nisshin Seifun Group Inc.,accion,Japón,,JPY,1,XTB?,1
-6460.T,Sega Sammy Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
-4088.T,Air Water Inc.,accion,Japón,,JPY,1,XTB?,1
-4385.T,"Mercari, Inc.",accion,Japón,,JPY,1,XTB?,1
-5901.T,"Toyo Seikan Group Holdings, Ltd.",accion,Japón,,JPY,1,XTB?,1
 9506.T,"Tohoku Electric Power Company, Incorporated",accion,Japón,,JPY,1,XTB?,1
+1969.T,"Takasago Thermal Engineering Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+5901.T,"Toyo Seikan Group Holdings, Ltd.",accion,Japón,,JPY,1,XTB?,1
+4088.T,Air Water Inc.,accion,Japón,,JPY,1,XTB?,1
+6460.T,Sega Sammy Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 4912.T,Lion Corporation,accion,Japón,,JPY,1,XTB?,1
 6965.T,Hamamatsu Photonics K.K.,accion,Japón,,JPY,1,XTB?,1
+4385.T,"Mercari, Inc.",accion,Japón,,JPY,1,XTB?,1
 4183.T,"Mitsui Chemicals, Inc.",accion,Japón,,JPY,1,XTB?,1
-4536.T,"Santen Pharmaceutical Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 2809.T,Kewpie Corporation,accion,Japón,,JPY,1,XTB?,1
+4536.T,"Santen Pharmaceutical Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4751.T,"CyberAgent, Inc.",accion,Japón,,JPY,1,XTB?,1
 8050.T,Seiko Group Corporation,accion,Japón,,JPY,1,XTB?,1
-6370.T,Kurita Water Industries Ltd.,accion,Japón,,JPY,1,XTB?,1
 7282.T,"Toyoda Gosei Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3462.T,"Nomura Real Estate Master Fund, Inc.",accion,Japón,,JPY,1,XTB?,1
 2181.T,"Persol Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-4182.T,"Mitsubishi Gas Chemical Company, Inc.",accion,Japón,,JPY,1,XTB?,1
+6370.T,Kurita Water Industries Ltd.,accion,Japón,,JPY,1,XTB?,1
 6324.T,Harmonic Drive Systems Inc.,accion,Japón,,JPY,1,XTB?,1
+4182.T,"Mitsubishi Gas Chemical Company, Inc.",accion,Japón,,JPY,1,XTB?,1
 6481.T,"THK Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9007.T,"Odakyu Electric Railway Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3769.T,"GMO Payment Gateway, Inc.",accion,Japón,,JPY,1,XTB?,1
 7951.T,Yamaha Corporation,accion,Japón,,JPY,1,XTB?,1
-4403.T,NOF Corporation,accion,Japón,,JPY,1,XTB?,1
 9142.T,Kyushu Railway Company,accion,Japón,,JPY,1,XTB?,1
+4403.T,NOF Corporation,accion,Japón,,JPY,1,XTB?,1
 5991.T,"NHK Spring Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7337.T,"Hirogin Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 3038.T,"Kobe Bussan Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 5832.T,"Chugin Financial Group,Inc.",accion,Japón,,JPY,1,XTB?,1
 2871.T,Nichirei Corporation,accion,Japón,,JPY,1,XTB?,1
-7189.T,"Nishi-Nippon Financial Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 8233.T,"Takashimaya Company, Limited",accion,Japón,,JPY,1,XTB?,1
-4676.T,"Fuji Media Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 9412.T,SKY Perfect JSAT Corporation,accion,Japón,,JPY,1,XTB?,1
+7189.T,"Nishi-Nippon Financial Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
+4676.T,"Fuji Media Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 9831.T,"Yamada Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8972.T,KDX Realty Investment Corporation,accion,Japón,,JPY,1,XTB?,1
 1959.T,Kraftia Corporation,accion,Japón,,JPY,1,XTB?,1
 4527.T,"Rohto Pharmaceutical Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-1963.T,JGC Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 9001.T,"Tobu Railway Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9706.T,"Japan Airport Terminal Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 5021.T,"Cosmo Energy Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+1963.T,JGC Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 4812.T,Dentsu Soken Inc.,accion,Japón,,JPY,1,XTB?,1
-5393.T,Nichias Corporation,accion,Japón,,JPY,1,XTB?,1
-2282.T,NH Foods Ltd.,accion,Japón,,JPY,1,XTB?,1
-1951.T,"EXEO Group, Inc.",accion,Japón,,JPY,1,XTB?,1
 6787.T,"Meiko Electronics Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+5393.T,Nichias Corporation,accion,Japón,,JPY,1,XTB?,1
+1951.T,"EXEO Group, Inc.",accion,Japón,,JPY,1,XTB?,1
+2282.T,NH Foods Ltd.,accion,Japón,,JPY,1,XTB?,1
 8418.T,"Yamaguchi Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
-3405.T,"Kuraray Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+7729.T,"Tokyo Seimitsu Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8056.T,BIPROGY Inc.,accion,Japón,,JPY,1,XTB?,1
 8984.T,Daiwa House REIT Investment Corporation,accion,Japón,,JPY,1,XTB?,1
-9468.T,Kadokawa Corporation,accion,Japón,,JPY,1,XTB?,1
-7729.T,"Tokyo Seimitsu Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7327.T,"Daishi Hokuetsu Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
+3405.T,"Kuraray Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+9468.T,Kadokawa Corporation,accion,Japón,,JPY,1,XTB?,1
 5110.T,"Sumitomo Rubber Industries, Ltd.",accion,Japón,,JPY,1,XTB?,1
-4613.T,"Kansai Paint Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7731.T,Nikon Corporation,accion,Japón,,JPY,1,XTB?,1
+4613.T,"Kansai Paint Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3291.T,"Iida Group Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 5344.T,"Maruwa Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 6471.T,NSK Ltd.,accion,Japón,,JPY,1,XTB?,1
-7180.T,"Kyushu Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
 7649.T,"Sugi Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-9072.T,"NIKKON Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+7180.T,"Kyushu Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
 8954.T,ORIX JREIT Inc.,accion,Japón,,JPY,1,XTB?,1
+9072.T,"NIKKON Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 641A.T,NOK Group Corporation,accion,Japón,,JPY,1,XTB?,1
 5105.T,Toyo Tire Corporation,accion,Japón,,JPY,1,XTB?,1
+4967.T,"Kobayashi Pharmaceutical Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8252.T,"Marui Group Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-2531.T,Takara Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 5711.T,Mitsubishi Materials Corporation,accion,Japón,,JPY,1,XTB?,1
+2531.T,Takara Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 4626.T,"Taiyo Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-3549.T,"Kusuri No Aoki Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8985.T,Japan Hotel REIT Investment Corporation,accion,Japón,,JPY,1,XTB?,1
 8012.T,"Nagase & Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+3549.T,"Kusuri No Aoki Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8960.T,United Urban Investment Corporation,accion,Japón,,JPY,1,XTB?,1
-6268.T,Nabtesco Corporation,accion,Japón,,JPY,1,XTB?,1
 1980.T,"Dai-Dan Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4631.T,DIC Corporation,accion,Japón,,JPY,1,XTB?,1
-8963.T,Invincible Investment Corporation,accion,Japón,,JPY,1,XTB?,1
-5938.T,LIXIL Corporation,accion,Japón,,JPY,1,XTB?,1
-5947.T,Rinnai Corporation,accion,Japón,,JPY,1,XTB?,1
+6268.T,Nabtesco Corporation,accion,Japón,,JPY,1,XTB?,1
 6323.T,Rorze Corporation,accion,Japón,,JPY,1,XTB?,1
+5938.T,LIXIL Corporation,accion,Japón,,JPY,1,XTB?,1
+8963.T,Invincible Investment Corporation,accion,Japón,,JPY,1,XTB?,1
+5947.T,Rinnai Corporation,accion,Japón,,JPY,1,XTB?,1
 9989.T,"Sundrug Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 6952.T,"Casio Computer Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 9364.T,"Kamigumi Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7762.T,"Citizen Watch Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-6674.T,GS Yuasa Corporation,accion,Japón,,JPY,1,XTB?,1
-1860.T,Toda Corporation,accion,Japón,,JPY,1,XTB?,1
 5714.T,"Dowa Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+1860.T,Toda Corporation,accion,Japón,,JPY,1,XTB?,1
+6674.T,GS Yuasa Corporation,accion,Japón,,JPY,1,XTB?,1
 2433.T,Hakuhodo DY Holdings Inc,accion,Japón,,JPY,1,XTB?,1
 6134.T,Fuji Corporation,accion,Japón,,JPY,1,XTB?,1
+141A.T,"TRIAL Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 3397.T,TORIDOLL Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 3349.T,COSMOS Pharmaceutical Corporation,accion,Japón,,JPY,1,XTB?,1
-141A.T,"TRIAL Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
 7988.T,Nifco Inc.,accion,Japón,,JPY,1,XTB?,1
 6592.T,"Mabuchi Motor Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-7867.T,"TOMY Company, Ltd.",accion,Japón,,JPY,1,XTB?,1
-4967.T,"Kobayashi Pharmaceutical Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-5233.T,Taiheiyo Cement Corporation,accion,Japón,,JPY,1,XTB?,1
 6417.T,"Sankyo Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9301.T,Mitsubishi Logistics Corporation,accion,Japón,,JPY,1,XTB?,1
 8088.T,Iwatani Corporation,accion,Japón,,JPY,1,XTB?,1
+7867.T,"TOMY Company, Ltd.",accion,Japón,,JPY,1,XTB?,1
+5233.T,Taiheiyo Cement Corporation,accion,Japón,,JPY,1,XTB?,1
 7164.T,"ZENKOKU HOSHO Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 9533.T,"Toho Gas Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-1961.T,"Sanki Engineering Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-8020.T,Kanematsu Corporation,accion,Japón,,JPY,1,XTB?,1
 2222.T,"Kotobuki Spirits Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6368.T,Organo Corporation,accion,Japón,,JPY,1,XTB?,1
+8020.T,Kanematsu Corporation,accion,Japón,,JPY,1,XTB?,1
+1961.T,"Sanki Engineering Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6141.T,"DMG Mori Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-9008.T,Keio Corporation,accion,Japón,,JPY,1,XTB?,1
 9504.T,"The Chugoku Electric Power Co., Inc.",accion,Japón,,JPY,1,XTB?,1
+9008.T,Keio Corporation,accion,Japón,,JPY,1,XTB?,1
 7211.T,Mitsubishi Motors Corporation,accion,Japón,,JPY,1,XTB?,1
 4401.T,Adeka Corporation,accion,Japón,,JPY,1,XTB?,1
-2784.T,Alfresa Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
-3269.T,Advance Residence Investment Corporation,accion,Japón,,JPY,1,XTB?,1
-9065.T,Sankyu Inc.,accion,Japón,,JPY,1,XTB?,1
 1893.T,"Penta-Ocean Construction Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4202.T,Daicel Corporation,accion,Japón,,JPY,1,XTB?,1
-8366.T,"The Shiga Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
+3269.T,Advance Residence Investment Corporation,accion,Japón,,JPY,1,XTB?,1
+9065.T,Sankyu Inc.,accion,Japón,,JPY,1,XTB?,1
+2784.T,Alfresa Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 9076.T,"Seino Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-2229.T,"Calbee, Inc.",accion,Japón,,JPY,1,XTB?,1
 5471.T,"Daido Steel Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+2229.T,"Calbee, Inc.",accion,Japón,,JPY,1,XTB?,1
+8366.T,"The Shiga Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
 2810.T,House Foods Group Inc.,accion,Japón,,JPY,1,XTB?,1
-4194.T,"Visional, Inc.",accion,Japón,,JPY,1,XTB?,1
-9507.T,"Shikoku Electric Power Company, Incorporated",accion,Japón,,JPY,1,XTB?,1
 3110.T,"Nitto Boseki Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+9507.T,"Shikoku Electric Power Company, Incorporated",accion,Japón,,JPY,1,XTB?,1
+4194.T,"Visional, Inc.",accion,Japón,,JPY,1,XTB?,1
+9006.T,Keikyu Corporation,accion,Japón,,JPY,1,XTB?,1
 417A.T,"Blue Zones Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 7564.T,"Workman Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-9006.T,Keikyu Corporation,accion,Japón,,JPY,1,XTB?,1
+4680.T,Round One Corporation,accion,Japón,,JPY,1,XTB?,1
 4205.T,Zeon Corporation,accion,Japón,,JPY,1,XTB?,1
 6923.T,"Stanley Electric Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-9987.T,"Suzuken Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8425.T,"Mizuho Leasing Company, Limited",accion,Japón,,JPY,1,XTB?,1
-2264.T,"Morinaga Milk Industry Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-8368.T,"The Hyakugo Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
+9987.T,"Suzuken Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 5631.T,"The Japan Steel Works, Ltd.",accion,Japón,,JPY,1,XTB?,1
-4680.T,Round One Corporation,accion,Japón,,JPY,1,XTB?,1
-8876.T,"Relo Group, Inc.",accion,Japón,,JPY,1,XTB?,1
+2264.T,"Morinaga Milk Industry Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 1662.T,"Japan Petroleum Exploration Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8410.T,"Seven Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
-2593.T,"Ito En, Ltd.",accion,Japón,,JPY,1,XTB?,1
+8876.T,"Relo Group, Inc.",accion,Japón,,JPY,1,XTB?,1
+8368.T,"The Hyakugo Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
 8955.T,Japan Prime Realty Investment Corporation,accion,Japón,,JPY,1,XTB?,1
-9616.T,"Kyoritsu Maintenance Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+2593.T,"Ito En, Ltd.",accion,Japón,,JPY,1,XTB?,1
 3116.T,Toyota Boshoku Corporation,accion,Japón,,JPY,1,XTB?,1
+9616.T,"Kyoritsu Maintenance Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+7003.T,"MITSUI E&S Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9605.T,"Toei Company, Ltd.",accion,Japón,,JPY,1,XTB?,1
 4118.T,Kaneka Corporation,accion,Japón,,JPY,1,XTB?,1
-3387.T,create restaurants holdings inc.,accion,Japón,,JPY,1,XTB?,1
 7419.T,Nojima Corporation,accion,Japón,,JPY,1,XTB?,1
-7003.T,"MITSUI E&S Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-8304.T,"Aozora Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
-7581.T,"Saizeriya Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 8524.T,"North Pacific Bank,Ltd.",accion,Japón,,JPY,1,XTB?,1
-8358.T,Suruga Bank Ltd.,accion,Japón,,JPY,1,XTB?,1
+8304.T,"Aozora Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
+3387.T,create restaurants holdings inc.,accion,Japón,,JPY,1,XTB?,1
+7581.T,"Saizeriya Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 4681.T,"Resorttrust, Inc.",accion,Japón,,JPY,1,XTB?,1
+8358.T,Suruga Bank Ltd.,accion,Japón,,JPY,1,XTB?,1
 8424.T,"Fuyo General Lease Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9048.T,"Nagoya Railroad Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-6770.T,"Alps Alpine Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-5214.T,"Nippon Electric Glass Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4114.T,"Nippon Shokubai Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+5214.T,"Nippon Electric Glass Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+6770.T,"Alps Alpine Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 2607.T,"Fuji Oil Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-6508.T,Meidensha Corporation,accion,Japón,,JPY,1,XTB?,1
 9336.T,"Daiei Kankyo Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 7984.T,"Kokuyo Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-9418.T,"U-NEXT HOLDINGS Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-6871.T,"Micronics Japan Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+6508.T,Meidensha Corporation,accion,Japón,,JPY,1,XTB?,1
 6890.T,Ferrotec Corporation,accion,Japón,,JPY,1,XTB?,1
+6871.T,"Micronics Japan Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+9418.T,"U-NEXT HOLDINGS Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 9409.T,TV Asahi Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 3941.T,"Rengo Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 5463.T,Maruichi Steel Tube Ltd.,accion,Japón,,JPY,1,XTB?,1
 9069.T,"SENKO Group Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-6951.T,JEOL Ltd.,accion,Japón,,JPY,1,XTB?,1
 1332.T,Nissui Corporation,accion,Japón,,JPY,1,XTB?,1
+6951.T,JEOL Ltd.,accion,Japón,,JPY,1,XTB?,1
 3249.T,Industrial & Infrastructure Fund Investment Corporation,accion,Japón,,JPY,1,XTB?,1
+3697.T,SHIFT Inc.,accion,Japón,,JPY,1,XTB?,1
+3994.T,"Money Forward, Inc.",accion,Japón,,JPY,1,XTB?,1
+4208.T,UBE Corporation,accion,Japón,,JPY,1,XTB?,1
 6005.T,"Miura Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3401.T,Teijin Limited,accion,Japón,,JPY,1,XTB?,1
-3697.T,SHIFT Inc.,accion,Japón,,JPY,1,XTB?,1
-7173.T,"Tokyo Kiraboshi Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
-4208.T,UBE Corporation,accion,Japón,,JPY,1,XTB?,1
-3994.T,"Money Forward, Inc.",accion,Japón,,JPY,1,XTB?,1
 6728.T,"ULVAC, Inc.",accion,Japón,,JPY,1,XTB?,1
+7173.T,"Tokyo Kiraboshi Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
 3471.T,Mitsui Fudosan Logistics Park Inc.,accion,Japón,,JPY,1,XTB?,1
-7380.T,"Juroku Financial Group,Inc.",accion,Japón,,JPY,1,XTB?,1
 9044.T,"NANKAI Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+7380.T,"Juroku Financial Group,Inc.",accion,Japón,,JPY,1,XTB?,1
 8078.T,"Hanwa Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9045.T,"Keihan Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 1417.T,MIRAIT ONE Corporation,accion,Japón,,JPY,1,XTB?,1
-7966.T,LINTEC Corporation,accion,Japón,,JPY,1,XTB?,1
-4922.T,KOSE Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
-5301.T,"Tokai Carbon Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6526.T,Socionext Inc.,accion,Japón,,JPY,1,XTB?,1
-4686.T,JustSystems Corporation,accion,Japón,,JPY,1,XTB?,1
 4980.T,Dexerials Corporation,accion,Japón,,JPY,1,XTB?,1
-3923.T,"Rakus Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-6432.T,"Takeuchi Mfg. Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-6135.T,"Makino Milling Machine Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-9861.T,"Yoshinoya Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-6744.T,Nohmi Bosai Ltd.,accion,Japón,,JPY,1,XTB?,1
+7966.T,LINTEC Corporation,accion,Japón,,JPY,1,XTB?,1
+5301.T,"Tokai Carbon Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+4922.T,KOSE Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
+4686.T,JustSystems Corporation,accion,Japón,,JPY,1,XTB?,1
 3107.T,"Daiwabo Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+3923.T,"Rakus Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+6135.T,"Makino Milling Machine Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4666.T,"PARK24 Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+6432.T,"Takeuchi Mfg. Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3279.T,Activia Properties Inc.,accion,Japón,,JPY,1,XTB?,1
+6744.T,Nohmi Bosai Ltd.,accion,Japón,,JPY,1,XTB?,1
+9861.T,"Yoshinoya Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8848.T,Leopalace21 Corporation,accion,Japón,,JPY,1,XTB?,1
-4927.T,Pola Orbis Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 6754.T,Anritsu Corporation,accion,Japón,,JPY,1,XTB?,1
+4927.T,Pola Orbis Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 5857.T,"ARE Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
+9449.T,"GMO internet group, Inc.",accion,Japón,,JPY,1,XTB?,1
+4373.T,"Simplex Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
+6454.T,"Max Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8570.T,"AEON Financial Service Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9934.T,"Inaba Denki Sangyo Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-4373.T,"Simplex Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
-9449.T,"GMO internet group, Inc.",accion,Japón,,JPY,1,XTB?,1
-6454.T,"Max Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-7389.T,"Aichi Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
 5741.T,UACJ Corporation,accion,Japón,,JPY,1,XTB?,1
 4540.T,Tsumura & Co.,accion,Japón,,JPY,1,XTB?,1
-6753.T,Sharp Corporation,accion,Japón,,JPY,1,XTB?,1
-5805.T,SWCC Corporation,accion,Japón,,JPY,1,XTB?,1
+7389.T,"Aichi Financial Group, Inc.",accion,Japón,,JPY,1,XTB?,1
 2206.T,"Ezaki Glico Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+5805.T,SWCC Corporation,accion,Japón,,JPY,1,XTB?,1
+6753.T,Sharp Corporation,accion,Japón,,JPY,1,XTB?,1
 8242.T,H2O Retailing Corporation,accion,Japón,,JPY,1,XTB?,1
 268A.T,Rigaku Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
 8174.T,"Nippon Gas Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3105.T,Nisshinbo Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
 6136.T,OSG Corporation,accion,Japón,,JPY,1,XTB?,1
 4902.T,"Konica Minolta, Inc.",accion,Japón,,JPY,1,XTB?,1
-1941.T,Chudenko Corporation,accion,Japón,,JPY,1,XTB?,1
-6507.T,"Sinfonia Technology Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-4368.T,"Fuso Chemical Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 1719.T,Hazama Ando Corporation,accion,Japón,,JPY,1,XTB?,1
-3048.T,Bic Camera Inc.,accion,Japón,,JPY,1,XTB?,1
+4368.T,"Fuso Chemical Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+6507.T,"Sinfonia Technology Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+1941.T,Chudenko Corporation,accion,Japón,,JPY,1,XTB?,1
 8086.T,Nipro Corporation,accion,Japón,,JPY,1,XTB?,1
-8022.T,Mizuno Corporation,accion,Japón,,JPY,1,XTB?,1
-9303.T,"The Sumitomo Warehouse Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+3048.T,Bic Camera Inc.,accion,Japón,,JPY,1,XTB?,1
 3226.T,Mitsui Fudosan Accommodations Fund Inc.,accion,Japón,,JPY,1,XTB?,1
-7552.T,Happinet Corporation,accion,Japón,,JPY,1,XTB?,1
+9303.T,"The Sumitomo Warehouse Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+8022.T,Mizuno Corporation,accion,Japón,,JPY,1,XTB?,1
 8388.T,"The Awa Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
-8381.T,"The San-in Godo Bank,Ltd.",accion,Japón,,JPY,1,XTB?,1
-6814.T,"Furuno Electric Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-6622.T,DAIHEN Corporation,accion,Japón,,JPY,1,XTB?,1
 8976.T,Daiwa Office Investment Corporation,accion,Japón,,JPY,1,XTB?,1
-6457.T,Glory Ltd.,accion,Japón,,JPY,1,XTB?,1
 4043.T,Tokuyama Corporation,accion,Japón,,JPY,1,XTB?,1
+6622.T,DAIHEN Corporation,accion,Japón,,JPY,1,XTB?,1
 8111.T,Goldwin Inc.,accion,Japón,,JPY,1,XTB?,1
+581A.T,GO Inc.,accion,Japón,,JPY,1,XTB?,1
+8381.T,"The San-in Godo Bank,Ltd.",accion,Japón,,JPY,1,XTB?,1
+6457.T,Glory Ltd.,accion,Japón,,JPY,1,XTB?,1
+6814.T,"Furuno Electric Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9436.T,Okinawa Cellular Telephone Company,accion,Japón,,JPY,1,XTB?,1
+7552.T,Happinet Corporation,accion,Japón,,JPY,1,XTB?,1
 6371.T,Tsubakimoto Chain Co.,accion,Japón,,JPY,1,XTB?,1
-3309.T,"Sekisui House Reit, Inc.",accion,Japón,,JPY,1,XTB?,1
 2121.T,"MIXI, Inc.",accion,Japón,,JPY,1,XTB?,1
+3309.T,"Sekisui House Reit, Inc.",accion,Japón,,JPY,1,XTB?,1
+8282.T,K's Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
+4061.T,Denka Company Limited,accion,Japón,,JPY,1,XTB?,1
 7716.T,Nakanishi Inc.,accion,Japón,,JPY,1,XTB?,1
 6407.T,CKD Corporation,accion,Japón,,JPY,1,XTB?,1
-581A.T,GO Inc.,accion,Japón,,JPY,1,XTB?,1
-4061.T,Denka Company Limited,accion,Japón,,JPY,1,XTB?,1
-8282.T,K's Holdings Corporation,accion,Japón,,JPY,1,XTB?,1
-429A.T,Tekscend Photomask Corp.,accion,Japón,,JPY,1,XTB?,1
 4272.T,"Nippon Kayaku Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-7947.T,FP Corporation,accion,Japón,,JPY,1,XTB?,1
-9744.T,MEITEC Group Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
+429A.T,Tekscend Photomask Corp.,accion,Japón,,JPY,1,XTB?,1
 6960.T,"Fukuda Denshi Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+9744.T,MEITEC Group Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
+7947.T,FP Corporation,accion,Japón,,JPY,1,XTB?,1
 2296.T,Itoham Yonekyu Holdings Inc.,accion,Japón,,JPY,1,XTB?,1
-8370.T,"The Kiyo Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
 7956.T,Pigeon Corporation,accion,Japón,,JPY,1,XTB?,1
 7014.T,"Namura Shipbuilding Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-8522.T,"The Bank of Nagoya, Ltd.",accion,Japón,,JPY,1,XTB?,1
-4206.T,"Aica Kogyo Company, Limited",accion,Japón,,JPY,1,XTB?,1
+8370.T,"The Kiyo Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
 2730.T,EDION Corporation,accion,Japón,,JPY,1,XTB?,1
+4206.T,"Aica Kogyo Company, Limited",accion,Japón,,JPY,1,XTB?,1
+8522.T,"The Bank of Nagoya, Ltd.",accion,Japón,,JPY,1,XTB?,1
 8129.T,"Toho Holdings Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-8361.T,"The Ogaki Kyoritsu Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
 8386.T,"The Hyakujushi Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
-7616.T,"Colowide Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-8154.T,"Kaga Electronics Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 8967.T,"Japan Logistics Fund, Inc.",accion,Japón,,JPY,1,XTB?,1
-4634.T,"artience Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-2811.T,"Kagome Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+8361.T,"The Ogaki Kyoritsu Bank, Ltd.",accion,Japón,,JPY,1,XTB?,1
 6436.T,Amano Corporation,accion,Japón,,JPY,1,XTB?,1
+2811.T,"Kagome Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+7616.T,"Colowide Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+4634.T,"artience Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+8154.T,"Kaga Electronics Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 9759.T,"NSD Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 1950.T,"Nippon Densetsu Kogyo Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6925.T,Ushio Inc.,accion,Japón,,JPY,1,XTB?,1
@@ -2393,38 +2401,38 @@ ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 6995.T,"Tokai Rika Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9110.T,"NS United Kaiun Kaisha, Ltd.",accion,Japón,,JPY,1,XTB?,1
 3466.T,LaSalle LOGIPORT REIT,accion,Japón,,JPY,1,XTB?,1
-6013.T,"Takuma Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-9003.T,"Sotetsu Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
-8628.T,"Matsui Securities Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 3282.T,"Comforia Residential REIT, Inc",accion,Japón,,JPY,1,XTB?,1
+9003.T,"Sotetsu Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
+6013.T,"Takuma Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4966.T,"C.Uyemura & Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
-1414.T,"SHO-BOND Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+8628.T,"Matsui Securities Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6544.T,"Japan Elevator Service Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+1414.T,"SHO-BOND Holdings Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
+1820.T,"Nishimatsu Construction Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 9302.T,"MITSUI-SOKO HOLDINGS Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 2001.T,Nippn Corporation,accion,Japón,,JPY,1,XTB?,1
-1820.T,"Nishimatsu Construction Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8961.T,"MORI TRUST REIT, Inc.",accion,Japón,,JPY,1,XTB?,1
 6103.T,Okuma Corporation,accion,Japón,,JPY,1,XTB?,1
 2432.T,"DeNA Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 4443.T,"Sansan, Inc.",accion,Japón,,JPY,1,XTB?,1
 6849.T,Nihon Kohden Corporation,accion,Japón,,JPY,1,XTB?,1
-8194.T,Life Corporation,accion,Japón,,JPY,1,XTB?,1
 2384.T,"SBS Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
-1979.T,Taikisha Ltd.,accion,Japón,,JPY,1,XTB?,1
-2726.T,"PAL GROUP Holdings CO., LTD.",accion,Japón,,JPY,1,XTB?,1
-4046.T,"Osaka Soda Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-9031.T,"Nishi-Nippon Railroad Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+8194.T,Life Corporation,accion,Japón,,JPY,1,XTB?,1
 6703.T,"Oki Electric Industry Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-9075.T,"Fukuyama Transporting Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-7806.T,"MTG Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
-4665.T,"Duskin Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+2726.T,"PAL GROUP Holdings CO., LTD.",accion,Japón,,JPY,1,XTB?,1
+1979.T,Taikisha Ltd.,accion,Japón,,JPY,1,XTB?,1
 9509.T,"Hokkaido Electric Power Company, Incorporated",accion,Japón,,JPY,1,XTB?,1
+9075.T,"Fukuyama Transporting Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+4665.T,"Duskin Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
+9031.T,"Nishi-Nippon Railroad Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 446A.T,"Northsand, Inc.",accion,Japón,,JPY,1,XTB?,1
-4544.T,"H.U. Group Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
+4046.T,"Osaka Soda Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 8133.T,"Itochu Enex Co.,Ltd.",accion,Japón,,JPY,1,XTB?,1
 4483.T,JMDC Inc.,accion,Japón,,JPY,1,XTB?,1
-9505.T,Hokuriku Electric Power Company,accion,Japón,,JPY,1,XTB?,1
+4544.T,"H.U. Group Holdings, Inc.",accion,Japón,,JPY,1,XTB?,1
+7806.T,"MTG Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 6736.T,Sun Corporation,accion,Japón,,JPY,1,XTB?,1
+9505.T,Hokuriku Electric Power Company,accion,Japón,,JPY,1,XTB?,1
 4516.T,"Nippon Shinyaku Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 2782.T,"Seria Co., Ltd.",accion,Japón,,JPY,1,XTB?,1
 005935.KS,"Samsung Electronics Co., Ltd.",accion,Corea del Sur,,KRW,1,XTB?,1
@@ -2464,6 +2472,7 @@ ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 267260.KS,"HD Hyundai Electric Co., Ltd.",accion,Corea del Sur,,KRW,1,XTB?,1
 009540.KS,"HD Korea Shipbuilding & Offshore Engineering Co., Ltd.",accion,Corea del Sur,,KRW,1,XTB?,1
 086280.KS,"Hyundai Glovis Co., Ltd.",accion,Corea del Sur,,KRW,1,XTB?,1
+015760.KS,Korea Electric Power Corporation,accion,Corea del Sur,,KRW,1,XTB?,1
 003550.KS,LG Corp.,accion,Corea del Sur,,KRW,1,XTB?,1
 000815.KS,"Samsung Fire & Marine Insurance Co., Ltd.",accion,Corea del Sur,,KRW,1,XTB?,1
 033780.KS,KT&G Corporation,accion,Corea del Sur,,KRW,1,XTB?,1
@@ -2719,7 +2728,6 @@ ASC.MI,Ascopiave S.p.A.,accion,Italia,,EUR,1,XTB,1
 131970.KQ,DOOSAN TESNA Inc.,accion,Corea del Sur,,KRW,1,XTB?,1
 192080.KS,"DoubleUGames Co., Ltd.",accion,Corea del Sur,,KRW,1,XTB?,1
 298020.KS,Hyosung TNC Corporation,accion,Corea del Sur,,KRW,1,XTB?,1
-241710.KQ,"Cosmecca Korea Co., Ltd.",accion,Corea del Sur,,KRW,1,XTB?,1
 SHELL.AS,Shell plc,accion,Países Bajos,,EUR,1,XTB,1
 UNA.AS,Unilever PLC,accion,Países Bajos,,EUR,1,XTB,1
 REN.AS,RELX PLC,accion,Países Bajos,,EUR,1,XTB,1
@@ -2817,13 +2825,14 @@ CTT.LS,"CTT - Correios De Portugal, S.A.",accion,Portugal,,EUR,1,XTB,1
 IBS.LS,"Ibersol, S.G.P.S., S.A.",accion,Portugal,,EUR,1,XTB,1
 SCT.LS,"Toyota Caetano Portugal, S.A.",accion,Portugal,,EUR,1,XTB,1
 NBA.LS,"Novabase S.G.P.S., S.A.",accion,Portugal,,EUR,1,XTB,1
+MAR.LS,"Martifer SGPS, S.A.",accion,Portugal,,EUR,1,XTB,1
 SCP.LS,"Sporting Clube de Portugal - Futebol, SAD",accion,Portugal,,EUR,1,XTB,1
-TDSA.LS,"Teixeira Duarte, S.A.",accion,Portugal,,EUR,1,XTB,1
 INVE-A.ST,Investor AB (publ),accion,Suecia,,SEK,1,XTB,1
 ATCO-B.ST,Atlas Copco AB (publ),accion,Suecia,,SEK,1,XTB,1
 VOLV-A.ST,AB Volvo (publ),accion,Suecia,,SEK,1,XTB,1
 SHB-B.ST,Svenska Handelsbanken AB (publ),accion,Suecia,,SEK,1,XTB,1
 SWED-A.ST,Swedbank AB (publ),accion,Suecia,,SEK,1,XTB,1
+ASSA-B.ST,ASSA ABLOY AB (publ),accion,Suecia,,SEK,1,XTB,1
 SAND.ST,Sandvik AB (publ),accion,Suecia,,SEK,1,XTB,1
 SEB-C.ST,Skandinaviska Enskilda Banken AB (publ),accion,Suecia,,SEK,1,XTB,1
 SAAB-B.ST,Saab AB (publ),accion,Suecia,,SEK,1,XTB,1
@@ -2853,6 +2862,7 @@ TREL-B.ST,Trelleborg AB (publ),accion,Suecia,,SEK,1,XTB,1
 SAGA-B.ST,AB Sagax (publ),accion,Suecia,,SEK,1,XTB,1
 SAGA-A.ST,AB Sagax (publ),accion,Suecia,,SEK,1,XTB,1
 INDT.ST,Indutrade AB (publ),accion,Suecia,,SEK,1,XTB,1
+SSAB-B.ST,SSAB AB (publ),accion,Suecia,,SEK,1,XTB,1
 SECU-B.ST,Securitas AB (publ),accion,Suecia,,SEK,1,XTB,1
 SSAB-A.ST,SSAB AB (publ),accion,Suecia,,SEK,1,XTB,1
 ADDT-B.ST,Addtech AB (publ.),accion,Suecia,,SEK,1,XTB,1
@@ -2875,8 +2885,8 @@ NOBA.ST,NOBA Bank Group AB (publ),accion,Suecia,,SEK,1,XTB,1
 CAMX.ST,Camurus AB (publ),accion,Suecia,,SEK,1,XTB,1
 LAGR-B.ST,Lagercrantz Group AB (publ),accion,Suecia,,SEK,1,XTB,1
 AAK.ST,AAK AB (publ.),accion,Suecia,,SEK,1,XTB,1
-HOLM-A.ST,Holmen AB (publ),accion,Suecia,,SEK,1,XTB,1
 HOLM-B.ST,Holmen AB (publ),accion,Suecia,,SEK,1,XTB,1
+HOLM-A.ST,Holmen AB (publ),accion,Suecia,,SEK,1,XTB,1
 LOOMIS.ST,Loomis AB (publ),accion,Suecia,,SEK,1,XTB,1
 PNDX-B.ST,Pandox AB (publ),accion,Suecia,,SEK,1,XTB,1
 CLAS-B.ST,Clas Ohlson AB (publ),accion,Suecia,,SEK,1,XTB,1
@@ -2894,8 +2904,8 @@ HMS.ST,HMS Networks AB (publ),accion,Suecia,,SEK,1,XTB,1
 WIHL.ST,Wihlborgs Fastigheter AB (publ),accion,Suecia,,SEK,1,XTB,1
 YUBICO.ST,Yubico AB (publ),accion,Suecia,,SEK,1,XTB,1
 MTRS.ST,Munters Group AB (publ),accion,Suecia,,SEK,1,XTB,1
-BURE.ST,Bure Equity AB (publ),accion,Suecia,,SEK,1,XTB,1
 ALLEI.ST,Alleima AB (publ),accion,Suecia,,SEK,1,XTB,1
+BURE.ST,Bure Equity AB (publ),accion,Suecia,,SEK,1,XTB,1
 BUFAB.ST,Bufab AB (publ),accion,Suecia,,SEK,1,XTB,1
 HUFV-A.ST,Hufvudstaden AB (publ),accion,Suecia,,SEK,1,XTB,1
 THULE.ST,Thule Group AB (publ),accion,Suecia,,SEK,1,XTB,1
@@ -2914,8 +2924,6 @@ BEIA-B.ST,Beijer Alma AB (publ),accion,Suecia,,SEK,1,XTB,1
 KINV-B.ST,Kinnevik AB,accion,Suecia,,SEK,1,XTB,1
 ATT.ST,Attendo AB (publ),accion,Suecia,,SEK,1,XTB,1
 BILL.ST,Billerud AB (publ),accion,Suecia,,SEK,1,XTB,1
-NCC-B.ST,NCC AB (publ),accion,Suecia,,SEK,1,XTB,1
-NCC-A.ST,NCC AB (publ),accion,Suecia,,SEK,1,XTB,1
 3711.TW,"ASE Technology Holding Co., Ltd.",accion,Taiwán,,TWD,1,XTB?,1
 2881.TW,"Fubon Financial Holding Co., Ltd.",accion,Taiwán,,TWD,1,XTB?,1
 1303.TW,Nan Ya Plastics Corporation,accion,Taiwán,,TWD,1,XTB?,1
@@ -3015,7 +3023,6 @@ NCC-A.ST,NCC AB (publ),accion,Suecia,,SEK,1,XTB,1
 6285.TW,WNC Corporation,accion,Taiwán,,TWD,1,XTB?,1
 1605.TW,Walsin Lihwa Corporation,accion,Taiwán,,TWD,1,XTB?,1
 2451.TW,"Transcend Information, Inc.",accion,Taiwán,,TWD,1,XTB?,1
-2610.TW,"China Airlines, Ltd.",accion,Taiwán,,TWD,1,XTB?,1
 6919.TW,"Caliway Biopharmaceuticals Co., Ltd.",accion,Taiwán,,TWD,1,XTB?,1
 6415.TW,Silergy Corp.,accion,Taiwán,,TWD,1,XTB?,1
 2347.TW,Synnex Technology International Corporation,accion,Taiwán,,TWD,1,XTB?,1
@@ -3163,8 +3170,9 @@ NCC-A.ST,NCC AB (publ),accion,Suecia,,SEK,1,XTB,1
 3583.TW,Scientech Corporation,accion,Taiwán,,TWD,1,XTB?,1
 2316.TW,"WUS Printed Circuit Co., Ltd.",accion,Taiwán,,TWD,1,XTB?,1
 6282.TW,AcBel Polytech Inc.,accion,Taiwán,,TWD,1,XTB?,1
+6166.TW,Adlink Technology Inc.,accion,Taiwán,,TWD,1,XTB?,1
 SPCX,Space Exploration Technologies Corp.,accion,EE.UU.,,USD,1,XTB|Fintual,1
-ANT,"Anthropic, PBC",accion,EE.UU.,,USD,1,XTB|Fintual,1
+ANT,"Anthropic, PBC Class A Common Stock",accion,EE.UU.,,USD,1,XTB|Fintual,1
 BRK-A,Berkshire Hathaway Inc.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 SKHY,SK hynix Inc.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 ASML,ASML Holding N.V.,accion,EE.UU.,,USD,1,XTB|Fintual,1
@@ -3264,11 +3272,13 @@ TEVA,Teva Pharmaceutical Industries Limited,accion,EE.UU.,,USD,1,XTB|Fintual,1
 ZS,"Zscaler, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 NOK,Nokia Oyj,accion,EE.UU.,,USD,1,XTB|Fintual,1
 MT,ArcelorMittal S.A.,accion,EE.UU.,,USD,1,XTB|Fintual,1
+JBS,JBS N.V.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 NTRA,"Natera, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 FER,Ferrovial N.V.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 TRI,Thomson Reuters Corporation,accion,EE.UU.,,USD,1,XTB|Fintual,1
 CTA-PB,"EIDP, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 WCN,"Waste Connections, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
+SPG-PJ,"Simon Property Group, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 VIK,Viking Holdings Ltd,accion,EE.UU.,,USD,1,XTB|Fintual,1
 SCHW-PD,The Charles Schwab Corporation,accion,EE.UU.,,USD,1,XTB|Fintual,1
 FMX,"Fomento Económico Mexicano, S.A.B. de C.V.",accion,EE.UU.,,USD,1,XTB|Fintual,1
@@ -3343,6 +3353,7 @@ GH,"Guardant Health, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 TECK,Teck Resources Limited,accion,EE.UU.,,USD,1,XTB|Fintual,1
 U,Unity Software Inc.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 USFD,US Foods Holding Corp.,accion,EE.UU.,,USD,1,XTB|Fintual,1
+KOF,"Coca-Cola FEMSA, S.A.B. de C.V.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 AFRM,"Affirm Holdings, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 MKL,Markel Group Inc.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 ALNY,"Alnylam Pharmaceuticals, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
@@ -3351,8 +3362,8 @@ XPO,"XPO, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 WWD,"Woodward, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 KGC,Kinross Gold Corporation,accion,EE.UU.,,USD,1,XTB|Fintual,1
 FCNCA,"First Citizens BancShares, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
-ENTG,"Entegris, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 RGLD,"Royal Gold, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
+ENTG,"Entegris, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 DLR-PK,"Digital Realty Trust, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 GFS,GLOBALFOUNDRIES Inc.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 RS,"Reliance, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
@@ -3368,7 +3379,6 @@ NVT,nVent Electric plc,accion,EE.UU.,,USD,1,XTB|Fintual,1
 BCE,BCE Inc.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 DLR-PJ,"Digital Realty Trust, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 CIB,Grupo Cibest S.A.,accion,EE.UU.,,USD,1,XTB|Fintual,1
-CNH,CNH Industrial N.V.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 RIVN,"Rivian Automotive, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 SSNC,"SS&C Technologies Holdings, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 SNX,TD SYNNEX Corporation,accion,EE.UU.,,USD,1,XTB|Fintual,1
@@ -3455,6 +3465,7 @@ CHYM,Chime Financial,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
 CLF,Cleveland-Cliffs,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
 CLH,Clean Harbors,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 CMC,Commercial Metals,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
+CNH,CNH Industrial,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 CNM,Core & Main,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 CNO,CNO Financial Group,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
 CNX,CNX Resources,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
@@ -3589,6 +3600,7 @@ LNTH,Lantheus Holdings,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
 LOPE,Grand Canyon Education,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 LPX,Louisiana-Pacific,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 LSTR,Landstar System,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+LTH,"Life Time, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 M,Macy's,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 MANH,Manhattan Associates,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
 MAT,Mattel,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
@@ -3708,6 +3720,7 @@ SUI,Sun Communities,accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
 SWX,Southwest Gas Corp,accion,EE.UU.,Utilities,USD,1,XTB|Fintual,1
 SYNA,Synaptics,accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
 TEX,Terex,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
+TGTX,TG Therapeutics,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
 THG,Hanover Insurance,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
 THO,Thor Industries,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 TKR,Timken,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
@@ -3743,7 +3756,6 @@ WCC,WESCO International,accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 WEX,WEX Inc.,accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
 WFRD,Weatherford International,accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
 WH,Wyndham Hotels & Resorts,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
-WHR,Whirlpool Corporation,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 WING,Wingstop,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 WLK,Westlake Corporation,accion,EE.UU.,Materials,USD,1,XTB|Fintual,1
 WMG,Warner Music Group,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
@@ -4071,7 +4083,6 @@ LQDA,Liquidia Corporation,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
 LQDT,"Liquidity Services, Inc.",accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 LRN,"Stride, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 LTC,"LTC Properties, Inc.",accion,EE.UU.,Real Estate,USD,1,XTB|Fintual,1
-LTH,"Life Time Group Holdings, Inc.",accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 LUMN,Lumen Technologies,accion,EE.UU.,Communication Services,USD,1,XTB|Fintual,1
 LW,Lamb Weston,accion,EE.UU.,Consumer Staples,USD,1,XTB|Fintual,1
 LYFT,"Lyft, Inc.",accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
@@ -4274,7 +4285,6 @@ TDW,"Tidewater, Inc.",accion,EE.UU.,Energy,USD,1,XTB|Fintual,1
 TENB,"Tenable, Inc.",accion,EE.UU.,Information Technology,USD,1,XTB|Fintual,1
 TFIN,"Triumph Bancorp, Inc.",accion,EE.UU.,Financials,USD,1,XTB|Fintual,1
 TFX,Teleflex,accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
-TGTX,"TG Therapeutics, Inc.",accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
 THRM,Gentherm Incorporated,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,1
 TILE,"Interface, Inc.",accion,EE.UU.,Industrials,USD,1,XTB|Fintual,1
 TMDX,"TransMedics Group, Inc.",accion,EE.UU.,Health Care,USD,1,XTB|Fintual,1
@@ -4363,11 +4373,8 @@ BTRW.L,Barratt Redrow,accion,Reino Unido,,GBP,100,XTB,1
 BLND.L,British Land,accion,Reino Unido,,GBP,100,XTB,1
 BRBY.L,Burberry Group,accion,Reino Unido,,GBP,100,XTB,1
 CPG.L,Compass Group,accion,Reino Unido,,GBP,100,XTB,1
-CRDA.L,Croda International,accion,Reino Unido,,GBP,100,XTB,1
-FRES.L,Fresnillo plc,accion,Reino Unido,,GBP,100,XTB,1
 HWDN.L,Howdens Joinery,accion,Reino Unido,,GBP,100,XTB,1
 IHG.L,IHG Hotels & Resorts,accion,Reino Unido,,GBP,100,XTB,1
-ITRK.L,Intertek,accion,Reino Unido,,GBP,100,XTB,1
 INVP.L,Investec,accion,Reino Unido,,GBP,100,XTB,1
 ITH.L,Ithaca Energy,accion,Reino Unido,,GBP,100,XTB,1
 JD.L,JD Sports,accion,Reino Unido,,GBP,100,XTB,1
@@ -4696,14 +4703,11 @@ TUI1.DE,TUI,accion,Alemania,,EUR,1,XTB,1
 UTDI.DE,United Internet,accion,Alemania,,EUR,1,XTB,1
 WCH.DE,Wacker Chemie,accion,Alemania,,EUR,1,XTB,1
 MT.PA,ArcelorMittal,accion,Francia,,EUR,1,XTB,1
-ENX.PA,Euronext,accion,Francia,,EUR,1,XTB,1
-PUB.PA,Publicis,accion,Francia,,EUR,1,XTB,1
 STMPA.PA,STMicroelectronics,accion,Francia,,EUR,1,XTB,1
 MTS.MC,ArcelorMittal,accion,España,,EUR,1,XTB,1
 STMMI.MI,STMicroelectronics,accion,Italia,,EUR,1,XTB,1
 TEN.MI,Tenaris,accion,Italia,,EUR,1,XTB,1
 ABB.ST,ABB Ltd,accion,Suecia,,SEK,1,XTB,1
-ASSA-B.ST,Assa Abloy B,accion,Suecia,,SEK,1,XTB,1
 AZN.ST,AstraZeneca,accion,Suecia,,SEK,1,XTB,1
 EQT.ST,EQT,accion,Suecia,,SEK,1,XTB,1
 EVO.ST,Evolution,accion,Suecia,,SEK,1,XTB,1
@@ -4897,7 +4901,6 @@ NG-.L,National Grid Pl,accion,Reino Unido,,GBP,100,XTB,1
 KPIG.JK,Mnc Tourism Indo,accion,Indonesia,,IDR,1,,1
 NETWEB.NS,Netweb Technolog,accion,India,,INR,1,XTB?,1
 688008.SS,Montage Techno-A,accion,China,,CNY,1,,1
-MCX.NS,Mcx India Ltd,accion,India,,INR,1,XTB?,1
 TTAN.NS,Titan Co Ltd,accion,India,,INR,1,XTB?,1
 600176.SS,China Jushi Co-A,accion,China,,CNY,1,,1
 ADE.NS,Adani Enterprise,accion,India,,INR,1,XTB?,1
@@ -6028,6 +6031,7 @@ ALII.JK,Ancara Logistics,accion,Indonesia,,IDR,1,,1
 2428.TW,Thinking Elec,accion,Taiwán,,TWD,1,XTB?,1
 6395.T,Tadano,accion,Japón,,JPY,1,XTB?,1
 3964.T,Aucnet Inc,accion,Japón,,JPY,1,XTB?,1
+360ONE.NS,360 One Wam Ltd,accion,India,,INR,1,XTB?,1
 SALFACOR.SN,Salfacorp,accion,Chile,,CLP,1,,1
 601868.SS,China Energy E-A,accion,China,,CNY,1,,1
 002015.SZ,Gcl Energy Tec-A,accion,China,,CNY,1,,1
@@ -6467,25 +6471,21 @@ PLAZ-B.ST,Plazb Ss,accion,Suecia,,SEK,1,XTB,1
 SWSOLAR.NS,Swsolar In,accion,India,,INR,1,XTB?,1
 ARGX.BR,Argx Bb,accion,Bélgica,,EUR,1,XTB,1
 BG.VI,Bawag Group Ag,accion,Austria,,EUR,1,,1
+AUB.PA,Aubay Société Anonyme,accion,Francia,,EUR,1,XTB,0
+241710.KQ,"Cosmecca Korea Co., Ltd.",accion,Corea del Sur,,KRW,1,XTB?,0
+2610.TW,"China Airlines, Ltd.",accion,Taiwán,,TWD,1,XTB?,0
+WHR,Whirlpool Corporation,accion,EE.UU.,Consumer Discretionary,USD,1,XTB|Fintual,0
 MOS,Mosaic Company (The),accion,EE.UU.,Materials,USD,1,XTB|Fintual,0
-VONN.SW,Vontobel Holding AG,accion,Suiza,,CHF,1,XTB,0
-ADEN.SW,Adecco Group AG,accion,Suiza,,CHF,1,XTB,0
 1258.HK,China Nonferrous Mining Corporation Limited,accion,Hong Kong,,HKD,1,XTB?,0
 9903.HK,"Shanghai Iluvatar CoreX Semiconductor Co., Ltd.",accion,Hong Kong,,HKD,1,XTB?,0
 IOB.NS,Indian Overseas Bank,accion,India,,INR,1,XTB?,0
-015760.KS,Korea Electric Power Corporation,accion,Corea del Sur,,KRW,1,XTB?,0
 328130.KQ,Lunit Inc.,accion,Corea del Sur,,KRW,1,XTB?,0
 060370.KQ,"LS Marine Solution Co., Ltd.",accion,Corea del Sur,,KRW,1,XTB?,0
 1735.HK,Central AI Technology Group Limited,accion,Hong Kong,,HKD,1,XTB?,0
-ASHOKLEY.NS,Ashok Leyland Limited,accion,India,,INR,1,XTB?,0
-BRE.MI,Brembo N.V.,accion,Italia,,EUR,1,XTB,0
 4588.T,Oncolys BioPharma Inc.,accion,Japón,,JPY,1,XTB?,0
 039200.KQ,Oscotec Inc.,accion,Corea del Sur,,KRW,1,XTB?,0
 086450.KQ,"DongKook Pharmaceutical Co., Ltd.",accion,Corea del Sur,,KRW,1,XTB?,0
-SSAB-B.ST,SSAB AB (publ),accion,Suecia,,SEK,1,XTB,0
 BONEX.ST,Bonesupport Holding AB (publ),accion,Suecia,,SEK,1,XTB,0
-JBS,JBS N.V.,accion,EE.UU.,,USD,1,XTB|Fintual,0
-KOF,"Coca-Cola FEMSA, S.A.B. de C.V.",accion,EE.UU.,,USD,1,XTB|Fintual,0
 CRDO,Credo Technology Group Holding Ltd,accion,EE.UU.,,USD,1,XTB|Fintual,0
 SMMT,Summit Therapeutics Inc.,accion,EE.UU.,,USD,1,XTB|Fintual,0
 ABR,Arbor Realty Trust,accion,EE.UU.,Financials,USD,1,XTB|Fintual,0

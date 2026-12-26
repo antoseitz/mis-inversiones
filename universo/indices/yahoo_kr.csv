@@ -41,6 +41,7 @@ simbolo,nombre,moneda,divisor,sector
 267260.KS,"HD Hyundai Electric Co., Ltd.",KRW,1,
 009540.KS,"HD Korea Shipbuilding & Offshore Engineering Co., Ltd.",KRW,1,
 086280.KS,"Hyundai Glovis Co., Ltd.",KRW,1,
+015760.KS,Korea Electric Power Corporation,KRW,1,
 003550.KS,LG Corp.,KRW,1,
 000815.KS,"Samsung Fire & Marine Insurance Co., Ltd.",KRW,1,
 033780.KS,KT&G Corporation,KRW,1,
@@ -297,4 +298,3 @@ simbolo,nombre,moneda,divisor,sector
 131970.KQ,DOOSAN TESNA Inc.,KRW,1,
 192080.KS,"DoubleUGames Co., Ltd.",KRW,1,
 298020.KS,Hyosung TNC Corporation,KRW,1,
-241710.KQ,"Cosmecca Korea Co., Ltd.",KRW,1,
