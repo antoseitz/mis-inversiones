@@ -688,3 +688,5 @@ fecha,h,base,varx,lo80,hi80,origen,registrado_utc,modelo
 2026-12-24,20,1017.05,1020.42,979.049,1063.54,vivo,2026-12-25 02:53,D_tc+D_tasa+D_ldepuc_L5+D_lcobre_L1|BCCh
 2026-12-28,5,1015.18,1015.28,995.4,1035.56,vivo,2026-12-29 04:31,D_tc+D_tasa+D_ldepuc_L5+D_lcobre_L1|BCCh
 2026-12-28,20,1015.18,1017.86,977.383,1060.02,vivo,2026-12-29 04:31,D_tc+D_tasa+D_ldepuc_L5+D_lcobre_L1|BCCh
+2026-12-30,5,1021.95,1022.39,1003.18,1041.98,vivo,2026-12-31 03:04,D_tc+D_tasa+D_ldepuc_L5+D_lcobre_L1|BCCh
+2026-12-30,20,1021.95,1025.03,985.6,1066.04,vivo,2026-12-31 03:04,D_tc+D_tasa+D_ldepuc_L5+D_lcobre_L1|BCCh
