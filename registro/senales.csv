@@ -49614,3 +49614,1383 @@ id,fecha,ticker,nombre,tipo,puntaje,cierre_local,moneda,cierre_clp,origen,regist
 2026-12-30|2379.TW|recomendada,2026-12-30,2379.TW,Realtek Semiconductor Corp.,recomendada,0.931,917,TWD,28485.2,tardia,2026-12-31 03:02,71.4
 2026-12-30|PANW|recomendada,2026-12-30,PANW,Palo Alto Networks,recomendada,0.909,522.92,USD,536139,vivo,2026-12-31 03:02,76.1
 2026-12-30|3328.HK|recomendada,2026-12-30,3328.HK,"Bank of Communications Co., Ltd.",recomendada,0.862,8.905,HKD,1164.73,tardia,2026-12-31 03:02,68.5
+2025-01-15|BNY|ola_resultados,2025-01-15,BNY,BNY Mellon,ola_resultados,12.519,78.8666,USD,79347.7,retro,2027-01-01 03:12,65.1
+2025-01-15|C|ola_resultados,2025-01-15,C,Citigroup,ola_resultados,12.123,74.6142,USD,75069.4,retro,2027-01-01 03:12,72.9
+2025-01-15|HDFCAMC.NS|ola_resultados,2025-01-15,HDFCAMC.NS,HDFC Asset Management Company Limited,ola_resultados,10.601,1943.95,INR,22601.3,retro,2027-01-01 03:12,42.2
+2025-01-15|WFC|ola_resultados,2025-01-15,WFC,Wells Fargo,ola_resultados,9.98,72.6996,USD,73143,retro,2027-01-01 03:12,66.9
+2025-01-15|GS|ola_resultados,2025-01-15,GS,Goldman Sachs,ola_resultados,9.693,581.788,USD,585337,retro,2027-01-01 03:12,63.5
+2025-01-16|MS|ola_resultados,2025-01-16,MS,Morgan Stanley,ola_resultados,6.489,129.182,USD,129891,retro,2027-01-01 03:12,66.2
+2025-01-17|OZK|ola_resultados,2025-01-17,OZK,Bank OZK,ola_resultados,17.099,46.4323,USD,47038.7,retro,2027-01-01 03:12,70.2
+2025-01-17|SLB|ola_resultados,2025-01-17,SLB,Schlumberger,ola_resultados,9.297,41.313,USD,41852.6,retro,2027-01-01 03:12,73.5
+2025-01-17|TFC|ola_resultados,2025-01-17,TFC,Truist Financial,ola_resultados,9.012,43.5872,USD,44156.4,retro,2027-01-01 03:12,67.8
+2025-01-17|WIT|ola_resultados,2025-01-17,WIT,Wipro,ola_resultados,6.18,3.27118,USD,3313.91,retro,2027-01-01 03:12,45.7
+2025-01-21|MMM|ola_resultados,2025-01-21,MMM,3M,ola_resultados,7.497,141.568,USD,142601,retro,2027-01-01 03:12,78.1
+2025-01-22|NFLX|ola_resultados,2025-01-22,NFLX,Netflix,ola_resultados,20.021,95.399,USD,95726.2,retro,2027-01-01 03:12,67.9
+2025-01-22|IBKR|ola_resultados,2025-01-22,IBKR,Interactive Brokers,ola_resultados,14.211,51.9151,USD,52093.1,retro,2027-01-01 03:12,77.3
+2025-01-22|STX|ola_resultados,2025-01-22,STX,Seagate Technology,ola_resultados,12.324,105.639,USD,106001,retro,2027-01-01 03:12,80.7
+2025-01-22|TDY|ola_resultados,2025-01-22,TDY,Teledyne Technologies,ola_resultados,11.382,511.67,USD,513425,retro,2027-01-01 03:12,76.1
+2025-01-22|APH|ola_resultados,2025-01-22,APH,Amphenol,ola_resultados,10.833,38.3561,USD,38487.7,retro,2027-01-01 03:12,68.2
+2025-01-23|OSIS|ola_resultados,2025-01-23,OSIS,"OSI Systems, Inc.",ola_resultados,27.396,193.05,USD,191276,retro,2027-01-01 03:12,70.4
+2025-01-23|COFORGE.NS|ola_resultados,2025-01-23,COFORGE.NS,Coforge Limited,ola_resultados,25.816,1814,INR,20784.9,retro,2027-01-01 03:12,54.4
+2025-01-23|PERSISTENT.NS|ola_resultados,2025-01-23,PERSISTENT.NS,Persistent Systems Limited,ola_resultados,23.515,6206.19,INR,71111,retro,2027-01-01 03:12,53.6
+2025-01-23|ULTRACEMCO.NS|ola_resultados,2025-01-23,ULTRACEMCO.NS,UltraTech Cement Limited,ola_resultados,16.656,11121.9,INR,127436,retro,2027-01-01 03:12,55.7
+2025-01-23|SAND.ST|ola_resultados,2025-01-23,SAND.ST,Sandvik AB (publ),ola_resultados,14.479,220.071,SEK,19816,retro,2027-01-01 03:12,80.5
+2025-01-24|CUBI|ola_resultados,2025-01-24,CUBI,"Customers Bancorp, Inc.",ola_resultados,23.499,57.35,USD,56607.3,retro,2027-01-01 03:12,72.1
+2025-01-24|NEE|ola_resultados,2025-01-24,NEE,NextEra Energy,ola_resultados,8.424,68.6146,USD,67726,retro,2027-01-01 03:12,55.2
+2025-01-27|BANKINDIA.NS|ola_resultados,2025-01-27,BANKINDIA.NS,Bank of India,ola_resultados,14.741,97.4553,INR,1092.79,retro,2027-01-01 03:12,55
+2025-01-27|T|ola_resultados,2025-01-27,T,AT&T,ola_resultados,10.852,22.3327,USD,21587.2,retro,2027-01-01 03:12,73.6
+2025-01-27|BOH|ola_resultados,2025-01-27,BOH,Bank of Hawaii,ola_resultados,6.953,68.5382,USD,66250.2,retro,2027-01-01 03:12,60.7
+2025-01-28|RCL|ola_resultados,2025-01-28,RCL,Royal Caribbean Group,ola_resultados,24.254,256.374,USD,253003,retro,2027-01-01 03:12,72.2
+2025-01-28|CR|ola_resultados,2025-01-28,CR,Crane,ola_resultados,21.724,174.012,USD,171723,retro,2027-01-01 03:12,68.4
+2025-01-28|IVZ|ola_resultados,2025-01-28,IVZ,Invesco,ola_resultados,17.902,17.9718,USD,17735.5,retro,2027-01-01 03:12,72.4
+2025-01-28|UNIONBANK.NS|ola_resultados,2025-01-28,UNIONBANK.NS,Union Bank of India,ola_resultados,8.176,103.88,INR,1185.57,retro,2027-01-01 03:12,46.5
+2025-01-29|NXT|ola_resultados,2025-01-29,NXT,Nextpower,ola_resultados,50.648,49.24,USD,48946,retro,2027-01-01 03:12,69.1
+2025-01-29|EAT|ola_resultados,2025-01-29,EAT,Brinker International,ola_resultados,33.3,179.79,USD,178717,retro,2027-01-01 03:12,82.2
+2025-01-29|FFIV|ola_resultados,2025-01-29,FFIV,"F5, Inc.",ola_resultados,25.243,300.46,USD,298666,retro,2027-01-01 03:12,78.1
+2025-01-29|KPITTECH.NS|ola_resultados,2025-01-29,KPITTECH.NS,Kpit Technologie,ola_resultados,21.585,1346.48,INR,15458.2,retro,2027-01-01 03:12,49.4
+2025-01-29|SBUX|ola_resultados,2025-01-29,SBUX,Starbucks,ola_resultados,18.898,103.275,USD,102658,retro,2027-01-01 03:12,83
+2025-01-30|POWERINDIA.NS|ola_resultados,2025-01-30,POWERINDIA.NS,Hitachi Energy India Limited,ola_resultados,48.99,12271,INR,140399,retro,2027-01-01 03:12,48.4
+2025-01-30|OSK|ola_resultados,2025-01-30,OSK,Oshkosh,ola_resultados,37.891,109.579,USD,108626,retro,2027-01-01 03:12,76.8
+2025-01-30|FLG|ola_resultados,2025-01-30,FLG,Flagstar Bank,ola_resultados,28.26,10.9882,USD,10892.6,retro,2027-01-01 03:12,69.9
+2025-01-30|ABG|ola_resultados,2025-01-30,ABG,Asbury Automotive Group,ola_resultados,26.656,305.86,USD,303199,retro,2027-01-01 03:12,84.5
+2025-01-30|IBM|ola_resultados,2025-01-30,IBM,IBM,ola_resultados,26.397,245.044,USD,242912,retro,2027-01-01 03:12,82.4
+2025-01-31|VIAV|ola_resultados,2025-01-31,VIAV,Viavi Solutions,ola_resultados,50.265,12.04,USD,11844.6,retro,2027-01-01 03:12,72.8
+2025-01-31|TEAM|ola_resultados,2025-01-31,TEAM,Atlassian Corporation,ola_resultados,31.831,306.78,USD,301801,retro,2027-01-01 03:12,74.9
+2025-01-31|KALYANKJIL.NS|ola_resultados,2025-01-31,KALYANKJIL.NS,Kalyan Jewellers India Limited,ola_resultados,26.423,499.594,INR,5672.27,retro,2027-01-01 03:12,37.6
+2025-01-31|BEN|ola_resultados,2025-01-31,BEN,Franklin Resources,ola_resultados,25.403,20.0557,USD,19730.2,retro,2027-01-01 03:12,71.6
+2025-01-31|NAVINFLUOR.NS|ola_resultados,2025-01-31,NAVINFLUOR.NS,Navin Fluorine International Limited,ola_resultados,15.07,4129.58,INR,46886.3,retro,2027-01-01 03:12,72.7
+2025-02-03|9766.T|ola_resultados,2025-02-03,9766.T,Konami Group Corporation,ola_resultados,29.746,15994,JPY,101701,retro,2027-01-01 03:12,76.9
+2025-02-03|IDXX|ola_resultados,2025-02-03,IDXX,Idexx Laboratories,ola_resultados,16.383,469.04,USD,463365,retro,2027-01-01 03:12,69.9
+2025-02-03|DIVISLAB.NS|ola_resultados,2025-02-03,DIVISLAB.NS,Divi's Laboratories Limited,ola_resultados,10.111,5833.37,INR,66580.3,retro,2027-01-01 03:12,52.8
+2025-02-03|3092.T|ola_resultados,2025-02-03,3092.T,"ZOZO, Inc.",ola_resultados,7.14,1666.58,JPY,10597.2,retro,2027-01-01 03:12,74.2
+2025-02-04|PLTR|ola_resultados,2025-02-04,PLTR,Palantir Technologies,ola_resultados,43.127,103.83,USD,102288,retro,2027-01-01 03:12,80.4
+2025-02-04|SPOT|ola_resultados,2025-02-04,SPOT,Spotify Technology S.A.,ola_resultados,25.417,621.77,USD,612537,retro,2027-01-01 03:12,86.9
+2025-02-04|IFX.DE|ola_resultados,2025-02-04,IFX.DE,Infineon,ola_resultados,19.878,33.9217,EUR,34512,retro,2027-01-01 03:12,59.5
+2025-02-04|ATI|ola_resultados,2025-02-04,ATI,ATI Inc.,ola_resultados,18.515,63.72,USD,62773.8,retro,2027-01-01 03:12,67
+2025-02-04|RACE.MI|ola_resultados,2025-02-04,RACE.MI,Ferrari,ola_resultados,15.92,440.217,EUR,447877,retro,2027-01-01 03:12,71.9
+2025-02-05|MRCY|ola_resultados,2025-02-05,MRCY,Mercury Systems,ola_resultados,45.335,49.88,USD,48468.4,retro,2027-01-01 03:12,75.5
+2025-02-05|MAT|ola_resultados,2025-02-05,MAT,Mattel,ola_resultados,37.549,20.84,USD,20250.2,retro,2027-01-01 03:12,71.2
+2025-02-05|MWA|ola_resultados,2025-02-05,MWA,Mueller Water Products,ola_resultados,35.214,26.3514,USD,25605.7,retro,2027-01-01 03:12,79.6
+2025-02-05|7832.T|ola_resultados,2025-02-05,7832.T,BANDAI NAMCO Holdings Inc.,ola_resultados,33.642,4285.78,JPY,27018.8,retro,2027-01-01 03:12,82
+2025-02-05|6752.T|ola_resultados,2025-02-05,6752.T,Panasonic Holdings Corporation,ola_resultados,32.954,1668.63,JPY,10519.6,retro,2027-01-01 03:12,70.5
+2025-02-06|BOL.ST|ola_resultados,2025-02-06,BOL.ST,Boliden AB (publ),ola_resultados,30.253,368.381,SEK,32775.5,retro,2027-01-01 03:12,75.9
+2025-02-06|PTON|ola_resultados,2025-02-06,PTON,"Peloton Interactive, Inc.",ola_resultados,29.287,8.49,USD,8237.17,retro,2027-01-01 03:12,51.8
+2025-02-06|MT.AS|ola_resultados,2025-02-06,MT.AS,ArcelorMittal S.A.,ola_resultados,28.081,26.8556,EUR,27100.3,retro,2027-01-01 03:12,81.7
+2025-02-06|GLE.PA|ola_resultados,2025-02-06,GLE.PA,Societe Generale,ola_resultados,27.945,32.9288,EUR,33228.8,retro,2027-01-01 03:12,86
+2025-02-06|IDCC|ola_resultados,2025-02-06,IDCC,InterDigital,ola_resultados,27.098,208.196,USD,201996,retro,2027-01-01 03:12,73.7
+2025-02-07|DOCS|ola_resultados,2025-02-07,DOCS,Doximity,ola_resultados,88.167,79.23,USD,76224.8,retro,2027-01-01 03:12,86.3
+2025-02-07|LEU|ola_resultados,2025-02-07,LEU,Centrus Energy Corp.,ola_resultados,79.813,108.91,USD,104779,retro,2027-01-01 03:12,70.6
+2025-02-07|AFRM|ola_resultados,2025-02-07,AFRM,"Affirm Holdings, Inc.",ola_resultados,48.994,75.22,USD,72366.9,retro,2027-01-01 03:12,72
+2025-02-07|4385.T|ola_resultados,2025-02-07,4385.T,"Mercari, Inc.",ola_resultados,45.144,2307,JPY,14679.9,retro,2027-01-01 03:12,82
+2025-02-07|3563.T|ola_resultados,2025-02-07,3563.T,Food & Life Companies Ltd.,ola_resultados,43.308,2053.07,JPY,13064.1,retro,2027-01-01 03:12,83.1
+2025-02-10|6976.T|ola_resultados,2025-02-10,6976.T,"Taiyo Yuden Co., Ltd.",ola_resultados,53.884,2640.37,JPY,16481,retro,2027-01-01 03:12,76.2
+2025-02-10|NSP|ola_resultados,2025-02-10,NSP,Insperity,ola_resultados,26.368,72.1391,USD,68374.2,retro,2027-01-01 03:12,57.6
+2025-02-10|ROK|ola_resultados,2025-02-10,ROK,Rockwell Automation,ola_resultados,24.247,293.569,USD,278248,retro,2027-01-01 03:12,67.6
+2025-02-10|4613.T|ola_resultados,2025-02-10,4613.T,"Kansai Paint Co., Ltd.",ola_resultados,11.658,2020.37,JPY,12611,retro,2027-01-01 03:12,59.5
+2025-02-10|9616.T|ola_resultados,2025-02-10,9616.T,"Kyoritsu Maintenance Co., Ltd.",ola_resultados,8.109,3087.95,JPY,19274.7,retro,2027-01-01 03:12,76.1
+2025-02-11|LSCC|ola_resultados,2025-02-11,LSCC,Lattice Semiconductor Corporation,ola_resultados,13.836,58.64,USD,56375.9,retro,2027-01-01 03:12,56.7
+2025-02-11|WTS|ola_resultados,2025-02-11,WTS,Watts Water Technologies,ola_resultados,11.997,221.324,USD,212779,retro,2027-01-01 03:12,72.5
+2025-02-11|GFS|ola_resultados,2025-02-11,GFS,GLOBALFOUNDRIES Inc.,ola_resultados,11.812,39.8207,USD,38283.3,retro,2027-01-01 03:12,44.6
+2025-02-11|DD|ola_resultados,2025-02-11,DD,DuPont,ola_resultados,11.51,98.5074,USD,94704,retro,2027-01-01 03:12,66.3
+2025-02-11|NNN|ola_resultados,2025-02-11,NNN,NNN Reit,ola_resultados,10.9,36.4248,USD,35018.4,retro,2027-01-01 03:12,56.5
+2025-02-12|CVS|ola_resultados,2025-02-12,CVS,CVS Health,ola_resultados,26.697,59.5686,USD,57247.2,retro,2027-01-01 03:12,78
+2025-02-12|PBI|ola_resultados,2025-02-12,PBI,"Pitney Bowes, Inc.",ola_resultados,23.816,9.22169,USD,8862.33,retro,2027-01-01 03:12,73.4
+2025-02-12|CHEF|ola_resultados,2025-02-12,CHEF,"Chefs' Warehouse, Inc.",ola_resultados,22.928,59.61,USD,57287,retro,2027-01-01 03:12,75.6
+2025-02-12|ABN.AS|ola_resultados,2025-02-12,ABN.AS,ABN AMRO Bank N.V.,ola_resultados,19.147,15.9449,EUR,15882.8,retro,2027-01-01 03:12,80.9
+2025-02-12|ASHOKLEY.NS|ola_resultados,2025-02-12,ASHOKLEY.NS,Ashok Leyland Limited,ola_resultados,18.806,104.615,INR,1158.12,retro,2027-01-01 03:12,55.7
+2025-02-13|BROS|ola_resultados,2025-02-13,BROS,Dutch Bros Inc.,ola_resultados,71.038,83.54,USD,79864.2,retro,2027-01-01 03:12,83.3
+2025-02-13|APP|ola_resultados,2025-02-13,APP,AppLovin,ola_resultados,51.566,471.67,USD,450917,retro,2027-01-01 03:12,77.3
+2025-02-13|CROX|ola_resultados,2025-02-13,CROX,Crocs,ola_resultados,51.351,110.05,USD,105208,retro,2027-01-01 03:12,60.9
+2025-02-13|MGM|ola_resultados,2025-02-13,MGM,MGM Resorts,ola_resultados,34.406,40.37,USD,38593.7,retro,2027-01-01 03:12,80.7
+2025-02-13|PLMR|ola_resultados,2025-02-13,PLMR,"Palomar Holdings, Inc.",ola_resultados,30.715,124.258,USD,118791,retro,2027-01-01 03:12,75.4
+2025-02-14|4912.T|ola_resultados,2025-02-14,4912.T,Lion Corporation,ola_resultados,43.608,1799.67,JPY,11203.9,retro,2027-01-01 03:12,75.1
+2025-02-14|DKNG|ola_resultados,2025-02-14,DKNG,Draftkings Inc,ola_resultados,37.125,53.49,USD,50946,retro,2027-01-01 03:12,85.7
+2025-02-14|GT|ola_resultados,2025-02-14,GT,Goodyear Tire and Rubber Company,ola_resultados,36.603,9.58,USD,9124.38,retro,2027-01-01 03:12,63.2
+2025-02-14|ABNB|ola_resultados,2025-02-14,ABNB,Airbnb,ola_resultados,31.073,161.42,USD,153743,retro,2027-01-01 03:12,81.5
+2025-02-14|WYNN|ola_resultados,2025-02-14,WYNN,Wynn Resorts,ola_resultados,18.818,87.0726,USD,82931.4,retro,2027-01-01 03:12,60.7
+2025-02-18|VMI|ola_resultados,2025-02-18,VMI,Valmont Industries,ola_resultados,35.242,371.52,USD,351889,retro,2027-01-01 03:12,76.6
+2025-02-18|WSO|ola_resultados,2025-02-18,WSO,Watsco,ola_resultados,17.763,501.79,USD,475275,retro,2027-01-01 03:12,73.8
+2025-02-18|OTTR|ola_resultados,2025-02-18,OTTR,Otter Tail Corporation,ola_resultados,9.712,77.9624,USD,73842.9,retro,2027-01-01 03:12,61.7
+2025-02-18|VC|ola_resultados,2025-02-18,VC,Visteon,ola_resultados,7.514,85.6065,USD,81083.1,retro,2027-01-01 03:12,59.2
+2025-02-19|SEDG|ola_resultados,2025-02-19,SEDG,SolarEdge,ola_resultados,39.064,19.63,USD,18628.3,retro,2027-01-01 03:12,73.8
+2025-02-19|ANDE|ola_resultados,2025-02-19,ANDE,"The Andersons, Inc.",ola_resultados,35.005,46.5216,USD,44147.6,retro,2027-01-01 03:12,72.1
+2025-02-19|GRMN|ola_resultados,2025-02-19,GRMN,Garmin,ola_resultados,25.797,234.315,USD,222358,retro,2027-01-01 03:12,77.5
+2025-02-19|PEN|ola_resultados,2025-02-19,PEN,"Penumbra, Inc.",ola_resultados,23.92,303.76,USD,288259,retro,2027-01-01 03:12,77.3
+2025-02-19|KRYS|ola_resultados,2025-02-19,KRYS,Krystal Biotech,ola_resultados,21.614,176.17,USD,167180,retro,2027-01-01 03:12,67.4
+2025-02-20|U|ola_resultados,2025-02-20,U,Unity Software Inc.,ola_resultados,74.5,28,USD,26621.3,retro,2027-01-01 03:12,72.8
+2025-02-20|HAS|ola_resultados,2025-02-20,HAS,Hasbro,ola_resultados,26.581,64.5479,USD,61369.5,retro,2027-01-01 03:12,80.5
+2025-02-20|SHAK|ola_resultados,2025-02-20,SHAK,"Shake Shack, Inc.",ola_resultados,21.327,123.61,USD,117523,retro,2027-01-01 03:12,57.7
+2025-02-20|REP.MC|ola_resultados,2025-02-20,REP.MC,"Repsol, S.A.",ola_resultados,17.342,11.9348,EUR,11824.8,retro,2027-01-01 03:12,83.1
+2025-02-20|BABA|ola_resultados,2025-02-20,BABA,Alibaba,ola_resultados,15.048,132.493,USD,125969,retro,2027-01-01 03:12,86.7
+2025-02-21|CELH|ola_resultados,2025-02-21,CELH,Celsius Holdings,ola_resultados,68.025,32.62,USD,30737.5,retro,2027-01-01 03:12,72.8
+2025-02-21|VICR|ola_resultados,2025-02-21,VICR,Vicor Corporation,ola_resultados,52.632,63.67,USD,59995.6,retro,2027-01-01 03:12,70
+2025-02-21|SEI|ola_resultados,2025-02-21,SEI,"Solaris Energy Infrastructure, Inc.",ola_resultados,41.974,35.1123,USD,33085.9,retro,2027-01-01 03:12,68.3
+2025-02-21|9626.HK|ola_resultados,2025-02-21,9626.HK,Bilibili Inc.,ola_resultados,27.129,180.3,HKD,21849.7,retro,2027-01-01 03:12,68.3
+2025-02-21|WKC|ola_resultados,2025-02-21,WKC,World Kinect Corporation,ola_resultados,23.508,29.0146,USD,27340.2,retro,2027-01-01 03:12,70.5
+2025-02-25|VVX|ola_resultados,2025-02-25,VVX,"V2X, Inc.",ola_resultados,37.057,48.67,USD,45911.9,retro,2027-01-01 03:12,51.5
+2025-02-25|JBTM|ola_resultados,2025-02-25,JBTM,JBT Marel Corporation,ola_resultados,30.437,134.381,USD,126765,retro,2027-01-01 03:12,63.2
+2025-02-25|IART|ola_resultados,2025-02-25,IART,Integra Lifesciences Holdings,ola_resultados,22.617,24.72,USD,23319.1,retro,2027-01-01 03:12,53.9
+2025-02-25|ITRI|ola_resultados,2025-02-25,ITRI,"Itron, Inc.",ola_resultados,21.367,101.81,USD,96040.4,retro,2027-01-01 03:12,49.8
+2025-02-25|DOCN|ola_resultados,2025-02-25,DOCN,DigitalOcean,ola_resultados,16.992,40.83,USD,38516.2,retro,2027-01-01 03:12,48.5
+2025-02-26|GTM|ola_resultados,2025-02-26,GTM,ZoomInfo,ola_resultados,56.546,11.73,USD,11047.5,retro,2027-01-01 03:12,67.9
+2025-02-26|HURN|ola_resultados,2025-02-26,HURN,Huron Consulting Group,ola_resultados,38.855,148.18,USD,139559,retro,2027-01-01 03:12,73.5
+2025-02-26|ACMR|ola_resultados,2025-02-26,ACMR,"ACM Research, Inc.",ola_resultados,38.054,27.69,USD,26079,retro,2027-01-01 03:12,69.5
+2025-02-26|LNTH|ola_resultados,2025-02-26,LNTH,Lantheus Holdings,ola_resultados,27.892,93.25,USD,87824.7,retro,2027-01-01 03:12,60.2
+2025-02-26|AXON|ola_resultados,2025-02-26,AXON,Axon Enterprise,ola_resultados,27.162,572.4,USD,539098,retro,2027-01-01 03:12,44
+2025-02-27|MPT|ola_resultados,2025-02-27,MPT,Medical Properties Trust,ola_resultados,29.246,4.91707,USD,4631.58,retro,2027-01-01 03:12,75.3
+2025-02-27|VSEC|ola_resultados,2025-02-27,VSEC,VSE Corporation,ola_resultados,28.632,117.31,USD,110499,retro,2027-01-01 03:12,69.3
+2025-02-27|NTNX|ola_resultados,2025-02-27,NTNX,Nutanix,ola_resultados,23.674,76.54,USD,72096.1,retro,2027-01-01 03:12,67.4
+2025-02-27|HEI|ola_resultados,2025-02-27,HEI,HEICO Corporation,ola_resultados,23.277,258.736,USD,243714,retro,2027-01-01 03:12,72.5
+2025-02-27|NXST|ola_resultados,2025-02-27,NXST,Nexstar Media Group,ola_resultados,21.934,152.285,USD,143444,retro,2027-01-01 03:12,64.3
+2025-02-28|TPC|ola_resultados,2025-02-28,TPC,Tutor Perini Corporation,ola_resultados,61.637,29.2608,USD,27863.3,retro,2027-01-01 03:12,68.9
+2025-02-28|PRGO|ola_resultados,2025-02-28,PRGO,Perrigo,ola_resultados,46.998,25.7365,USD,24507.3,retro,2027-01-01 03:12,73.6
+2025-02-28|WULF|ola_resultados,2025-02-28,WULF,Terawulf Inc,ola_resultados,27.392,4.19,USD,3989.89,retro,2027-01-01 03:12,41.6
+2025-02-28|ALHC|ola_resultados,2025-02-28,ALHC,"Alignment Healthcare, Inc.",ola_resultados,27.368,15.69,USD,14940.6,retro,2027-01-01 03:12,64
+2025-02-28|ANIP|ola_resultados,2025-02-28,ANIP,"ANI Pharmaceuticals, Inc.",ola_resultados,24.45,61.89,USD,58934.1,retro,2027-01-01 03:12,62.1
+2025-03-03|TGTX|ola_resultados,2025-03-03,TGTX,TG Therapeutics,ola_resultados,35.249,34.42,USD,32375.9,retro,2027-01-01 03:12,64.5
+2025-03-04|OKTA|ola_resultados,2025-03-04,OKTA,"Okta, Inc.",ola_resultados,59.439,108.31,USD,102905,retro,2027-01-01 03:12,70.4
+2025-03-04|ADMA|ola_resultados,2025-03-04,ADMA,"ADMA Biologics, Inc.",ola_resultados,12.466,17.01,USD,16161.2,retro,2027-01-01 03:12,57
+2025-03-04|SE|ola_resultados,2025-03-04,SE,Sea Limited,ola_resultados,10.867,132.31,USD,125708,retro,2027-01-01 03:12,59.2
+2025-03-05|EVK.DE|ola_resultados,2025-03-05,EVK.DE,Evonik,ola_resultados,22.024,18.601,EUR,18720.2,retro,2027-01-01 03:12,70.8
+2025-03-05|LHA.DE|ola_resultados,2025-03-05,LHA.DE,Lufthansa,ola_resultados,12.281,6.58534,EUR,6627.54,retro,2027-01-01 03:12,65.6
+2025-03-05|GEBN.SW|ola_resultados,2025-03-05,GEBN.SW,Geberit AG,ola_resultados,11.226,528.828,CHF,562942,retro,2027-01-01 03:12,66.9
+2025-03-05|BAYN.DE|ola_resultados,2025-03-05,BAYN.DE,Bayer,ola_resultados,6.153,24.3032,EUR,24458.9,retro,2027-01-01 03:12,72.6
+2025-03-05|EN.PA|ola_resultados,2025-03-05,EN.PA,Bouygues SA,ola_resultados,6.141,31.7468,EUR,31950.3,retro,2027-01-01 03:12,88.8
+2025-03-06|DHL.DE|ola_resultados,2025-03-06,DHL.DE,Deutsche Post,ola_resultados,32.363,40.3947,EUR,40949,retro,2027-01-01 03:12,81.9
+2025-03-06|WLY|ola_resultados,2025-03-06,WLY,John Wiley & Sons,ola_resultados,31.386,40.7784,USD,38293.8,retro,2027-01-01 03:12,63.3
+2025-03-06|BJ|ola_resultados,2025-03-06,BJ,BJ's Wholesale Club,ola_resultados,21.998,112.33,USD,105486,retro,2027-01-01 03:12,67.3
+2025-03-06|BURL|ola_resultados,2025-03-06,BURL,Burlington Stores,ola_resultados,15.371,257.65,USD,241951,retro,2027-01-01 03:12,52.7
+2025-03-06|CBRL|ola_resultados,2025-03-06,CBRL,Cracker Barrel,ola_resultados,14.763,41.6255,USD,39089.3,retro,2027-01-01 03:12,34.2
+2025-03-07|GAP|ola_resultados,2025-03-07,GAP,Gap Inc.,ola_resultados,39.774,21.9246,USD,20357.2,retro,2027-01-01 03:12,54
+2025-03-07|AVGO|ola_resultados,2025-03-07,AVGO,Broadcom,ola_resultados,14.411,191.801,USD,178089,retro,2027-01-01 03:12,41.8
+2025-03-07|051910.KS|ola_resultados,2025-03-07,051910.KS,LG Chem,ola_resultados,12.369,247974,KRW,159175,retro,2027-01-01 03:12,57.8
+2025-03-11|SARO|ola_resultados,2025-03-11,SARO,StandardAero,ola_resultados,15.99,28.54,USD,26888.1,retro,2027-01-01 03:12,60.7
+2025-03-11|MTN|ola_resultados,2025-03-11,MTN,Vail Resorts,ola_resultados,13.001,146.037,USD,137585,retro,2027-01-01 03:12,55
+2025-03-11|KFY|ola_resultados,2025-03-11,KFY,Korn/Ferry International,ola_resultados,12.07,63.4037,USD,59733.9,retro,2027-01-01 03:12,53.6
+2025-03-12|CXM|ola_resultados,2025-03-12,CXM,"Sprinklr, Inc.",ola_resultados,34.366,9.42,USD,8828.8,retro,2027-01-01 03:12,62.7
+2025-03-12|6805.TW|ola_resultados,2025-03-12,6805.TW,Fositek Corp.,ola_resultados,11.346,774.595,TWD,22087.2,retro,2027-01-01 03:12,61.8
+2025-03-12|CASY|ola_resultados,2025-03-12,CASY,Casey's,ola_resultados,9.772,399.42,USD,374352,retro,2027-01-01 03:12,46.8
+2025-03-13|DG|ola_resultados,2025-03-13,DG,Dollar General,ola_resultados,10.037,77.0783,USD,72344.9,retro,2027-01-01 03:12,57.8
+2025-03-14|RBRK|ola_resultados,2025-03-14,RBRK,"Rubrik, Inc.",ola_resultados,54.445,70.64,USD,66239.1,retro,2027-01-01 03:12,57.5
+2025-03-14|SMTC|ola_resultados,2025-03-14,SMTC,Semtech,ola_resultados,37.782,39.6,USD,37132.9,retro,2027-01-01 03:12,48.6
+2025-03-14|DOCU|ola_resultados,2025-03-14,DOCU,Docusign,ola_resultados,33.596,85.76,USD,80417.2,retro,2027-01-01 03:12,53.4
+2025-03-14|ULTA|ola_resultados,2025-03-14,ULTA,Ulta Beauty,ola_resultados,23.567,357.48,USD,335209,retro,2027-01-01 03:12,48
+2025-03-14|CCI|ola_resultados,2025-03-14,CCI,Crown Castle,ola_resultados,17.864,94.8474,USD,88938.4,retro,2027-01-01 03:12,73.1
+2025-03-17|SAIC|ola_resultados,2025-03-17,SAIC,Science Applications Intl Corp,ola_resultados,10.903,109.299,USD,100204,retro,2027-01-01 03:12,60.8
+2025-03-18|TME|ola_resultados,2025-03-18,TME,Tencent Music,ola_resultados,30.06,14.5131,USD,13352.1,retro,2027-01-01 03:12,68.8
+2025-03-18|ESLT|ola_resultados,2025-03-18,ESLT,Elbit Systems Ltd.,ola_resultados,20.986,404.136,USD,371805,retro,2027-01-01 03:12,88.7
+2025-03-18|2359.HK|ola_resultados,2025-03-18,2359.HK,"WuXi AppTec Co., Ltd.",ola_resultados,19.28,70.5546,HKD,8353.63,retro,2027-01-01 03:12,70.9
+2025-03-19|SIG|ola_resultados,2025-03-19,SIG,Signet Jewelers,ola_resultados,32.592,55.5248,USD,50899,retro,2027-01-01 03:12,59.5
+2025-03-19|OLLI|ola_resultados,2025-03-19,OLLI,Ollie's Bargain Outlet,ola_resultados,15.761,107.94,USD,98947.5,retro,2027-01-01 03:12,56.9
+2025-03-19|222800.KQ|ola_resultados,2025-03-19,222800.KQ,"SIMMTECH Co., Ltd.",ola_resultados,11.926,22355,KRW,14143.2,retro,2027-01-01 03:12,69.6
+2025-03-20|DRI|ola_resultados,2025-03-20,DRI,Darden Restaurants,ola_resultados,9.13,188.649,USD,172857,retro,2027-01-01 03:12,58.6
+2025-03-24|4716.T|ola_resultados,2025-03-24,4716.T,Oracle Corporation Japan,ola_resultados,18.49,14056.4,JPY,85997.2,retro,2027-01-01 03:12,73
+2025-03-24|3993.HK|ola_resultados,2025-03-24,3993.HK,CMOC Group Limited,ola_resultados,15.412,6.30877,HKD,743.223,retro,2027-01-01 03:12,64.7
+2025-03-26|WOR|ola_resultados,2025-03-26,WOR,Worthington Enterprises,ola_resultados,47.471,50.3204,USD,46258.6,retro,2027-01-01 03:12,76.4
+2025-03-26|GME|ola_resultados,2025-03-26,GME,GameStop,ola_resultados,28.545,28.36,USD,26070.8,retro,2027-01-01 03:12,67.8
+2025-03-26|CTAS|ola_resultados,2025-03-26,CTAS,Cintas,ola_resultados,8.375,201.43,USD,185171,retro,2027-01-01 03:12,58.2
+2025-03-27|CNXC|ola_resultados,2025-03-27,CNXC,Concentrix,ola_resultados,103.814,60.647,USD,55984.5,retro,2027-01-01 03:12,82.2
+2025-03-27|MLKN|ola_resultados,2025-03-27,MLKN,"MillerKnoll, Inc.",ola_resultados,19.17,18.939,USD,17483,retro,2027-01-01 03:12,52
+2025-03-27|FUL|ola_resultados,2025-03-27,FUL,H.B. Fuller Company,ola_resultados,10.737,55.9438,USD,51642.9,retro,2027-01-01 03:12,56.6
+2025-03-28|AGX|ola_resultados,2025-03-28,AGX,"Argan, Inc.",ola_resultados,40.959,136.54,USD,127355,retro,2027-01-01 03:12,58.1
+2025-03-28|0358.HK|ola_resultados,2025-03-28,0358.HK,Jiangxi Copper Company Limited,ola_resultados,8.9,13.0473,HKD,1564.99,retro,2027-01-01 03:12,60.2
+2025-04-01|PVH|ola_resultados,2025-04-01,PVH,PVH Corp.,ola_resultados,34.362,76.1824,USD,71663.3,retro,2027-01-01 03:12,61.4
+2025-04-01|PRGS|ola_resultados,2025-04-01,PRGS,Progress Software Corporation,ola_resultados,23.234,57.76,USD,54333.7,retro,2027-01-01 03:12,58.7
+2025-04-01|2634.TW|ola_resultados,2025-04-01,2634.TW,Aerospace Industrial Development Corporation,ola_resultados,15.471,51.3797,TWD,1454.07,retro,2027-01-01 03:12,63.3
+2025-04-03|LW|ola_resultados,2025-04-03,LW,Lamb Weston,ola_resultados,20.297,56.6069,USD,54078.9,retro,2027-01-01 03:12,69
+2025-04-09|DAL|ola_resultados,2025-04-09,DAL,Delta Air Lines,ola_resultados,39.518,43.3873,USD,43423.3,retro,2027-01-01 03:12,45.7
+2025-04-09|SMPL|ola_resultados,2025-04-09,SMPL,Simply Good Foods Company,ola_resultados,17.236,36.23,USD,36260.1,retro,2027-01-01 03:12,59.8
+2025-04-10|PSMT|ola_resultados,2025-04-10,PSMT,PriceSmart,ola_resultados,10.487,90.4825,USD,88766,retro,2027-01-01 03:12,61.3
+2025-04-15|ERIC-B.ST|ola_resultados,2025-04-15,ERIC-B.ST,Ericsson,ola_resultados,11.991,75.6293,SEK,7475.29,retro,2027-01-01 03:12,54.5
+2025-04-16|ALV|ola_resultados,2025-04-16,ALV,Autoliv,ola_resultados,8.527,83.0257,USD,80447.8,retro,2027-01-01 03:12,50
+2025-04-17|BMI|ola_resultados,2025-04-17,BMI,"Badger Meter, Inc.",ola_resultados,13.779,198.105,USD,191944,retro,2027-01-01 03:12,59.2
+2025-04-22|CALX|ola_resultados,2025-04-22,CALX,Calix,ola_resultados,28.13,37.61,USD,36148.9,retro,2027-01-01 03:12,61.5
+2025-04-22|WAAREEENER.NS|ola_resultados,2025-04-22,WAAREEENER.NS,Waaree Energies Limited,ola_resultados,16.568,2612.38,INR,29484.8,retro,2027-01-01 03:12,74
+2025-04-22|1818.HK|ola_resultados,2025-04-22,1818.HK,Zhaojin Mining Industry Company Limited,ola_resultados,8.698,19.843,HKD,2457.93,retro,2027-01-01 03:12,74.9
+2025-04-23|PEGA|ola_resultados,2025-04-23,PEGA,Pegasystems,ola_resultados,60.468,43.9148,USD,41807.8,retro,2027-01-01 03:12,69.9
+2025-04-23|AUBANK.NS|ola_resultados,2025-04-23,AUBANK.NS,AU Small Finance Bank Limited,ola_resultados,19.285,663.986,INR,7416.52,retro,2027-01-01 03:12,77
+2025-04-23|APH|ola_resultados,2025-04-23,APH,Amphenol,ola_resultados,12.09,35.1504,USD,33463.9,retro,2027-01-01 03:12,62
+2025-04-23|EWBC|ola_resultados,2025-04-23,EWBC,East West Bancorp,ola_resultados,9.764,80.7568,USD,76882.1,retro,2027-01-01 03:12,54.6
+2025-04-23|MANH|ola_resultados,2025-04-23,MANH,Manhattan Associates,ola_resultados,9.274,171.95,USD,163700,retro,2027-01-01 03:12,53.6
+2025-04-24|PI|ola_resultados,2025-04-24,PI,"Impinj, Inc.",ola_resultados,26.713,89.75,USD,84511.3,retro,2027-01-01 03:12,59.1
+2025-04-24|NOW|ola_resultados,2025-04-24,NOW,ServiceNow,ola_resultados,26.561,187.714,USD,176757,retro,2027-01-01 03:12,64.7
+2025-04-24|HAS|ola_resultados,2025-04-24,HAS,Hasbro,ola_resultados,24.742,57.0389,USD,53709.5,retro,2027-01-01 03:12,59.3
+2025-04-24|ALLE|ola_resultados,2025-04-24,ALLE,Allegion,ola_resultados,15.285,137.002,USD,129005,retro,2027-01-01 03:12,66.4
+2025-04-24|FCFS|ola_resultados,2025-04-24,FCFS,FirstCash,ola_resultados,13.616,129.462,USD,121905,retro,2027-01-01 03:12,71.4
+2025-04-25|6594.T|ola_resultados,2025-04-25,6594.T,Nidec Corporation,ola_resultados,24.773,2510.5,JPY,16459.3,retro,2027-01-01 03:12,59.7
+2025-04-25|SXT|ola_resultados,2025-04-25,SXT,Sensient Technologies,ola_resultados,24.295,88.5705,USD,82967.5,retro,2027-01-01 03:12,82.5
+2025-04-25|7259.T|ola_resultados,2025-04-25,7259.T,Aisin Corporation,ola_resultados,18.099,1656.35,JPY,10859.3,retro,2027-01-01 03:12,61.2
+2025-04-25|EHC|ola_resultados,2025-04-25,EHC,Encompass Health,ola_resultados,16.752,112.214,USD,105115,retro,2027-01-01 03:12,69.6
+2025-04-25|5344.T|ola_resultados,2025-04-25,5344.T,"Maruwa Co.,Ltd.",ola_resultados,16.592,29282.3,JPY,191980,retro,2027-01-01 03:12,54
+2025-04-28|RBLBANK.NS|ola_resultados,2025-04-28,RBLBANK.NS,RBL Bank Limited,ola_resultados,24.757,205.817,INR,2254.38,retro,2027-01-01 03:12,71.5
+2025-04-28|4063.T|ola_resultados,2025-04-28,4063.T,Shin-Etsu Chemical,ola_resultados,10.422,4214.03,JPY,27399.5,retro,2027-01-01 03:12,58.3
+2025-04-28|2212.T|ola_resultados,2025-04-28,2212.T,"Yamazaki Baking Co., Ltd.",ola_resultados,8.397,3193.29,JPY,20762.7,retro,2027-01-01 03:12,65.6
+2025-04-28|RELIANCE.NS|ola_resultados,2025-04-28,RELIANCE.NS,Reliance Industries,ola_resultados,8.067,1357.08,INR,14864.6,retro,2027-01-01 03:12,75.4
+2025-04-29|FOUR|ola_resultados,2025-04-29,FOUR,Shift4,ola_resultados,19.617,89.86,USD,84782,retro,2027-01-01 03:12,61.2
+2025-04-29|NESTE.HE|ola_resultados,2025-04-29,NESTE.HE,Neste Oyj,ola_resultados,18.137,8.83772,EUR,9513.28,retro,2027-01-01 03:12,63.9
+2025-04-29|THC|ola_resultados,2025-04-29,THC,Tenet Healthcare Corporation,ola_resultados,17.366,138.35,USD,130532,retro,2027-01-01 03:12,61.5
+2025-04-29|CCK|ola_resultados,2025-04-29,CCK,Crown Holdings,ola_resultados,13.375,94.9777,USD,89610.5,retro,2027-01-01 03:12,69.4
+2025-04-29|FORTUM.HE|ola_resultados,2025-04-29,FORTUM.HE,Fortum Oyj,ola_resultados,12.036,14.14,EUR,15220.9,retro,2027-01-01 03:12,68.9
+2025-04-30|WING|ola_resultados,2025-04-30,WING,Wingstop,ola_resultados,23.5,260.773,USD,246480,retro,2027-01-01 03:12,67.2
+2025-04-30|STX|ola_resultados,2025-04-30,STX,Seagate Technology,ola_resultados,17.47,89.6199,USD,84707.8,retro,2027-01-01 03:12,65.6
+2025-04-30|EXLS|ola_resultados,2025-04-30,EXLS,EXL Service,ola_resultados,13.226,48.48,USD,45822.8,retro,2027-01-01 03:12,63
+2025-04-30|KNEBV.HE|ola_resultados,2025-04-30,KNEBV.HE,KONE Oyj,ola_resultados,11.105,52.8688,EUR,56913.4,retro,2027-01-01 03:12,68.2
+2025-04-30|NMIH|ola_resultados,2025-04-30,NMIH,"NMI Holdings, Inc.",ola_resultados,11.053,36.17,USD,34187.5,retro,2027-01-01 03:12,60.5
+2025-05-01|MYRG|ola_resultados,2025-05-01,MYRG,"MYR Group, Inc.",ola_resultados,38.141,147.1,USD,139852,retro,2027-01-01 03:12,72.6
+2025-05-01|8056.T|ola_resultados,2025-05-01,8056.T,BIPROGY Inc.,ola_resultados,36.693,5164.57,JPY,34334.3,retro,2027-01-01 03:12,79
+2025-05-01|UPBD|ola_resultados,2025-05-01,UPBD,"Upbound Group, Inc.",ola_resultados,32.135,20.7218,USD,19700.8,retro,2027-01-01 03:12,60.2
+2025-05-01|TNDM|ola_resultados,2025-05-01,TNDM,Tandem Diabetes Care,ola_resultados,31.758,19.98,USD,18995.6,retro,2027-01-01 03:12,59
+2025-05-01|TTMI|ola_resultados,2025-05-01,TTMI,TTM Technologies,ola_resultados,30.274,23.35,USD,22199.5,retro,2027-01-01 03:12,67.3
+2025-05-02|DUOL|ola_resultados,2025-05-02,DUOL,Duolingo,ola_resultados,39.494,486.42,USD,460766,retro,2027-01-01 03:12,81.6
+2025-05-02|PRDO|ola_resultados,2025-05-02,PRDO,Perdoceo Education Corp.,ola_resultados,34.846,29.7915,USD,28220.3,retro,2027-01-01 03:12,78.9
+2025-05-02|BTSG|ola_resultados,2025-05-02,BTSG,BrightSpring Health Services,ola_resultados,29.676,20.87,USD,19769.3,retro,2027-01-01 03:12,72.6
+2025-05-02|BJRI|ola_resultados,2025-05-02,BJRI,"BJ's Restaurants, Inc.",ola_resultados,28.741,37.91,USD,35910.6,retro,2027-01-01 03:12,69.5
+2025-05-02|DXCM|ola_resultados,2025-05-02,DXCM,Dexcom,ola_resultados,24.026,81.62,USD,77315.4,retro,2027-01-01 03:12,70.4
+2025-05-06|UPWK|ola_resultados,2025-05-06,UPWK,"Upwork, Inc.",ola_resultados,44.135,15.72,USD,14765.8,retro,2027-01-01 03:12,72
+2025-05-06|HIMS|ola_resultados,2025-05-06,HIMS,Hims & Hers Health,ola_resultados,39.492,49.47,USD,46467.2,retro,2027-01-01 03:12,75.2
+2025-05-06|SEDG|ola_resultados,2025-05-06,SEDG,SolarEdge,ola_resultados,21.65,14.37,USD,13497.7,retro,2027-01-01 03:12,54.7
+2025-05-06|VWS.CO|ola_resultados,2025-05-06,VWS.CO,Vestas Wind Syst,ola_resultados,18.422,96.0833,DKK,13682.7,retro,2027-01-01 03:12,59.7
+2025-05-06|ARMK|ola_resultados,2025-05-06,ARMK,Aramark,ola_resultados,16.685,36.9605,USD,34717,retro,2027-01-01 03:12,71.1
+2025-05-07|ELAN|ola_resultados,2025-05-07,ELAN,Elanco,ola_resultados,51.974,12.01,USD,11271.9,retro,2027-01-01 03:12,72.4
+2025-05-07|LIVN|ola_resultados,2025-05-07,LIVN,LivaNova,ola_resultados,46.587,43.5,USD,40826.5,retro,2027-01-01 03:12,69.1
+2025-05-07|HALO|ola_resultados,2025-05-07,HALO,Halozyme,ola_resultados,44.386,70.14,USD,65829.2,retro,2027-01-01 03:12,70.8
+2025-05-07|EYE|ola_resultados,2025-05-07,EYE,National Vision Holdings,ola_resultados,39.39,15.61,USD,14650.6,retro,2027-01-01 03:12,79.2
+2025-05-07|CPNG|ola_resultados,2025-05-07,CPNG,Coupang,ola_resultados,24.351,26.6,USD,24965.2,retro,2027-01-01 03:12,76.1
+2025-05-08|SEZL|ola_resultados,2025-05-08,SEZL,Sezzle,ola_resultados,103.227,74.98,USD,70933.3,retro,2027-01-01 03:12,80.1
+2025-05-08|DAVE|ola_resultados,2025-05-08,DAVE,"Dave, Inc.",ola_resultados,101.996,152.73,USD,144487,retro,2027-01-01 03:12,87.5
+2025-05-08|QDEL|ola_resultados,2025-05-08,QDEL,QuidelOrtho,ola_resultados,81.424,36.46,USD,34492.3,retro,2027-01-01 03:12,66.7
+2025-05-08|ECPG|ola_resultados,2025-05-08,ECPG,"Encore Capital Group, Inc.",ola_resultados,52.53,40.77,USD,38569.6,retro,2027-01-01 03:12,67.7
+2025-05-08|BBD|ola_resultados,2025-05-08,BBD,Banco Bradesco S.A.,ola_resultados,45.889,2.41542,USD,2285.06,retro,2027-01-01 03:12,72.7
+2025-05-09|LYFT|ola_resultados,2025-05-09,LYFT,"Lyft, Inc.",ola_resultados,68.774,16.65,USD,15667.8,retro,2027-01-01 03:12,79.2
+2025-05-09|PODD|ola_resultados,2025-05-09,PODD,Insulet Corporation,ola_resultados,44.893,310.67,USD,292344,retro,2027-01-01 03:12,72.9
+2025-05-09|TMDX|ola_resultados,2025-05-09,TMDX,"TransMedics Group, Inc.",ola_resultados,39.849,111.5,USD,104923,retro,2027-01-01 03:12,78.5
+2025-05-09|CVSA|ola_resultados,2025-05-09,CVSA,Covista Inc.,ola_resultados,33.607,136.25,USD,128213,retro,2027-01-01 03:12,80.5
+2025-05-09|UI|ola_resultados,2025-05-09,UI,Ubiquiti Inc.,ola_resultados,32.545,409.452,USD,385298,retro,2027-01-01 03:12,81.2
+2025-05-12|NRG|ola_resultados,2025-05-12,NRG,NRG Energy,ola_resultados,55.956,147.646,USD,137950,retro,2027-01-01 03:12,85.4
+2025-05-12|SBH|ola_resultados,2025-05-12,SBH,"Sally Beauty Holdings, Inc.",ola_resultados,36.568,9.98,USD,9324.61,retro,2027-01-01 03:12,70.5
+2025-05-12|4186.T|ola_resultados,2025-05-12,4186.T,"Tokyo Ohka Kogyo Co., Ltd.",ola_resultados,16.479,3498.1,JPY,22415,retro,2027-01-01 03:12,71.7
+2025-05-12|MAC|ola_resultados,2025-05-12,MAC,Macerich,ola_resultados,16.243,15.582,USD,14558.7,retro,2027-01-01 03:12,63
+2025-05-12|4576.TW|ola_resultados,2025-05-12,4576.TW,Hiwin Mikrosystem Corporation,ola_resultados,8.848,122.339,TWD,3779.12,retro,2027-01-01 03:12,57.5
+2025-05-13|LIF|ola_resultados,2025-05-13,LIF,Life360,ola_resultados,47.29,59.62,USD,56394,retro,2027-01-01 03:12,84.7
+2025-05-13|5801.T|ola_resultados,2025-05-13,5801.T,"Furukawa Electric Co., Ltd.",ola_resultados,31.975,554.676,JPY,3537.6,retro,2027-01-01 03:12,72.5
+2025-05-13|6269.T|ola_resultados,2025-05-13,6269.T,Modec Inc,ola_resultados,18.213,4570.06,JPY,29146.9,retro,2027-01-01 03:12,70.6
+2025-05-13|ARWR|ola_resultados,2025-05-13,ARWR,Arrowhead Pharmaceuticals,ola_resultados,15.555,15.28,USD,14453.2,retro,2027-01-01 03:12,62.7
+2025-05-13|2609.TW|ola_resultados,2025-05-13,2609.TW,Yang Ming Marine Transport Corporation,ola_resultados,15.396,67.0964,TWD,2088.17,retro,2027-01-01 03:12,65.6
+2025-05-14|EXEL|ola_resultados,2025-05-14,EXEL,Exelixis,ola_resultados,48.68,44.65,USD,41971,retro,2027-01-01 03:12,74.8
+2025-05-14|ECG|ola_resultados,2025-05-14,ECG,"Everus Construction Group, Inc.",ola_resultados,42.302,60.3,USD,56682,retro,2027-01-01 03:12,83.7
+2025-05-14|OKLO|ola_resultados,2025-05-14,OKLO,Oklo Inc,ola_resultados,29.523,37.01,USD,34789.4,retro,2027-01-01 03:12,74.2
+2025-05-14|192820.KS|ola_resultados,2025-05-14,192820.KS,"Cosmax, Inc.",ola_resultados,17.855,210555,KRW,139775,retro,2027-01-01 03:12,79.4
+2025-05-14|KRMN|ola_resultados,2025-05-14,KRMN,Karman Holdings,ola_resultados,17.223,43.37,USD,40767.8,retro,2027-01-01 03:12,75.6
+2025-05-15|BOOT|ola_resultados,2025-05-15,BOOT,"Boot Barn Holdings, Inc.",ola_resultados,28.79,154.97,USD,145785,retro,2027-01-01 03:12,81
+2025-05-15|APARINDS.NS|ola_resultados,2025-05-15,APARINDS.NS,APAR Industries Limited,ola_resultados,28.108,7866.95,INR,86570.2,retro,2027-01-01 03:12,86.1
+2025-05-15|NTES|ola_resultados,2025-05-15,NTES,NetEase,ola_resultados,26.9,118.043,USD,111047,retro,2027-01-01 03:12,76.1
+2025-05-15|NXT|ola_resultados,2025-05-15,NXT,Nextpower,ola_resultados,22.497,61.59,USD,57939.6,retro,2027-01-01 03:12,83.3
+2025-05-15|3706.TW|ola_resultados,2025-05-15,3706.TW,MiTAC Holdings Corporation,ola_resultados,18.414,48.4727,TWD,1502.97,retro,2027-01-01 03:12,68.9
+2025-05-16|003230.KS|ola_resultados,2025-05-16,003230.KS,"Samyang Foods Co., Ltd.",ola_resultados,44.061,1.17309e+06,KRW,788420,retro,2027-01-01 03:12,76.7
+2025-05-16|4751.T|ola_resultados,2025-05-16,4751.T,"CyberAgent, Inc.",ola_resultados,33.845,1375.17,JPY,8867.19,retro,2027-01-01 03:12,77
+2025-05-16|9999.HK|ola_resultados,2025-05-16,9999.HK,"NetEase, Inc.",ola_resultados,24.9,189.061,HKD,22742.3,retro,2027-01-01 03:12,74.9
+2025-05-16|9616.T|ola_resultados,2025-05-16,9616.T,"Kyoritsu Maintenance Co., Ltd.",ola_resultados,20.626,3447.24,JPY,22228,retro,2027-01-01 03:12,77
+2025-05-16|042700.KS|ola_resultados,2025-05-16,042700.KS,"HANMI Semiconductor Co., Ltd.",ola_resultados,18.825,91217.4,KRW,61306.1,retro,2027-01-01 03:12,67.6
+2025-05-19|RYAAY|ola_resultados,2025-05-19,RYAAY,Ryanair Holdings plc,ola_resultados,15.085,52.6921,USD,49628.6,retro,2027-01-01 03:12,75.1
+2025-05-20|AGYS|ola_resultados,2025-05-20,AGYS,"Agilysys, Inc.",ola_resultados,54.141,101.37,USD,95346.6,retro,2027-01-01 03:12,79.7
+2025-05-21|DY|ola_resultados,2025-05-21,DY,Dycom Industries,ola_resultados,29.244,224.13,USD,211216,retro,2027-01-01 03:12,85.9
+2025-05-21|XPEV|ola_resultados,2025-05-21,XPEV,XPeng,ola_resultados,27.108,22.25,USD,20968,retro,2027-01-01 03:12,61.9
+2025-05-21|SOLARINDS.NS|ola_resultados,2025-05-21,SOLARINDS.NS,Solar Industries India Limited,ola_resultados,12.321,14175.1,INR,156172,retro,2027-01-01 03:12,68.7
+2025-05-21|9626.HK|ola_resultados,2025-05-21,9626.HK,Bilibili Inc.,ola_resultados,6.585,146,HKD,17575.4,retro,2027-01-01 03:12,56.6
+2025-05-22|AAP|ola_resultados,2025-05-22,AAP,"Advance Auto Parts, Inc.",ola_resultados,139.725,47.7167,USD,45006.4,retro,2027-01-01 03:12,76.8
+2025-05-22|URBN|ola_resultados,2025-05-22,URBN,"Urban Outfitters, Inc.",ola_resultados,52.69,73.21,USD,69051.7,retro,2027-01-01 03:12,78.8
+2025-05-22|SNOW|ola_resultados,2025-05-22,SNOW,Snowflake Inc.,ola_resultados,32.902,203.18,USD,191639,retro,2027-01-01 03:12,80
+2025-05-22|9868.HK|ola_resultados,2025-05-22,9868.HK,XPeng Inc.,ola_resultados,9.099,82.05,HKD,9885.71,retro,2027-01-01 03:12,56.9
+2025-05-23|INTU|ola_resultados,2025-05-23,INTU,Intuit,ola_resultados,15.375,707.866,USD,667128,retro,2027-01-01 03:12,76.2
+2025-05-28|BOX|ola_resultados,2025-05-28,BOX,"Box, Inc.",ola_resultados,42.214,36.87,USD,34601,retro,2027-01-01 03:12,80.4
+2025-05-28|ANF|ola_resultados,2025-05-28,ANF,Abercrombie & Fitch,ola_resultados,35.941,88.47,USD,83025.6,retro,2027-01-01 03:12,65.8
+2025-05-28|LICI.NS|ola_resultados,2025-05-28,LICI.NS,Life Insurance Corporation of India,ola_resultados,19.891,454.19,INR,4993.4,retro,2027-01-01 03:12,79.4
+2025-05-28|HEI|ola_resultados,2025-05-28,HEI,HEICO Corporation,ola_resultados,12.887,294.028,USD,275933,retro,2027-01-01 03:12,72.2
+2025-05-28|1024.HK|ola_resultados,2025-05-28,1024.HK,Kuaishou Technology,ola_resultados,9.691,50.4464,HKD,6039.75,retro,2027-01-01 03:12,51.1
+2025-05-29|ELF|ola_resultados,2025-05-29,ELF,e.l.f. Beauty,ola_resultados,57.759,111.84,USD,105009,retro,2027-01-01 03:12,86.7
+2025-05-29|VEEV|ola_resultados,2025-05-29,VEEV,Veeva Systems,ola_resultados,42.381,279.04,USD,261996,retro,2027-01-01 03:12,76.6
+2025-05-29|1093.HK|ola_resultados,2025-05-29,1093.HK,CSPC Pharmaceutical Group Limited,ola_resultados,19.119,7.0997,HKD,850.86,retro,2027-01-01 03:12,80
+2025-05-29|CUMMINSIND.NS|ola_resultados,2025-05-29,CUMMINSIND.NS,Cummins India Limited,ola_resultados,15.91,3099.86,INR,34086.6,retro,2027-01-01 03:12,66.9
+2025-05-29|NDSN|ola_resultados,2025-05-29,NDSN,Nordson Corporation,ola_resultados,11.278,204.303,USD,191824,retro,2027-01-01 03:12,63.3
+2025-05-30|ULTA|ola_resultados,2025-05-30,ULTA,Ulta Beauty,ola_resultados,28.845,471.46,USD,442432,retro,2027-01-01 03:12,78.2
+2025-05-30|ZS|ola_resultados,2025-05-30,ZS,"Zscaler, Inc.",ola_resultados,19.771,275.7,USD,258725,retro,2027-01-01 03:12,79
+2025-06-03|FERG|ola_resultados,2025-06-03,FERG,Ferguson Enterprises,ola_resultados,32.97,205.84,USD,193213,retro,2027-01-01 03:12,80.5
+2025-06-03|DG|ola_resultados,2025-06-03,DG,Dollar General,ola_resultados,32.903,109.227,USD,102527,retro,2027-01-01 03:12,75.3
+2025-06-03|SIG|ola_resultados,2025-06-03,SIG,Signet Jewelers,ola_resultados,22.48,74.0393,USD,69497.7,retro,2027-01-01 03:12,72.6
+2025-06-04|GWRE|ola_resultados,2025-06-04,GWRE,Guidewire Software,ola_resultados,39.764,253.98,USD,238642,retro,2027-01-01 03:12,85.8
+2025-06-04|HQY|ola_resultados,2025-06-04,HQY,HealthEquity,ola_resultados,14.783,113.06,USD,106232,retro,2027-01-01 03:12,78.7
+2025-06-04|CXM|ola_resultados,2025-06-04,CXM,"Sprinklr, Inc.",ola_resultados,11.707,9.06,USD,8512.87,retro,2027-01-01 03:12,68.1
+2025-06-04|THO|ola_resultados,2025-06-04,THO,Thor Industries,ola_resultados,7.207,82.1448,USD,77184.1,retro,2027-01-01 03:12,64.7
+2025-06-05|MDB|ola_resultados,2025-06-05,MDB,"MongoDB, Inc.",ola_resultados,29.281,225.38,USD,211328,retro,2027-01-01 03:12,79.9
+2025-06-05|AGX|ola_resultados,2025-06-05,AGX,"Argan, Inc.",ola_resultados,13.149,233.233,USD,218691,retro,2027-01-01 03:12,87.1
+2025-06-05|FIVE|ola_resultados,2025-06-05,FIVE,Five Below,ola_resultados,9.714,128.02,USD,120038,retro,2027-01-01 03:12,78.8
+2025-06-10|CASY|ola_resultados,2025-06-10,CASY,Casey's,ola_resultados,20.692,487.496,USD,456160,retro,2027-01-01 03:12,70.1
+2025-06-12|ORCL|ola_resultados,2025-06-12,ORCL,Oracle Corporation,ola_resultados,32.608,196.462,USD,183419,retro,2027-01-01 03:12,85.5
+2025-06-13|RH|ola_resultados,2025-06-13,RH,RH,ola_resultados,16.084,189.12,USD,175808,retro,2027-01-01 03:12,50.7
+2025-06-17|WLY|ola_resultados,2025-06-17,WLY,John Wiley & Sons,ola_resultados,20.912,38.3293,USD,35868.5,retro,2027-01-01 03:12,53.5
+2025-06-17|JBL|ola_resultados,2025-06-17,JBL,Jabil,ola_resultados,20.633,196.529,USD,183912,retro,2027-01-01 03:12,84.3
+2025-06-18|KFY|ola_resultados,2025-06-18,KFY,Korn/Ferry International,ola_resultados,15.77,67.4585,USD,63749.6,retro,2027-01-01 03:12,61.2
+2025-06-20|KR|ola_resultados,2025-06-20,KR,Kroger,ola_resultados,22.349,69.6333,USD,65495.7,retro,2027-01-01 03:12,68
+2025-06-20|KMX|ola_resultados,2025-06-20,KMX,"CarMax, Inc.",ola_resultados,12.224,68.57,USD,64495.6,retro,2027-01-01 03:12,57.8
+2025-06-24|SNX|ola_resultados,2025-06-24,SNX,TD SYNNEX Corporation,ola_resultados,14.796,134.797,USD,127772,retro,2027-01-01 03:12,74.3
+2025-06-24|CCL|ola_resultados,2025-06-24,CCL,Carnival Corporation,ola_resultados,12.058,25.1653,USD,23854,retro,2027-01-01 03:12,67.5
+2025-06-25|AVAV|ola_resultados,2025-06-25,AVAV,AeroVironment,ola_resultados,52.797,234.94,USD,219772,retro,2027-01-01 03:12,82.5
+2025-06-26|FUL|ola_resultados,2025-06-26,FUL,H.B. Fuller Company,ola_resultados,23.782,60.4589,USD,56645.7,retro,2027-01-01 03:12,68.9
+2025-06-26|AYI|ola_resultados,2025-06-26,AYI,Acuity Inc.[3],ola_resultados,10.008,303.069,USD,283955,retro,2027-01-01 03:12,75.9
+2025-06-26|MKC|ola_resultados,2025-06-26,MKC,McCormick & Company,ola_resultados,7.765,73.1224,USD,68510.5,retro,2027-01-01 03:12,63.1
+2025-06-27|NKE|ola_resultados,2025-06-27,NKE,"Nike, Inc.",ola_resultados,37.208,68.5957,USD,63845.4,retro,2027-01-01 03:12,73.6
+2025-07-01|MSM|ola_resultados,2025-07-01,MSM,MSC Industrial Direct,ola_resultados,14.482,85.5728,USD,79680.2,retro,2027-01-01 03:12,74.7
+2025-07-02|GBX|ola_resultados,2025-07-02,GBX,"The Greenbrier Companies, Inc.",ola_resultados,51.648,54.5472,USD,50626.9,retro,2027-01-01 03:12,84
+2025-07-02|STZ|ola_resultados,2025-07-02,STZ,Constellation Brands,ola_resultados,6.913,166.626,USD,154651,retro,2027-01-01 03:12,57
+2025-07-09|PENG|ola_resultados,2025-07-09,PENG,"Penguin Solutions, Inc.",ola_resultados,21.643,23.43,USD,22099.9,retro,2027-01-01 03:12,78.8
+2025-07-10|DAL|ola_resultados,2025-07-10,DAL,Delta Air Lines,ola_resultados,25.773,55.8116,USD,52961.8,retro,2027-01-01 03:12,72.6
+2025-07-10|AZZ|ola_resultados,2025-07-10,AZZ,"AZZ, Inc.",ola_resultados,13.124,105.38,USD,99999.5,retro,2027-01-01 03:12,78.2
+2025-07-11|PSMT|ola_resultados,2025-07-11,PSMT,PriceSmart,ola_resultados,8.06,106.664,USD,101284,retro,2027-01-01 03:12,59.3
+2025-07-14|OLAELEC.NS|ola_resultados,2025-07-14,OLAELEC.NS,Ola Electric Mob,ola_resultados,44.743,47.07,INR,514.354,retro,2027-01-01 03:12,59.3
+2025-07-14|FAST|ola_resultados,2025-07-14,FAST,Fastenal,ola_resultados,7.251,43.683,USD,40966.2,retro,2027-01-01 03:12,71.3
+2025-07-16|NIC|ola_resultados,2025-07-16,NIC,Nicolet Bankshares,ola_resultados,11.217,134.175,USD,129725,retro,2027-01-01 03:12,67.2
+2025-07-16|JNJ|ola_resultados,2025-07-16,JNJ,Johnson & Johnson,ola_resultados,10.141,159.18,USD,153902,retro,2027-01-01 03:12,72.5
+2025-07-17|AIR|ola_resultados,2025-07-17,AIR,AAR Corp.,ola_resultados,31.342,85.1,USD,82328.3,retro,2027-01-01 03:12,85.6
+2025-07-17|ABB.ST|ola_resultados,2025-07-17,ABB.ST,ABB Ltd,ola_resultados,17.709,629.624,SEK,62702,retro,2027-01-01 03:12,75.7
+2025-07-17|ABBN.SW|ola_resultados,2025-07-17,ABBN.SW,ABB,ola_resultados,15.282,51.3402,CHF,62013.8,retro,2027-01-01 03:12,72.7
+2025-07-17|TEL2-B.ST|ola_resultados,2025-07-17,TEL2-B.ST,Tele2 AB (publ),ola_resultados,14.145,135.434,SEK,13487.4,retro,2027-01-01 03:12,65.4
+2025-07-17|EVO.ST|ola_resultados,2025-07-17,EVO.ST,Evolution,ola_resultados,13.53,831.2,SEK,82776.2,retro,2027-01-01 03:12,78.7
+2025-07-18|SAAB-B.ST|ola_resultados,2025-07-18,SAAB-B.ST,Saab AB (publ),ola_resultados,29.959,556.113,SEK,55144.1,retro,2027-01-01 03:12,67.8
+2025-07-18|IBKR|ola_resultados,2025-07-18,IBKR,Interactive Brokers,ola_resultados,12.564,63.578,USD,61317.8,retro,2027-01-01 03:12,80.6
+2025-07-18|RF|ola_resultados,2025-07-18,RF,Regions Financial Corporation,ola_resultados,9.489,24.4896,USD,23619,retro,2027-01-01 03:12,75.8
+2025-07-21|CLF|ola_resultados,2025-07-21,CLF,Cleveland-Cliffs,ola_resultados,18.762,10.66,USD,10269.7,retro,2027-01-01 03:12,72.6
+2025-07-21|ETERNAL.NS|ola_resultados,2025-07-21,ETERNAL.NS,Eternal Limited,ola_resultados,8.868,271.7,INR,3038.39,retro,2027-01-01 03:12,62.1
+2025-07-21|VZ|ola_resultados,2025-07-21,VZ,Verizon,ola_resultados,6.359,39.1656,USD,37731.8,retro,2027-01-01 03:12,55.4
+2025-07-22|MEDP|ola_resultados,2025-07-22,MEDP,Medpace,ola_resultados,133.902,477.73,USD,455573,retro,2027-01-01 03:12,85.8
+2025-07-22|IQV|ola_resultados,2025-07-22,IQV,IQVIA,ola_resultados,33.475,187.38,USD,178689,retro,2027-01-01 03:12,74.6
+2025-07-22|DHI|ola_resultados,2025-07-22,DHI,D. R. Horton,ola_resultados,29.527,150.773,USD,143780,retro,2027-01-01 03:12,74
+2025-07-22|NOC|ola_resultados,2025-07-22,NOC,Northrop Grumman,ola_resultados,17.212,550.143,USD,524628,retro,2027-01-01 03:12,76.3
+2025-07-22|PHM|ola_resultados,2025-07-22,PHM,PulteGroup,ola_resultados,17.095,119.679,USD,114128,retro,2027-01-01 03:12,70.7
+2025-07-23|VICR|ola_resultados,2025-07-23,VICR,Vicor Corporation,ola_resultados,40.536,52.68,USD,50058.1,retro,2027-01-01 03:12,68.1
+2025-07-23|LW|ola_resultados,2025-07-23,LW,Lamb Weston,ola_resultados,33.492,54.734,USD,52009.8,retro,2027-01-01 03:12,66
+2025-07-23|CALM|ola_resultados,2025-07-23,CALM,"Cal-Maine Foods, Inc.",ola_resultados,30.269,113.237,USD,107601,retro,2027-01-01 03:12,78.9
+2025-07-23|PRG|ola_resultados,2025-07-23,PRG,"PROG Holdings, Inc.",ola_resultados,28.918,32.5612,USD,30940.7,retro,2027-01-01 03:12,70.1
+2025-07-23|PEGA|ola_resultados,2025-07-23,PEGA,Pegasystems,ola_resultados,22.895,57.57,USD,54704.7,retro,2027-01-01 03:12,69.3
+2025-07-24|WST|ola_resultados,2025-07-24,WST,West Pharmaceutical Services,ola_resultados,45.169,277.826,USD,263396,retro,2027-01-01 03:12,79.1
+2025-07-24|MXL|ola_resultados,2025-07-24,MXL,"MaxLinear, Inc.",ola_resultados,30.858,17.25,USD,16354,retro,2027-01-01 03:12,72.7
+2025-07-24|NESTE.HE|ola_resultados,2025-07-24,NESTE.HE,Neste Oyj,ola_resultados,27.4,14.7113,EUR,16421.8,retro,2027-01-01 03:12,83.4
+2025-07-24|SEI|ola_resultados,2025-07-24,SEI,"Solaris Energy Infrastructure, Inc.",ola_resultados,27.133,33.3735,USD,31640.1,retro,2027-01-01 03:12,65.1
+2025-07-24|EFOR|ola_resultados,2025-07-24,EFOR,Everforth Inc.,ola_resultados,19.439,55.65,USD,52759.5,retro,2027-01-01 03:12,65.1
+2025-07-25|FIX|ola_resultados,2025-07-25,FIX,Comfort Systems USA,ola_resultados,43.819,686.252,USD,651768,retro,2027-01-01 03:12,84.3
+2025-07-25|GNTX|ola_resultados,2025-07-25,GNTX,Gentex,ola_resultados,26.524,26.7256,USD,25382.6,retro,2027-01-01 03:12,81.7
+2025-07-25|DECK|ola_resultados,2025-07-25,DECK,Deckers Brands,ola_resultados,22.866,116.85,USD,110978,retro,2027-01-01 03:12,66.4
+2025-07-25|2455.TW|ola_resultados,2025-07-25,2455.TW,"Visual Photonics Epitaxy Co., Ltd.",ola_resultados,21.39,145.512,TWD,4702.11,retro,2027-01-01 03:12,69.1
+2025-07-25|KN|ola_resultados,2025-07-25,KN,Knowles Corporation,ola_resultados,17.071,20.39,USD,19365.4,retro,2027-01-01 03:12,74.1
+2025-07-28|LAURUSLABS.NS|ola_resultados,2025-07-28,LAURUSLABS.NS,Laurus Labs Limited,ola_resultados,15.058,887.255,INR,9609.39,retro,2027-01-01 03:12,88
+2025-07-29|SANM|ola_resultados,2025-07-29,SANM,Sanmina Corporation,ola_resultados,55.233,120.76,USD,115756,retro,2027-01-01 03:12,76.7
+2025-07-29|AMKR|ola_resultados,2025-07-29,AMKR,Amkor Technology,ola_resultados,43.259,24.7539,USD,23728.1,retro,2027-01-01 03:12,76.2
+2025-07-29|CVLT|ola_resultados,2025-07-29,CVLT,CommVault Systems,ola_resultados,35.55,193.27,USD,185261,retro,2027-01-01 03:12,68.9
+2025-07-29|PII|ola_resultados,2025-07-29,PII,Polaris,ola_resultados,34.709,54.2467,USD,51998.7,retro,2027-01-01 03:12,72.8
+2025-07-29|CLS|ola_resultados,2025-07-29,CLS,Celestica Inc.,ola_resultados,34.434,202,USD,193629,retro,2027-01-01 03:12,79.4
+2025-07-30|FTAI|ola_resultados,2025-07-30,FTAI,FTAI Aviation Ltd.,ola_resultados,61.379,142.676,USD,137003,retro,2027-01-01 03:12,74
+2025-07-30|WING|ola_resultados,2025-07-30,WING,Wingstop,ola_resultados,57.62,364.229,USD,349747,retro,2027-01-01 03:12,65.6
+2025-07-30|GNRC|ola_resultados,2025-07-30,GNRC,Generac,ola_resultados,46.016,181,USD,173803,retro,2027-01-01 03:12,79.6
+2025-07-30|TER|ola_resultados,2025-07-30,TER,Teradyne,ola_resultados,44.517,107.266,USD,103001,retro,2027-01-01 03:12,73.4
+2025-07-30|FSS|ola_resultados,2025-07-30,FSS,Federal Signal Corporation,ola_resultados,35.391,123.011,USD,118120,retro,2027-01-01 03:12,75.2
+2025-07-31|PI|ola_resultados,2025-07-31,PI,"Impinj, Inc.",ola_resultados,64.427,154.58,USD,151709,retro,2027-01-01 03:12,80.1
+2025-07-31|RSI|ola_resultados,2025-07-31,RSI,"Rush Street Interactive, Inc.",ola_resultados,62.534,20.16,USD,19785.6,retro,2027-01-01 03:12,89.7
+2025-07-31|CHRW|ola_resultados,2025-07-31,CHRW,C.H. Robinson,ola_resultados,43.829,112.548,USD,110458,retro,2027-01-01 03:12,74.4
+2025-07-31|CGNX|ola_resultados,2025-07-31,CGNX,Cognex,ola_resultados,41.527,40.3603,USD,39610.8,retro,2027-01-01 03:12,79.6
+2025-07-31|SUPN|ola_resultados,2025-07-31,SUPN,"Supernus, Inc",ola_resultados,39.417,15.6734,USD,15382.3,retro,2027-01-01 03:12,85.9
+2025-08-01|WK|ola_resultados,2025-08-01,WK,Workiva,ola_resultados,78.554,84.3,USD,81956.5,retro,2027-01-01 03:12,74.6
+2025-08-01|APPF|ola_resultados,2025-08-01,APPF,AppFolio,ola_resultados,40.453,319.15,USD,310278,retro,2027-01-01 03:12,87.1
+2025-08-01|RDDT|ola_resultados,2025-08-01,RDDT,Reddit,ola_resultados,37.72,188.64,USD,183396,retro,2027-01-01 03:12,79.3
+2025-08-01|BIO|ola_resultados,2025-08-01,BIO,Bio-Rad Laboratories,ola_resultados,35.116,284.6,USD,276688,retro,2027-01-01 03:12,68.8
+2025-08-01|NVT|ola_resultados,2025-08-01,NVT,nVent Electric plc,ola_resultados,25.479,89.1356,USD,86657.6,retro,2027-01-01 03:12,83.4
+2025-08-04|IDXX|ola_resultados,2025-08-04,IDXX,Idexx Laboratories,ola_resultados,67.268,682.78,USD,646534,retro,2027-01-01 03:12,79.9
+2025-08-04|ENR|ola_resultados,2025-08-04,ENR,Energizer,ola_resultados,51.543,25.8126,USD,24442.3,retro,2027-01-01 03:12,73.7
+2025-08-04|2579.T|ola_resultados,2025-08-04,2579.T,Coca-Cola Bottlers Japan Holdings Inc.,ola_resultados,38.754,2511.28,JPY,16139,retro,2027-01-01 03:12,70.7
+2025-08-04|4768.T|ola_resultados,2025-08-04,4768.T,Otsuka Corporation,ola_resultados,27.989,3109.21,JPY,19981.6,retro,2027-01-01 03:12,82
+2025-08-04|2212.T|ola_resultados,2025-08-04,2212.T,"Yamazaki Baking Co., Ltd.",ola_resultados,15.895,3257.23,JPY,20932.9,retro,2027-01-01 03:12,62.4
+2025-08-05|DOCN|ola_resultados,2025-08-05,DOCN,DigitalOcean,ola_resultados,70.737,34.81,USD,33636.2,retro,2027-01-01 03:12,70.9
+2025-08-05|TDW|ola_resultados,2025-08-05,TDW,"Tidewater, Inc.",ola_resultados,68.193,63.19,USD,61059.2,retro,2027-01-01 03:12,74
+2025-08-05|NGVT|ola_resultados,2025-08-05,NGVT,"Ingevity, Corp.",ola_resultados,51.63,49.56,USD,47888.8,retro,2027-01-01 03:12,64.2
+2025-08-05|BWXT|ola_resultados,2025-08-05,BWXT,BWX Technologies,ola_resultados,37.801,180.288,USD,174209,retro,2027-01-01 03:12,86.5
+2025-08-05|VVX|ola_resultados,2025-08-05,VVX,"V2X, Inc.",ola_resultados,37.273,55.88,USD,53995.7,retro,2027-01-01 03:12,76.8
+2025-08-06|GO|ola_resultados,2025-08-06,GO,Grocery Outlet,ola_resultados,104.602,18.58,USD,17954.8,retro,2027-01-01 03:12,79.3
+2025-08-06|VSAT|ola_resultados,2025-08-06,VSAT,"Viasat, Inc.",ola_resultados,73.412,27.82,USD,26883.9,retro,2027-01-01 03:12,90.1
+2025-08-06|RNG|ola_resultados,2025-08-06,RNG,"RingCentral, Inc.",ola_resultados,56.567,29.7798,USD,28777.7,retro,2027-01-01 03:12,63.2
+2025-08-06|SHOP|ola_resultados,2025-08-06,SHOP,Shopify Inc.,ola_resultados,48.782,154.9,USD,149688,retro,2027-01-01 03:12,78.4
+2025-08-06|ALAB|ola_resultados,2025-08-06,ALAB,"Astera Labs, Inc.",ola_resultados,48.621,174.39,USD,168522,retro,2027-01-01 03:12,80.6
+2025-08-07|RUN|ola_resultados,2025-08-07,RUN,Sunrun,ola_resultados,62.041,12,USD,11692.2,retro,2027-01-01 03:12,62.9
+2025-08-07|BROS|ola_resultados,2025-08-07,BROS,Dutch Bros Inc.,ola_resultados,47.942,70.27,USD,68467.6,retro,2027-01-01 03:12,65
+2025-08-07|ZD|ola_resultados,2025-08-07,ZD,Ziff Davis,ola_resultados,43.344,37.69,USD,36723.2,retro,2027-01-01 03:12,69.5
+2025-08-07|IBP|ola_resultados,2025-08-07,IBP,"Installed Building Products, Inc.",ola_resultados,39.18,251.058,USD,244618,retro,2027-01-01 03:12,79.9
+2025-08-07|CELH|ola_resultados,2025-08-07,CELH,Celsius Holdings,ola_resultados,37.128,50.12,USD,48834.4,retro,2027-01-01 03:12,66.6
+2025-08-08|SHC|ola_resultados,2025-08-08,SHC,Sotera Health,ola_resultados,50.119,13.97,USD,13548.5,retro,2027-01-01 03:12,73.1
+2025-08-08|ANIP|ola_resultados,2025-08-08,ANIP,"ANI Pharmaceuticals, Inc.",ola_resultados,43.242,81.48,USD,79021.8,retro,2027-01-01 03:12,81
+2025-08-08|AMR|ola_resultados,2025-08-08,AMR,"Alpha Metallurgical Resources, Inc.",ola_resultados,24.587,149.91,USD,145387,retro,2027-01-01 03:12,68.4
+2025-08-08|DOCS|ola_resultados,2025-08-08,DOCS,Doximity,ola_resultados,24.433,66.58,USD,64571.3,retro,2027-01-01 03:12,69.7
+2025-08-08|TRIP|ola_resultados,2025-08-08,TRIP,TripAdvisor,ola_resultados,22.687,17.97,USD,17427.8,retro,2027-01-01 03:12,60.1
+2025-08-11|RDNT|ola_resultados,2025-08-11,RDNT,"RadNet, Inc.",ola_resultados,35.608,62,USD,60002.4,retro,2027-01-01 03:12,64
+2025-08-11|6669.TW|ola_resultados,2025-08-11,6669.TW,Wiwynn Corporation,ola_resultados,13.967,1034.48,TWD,33538.1,retro,2027-01-01 03:12,77.1
+2025-08-11|2449.TW|ola_resultados,2025-08-11,2449.TW,"King Yuan Electronics Co., Ltd.",ola_resultados,9.473,132.826,TWD,4306.27,retro,2027-01-01 03:12,81
+2025-08-12|MRCY|ola_resultados,2025-08-12,MRCY,Mercury Systems,ola_resultados,60.262,68.02,USD,65890.3,retro,2027-01-01 03:12,81.7
+2025-08-12|SE|ola_resultados,2025-08-12,SE,Sea Limited,ola_resultados,40.367,174.12,USD,168668,retro,2027-01-01 03:12,66.1
+2025-08-12|5101.T|ola_resultados,2025-08-12,5101.T,"The Yokohama Rubber Company, Limited",ola_resultados,28.009,4906.73,JPY,32088.5,retro,2027-01-01 03:12,84.8
+2025-08-12|LQDA|ola_resultados,2025-08-12,LQDA,Liquidia Corporation,ola_resultados,27.722,24.1,USD,23345.4,retro,2027-01-01 03:12,76.9
+2025-08-12|LIF|ola_resultados,2025-08-12,LIF,Life360,ola_resultados,23.632,83.55,USD,80934.1,retro,2027-01-01 03:12,71.9
+2025-08-13|7936.T|ola_resultados,2025-08-13,7936.T,ASICS Corporation,ola_resultados,43.924,4101.75,JPY,26548.2,retro,2027-01-01 03:12,73
+2025-08-13|4958.TW|ola_resultados,2025-08-13,4958.TW,Zhen Ding Technology Holding Limited,ola_resultados,23.328,159.907,TWD,5118.36,retro,2027-01-01 03:12,86.9
+2025-08-13|TUI1.DE|ola_resultados,2025-08-13,TUI1.DE,TUI,ola_resultados,20.004,8.45976,EUR,9447.31,retro,2027-01-01 03:12,71
+2025-08-13|APOLLOHOSP.NS|ola_resultados,2025-08-13,APOLLOHOSP.NS,Apollo Hospitals Enterprise Limited,ola_resultados,19.362,7779.12,INR,84930.8,retro,2027-01-01 03:12,67.6
+2025-08-13|NYKAA.NS|ola_resultados,2025-08-13,NYKAA.NS,FSN E-Commerce Ventures Limited,ola_resultados,12.449,215.04,INR,2347.76,retro,2027-01-01 03:12,56.3
+2025-08-14|MUTHOOTFIN.NS|ola_resultados,2025-08-14,MUTHOOTFIN.NS,Muthoot Finance Limited,ola_resultados,24.154,2734.28,INR,29785.4,retro,2027-01-01 03:12,63.9
+2025-08-14|2367.TW|ola_resultados,2025-08-14,2367.TW,Unitech Print,ola_resultados,19.983,29.7997,TWD,948.164,retro,2027-01-01 03:12,78.1
+2025-08-14|6515.TW|ola_resultados,2025-08-14,6515.TW,"WinWay Technology Co., Ltd.",ola_resultados,14.468,1235.86,TWD,39322.6,retro,2027-01-01 03:12,67.1
+2025-08-14|6728.T|ola_resultados,2025-08-14,6728.T,"ULVAC, Inc.",ola_resultados,13.429,5958.99,JPY,38585.2,retro,2027-01-01 03:12,76.1
+2025-08-14|138040.KS|ola_resultados,2025-08-14,138040.KS,Meritz Financial Group Inc.,ola_resultados,11.439,120800,KRW,83462.5,retro,2027-01-01 03:12,63.1
+2025-08-15|NU|ola_resultados,2025-08-15,NU,Nu Holdings Ltd.,ola_resultados,15.756,13.1,USD,12648.2,retro,2027-01-01 03:12,57.6
+2025-08-15|7747.T|ola_resultados,2025-08-15,7747.T,"Asahi Intecc Co., Ltd.",ola_resultados,12.264,2637.72,JPY,17243.8,retro,2027-01-01 03:12,74
+2025-08-19|XPEV|ola_resultados,2025-08-19,XPEV,XPeng,ola_resultados,7.195,20.74,USD,19986.9,retro,2027-01-01 03:12,61.5
+2025-08-20|3606.HK|ola_resultados,2025-08-20,3606.HK,"Fuyao Glass Industry Group Co., Ltd.",ola_resultados,37.202,63.8378,HKD,7882.34,retro,2027-01-01 03:12,84.9
+2025-08-20|ADI|ola_resultados,2025-08-20,ADI,Analog Devices,ola_resultados,9.691,240.136,USD,231260,retro,2027-01-01 03:12,65.8
+2025-08-21|SALM.OL|ola_resultados,2025-08-21,SALM.OL,SalMar ASA,ola_resultados,7.735,488.01,NOK,46063.7,retro,2027-01-01 03:12,72.2
+2025-08-22|UI|ola_resultados,2025-08-22,UI,Ubiquiti Inc.,ola_resultados,74.076,505.907,USD,490947,retro,2027-01-01 03:12,65.4
+2025-08-22|ZM|ola_resultados,2025-08-22,ZM,"Zoom Communications, Inc.",ola_resultados,30.599,82.2407,USD,79808.8,retro,2027-01-01 03:12,71.8
+2025-08-22|NIBE-B.ST|ola_resultados,2025-08-22,NIBE-B.ST,NIBE Industrier AB (publ),ola_resultados,10.676,45.6568,SEK,4608.98,retro,2027-01-01 03:12,57.3
+2025-08-25|3993.HK|ola_resultados,2025-08-25,3993.HK,CMOC Group Limited,ola_resultados,16.088,11.6354,HKD,1428.47,retro,2027-01-01 03:12,81.7
+2025-08-25|3898.HK|ola_resultados,2025-08-25,3898.HK,"Zhuzhou CRRC Times Electric Co., Ltd.",ola_resultados,6.65,38.4291,HKD,4717.93,retro,2027-01-01 03:12,85.2
+2025-08-26|SMTC|ola_resultados,2025-08-26,SMTC,Semtech,ola_resultados,30.655,58.72,USD,56496.3,retro,2027-01-01 03:12,69.2
+2025-08-26|HEI|ola_resultados,2025-08-26,HEI,HEICO Corporation,ola_resultados,13.954,331.918,USD,319348,retro,2027-01-01 03:12,63.8
+2025-08-26|BNS|ola_resultados,2025-08-26,BNS,The Bank of Nova Scotia,ola_resultados,13.068,58.2778,USD,56070.8,retro,2027-01-01 03:12,84.7
+2025-08-26|BMO|ola_resultados,2025-08-26,BMO,Bank of Montreal,ola_resultados,8.315,114.697,USD,110354,retro,2027-01-01 03:12,74.5
+2025-08-27|MDB|ola_resultados,2025-08-27,MDB,"MongoDB, Inc.",ola_resultados,92.979,295.7,USD,285661,retro,2027-01-01 03:12,75
+2025-08-27|KSS|ola_resultados,2025-08-27,KSS,Kohl's Corp.,ola_resultados,58.795,15.4969,USD,14970.8,retro,2027-01-01 03:12,69.8
+2025-08-27|PLAB|ola_resultados,2025-08-27,PLAB,"Photronics, Inc.",ola_resultados,15.65,23.97,USD,23156.2,retro,2027-01-01 03:12,73.8
+2025-08-27|DCI|ola_resultados,2025-08-27,DCI,Donaldson Company,ola_resultados,15.52,80.7917,USD,78048.8,retro,2027-01-01 03:12,78.7
+2025-08-27|RY|ola_resultados,2025-08-27,RY,Royal Bank of Canada,ola_resultados,9.708,140.455,USD,135687,retro,2027-01-01 03:12,81.2
+2025-08-28|P|ola_resultados,2025-08-28,P,Everpure,ola_resultados,79.208,80.54,USD,77976.4,retro,2027-01-01 03:12,82.8
+2025-08-28|SNOW|ola_resultados,2025-08-28,SNOW,Snowflake Inc.,ola_resultados,49.64,241,USD,233329,retro,2027-01-01 03:12,73.9
+2025-08-28|BILL|ola_resultados,2025-08-28,BILL,Bill Holdings,ola_resultados,36.619,49.2,USD,47634,retro,2027-01-01 03:12,69.1
+2025-08-28|TCOM|ola_resultados,2025-08-28,TCOM,Trip.com,ola_resultados,25.505,75.03,USD,72641.8,retro,2027-01-01 03:12,76
+2025-08-28|9961.HK|ola_resultados,2025-08-28,9961.HK,Trip.com Group Limited,ola_resultados,11.839,552,HKD,68655.6,retro,2027-01-01 03:12,75.5
+2025-08-29|BABA|ola_resultados,2025-08-29,BABA,Alibaba,ola_resultados,31.61,133.771,USD,129467,retro,2027-01-01 03:12,68
+2025-08-29|AFRM|ola_resultados,2025-08-29,AFRM,"Affirm Holdings, Inc.",ola_resultados,25.937,88.46,USD,85613.4,retro,2027-01-01 03:12,71.4
+2025-08-29|ADSK|ola_resultados,2025-08-29,ADSK,Autodesk,ola_resultados,16.319,314.7,USD,304573,retro,2027-01-01 03:12,66.5
+2025-08-29|6690.HK|ola_resultados,2025-08-29,6690.HK,"Haier Smart Home Co., Ltd.",ola_resultados,7.657,24.7413,HKD,3072.2,retro,2027-01-01 03:12,62.9
+2025-09-02|0300.HK|ola_resultados,2025-09-02,0300.HK,"Midea Group Co., Ltd.",ola_resultados,9.934,81.5227,HKD,10110.8,retro,2027-01-01 03:12,70
+2025-09-03|M|ola_resultados,2025-09-03,M,Macy's,ola_resultados,50.66,15.3906,USD,14977.2,retro,2027-01-01 03:12,77.6
+2025-09-03|HQY|ola_resultados,2025-09-03,HQY,HealthEquity,ola_resultados,13.856,95.54,USD,92973.8,retro,2027-01-01 03:12,58.8
+2025-09-03|CPB|ola_resultados,2025-09-03,CPB,The Campbell's Company,ola_resultados,11.479,31.3162,USD,30475,retro,2027-01-01 03:12,61.1
+2025-09-04|AEO|ola_resultados,2025-09-04,AEO,American Eagle Outfitters,ola_resultados,92.98,18.1607,USD,17577.9,retro,2027-01-01 03:12,80.8
+2025-09-04|CIEN|ola_resultados,2025-09-04,CIEN,Ciena,ola_resultados,55.998,116.92,USD,113168,retro,2027-01-01 03:12,78.2
+2025-09-04|M&M.NS|ola_resultados,2025-09-04,M&M.NS,Mahindra & Mahindra Limited,ola_resultados,10.068,3445.32,INR,37863.6,retro,2027-01-01 03:12,65.6
+2025-09-05|GWRE|ola_resultados,2025-09-05,GWRE,Guidewire Software,ola_resultados,44.682,260.71,USD,253342,retro,2027-01-01 03:12,80
+2025-09-05|IOT|ola_resultados,2025-09-05,IOT,Samsara Inc.,ola_resultados,36.808,42.09,USD,40900.5,retro,2027-01-01 03:12,70.8
+2025-09-05|AVGO|ola_resultados,2025-09-05,AVGO,Broadcom,ola_resultados,19.388,331.239,USD,321878,retro,2027-01-01 03:12,72
+2025-09-05|PATH|ola_resultados,2025-09-05,PATH,UiPath,ola_resultados,10.428,11.49,USD,11165.3,retro,2027-01-01 03:12,54.7
+2025-09-05|DOCU|ola_resultados,2025-09-05,DOCU,Docusign,ola_resultados,9.377,79.86,USD,77603.2,retro,2027-01-01 03:12,62.2
+2025-09-10|ORCL|ola_resultados,2025-09-10,ORCL,Oracle Corporation,ola_resultados,88.056,323.434,USD,312654,retro,2027-01-01 03:12,83.1
+2025-09-10|AVAV|ola_resultados,2025-09-10,AVAV,AeroVironment,ola_resultados,12.439,247.05,USD,238816,retro,2027-01-01 03:12,53
+2025-09-10|ITX.MC|ola_resultados,2025-09-10,ITX.MC,Inditex,ola_resultados,11.829,43.2283,EUR,48902.8,retro,2027-01-01 03:12,64.3
+2025-09-24|THO|ola_resultados,2025-09-24,THO,Thor Industries,ola_resultados,9.353,104.322,USD,98907.1,retro,2027-01-01 03:12,56.8
+2025-09-24|AIR|ola_resultados,2025-09-24,AIR,AAR Corp.,ola_resultados,8.109,81.62,USD,77383.1,retro,2027-01-01 03:12,67.8
+2025-09-25|HM-B.ST|ola_resultados,2025-09-25,HM-B.ST,H & M Hennes & Mauritz AB (publ),ola_resultados,22.98,160.98,SEK,16303.7,retro,2027-01-01 03:12,82.4
+2025-09-25|SNX|ola_resultados,2025-09-25,SNX,TD SYNNEX Corporation,ola_resultados,10.92,157.747,USD,150177,retro,2027-01-01 03:12,69.3
+2025-09-30|UNFI|ola_resultados,2025-09-30,UNFI,United Natural Foods Inc,ola_resultados,35.926,37.62,USD,36301,retro,2027-01-01 03:12,79.5
+2025-09-30|LW|ola_resultados,2025-09-30,LW,Lamb Weston,ola_resultados,8.553,55.9485,USD,53986.9,retro,2027-01-01 03:12,58.6
+2025-10-01|NKE|ola_resultados,2025-10-01,NKE,"Nike, Inc.",ola_resultados,12.862,71.0196,USD,68268.3,retro,2027-01-01 03:12,57
+2025-10-01|AYI|ola_resultados,2025-10-01,AYI,Acuity Inc.[3],ola_resultados,9.905,361.886,USD,347866,retro,2027-01-01 03:12,70.9
+2025-10-01|CAG|ola_resultados,2025-10-01,CAG,Conagra Brands,ola_resultados,8.007,17.6801,USD,16995.2,retro,2027-01-01 03:12,57.1
+2025-10-06|6506.T|ola_resultados,2025-10-06,6506.T,YASKAWA Electric Corporation,ola_resultados,41.686,3738.38,JPY,23672.2,retro,2027-01-01 03:12,78.1
+2025-10-09|DAL|ola_resultados,2025-10-09,DAL,Delta Air Lines,ola_resultados,7.89,58.7601,USD,55849.7,retro,2027-01-01 03:12,56
+2025-10-10|9983.T|ola_resultados,2025-10-10,9983.T,Fast Retailing (Uniqlo),ola_resultados,12.039,50876.8,JPY,316127,retro,2027-01-01 03:12,69.8
+2025-10-14|ERIC|ola_resultados,2025-10-14,ERIC,Telefonaktiebolaget LM Ericsson (publ),ola_resultados,44.396,9.54438,USD,9129.68,retro,2027-01-01 03:12,81.7
+2025-10-14|ERIC-B.ST|ola_resultados,2025-10-14,ERIC-B.ST,Ericsson,ola_resultados,44.147,89.2108,SEK,8975.47,retro,2027-01-01 03:12,83.2
+2025-10-14|ACI|ola_resultados,2025-10-14,ACI,Albertsons,ola_resultados,25.101,18.2467,USD,17453.9,retro,2027-01-01 03:12,65.5
+2025-10-14|WFC|ola_resultados,2025-10-14,WFC,Wells Fargo,ola_resultados,11.851,82.2674,USD,78692.9,retro,2027-01-01 03:12,60
+2025-10-15|PLD|ola_resultados,2025-10-15,PLD,Prologis,ola_resultados,10.057,118.022,USD,113402,retro,2027-01-01 03:12,69.4
+2025-10-15|MS|ola_resultados,2025-10-15,MS,Morgan Stanley,ola_resultados,7.332,158.082,USD,151893,retro,2027-01-01 03:12,63.5
+2025-10-15|BAC|ola_resultados,2025-10-15,BAC,Bank of America,ola_resultados,6.512,50.8439,USD,48853.4,retro,2027-01-01 03:12,62.9
+2025-10-16|JBHT|ola_resultados,2025-10-16,JBHT,J.B. Hunt,ola_resultados,47.969,167.848,USD,160986,retro,2027-01-01 03:12,75.6
+2025-10-16|7581.T|ola_resultados,2025-10-16,7581.T,"Saizeriya Co.,Ltd.",ola_resultados,36.014,5473.34,JPY,34771.5,retro,2027-01-01 03:12,71.9
+2025-10-16|TFIN|ola_resultados,2025-10-16,TFIN,"Triumph Bancorp, Inc.",ola_resultados,14.001,51.29,USD,49193.3,retro,2027-01-01 03:12,48.5
+2025-10-16|EPAC|ola_resultados,2025-10-16,EPAC,Enerpac Tool Group,ola_resultados,6.846,42.1931,USD,40468.2,retro,2027-01-01 03:12,60.1
+2025-10-17|LBRT|ola_resultados,2025-10-17,LBRT,"Liberty Energy, Inc.",ola_resultados,68.809,14.983,USD,14308.3,retro,2027-01-01 03:12,74.1
+2025-10-17|AXP|ola_resultados,2025-10-17,AXP,American Express,ola_resultados,11.783,342.76,USD,327326,retro,2027-01-01 03:12,62.7
+2025-10-17|CNS|ola_resultados,2025-10-17,CNS,"Cohen & Steers, Inc.",ola_resultados,8.223,66.4932,USD,63499,retro,2027-01-01 03:12,58.7
+2025-10-20|CLF|ola_resultados,2025-10-20,CLF,Cleveland-Cliffs,ola_resultados,31.574,16.18,USD,15543.3,retro,2027-01-01 03:12,74.3
+2025-10-20|AUBANK.NS|ola_resultados,2025-10-20,AUBANK.NS,AU Small Finance Bank Limited,ola_resultados,22.487,864.361,INR,9435.53,retro,2027-01-01 03:12,81.3
+2025-10-20|BANKINDIA.NS|ola_resultados,2025-10-20,BANKINDIA.NS,Bank of India,ola_resultados,9.496,125.665,INR,1371.78,retro,2027-01-01 03:12,65.5
+2025-10-21|GM|ola_resultados,2025-10-21,GM,General Motors,ola_resultados,34.56,65.9044,USD,62645.5,retro,2027-01-01 03:12,74.6
+2025-10-21|HAL|ola_resultados,2025-10-21,HAL,Halliburton,ola_resultados,19.03,24.6115,USD,23394.4,retro,2027-01-01 03:12,64.7
+2025-10-21|MMM|ola_resultados,2025-10-21,MMM,3M,ola_resultados,12.592,162.934,USD,154877,retro,2027-01-01 03:12,68.4
+2025-10-21|RTX|ola_resultados,2025-10-21,RTX,RTX Corporation,ola_resultados,12.349,169.866,USD,161466,retro,2027-01-01 03:12,68.7
+2025-10-21|BTSG|ola_resultados,2025-10-21,BTSG,BrightSpring Health Services,ola_resultados,10.148,32.25,USD,30655.2,retro,2027-01-01 03:12,70.6
+2025-10-22|VICR|ola_resultados,2025-10-22,VICR,Vicor Corporation,ola_resultados,74.304,85.76,USD,81553.5,retro,2027-01-01 03:12,83.5
+2025-10-22|WGO|ola_resultados,2025-10-22,WGO,"Winnebago Industries, Inc.",ola_resultados,69.875,38.9456,USD,37035.3,retro,2027-01-01 03:12,74.2
+2025-10-22|PEGA|ola_resultados,2025-10-22,PEGA,Pegasystems,ola_resultados,30.73,65.1264,USD,61932,retro,2027-01-01 03:12,72.1
+2025-10-22|TNL|ola_resultados,2025-10-22,TNL,Travel + Leisure Co.,ola_resultados,30.341,67.0924,USD,63801.5,retro,2027-01-01 03:12,76.9
+2025-10-22|ISRG|ola_resultados,2025-10-22,ISRG,Intuitive Surgical,ola_resultados,25.905,527.03,USD,501179,retro,2027-01-01 03:12,77.7
+2025-10-23|CRS|ola_resultados,2025-10-23,CRS,Carpenter Technology,ola_resultados,51.088,299.673,USD,284615,retro,2027-01-01 03:12,75.3
+2025-10-23|KALU|ola_resultados,2025-10-23,KALU,Kaiser Aluminum Corporation,ola_resultados,47.858,90.3803,USD,85838.7,retro,2027-01-01 03:12,72
+2025-10-23|METSO.HE|ola_resultados,2025-10-23,METSO.HE,Metso Oyj,ola_resultados,28.537,13.3509,EUR,14719.5,retro,2027-01-01 03:12,80
+2025-10-23|HXL|ola_resultados,2025-10-23,HXL,Hexcel,ola_resultados,27.708,70.2097,USD,66681.6,retro,2027-01-01 03:12,72.5
+2025-10-23|CACI|ola_resultados,2025-10-23,CACI,CACI International,ola_resultados,22.563,584.57,USD,555195,retro,2027-01-01 03:12,75.3
+2025-10-24|FIX|ola_resultados,2025-10-24,FIX,Comfort Systems USA,ola_resultados,33.228,978.811,USD,926875,retro,2027-01-01 03:12,73.9
+2025-10-24|F|ola_resultados,2025-10-24,F,Ford Motor Company,ola_resultados,17.948,13.065,USD,12371.8,retro,2027-01-01 03:12,75.6
+2025-10-24|WU|ola_resultados,2025-10-24,WU,Western Union,ola_resultados,16.36,7.67052,USD,7263.52,retro,2027-01-01 03:12,71
+2025-10-24|ENVA|ola_resultados,2025-10-24,ENVA,"Enova International, Inc.",ola_resultados,14.03,124.7,USD,118083,retro,2027-01-01 03:12,66.2
+2025-10-24|NXT|ola_resultados,2025-10-24,NXT,Nextpower,ola_resultados,12.995,98.28,USD,93065.3,retro,2027-01-01 03:12,73.5
+2025-10-27|KDP|ola_resultados,2025-10-27,KDP,Keurig Dr Pepper,ola_resultados,13.706,28.3275,USD,26371.6,retro,2027-01-01 03:12,67.5
+2025-10-27|COFORGE.NS|ola_resultados,2025-10-27,COFORGE.NS,Coforge Limited,ola_resultados,8.039,1817.96,INR,19269.7,retro,2027-01-01 03:12,68.3
+2025-10-28|AGYS|ola_resultados,2025-10-28,AGYS,"Agilysys, Inc.",ola_resultados,55.27,141.12,USD,132639,retro,2027-01-01 03:12,84.5
+2025-10-28|UPS|ola_resultados,2025-10-28,UPS,United Parcel Service,ola_resultados,16.665,89.1014,USD,83746.4,retro,2027-01-01 03:12,78.6
+2025-10-28|2337.TW|ola_resultados,2025-10-28,2337.TW,"Macronix International Co., Ltd.",ola_resultados,15.738,36.45,TWD,1119.55,retro,2027-01-01 03:12,80.3
+2025-10-28|MSCI|ola_resultados,2025-10-28,MSCI,MSCI,ola_resultados,14.445,583.516,USD,548446,retro,2027-01-01 03:12,68.9
+2025-10-28|NOV|ola_resultados,2025-10-28,NOV,NOV Inc.,ola_resultados,13.63,14.5446,USD,13670.4,retro,2027-01-01 03:12,69.9
+2025-10-29|FLS|ola_resultados,2025-10-29,FLS,Flowserve,ola_resultados,75.469,67.9632,USD,64028.1,retro,2027-01-01 03:12,83.6
+2025-10-29|TEMN.SW|ola_resultados,2025-10-29,TEMN.SW,Temenos AG,ola_resultados,47.9,72.9912,CHF,86733.6,retro,2027-01-01 03:12,72.7
+2025-10-29|TER|ola_resultados,2025-10-29,TER,Teradyne,ola_resultados,40.674,173.494,USD,163448,retro,2027-01-01 03:12,74.9
+2025-10-29|6857.T|ola_resultados,2025-10-29,6857.T,Advantest,ola_resultados,35.066,22057.8,JPY,136957,retro,2027-01-01 03:12,79.2
+2025-10-29|MIR|ola_resultados,2025-10-29,MIR,"Mirion Technologies, Inc.",ola_resultados,32.984,29.75,USD,28027.5,retro,2027-01-01 03:12,74
+2025-10-30|GH|ola_resultados,2025-10-30,GH,"Guardant Health, Inc.",ola_resultados,63.896,92.41,USD,86912.5,retro,2027-01-01 03:12,81.8
+2025-10-30|VIAV|ola_resultados,2025-10-30,VIAV,Viavi Solutions,ola_resultados,54.667,17.1,USD,16082.7,retro,2027-01-01 03:12,89.2
+2025-10-30|FORM|ola_resultados,2025-10-30,FORM,FormFactor,ola_resultados,51.99,59.25,USD,55725.2,retro,2027-01-01 03:12,81.8
+2025-10-30|CHRW|ola_resultados,2025-10-30,CHRW,C.H. Robinson,ola_resultados,38.431,151.893,USD,142857,retro,2027-01-01 03:12,80.1
+2025-10-30|SUPN|ola_resultados,2025-10-30,SUPN,"Supernus, Inc",ola_resultados,37.752,22.6022,USD,21257.6,retro,2027-01-01 03:12,79.1
+2025-10-31|ILMN|ola_resultados,2025-10-31,ILMN,"Illumina, Inc.",ola_resultados,51.779,123.54,USD,116377,retro,2027-01-01 03:12,74.5
+2025-10-31|TWLO|ola_resultados,2025-10-31,TWLO,Twilio,ola_resultados,40.943,134.88,USD,127060,retro,2027-01-01 03:12,75.9
+2025-10-31|BFAM|ola_resultados,2025-10-31,BFAM,Bright Horizons Family Solutions Inc.,ola_resultados,38.948,109.23,USD,102897,retro,2027-01-01 03:12,60.5
+2025-10-31|NAVINFLUOR.NS|ola_resultados,2025-10-31,NAVINFLUOR.NS,Navin Fluorine International Limited,ola_resultados,34.974,5669.33,INR,60254.4,retro,2027-01-01 03:12,78.4
+2025-10-31|BJRI|ola_resultados,2025-10-31,BJRI,"BJ's Restaurants, Inc.",ola_resultados,33.676,33.96,USD,31991,retro,2027-01-01 03:12,59.3
+2025-11-03|MD|ola_resultados,2025-11-03,MD,Pediatrix Medical Group,ola_resultados,49.23,21.08,USD,19578.9,retro,2027-01-01 03:12,76.9
+2025-11-03|CIFR|ola_resultados,2025-11-03,CIFR,Cipher Digital I,ola_resultados,36.545,22.76,USD,21139.3,retro,2027-01-01 03:12,67
+2025-11-03|IDXX|ola_resultados,2025-11-03,IDXX,Idexx Laboratories,ola_resultados,29.091,722.94,USD,671459,retro,2027-01-01 03:12,76.2
+2025-11-03|FRPT|ola_resultados,2025-11-03,FRPT,Freshpet,ola_resultados,25.593,56.25,USD,52244.4,retro,2027-01-01 03:12,56.1
+2025-11-03|AMG|ola_resultados,2025-11-03,AMG,Affiliated Managers Group,ola_resultados,14.599,256.519,USD,238253,retro,2027-01-01 03:12,67.6
+2025-11-04|POWERINDIA.NS|ola_resultados,2025-11-04,POWERINDIA.NS,Hitachi Energy India Limited,ola_resultados,34.694,20452.1,INR,216346,retro,2027-01-01 03:12,73.6
+2025-11-04|UPWK|ola_resultados,2025-11-04,UPWK,"Upwork, Inc.",ola_resultados,29.681,17.7,USD,16612,retro,2027-01-01 03:12,56.7
+2025-11-04|INSP|ola_resultados,2025-11-04,INSP,"Inspire Medical Systems, Inc.",ola_resultados,28.638,85.01,USD,79784.4,retro,2027-01-01 03:12,60.6
+2025-11-04|SANM|ola_resultados,2025-11-04,SANM,Sanmina Corporation,ola_resultados,27.831,163.58,USD,153525,retro,2027-01-01 03:12,76.1
+2025-11-04|UFPT|ola_resultados,2025-11-04,UFPT,"UFP Technologies, Inc.",ola_resultados,26.367,223.04,USD,209330,retro,2027-01-01 03:12,66.7
+2025-11-05|TDC|ola_resultados,2025-11-05,TDC,Teradata,ola_resultados,74.955,27.46,USD,25987.9,retro,2027-01-01 03:12,77.1
+2025-11-05|VCYT|ola_resultados,2025-11-05,VCYT,"Veracyte, Inc.",ola_resultados,66.651,46.04,USD,43571.8,retro,2027-01-01 03:12,81.3
+2025-11-05|SEDG|ola_resultados,2025-11-05,SEDG,SolarEdge,ola_resultados,57.351,41.02,USD,38820.9,retro,2027-01-01 03:12,58.4
+2025-11-05|RIVN|ola_resultados,2025-11-05,RIVN,"Rivian Automotive, Inc.",ola_resultados,56.34,15.42,USD,14593.3,retro,2027-01-01 03:12,64.2
+2025-11-05|TEVA|ola_resultados,2025-11-05,TEVA,Teva Pharmaceutical Industries Limited,ola_resultados,49.564,24.6,USD,23281.2,retro,2027-01-01 03:12,84.4
+2025-11-06|HAE|ola_resultados,2025-11-06,HAE,Haemonetics,ola_resultados,79.154,67.11,USD,63312.9,retro,2027-01-01 03:12,85.2
+2025-11-06|DDOG|ola_resultados,2025-11-06,DDOG,Datadog,ola_resultados,56.646,190.82,USD,180023,retro,2027-01-01 03:12,75.9
+2025-11-06|SITM|ola_resultados,2025-11-06,SITM,SiTime,ola_resultados,50.767,113.27,USD,106861,retro,2027-01-01 03:12,67.9
+2025-11-06|HCC|ola_resultados,2025-11-06,HCC,"Warrior Met Coal, Inc.",ola_resultados,49.719,78.9974,USD,74527.7,retro,2027-01-01 03:12,73.9
+2025-11-06|COLL|ola_resultados,2025-11-06,COLL,"Collegium Pharmaceutical, Inc.",ola_resultados,31.129,40.66,USD,38359.5,retro,2027-01-01 03:12,76.6
+2025-11-07|GMED|ola_resultados,2025-11-07,GMED,Globus Medical,ola_resultados,88.04,83.89,USD,79024.4,retro,2027-01-01 03:12,86.8
+2025-11-07|TNDM|ola_resultados,2025-11-07,TNDM,Tandem Diabetes Care,ola_resultados,40.775,16.26,USD,15316.9,retro,2027-01-01 03:12,60.2
+2025-11-07|PGNY|ola_resultados,2025-11-07,PGNY,"Progyny, Inc.",ola_resultados,40.155,22.37,USD,21072.5,retro,2027-01-01 03:12,64.9
+2025-11-07|EXPE|ola_resultados,2025-11-07,EXPE,Expedia Group,ola_resultados,36.739,255.841,USD,241002,retro,2027-01-01 03:12,72.9
+2025-11-07|AKAM|ola_resultados,2025-11-07,AKAM,Akamai Technologies,ola_resultados,33.585,83.74,USD,78883.1,retro,2027-01-01 03:12,69.6
+2025-11-10|NATIONALUM.NS|ola_resultados,2025-11-10,NATIONALUM.NS,National Aluminium Company Limited,ola_resultados,23.615,245.141,INR,2571.46,retro,2027-01-01 03:12,75.8
+2025-11-10|HHH|ola_resultados,2025-11-10,HHH,Howard Hughes Holdings,ola_resultados,18.667,89.14,USD,82899.8,retro,2027-01-01 03:12,73.5
+2025-11-10|TORNTPHARM.NS|ola_resultados,2025-11-10,TORNTPHARM.NS,Torrent Pharmaceuticals Limited,ola_resultados,16.25,3783.98,INR,39692.8,retro,2027-01-01 03:12,71.5
+2025-11-10|NYKAA.NS|ola_resultados,2025-11-10,NYKAA.NS,FSN E-Commerce Ventures Limited,ola_resultados,14.894,260.82,INR,2735.92,retro,2027-01-01 03:12,59.6
+2025-11-10|UNOMINDA.NS|ola_resultados,2025-11-10,UNOMINDA.NS,Uno Minda Limited,ola_resultados,13.767,1316.3,INR,13807.5,retro,2027-01-01 03:12,64
+2025-11-11|6448.T|ola_resultados,2025-11-11,6448.T,"Brother Industries, Ltd.",ola_resultados,22.526,2900.08,JPY,17636.9,retro,2027-01-01 03:12,78.3
+2025-11-11|1812.T|ola_resultados,2025-11-11,1812.T,Kajima Corporation,ola_resultados,17.959,5496.79,JPY,33428.8,retro,2027-01-01 03:12,81.6
+2025-11-11|SKYD|ola_resultados,2025-11-11,SKYD,Skydance,ola_resultados,17.021,16.3414,USD,15319.1,retro,2027-01-01 03:12,55.1
+2025-11-11|TDW|ola_resultados,2025-11-11,TDW,"Tidewater, Inc.",ola_resultados,13.937,58.92,USD,55234,retro,2027-01-01 03:12,70.1
+2025-11-11|BHARATFORG.NS|ola_resultados,2025-11-11,BHARATFORG.NS,Bharat Forge Limited,ola_resultados,12.861,1396.26,INR,14755.4,retro,2027-01-01 03:12,76.1
+2025-11-12|6269.T|ola_resultados,2025-11-12,6269.T,Modec Inc,ola_resultados,63.869,12680.5,JPY,77003.1,retro,2027-01-01 03:12,81
+2025-11-12|5706.T|ola_resultados,2025-11-12,5706.T,"Mitsui Kinzoku Company, Limited",ola_resultados,52.39,1894.56,JPY,11504.8,retro,2027-01-01 03:12,75.1
+2025-11-12|5805.T|ola_resultados,2025-11-12,5805.T,SWCC Corporation,ola_resultados,44.341,1851.98,JPY,11246.2,retro,2027-01-01 03:12,76
+2025-11-12|1303.TW|ola_resultados,2025-11-12,1303.TW,Nan Ya Plastics Corporation,ola_resultados,19.484,49.5607,TWD,1497.55,retro,2027-01-01 03:12,80.5
+2025-11-12|8150.TW|ola_resultados,2025-11-12,8150.TW,ChipMOS TECHNOLOGIES INC.,ola_resultados,19.432,39.4954,TWD,1193.41,retro,2027-01-01 03:12,73.8
+2025-11-13|2413.T|ola_resultados,2025-11-13,2413.T,"M3, Inc.",ola_resultados,43.728,2593.9,JPY,15584.2,retro,2027-01-01 03:12,73.8
+2025-11-13|TTEK|ola_resultados,2025-11-13,TTEK,Tetra Tech,ola_resultados,25.173,37.0326,USD,34422.6,retro,2027-01-01 03:12,72
+2025-11-13|7202.T|ola_resultados,2025-11-13,7202.T,Isuzu Motors Limited,ola_resultados,24.715,2169.35,JPY,13033.5,retro,2027-01-01 03:12,82.6
+2025-11-13|7762.T|ola_resultados,2025-11-13,7762.T,"Citizen Watch Co., Ltd.",ola_resultados,20.834,1154.32,JPY,6935.17,retro,2027-01-01 03:12,74.6
+2025-11-13|3653.TW|ola_resultados,2025-11-13,3653.TW,"Jentech Precision Industrial Co., Ltd",ola_resultados,18.551,2459.73,TWD,73601.6,retro,2027-01-01 03:12,66.5
+2025-11-14|MUTHOOTFIN.NS|ola_resultados,2025-11-14,MUTHOOTFIN.NS,Muthoot Finance Limited,ola_resultados,24.003,3694.36,INR,38658.2,retro,2027-01-01 03:12,81.2
+2025-11-14|3402.T|ola_resultados,2025-11-14,3402.T,"Toray Industries, Inc.",ola_resultados,21.065,1018.99,JPY,6124.34,retro,2027-01-01 03:12,73.1
+2025-11-14|5101.T|ola_resultados,2025-11-14,5101.T,"The Yokohama Rubber Company, Limited",ola_resultados,13.11,5784.51,JPY,34766.2,retro,2027-01-01 03:12,73.3
+2025-11-14|141080.KQ|ola_resultados,2025-11-14,141080.KQ,LigaChem Biosciences Inc.,ola_resultados,6.625,175500,KRW,111054,retro,2027-01-01 03:12,69.4
+2025-11-17|007660.KS|ola_resultados,2025-11-17,007660.KS,"ISU Petasys Co., Ltd.",ola_resultados,29.858,131237,KRW,83309.2,retro,2027-01-01 03:12,71
+2025-11-17|047810.KS|ola_resultados,2025-11-17,047810.KS,"Korea Aerospace Industries, Ltd.",ola_resultados,12.013,110881,KRW,70387.1,retro,2027-01-01 03:12,62.8
+2025-11-17|SIEMENS.NS|ola_resultados,2025-11-17,SIEMENS.NS,Siemens Limited,ola_resultados,11.786,3216.79,INR,33308.3,retro,2027-01-01 03:12,63.3
+2025-11-18|JHX|ola_resultados,2025-11-18,JHX,James Hardie Industries,ola_resultados,10.992,17.83,USD,16463.7,retro,2027-01-01 03:12,38.7
+2025-11-18|MDT|ola_resultados,2025-11-18,MDT,Medtronic,ola_resultados,8.748,96.8116,USD,89393,retro,2027-01-01 03:12,74.8
+2025-11-19|LZB|ola_resultados,2025-11-19,LZB,"La-Z-Boy, Inc.",ola_resultados,44.519,34.2854,USD,31950.6,retro,2027-01-01 03:12,67
+2025-11-19|DY|ola_resultados,2025-11-19,DY,Dycom Industries,ola_resultados,17.811,325.29,USD,303138,retro,2027-01-01 03:12,69.6
+2025-11-19|LOW|ola_resultados,2025-11-19,LOW,Lowe's,ola_resultados,6.727,223.496,USD,208276,retro,2027-01-01 03:12,40.7
+2025-11-20|KLIC|ola_resultados,2025-11-20,KLIC,"Kulicke and Soffa Industries, Inc.",ola_resultados,20.729,38.4381,USD,35822.3,retro,2027-01-01 03:12,52.2
+2025-11-20|WMT|ola_resultados,2025-11-20,WMT,Walmart,ola_resultados,11.704,106.004,USD,98790.7,retro,2027-01-01 03:12,63
+2025-11-20|MMS|ola_resultados,2025-11-20,MMS,Maximus Inc.,ola_resultados,9.949,80.3537,USD,74885.6,retro,2027-01-01 03:12,47.4
+2025-11-21|AZTA|ola_resultados,2025-11-21,AZTA,"Azenta, Inc.",ola_resultados,31.041,34.89,USD,32452.9,retro,2027-01-01 03:12,70.4
+2025-11-21|ROST|ola_resultados,2025-11-21,ROST,Ross Stores,ola_resultados,15.279,172.174,USD,160147,retro,2027-01-01 03:12,78.2
+2025-11-21|MOG-A|ola_resultados,2025-11-21,MOG-A,Moog Inc.,ola_resultados,13.551,213.767,USD,198835,retro,2027-01-01 03:12,64.7
+2025-11-21|GAP|ola_resultados,2025-11-21,GAP,Gap Inc.,ola_resultados,13.121,24.2266,USD,22534.4,retro,2027-01-01 03:12,61.5
+2025-11-21|UGI|ola_resultados,2025-11-21,UGI,UGI Corp,ola_resultados,10.571,35.6826,USD,33190.1,retro,2027-01-01 03:12,83.8
+2025-11-25|KSS|ola_resultados,2025-11-25,KSS,Kohl's Corp.,ola_resultados,104.177,21.6496,USD,20364.5,retro,2027-01-01 03:12,74.8
+2025-11-25|ANF|ola_resultados,2025-11-25,ANF,Abercrombie & Fitch,ola_resultados,91.954,90.24,USD,84883.4,retro,2027-01-01 03:12,71.5
+2025-11-25|AMTM|ola_resultados,2025-11-25,AMTM,Amentum,ola_resultados,40.661,30,USD,28219.2,retro,2027-01-01 03:12,76
+2025-11-25|WWD|ola_resultados,2025-11-25,WWD,"Woodward, Inc.",ola_resultados,22.803,292.613,USD,275243,retro,2027-01-01 03:12,72.9
+2025-11-25|ZM|ola_resultados,2025-11-25,ZM,"Zoom Communications, Inc.",ola_resultados,20.832,86.0999,USD,80989,retro,2027-01-01 03:12,60.4
+2025-11-26|ARWR|ola_resultados,2025-11-26,ARWR,Arrowhead Pharmaceuticals,ola_resultados,41.919,57.71,USD,53956.5,retro,2027-01-01 03:12,81.8
+2025-11-26|URBN|ola_resultados,2025-11-26,URBN,"Urban Outfitters, Inc.",ola_resultados,27.229,77.56,USD,72515.5,retro,2027-01-01 03:12,71.6
+2025-11-26|CLSK|ola_resultados,2025-11-26,CLSK,"CleanSpark, Inc.",ola_resultados,20.425,13.45,USD,12575.2,retro,2027-01-01 03:12,48.6
+2025-11-26|DELL|ola_resultados,2025-11-26,DELL,Dell Technologies,ola_resultados,8.758,131.869,USD,123293,retro,2027-01-01 03:12,46.1
+2025-12-02|MDB|ola_resultados,2025-12-02,MDB,"MongoDB, Inc.",ola_resultados,50.033,401.99,USD,373569,retro,2027-01-01 03:12,71.4
+2025-12-02|UNFI|ola_resultados,2025-12-02,UNFI,United Natural Foods Inc,ola_resultados,7.121,35.95,USD,33408.3,retro,2027-01-01 03:12,45.7
+2025-12-03|AEO|ola_resultados,2025-12-03,AEO,American Eagle Outfitters,ola_resultados,33.298,23.3599,USD,21571.9,retro,2027-01-01 03:12,84.1
+2025-12-03|MRVL|ola_resultados,2025-12-03,MRVL,Marvell Technology,ola_resultados,13.468,100.031,USD,92374.9,retro,2027-01-01 03:12,67.4
+2025-12-03|ITX.MC|ola_resultados,2025-12-03,ITX.MC,Inditex,ola_resultados,13.431,51.7136,EUR,55529.6,retro,2027-01-01 03:12,74.5
+2025-12-03|BOX|ola_resultados,2025-12-03,BOX,"Box, Inc.",ola_resultados,12.142,32.18,USD,29716.9,retro,2027-01-01 03:12,59.4
+2025-12-03|OKTA|ola_resultados,2025-12-03,OKTA,"Okta, Inc.",ola_resultados,10.842,86.34,USD,79731.5,retro,2027-01-01 03:12,57.8
+2025-12-04|PATH|ola_resultados,2025-12-04,PATH,UiPath,ola_resultados,57.711,18.48,USD,16973,retro,2027-01-01 03:12,75.9
+2025-12-04|SAIC|ola_resultados,2025-12-04,SAIC,Science Applications Intl Corp,ola_resultados,39.488,100.446,USD,92254.3,retro,2027-01-01 03:12,74.9
+2025-12-04|DG|ola_resultados,2025-12-04,DG,Dollar General,ola_resultados,30.185,122.928,USD,112903,retro,2027-01-01 03:12,82.5
+2025-12-04|CM|ola_resultados,2025-12-04,CM,Canadian Imperial Bank of Commerce,ola_resultados,6.653,87.1623,USD,80054.2,retro,2027-01-01 03:12,72.4
+2025-12-05|RBRK|ola_resultados,2025-12-05,RBRK,"Rubrik, Inc.",ola_resultados,55.09,86.27,USD,79129.4,retro,2027-01-01 03:12,71.1
+2025-12-05|VSXY|ola_resultados,2025-12-05,VSXY,Victoria's Secret,ola_resultados,40.971,49.05,USD,44990.1,retro,2027-01-01 03:12,76.9
+2025-12-05|ULTA|ola_resultados,2025-12-05,ULTA,Ulta Beauty,ola_resultados,29.527,601.5,USD,551714,retro,2027-01-01 03:12,73.8
+2025-12-05|IOT|ola_resultados,2025-12-05,IOT,Samsara Inc.,ola_resultados,23.87,45.22,USD,41477.1,retro,2027-01-01 03:12,73
+2025-12-05|COO|ola_resultados,2025-12-05,COO,Cooper Companies (The),ola_resultados,10.911,81.4,USD,74662.5,retro,2027-01-01 03:12,73
+2025-12-09|ASO|ola_resultados,2025-12-09,ASO,Academy Sports + Outdoors,ola_resultados,13.599,52.3407,USD,48294.2,retro,2027-01-01 03:12,65.8
+2025-12-09|KFY|ola_resultados,2025-12-09,KFY,Korn/Ferry International,ola_resultados,6.132,64.9938,USD,59969.1,retro,2027-01-01 03:12,57.2
+2025-12-10|PLAB|ola_resultados,2025-12-10,PLAB,"Photronics, Inc.",ola_resultados,111.176,37.35,USD,34574.1,retro,2027-01-01 03:12,88.3
+2025-12-11|MTN|ola_resultados,2025-12-11,MTN,Vail Resorts,ola_resultados,16.975,142.56,USD,131630,retro,2027-01-01 03:12,64.3
+2025-12-11|CIEN|ola_resultados,2025-12-11,CIEN,Ciena,ola_resultados,14.286,242.37,USD,223787,retro,2027-01-01 03:12,76.4
+2025-12-12|LULU|ola_resultados,2025-12-12,LULU,Lululemon Athletica,ola_resultados,22.69,204.97,USD,187291,retro,2027-01-01 03:12,73.8
+2025-12-12|RH|ola_resultados,2025-12-12,RH,RH,ola_resultados,10.808,162.01,USD,148037,retro,2027-01-01 03:12,51.2
+2025-12-15|3038.T|ola_resultados,2025-12-15,3038.T,"Kobe Bussan Co., Ltd.",ola_resultados,15.548,3918.14,JPY,22866,retro,2027-01-01 03:12,60.9
+2025-12-17|TTC|ola_resultados,2025-12-17,TTC,Toro,ola_resultados,18.237,78.6851,USD,71874.1,retro,2027-01-01 03:12,73
+2025-12-17|ABM|ola_resultados,2025-12-17,ABM,"ABM Industries, Inc.",ola_resultados,10.169,46.98,USD,42913.4,retro,2027-01-01 03:12,69.4
+2025-12-18|MU|ola_resultados,2025-12-18,MU,Micron Technology,ola_resultados,16.513,248.219,USD,227721,retro,2027-01-01 03:12,56.1
+2025-12-18|MLKN|ola_resultados,2025-12-18,MLKN,"MillerKnoll, Inc.",ola_resultados,14.257,18.2211,USD,16716.4,retro,2027-01-01 03:12,82.3
+2025-12-19|CCL|ola_resultados,2025-12-19,CCL,Carnival Corporation,ola_resultados,19.756,30.4726,USD,27749.5,retro,2027-01-01 03:12,71.8
+2025-12-19|WGO|ola_resultados,2025-12-19,WGO,"Winnebago Industries, Inc.",ola_resultados,15.469,41.9068,USD,38162,retro,2027-01-01 03:12,70.7
+2025-12-19|HEI|ola_resultados,2025-12-19,HEI,HEICO Corporation,ola_resultados,9.467,326.432,USD,297262,retro,2027-01-01 03:12,61.8
+2026-01-08|NEOG|ola_resultados,2026-01-08,NEOG,Neogen,ola_resultados,77.335,9.71,USD,8688.9,retro,2027-01-01 03:12,86
+2026-01-08|SMPL|ola_resultados,2026-01-08,SMPL,Simply Good Foods Company,ola_resultados,10.129,20.65,USD,18478.4,retro,2027-01-01 03:12,61.2
+2026-01-08|STZ|ola_resultados,2026-01-08,STZ,Constellation Brands,ola_resultados,9.041,143.742,USD,128626,retro,2027-01-01 03:12,62
+2026-01-08|PSMT|ola_resultados,2026-01-08,PSMT,PriceSmart,ola_resultados,6.568,132.314,USD,118400,retro,2027-01-01 03:12,69.5
+2026-01-09|9983.T|ola_resultados,2026-01-09,9983.T,Fast Retailing (Uniqlo),ola_resultados,21.74,61990.7,JPY,354245,retro,2027-01-01 03:12,71.6
+2026-01-14|UNIONBANK.NS|ola_resultados,2026-01-14,UNIONBANK.NS,Union Bank of India,ola_resultados,19.279,174.129,INR,1708.15,retro,2027-01-01 03:12,78.4
+2026-01-14|INFY|ola_resultados,2026-01-14,INFY,Infosys,ola_resultados,15.261,18.9406,USD,16772.8,retro,2027-01-01 03:12,61.9
+2026-01-15|3994.T|ola_resultados,2026-01-15,3994.T,"Money Forward, Inc.",ola_resultados,24.27,5186,JPY,28854.6,retro,2027-01-01 03:12,74
+2026-01-15|7453.T|ola_resultados,2026-01-15,7453.T,"Ryohin Keikaku Co., Ltd.",ola_resultados,21.943,3203.13,JPY,17822,retro,2027-01-01 03:12,67.9
+2026-01-15|7581.T|ola_resultados,2026-01-15,7581.T,"Saizeriya Co.,Ltd.",ola_resultados,9.753,6279.41,JPY,34938.3,retro,2027-01-01 03:12,69.8
+2026-01-15|MS|ola_resultados,2026-01-15,MS,Morgan Stanley,ola_resultados,9.298,186.991,USD,164802,retro,2027-01-01 03:12,66.3
+2026-01-15|BLK|ola_resultados,2026-01-15,BLK,BlackRock,ola_resultados,9.181,1132.21,USD,997863,retro,2027-01-01 03:12,69
+2026-01-16|FEDERALBNK.NS|ola_resultados,2026-01-16,FEDERALBNK.NS,The Federal Bank Limited,ola_resultados,23.22,269.33,INR,2630.39,retro,2027-01-01 03:12,63.6
+2026-01-16|ANGELONE.NS|ola_resultados,2026-01-16,ANGELONE.NS,Angel One Ltd,ola_resultados,21.998,268.719,INR,2624.42,retro,2027-01-01 03:12,66.6
+2026-01-16|TECHM.NS|ola_resultados,2026-01-16,TECHM.NS,Tech Mahindra Limited,ola_resultados,9.289,807.418,INR,7885.59,retro,2027-01-01 03:12,65.9
+2026-01-21|PRGS|ola_resultados,2026-01-21,PRGS,Progress Software Corporation,ola_resultados,25.794,42.7,USD,37772.8,retro,2027-01-01 03:12,52.2
+2026-01-21|SFBS|ola_resultados,2026-01-21,SFBS,"ServisFirst Bancshares, Inc.",ola_resultados,23.721,43.1054,USD,38131.5,retro,2027-01-01 03:12,76.9
+2026-01-21|NIC|ola_resultados,2026-01-21,NIC,Nicolet Bankshares,ola_resultados,19.307,143.669,USD,127091,retro,2027-01-01 03:12,74.3
+2026-01-21|TDY|ola_resultados,2026-01-21,TDY,Teledyne Technologies,ola_resultados,17.16,621.79,USD,550042,retro,2027-01-01 03:12,80.1
+2026-01-21|SFNC|ola_resultados,2026-01-21,SFNC,Simmons First National Corporation,ola_resultados,15.365,20.1299,USD,17807.1,retro,2027-01-01 03:12,73.5
+2026-01-22|WAAREEENER.NS|ola_resultados,2026-01-22,WAAREEENER.NS,Waaree Energies Limited,ola_resultados,22.551,2639.63,INR,25213.4,retro,2027-01-01 03:12,43
+2026-01-22|BANKINDIA.NS|ola_resultados,2026-01-22,BANKINDIA.NS,Bank of India,ola_resultados,12.263,161.156,INR,1539.34,retro,2027-01-01 03:12,76
+2026-01-22|DRREDDY.NS|ola_resultados,2026-01-22,DRREDDY.NS,Dr. Reddy's Laboratories Limited,ola_resultados,11.544,1209.83,INR,11556.1,retro,2027-01-01 03:12,48
+2026-01-22|NTRS|ola_resultados,2026-01-22,NTRS,Northern Trust,ola_resultados,10.222,150.072,USD,131215,retro,2027-01-01 03:12,72.8
+2026-01-22|INDIANB.NS|ola_resultados,2026-01-22,INDIANB.NS,Indian Bank,ola_resultados,9.034,878.045,INR,8386.99,retro,2027-01-01 03:12,68.8
+2026-01-23|ERIC-B.ST|ola_resultados,2026-01-23,ERIC-B.ST,Ericsson,ola_resultados,20.559,91.9859,SEK,8902.4,retro,2027-01-01 03:12,67
+2026-01-23|ERIC|ola_resultados,2026-01-23,ERIC,Telefonaktiebolaget LM Ericsson (publ),ola_resultados,17.005,10.1064,USD,8805.19,retro,2027-01-01 03:12,72.4
+2026-01-23|BAH|ola_resultados,2026-01-23,BAH,Booz Allen Hamilton,ola_resultados,12.516,99.2613,USD,86481.4,retro,2027-01-01 03:12,71.2
+2026-01-23|CASH|ola_resultados,2026-01-23,CASH,"Pathward Financial, Inc.",ola_resultados,12.403,85.5031,USD,74494.6,retro,2027-01-01 03:12,75.6
+2026-01-23|ALK|ola_resultados,2026-01-23,ALK,Alaska Air Group,ola_resultados,6.985,50.87,USD,44320.5,retro,2027-01-01 03:12,55.8
+2026-01-26|BOH|ola_resultados,2026-01-26,BOH,Bank of Hawaii,ola_resultados,11.668,72.3414,USD,62939.9,retro,2027-01-01 03:12,63.5
+2026-01-26|BKR|ola_resultados,2026-01-26,BKR,Baker Hughes,ola_resultados,6.581,55.4223,USD,48219.6,retro,2027-01-01 03:12,73.4
+2026-01-27|SYY|ola_resultados,2026-01-27,SYY,Sysco,ola_resultados,19.711,82.1585,USD,71033.4,retro,2027-01-01 03:12,74.2
+2026-01-27|GM|ola_resultados,2026-01-27,GM,General Motors,ola_resultados,15.327,85.6228,USD,74028.6,retro,2027-01-01 03:12,64.3
+2026-01-27|HCA|ola_resultados,2026-01-27,HCA,HCA Healthcare,ola_resultados,13.008,502.332,USD,434312,retro,2027-01-01 03:12,66.9
+2026-01-27|AXISBANK.NS|ola_resultados,2026-01-27,AXISBANK.NS,Axis Bank Limited,ola_resultados,9.715,1314.79,INR,12394.6,retro,2027-01-01 03:12,61.5
+2026-01-27|WSFS|ola_resultados,2026-01-27,WSFS,WSFS Financial Corporation,ola_resultados,9.312,61.0368,USD,52771.8,retro,2027-01-01 03:12,67.8
+2026-01-28|STX|ola_resultados,2026-01-28,STX,Seagate Technology,ola_resultados,38.73,440.92,USD,379081,retro,2027-01-01 03:12,82.3
+2026-01-28|LRN|ola_resultados,2026-01-28,LRN,"Stride, Inc.",ola_resultados,34.432,82.75,USD,71144.3,retro,2027-01-01 03:12,77.8
+2026-01-28|AVT|ola_resultados,2026-01-28,AVT,Avnet,ola_resultados,30.519,58.8972,USD,50636.9,retro,2027-01-01 03:12,82
+2026-01-28|NXT|ola_resultados,2026-01-28,NXT,Nextpower,ola_resultados,24.968,119.97,USD,103144,retro,2027-01-01 03:12,75.4
+2026-01-28|BEL.NS|ola_resultados,2026-01-28,BEL.NS,Bharat Electronics Limited,ola_resultados,18.198,450.468,INR,4231.09,retro,2027-01-01 03:12,73.6
+2026-01-29|LUV|ola_resultados,2026-01-29,LUV,Southwest Airlines,ola_resultados,37.842,47.6483,USD,41093.8,retro,2027-01-01 03:12,75
+2026-01-29|RCL|ola_resultados,2026-01-29,RCL,Royal Caribbean Group,ola_resultados,35.043,338.7,USD,292108,retro,2027-01-01 03:12,74.6
+2026-01-29|VIAV|ola_resultados,2026-01-29,VIAV,Viavi Solutions,ola_resultados,34.324,24.7,USD,21302.3,retro,2027-01-01 03:12,81.7
+2026-01-29|LBRT|ola_resultados,2026-01-29,LBRT,"Liberty Energy, Inc.",ola_resultados,28.254,24.8994,USD,21474.2,retro,2027-01-01 03:12,78.7
+2026-01-29|MAN|ola_resultados,2026-01-29,MAN,ManpowerGroup,ola_resultados,27.751,32.029,USD,27623.1,retro,2027-01-01 03:12,62.7
+2026-01-30|RHI|ola_resultados,2026-01-30,RHI,Robert Half,ola_resultados,62.347,32.0955,USD,27575.2,retro,2027-01-01 03:12,74.4
+2026-01-30|DECK|ola_resultados,2026-01-30,DECK,Deckers Brands,ola_resultados,36.168,119.34,USD,102532,retro,2027-01-01 03:12,71.1
+2026-01-30|6586.T|ola_resultados,2026-01-30,6586.T,Makita Corporation,ola_resultados,28.545,5140.36,JPY,28834.7,retro,2027-01-01 03:12,70.1
+2026-01-30|VZ|ola_resultados,2026-01-30,VZ,Verizon,ola_resultados,24.437,42.4664,USD,36485.4,retro,2027-01-01 03:12,79.8
+2026-01-30|CACC|ola_resultados,2026-01-30,CACC,Credit Acceptance,ola_resultados,14.858,498.24,USD,428068,retro,2027-01-01 03:12,64.8
+2026-02-02|POWERGRID.NS|ola_resultados,2026-02-02,POWERGRID.NS,Power Grid Corporation of India Limited,ola_resultados,8.826,263.1,INR,2484.83,retro,2027-01-01 03:12,61.7
+2026-02-03|DVA|ola_resultados,2026-02-03,DVA,DaVita,ola_resultados,46.267,134.73,USD,116556,retro,2027-01-01 03:12,78.8
+2026-02-03|WWD|ola_resultados,2026-02-03,WWD,"Woodward, Inc.",ola_resultados,27.938,369.834,USD,319947,retro,2027-01-01 03:12,74.6
+2026-02-03|TER|ola_resultados,2026-02-03,TER,Teradyne,ola_resultados,26.39,282.467,USD,244365,retro,2027-01-01 03:12,78.8
+2026-02-03|ATHERENERG.NS|ola_resultados,2026-02-03,ATHERENERG.NS,Ather Energy Limited,ola_resultados,24.537,675.9,INR,6479.3,retro,2027-01-01 03:12,57
+2026-02-03|4005.T|ola_resultados,2026-02-03,4005.T,"Sumitomo Chemical Company, Limited",ola_resultados,22.993,492.363,JPY,2740.22,retro,2027-01-01 03:12,65.8
+2026-02-04|SLAB|ola_resultados,2026-02-04,SLAB,Silicon Labs,ola_resultados,119.749,203.41,USD,174941,retro,2027-01-01 03:12,78.4
+2026-02-04|ENPH|ola_resultados,2026-02-04,ENPH,Enphase Energy,ola_resultados,94.55,51.67,USD,44438.3,retro,2027-01-01 03:12,79.5
+2026-02-04|6806.T|ola_resultados,2026-02-04,6806.T,"Hirose Electric Co.,Ltd.",ola_resultados,34.175,19132.8,JPY,105617,retro,2027-01-01 03:12,71.7
+2026-02-04|COLM|ola_resultados,2026-02-04,COLM,Columbia Sportswear,ola_resultados,31.026,64.45,USD,55429.6,retro,2027-01-01 03:12,77
+2026-02-04|9412.T|ola_resultados,2026-02-04,9412.T,SKY Perfect JSAT Corporation,ola_resultados,26.442,2541.03,JPY,14027,retro,2027-01-01 03:12,80.9
+2026-02-05|SITM|ola_resultados,2026-02-05,SITM,SiTime,ola_resultados,39.201,136.763,USD,117372,retro,2027-01-01 03:12,64.9
+2026-02-05|KLIC|ola_resultados,2026-02-05,KLIC,"Kulicke and Soffa Industries, Inc.",ola_resultados,37.926,65.6872,USD,56373.4,retro,2027-01-01 03:12,74.3
+2026-02-05|MCK|ola_resultados,2026-02-05,MCK,McKesson,ola_resultados,30.569,954.099,USD,818817,retro,2027-01-01 03:12,76.2
+2026-02-05|RRX|ola_resultados,2026-02-05,RRX,Regal Rexnord,ola_resultados,28.769,198.429,USD,170294,retro,2027-01-01 03:12,82.2
+2026-02-05|FORM|ola_resultados,2026-02-05,FORM,FormFactor,ola_resultados,26.386,83.87,USD,71978.1,retro,2027-01-01 03:12,67.7
+2026-02-06|BILL|ola_resultados,2026-02-06,BILL,Bill Holdings,ola_resultados,91.032,48.94,USD,42392.3,retro,2027-01-01 03:12,54
+2026-02-06|PRLB|ola_resultados,2026-02-06,PRLB,Protolabs,ola_resultados,65.684,67.17,USD,58183.3,retro,2027-01-01 03:12,78.7
+2026-02-06|ROIV|ola_resultados,2026-02-06,ROIV,Roivant Sciences,ola_resultados,45.976,25.82,USD,22365.5,retro,2027-01-01 03:12,71.4
+2026-02-06|MSTR|ola_resultados,2026-02-06,MSTR,Strategy Inc,ola_resultados,40.205,134.93,USD,116878,retro,2027-01-01 03:12,41.8
+2026-02-06|NVST|ola_resultados,2026-02-06,NVST,Envista Holdings,ola_resultados,31.642,29.1,USD,25206.7,retro,2027-01-01 03:12,79.1
+2026-02-09|KALYANKJIL.NS|ola_resultados,2026-02-09,KALYANKJIL.NS,Kalyan Jewellers India Limited,ola_resultados,36.783,435.573,INR,4137,retro,2027-01-01 03:12,55.9
+2026-02-09|4186.T|ola_resultados,2026-02-09,4186.T,"Tokyo Ohka Kogyo Co., Ltd.",ola_resultados,22.946,8355.57,JPY,45719.1,retro,2027-01-01 03:12,79.9
+2026-02-09|4751.T|ola_resultados,2026-02-09,4751.T,"CyberAgent, Inc.",ola_resultados,19.094,1336.47,JPY,7312.76,retro,2027-01-01 03:12,48.2
+2026-02-09|6976.T|ola_resultados,2026-02-09,6976.T,"Taiyo Yuden Co., Ltd.",ola_resultados,19.078,3839.35,JPY,21007.7,retro,2027-01-01 03:12,69
+2026-02-09|DT|ola_resultados,2026-02-09,DT,Dynatrace,ola_resultados,12.081,36.18,USD,31128.9,retro,2027-01-01 03:12,37.7
+2026-02-10|ICHR|ola_resultados,2026-02-10,ICHR,"Ichor Holdings, Ltd.",ola_resultados,76.669,45.27,USD,38586.8,retro,2027-01-01 03:12,79.6
+2026-02-10|VSTS|ola_resultados,2026-02-10,VSTS,Vestis,ola_resultados,34.059,8.5,USD,7245.14,retro,2027-01-01 03:12,75.7
+2026-02-10|4021.T|ola_resultados,2026-02-10,4021.T,Nissan Chemical Corporation,ola_resultados,29.708,6658.57,JPY,36351,retro,2027-01-01 03:12,88
+2026-02-10|PHG|ola_resultados,2026-02-10,PHG,Koninklijke Philips N.V.,ola_resultados,27.207,31.6757,USD,26999.4,retro,2027-01-01 03:12,74.4
+2026-02-10|7261.T|ola_resultados,2026-02-10,7261.T,Mazda Motor Corporation,ola_resultados,26.725,1292.7,JPY,7057.22,retro,2027-01-01 03:12,67.3
+2026-02-11|TDC|ola_resultados,2026-02-11,TDC,Teradata,ola_resultados,72.487,37.88,USD,32393.5,retro,2027-01-01 03:12,76.6
+2026-02-11|DIOD|ola_resultados,2026-02-11,DIOD,Diodes Incorporated,ola_resultados,63.97,78,USD,66702.5,retro,2027-01-01 03:12,85.2
+2026-02-11|BWA|ola_resultados,2026-02-11,BWA,BorgWarner,ola_resultados,54.998,65.3534,USD,55887.6,retro,2027-01-01 03:12,89.5
+2026-02-11|VRT|ola_resultados,2026-02-11,VRT,Vertiv,ola_resultados,48.167,248.205,USD,212255,retro,2027-01-01 03:12,78.7
+2026-02-11|HCSG|ola_resultados,2026-02-11,HCSG,"Healthcare Services Group, Inc.",ola_resultados,38.703,22.28,USD,19053,retro,2027-01-01 03:12,76.2
+2026-02-12|CGNX|ola_resultados,2026-02-12,CGNX,Cognex,ola_resultados,89.031,58.3155,USD,49809.6,retro,2027-01-01 03:12,84.9
+2026-02-12|IPGP|ola_resultados,2026-02-12,IPGP,IPG Photonics,ola_resultados,77.542,150.25,USD,128335,retro,2027-01-01 03:12,93.8
+2026-02-12|SPHR|ola_resultados,2026-02-12,SPHR,Sphere Entertainment,ola_resultados,42.508,115.72,USD,98841.1,retro,2027-01-01 03:12,73.3
+2026-02-12|CROX|ola_resultados,2026-02-12,CROX,Crocs,ola_resultados,39.552,98.46,USD,84098.6,retro,2027-01-01 03:12,70.9
+2026-02-12|6326.T|ola_resultados,2026-02-12,6326.T,Kubota Corporation,ola_resultados,33.844,3178.74,JPY,17714.5,retro,2027-01-01 03:12,89
+2026-02-13|RIVN|ola_resultados,2026-02-13,RIVN,"Rivian Automotive, Inc.",ola_resultados,59.039,17.73,USD,15187.7,retro,2027-01-01 03:12,60.6
+2026-02-13|141A.T|ola_resultados,2026-02-13,141A.T,"TRIAL Holdings, Inc.",ola_resultados,39.03,3867.6,JPY,21679.1,retro,2027-01-01 03:12,77.7
+2026-02-13|COIN|ola_resultados,2026-02-13,COIN,Coinbase,ola_resultados,26.505,164.32,USD,140758,retro,2027-01-01 03:12,37.1
+2026-02-13|HASI|ola_resultados,2026-02-13,HASI,"Hannon Armstrong Sustainable Infrastructure Capital, Inc.",ola_resultados,22.662,37.9298,USD,32491,retro,2027-01-01 03:12,72.5
+2026-02-13|7936.T|ola_resultados,2026-02-13,7936.T,ASICS Corporation,ola_resultados,20.795,4349.25,JPY,24378.9,retro,2027-01-01 03:12,73.4
+2026-02-17|KNF|ola_resultados,2026-02-17,KNF,Knife River Corporation,ola_resultados,23.158,93.97,USD,81032.2,retro,2027-01-01 03:12,74.1
+2026-02-17|7747.T|ola_resultados,2026-02-17,7747.T,"Asahi Intecc Co., Ltd.",ola_resultados,23.05,2964.69,JPY,16643,retro,2027-01-01 03:12,69.4
+2026-02-17|WAY|ola_resultados,2026-02-17,WAY,Waystar Holding Corp,ola_resultados,19.063,24.31,USD,20963,retro,2027-01-01 03:12,37.6
+2026-02-17|DFIN|ola_resultados,2026-02-17,DFIN,"Donnelley Financial Solutions, Inc.",ola_resultados,18.712,43.83,USD,37795.5,retro,2027-01-01 03:12,41.1
+2026-02-17|SON|ola_resultados,2026-02-17,SON,Sonoco,ola_resultados,16.801,54.4969,USD,46993.7,retro,2027-01-01 03:12,82.1
+2026-02-18|AMRZ.SW|ola_resultados,2026-02-18,AMRZ.SW,Amrize AG,ola_resultados,32.366,49.165,CHF,55262.4,retro,2027-01-01 03:12,71.2
+2026-02-18|GPN|ola_resultados,2026-02-18,GPN,Global Payments,ola_resultados,25.019,80.2393,USD,69464.7,retro,2027-01-01 03:12,63.8
+2026-02-18|WING|ola_resultados,2026-02-18,WING,Wingstop,ola_resultados,21.341,276.643,USD,239495,retro,2027-01-01 03:12,56.2
+2026-02-18|GKOS|ola_resultados,2026-02-18,GKOS,Glaukos,ola_resultados,19.817,121,USD,104752,retro,2027-01-01 03:12,58
+2026-02-18|CZR|ola_resultados,2026-02-18,CZR,Caesars Entertainment,ola_resultados,19.394,21.42,USD,18543.7,retro,2027-01-01 03:12,50.5
+2026-02-19|RELY|ola_resultados,2026-02-19,RELY,Remitly,ola_resultados,63.532,17.14,USD,14767.7,retro,2027-01-01 03:12,75.4
+2026-02-19|5101.T|ola_resultados,2026-02-19,5101.T,"The Yokohama Rubber Company, Limited",ola_resultados,32.283,7436.52,JPY,41419,retro,2027-01-01 03:12,79.5
+2026-02-19|OMC|ola_resultados,2026-02-19,OMC,Omnicom Group,ola_resultados,27.067,77.753,USD,66991.2,retro,2027-01-01 03:12,62
+2026-02-19|ULS|ola_resultados,2026-02-19,ULS,UL Solutions,ola_resultados,26.455,82.0636,USD,70705.2,retro,2027-01-01 03:12,66.8
+2026-02-19|AF.PA|ola_resultados,2026-02-19,AF.PA,Air France-KLM SA,ola_resultados,25.88,12.98,EUR,13184,retro,2027-01-01 03:12,66.8
+2026-02-20|TNDM|ola_resultados,2026-02-20,TNDM,Tandem Diabetes Care,ola_resultados,80.018,24.57,USD,21253.5,retro,2027-01-01 03:12,72.1
+2026-02-20|RNG|ola_resultados,2026-02-20,RNG,"RingCentral, Inc.",ola_resultados,75.747,39.2232,USD,33928.8,retro,2027-01-01 03:12,78
+2026-02-20|AXTI|ola_resultados,2026-02-20,AXTI,Axt Inc,ola_resultados,36.988,29.68,USD,25673.8,retro,2027-01-01 03:12,66.2
+2026-02-20|FIVN|ola_resultados,2026-02-20,FIVN,"Five9, Inc.",ola_resultados,23.67,19.32,USD,16712.2,retro,2027-01-01 03:12,59.3
+2026-02-20|VICR|ola_resultados,2026-02-20,VICR,Vicor Corporation,ola_resultados,19.764,170.01,USD,147062,retro,2027-01-01 03:12,61.7
+2026-02-23|DPZ|ola_resultados,2026-02-23,DPZ,Domino's,ola_resultados,6.337,391.328,USD,339047,retro,2027-01-01 03:12,53.5
+2026-02-24|VIR|ola_resultados,2026-02-24,VIR,"Vir Biotechnology, Inc.",ola_resultados,67.913,9.49,USD,8222.14,retro,2027-01-01 03:12,73.2
+2026-02-24|KEYS|ola_resultados,2026-02-24,KEYS,Keysight Technologies,ola_resultados,51.276,301.48,USD,261202,retro,2027-01-01 03:12,87.5
+2026-02-24|UCTT|ola_resultados,2026-02-24,UCTT,"Ultra Clean Holdings, Inc.",ola_resultados,35.025,71.96,USD,62346.1,retro,2027-01-01 03:12,82.8
+2026-02-24|IIPR|ola_resultados,2026-02-24,IIPR,"Innovative Industrial Properties, Inc.",ola_resultados,18.203,44.0604,USD,38173.9,retro,2027-01-01 03:12,63.3
+2026-02-24|ELE.MC|ola_resultados,2026-02-24,ELE.MC,"Endesa, S.A.",ola_resultados,12.572,33.3308,EUR,34058.1,retro,2027-01-01 03:12,69.9
+2026-02-25|YOU|ola_resultados,2026-02-25,YOU,"Clear Secure, Inc.",ola_resultados,95.433,45.7436,USD,39369.7,retro,2027-01-01 03:12,81.6
+2026-02-25|CRCL|ola_resultados,2026-02-25,CRCL,Circle Internet,ola_resultados,82.509,83.14,USD,71555.3,retro,2027-01-01 03:12,68.2
+2026-02-25|CAVA|ola_resultados,2026-02-25,CAVA,Cava Group,ola_resultados,61.577,85.67,USD,73732.7,retro,2027-01-01 03:12,74.1
+2026-02-25|ECG|ola_resultados,2026-02-25,ECG,"Everus Construction Group, Inc.",ola_resultados,54.572,130.1,USD,111972,retro,2027-01-01 03:12,76.1
+2026-02-25|NDX1.DE|ola_resultados,2026-02-25,NDX1.DE,Nordex,ola_resultados,40.884,41.12,EUR,41672.9,retro,2027-01-01 03:12,77.6
+2026-02-26|SEZL|ola_resultados,2026-02-26,SEZL,Sezzle,ola_resultados,85.948,84.7,USD,72548.1,retro,2027-01-01 03:12,68.8
+2026-02-26|LMAT|ola_resultados,2026-02-26,LMAT,LeMaitre Vascular,ola_resultados,59.803,112.438,USD,96306.2,retro,2027-01-01 03:12,86
+2026-02-26|FA|ola_resultados,2026-02-26,FA,First Advantage Corporation,ola_resultados,43.792,11.69,USD,10012.8,retro,2027-01-01 03:12,51.6
+2026-02-26|IONQ|ola_resultados,2026-02-26,IONQ,Ionq Inc,ola_resultados,40.508,40.88,USD,35014.9,retro,2027-01-01 03:12,56.1
+2026-02-26|WRBY|ola_resultados,2026-02-26,WRBY,Warby Parker,ola_resultados,38.752,25.65,USD,21970,retro,2027-01-01 03:12,55.9
+2026-02-27|AAOI|ola_resultados,2026-02-27,AAOI,Applied Optoelec,ola_resultados,121.913,84.23,USD,72873.3,retro,2027-01-01 03:12,80.1
+2026-02-27|ARLO|ola_resultados,2026-02-27,ARLO,Arlo Technologies,ola_resultados,56.576,15.69,USD,13574.5,retro,2027-01-01 03:12,74.9
+2026-02-27|DELL|ola_resultados,2026-02-27,DELL,Dell Technologies,ola_resultados,44.685,147.176,USD,127332,retro,2027-01-01 03:12,71.4
+2026-02-27|XYZ|ola_resultados,2026-02-27,XYZ,"Block, Inc.",ola_resultados,34.516,63.7,USD,55111.3,retro,2027-01-01 03:12,62.2
+2026-02-27|XRAY|ola_resultados,2026-02-27,XRAY,Dentsply Sirona,ola_resultados,25.167,14.68,USD,12700.7,retro,2027-01-01 03:12,68.7
+2026-03-02|VG|ola_resultados,2026-03-02,VG,"Venture Global, Inc.",ola_resultados,38.681,11.276,USD,9845.75,retro,2027-01-01 03:12,69.4
+2026-03-03|KTB|ola_resultados,2026-03-03,KTB,Kontoor Brands,ola_resultados,39.162,75.954,USD,67040.8,retro,2027-01-01 03:12,74.5
+2026-03-03|INGM|ola_resultados,2026-03-03,INGM,Ingram Micro Holding Corp.,ola_resultados,35.107,24.0856,USD,21259.1,retro,2027-01-01 03:12,69.8
+2026-03-03|TDW|ola_resultados,2026-03-03,TDW,"Tidewater, Inc.",ola_resultados,15.853,87.67,USD,77381.9,retro,2027-01-01 03:12,80.5
+2026-03-03|BBY|ola_resultados,2026-03-03,BBY,Best Buy,ola_resultados,13.427,62.7958,USD,55426.7,retro,2027-01-01 03:12,51.6
+2026-03-03|TGT|ola_resultados,2026-03-03,TGT,Target Corporation,ola_resultados,10.526,117.927,USD,104089,retro,2027-01-01 03:12,65.7
+2026-03-04|BOX|ola_resultados,2026-03-04,BOX,"Box, Inc.",ola_resultados,15.428,26.35,USD,23712.9,retro,2027-01-01 03:12,62.1
+2026-03-04|ROST|ola_resultados,2026-03-04,ROST,Ross Stores,ola_resultados,14.112,211.76,USD,190567,retro,2027-01-01 03:12,71.9
+2026-03-04|EYE|ola_resultados,2026-03-04,EYE,National Vision Holdings,ola_resultados,12.995,29.04,USD,26133.7,retro,2027-01-01 03:12,61.3
+2026-03-04|ASM.AS|ola_resultados,2026-03-04,ASM.AS,ASM International NV,ola_resultados,7.634,714.219,EUR,746366,retro,2027-01-01 03:12,56.3
+2026-03-05|WLY|ola_resultados,2026-03-05,WLY,John Wiley & Sons,ola_resultados,24.683,33.6608,USD,30105.6,retro,2027-01-01 03:12,73.3
+2026-03-05|OKTA|ola_resultados,2026-03-05,OKTA,"Okta, Inc.",ola_resultados,17.392,79.65,USD,71237.4,retro,2027-01-01 03:12,49.7
+2026-03-05|BURL|ola_resultados,2026-03-05,BURL,Burlington Stores,ola_resultados,11.666,321.47,USD,287516,retro,2027-01-01 03:12,62.6
+2026-03-05|KR|ola_resultados,2026-03-05,KR,Kroger,ola_resultados,7.874,70.3203,USD,62893,retro,2027-01-01 03:12,63.1
+2026-03-05|AVGO|ola_resultados,2026-03-05,AVGO,Broadcom,ola_resultados,7.299,330.337,USD,295447,retro,2027-01-01 03:12,52.5
+2026-03-06|MRVL|ola_resultados,2026-03-06,MRVL,Marvell Technology,ola_resultados,44.957,89.4836,USD,81042.6,retro,2027-01-01 03:12,64.4
+2026-03-06|IOT|ola_resultados,2026-03-06,IOT,Samsara Inc.,ola_resultados,38.274,35.36,USD,32024.5,retro,2027-01-01 03:12,71.1
+2026-03-06|9618.HK|ola_resultados,2026-03-06,9618.HK,JD.com,ola_resultados,19.317,106.124,HKD,12291.9,retro,2027-01-01 03:12,50.8
+2026-03-06|PBR-A|ola_resultados,2026-03-06,PBR-A,Petróleo Brasileiro S.A. - Petrobras,ola_resultados,6.306,14.5235,USD,13153.5,retro,2027-01-01 03:12,73.4
+2026-03-10|NIO|ola_resultados,2026-03-10,NIO,NIO,ola_resultados,31.001,5.7,USD,5214.47,retro,2027-01-01 03:12,67.2
+2026-03-11|9866.HK|ola_resultados,2026-03-11,9866.HK,NIO Inc.,ola_resultados,26.88,43.5,HKD,4941.08,retro,2027-01-01 03:12,66.7
+2026-03-11|ORCL|ola_resultados,2026-03-11,ORCL,Oracle Corporation,ola_resultados,16.309,161.392,USD,143427,retro,2027-01-01 03:12,55.7
+2026-03-11|042660.KS|ola_resultados,2026-03-11,042660.KS,"Hanwha Ocean Co., Ltd.",ola_resultados,10.467,133600,KRW,80615.6,retro,2027-01-01 03:12,50.8
+2026-03-12|SDF.DE|ola_resultados,2026-03-12,SDF.DE,K+S,ola_resultados,36.254,17.7591,EUR,18387,retro,2027-01-01 03:12,83.9
+2026-03-12|010140.KS|ola_resultados,2026-03-12,010140.KS,"Samsung Heavy Industries Co., Ltd.",ola_resultados,12.144,30850,KRW,18755.4,retro,2027-01-01 03:12,60
+2026-03-12|LDO.MI|ola_resultados,2026-03-12,LDO.MI,Leonardo S.p.a.,ola_resultados,9.168,63.1158,EUR,65347.3,retro,2027-01-01 03:12,63.9
+2026-03-12|BNR.DE|ola_resultados,2026-03-12,BNR.DE,Brenntag,ola_resultados,7.988,47.4946,EUR,49173.9,retro,2027-01-01 03:12,45.7
+2026-03-12|DTG.DE|ola_resultados,2026-03-12,DTG.DE,Daimler Truck,ola_resultados,6.116,41.8361,EUR,43315.3,retro,2027-01-01 03:12,58.3
+2026-03-16|095340.KQ|ola_resultados,2026-03-16,095340.KQ,"ISC Co., Ltd.",ola_resultados,28.067,220000,KRW,134294,retro,2027-01-01 03:12,65.2
+2026-03-18|2057.HK|ola_resultados,2026-03-18,2057.HK,ZTO Express (Cayman) Inc.,ola_resultados,10.986,196.005,HKD,22683.4,retro,2027-01-01 03:12,63.2
+2026-03-18|M|ola_resultados,2026-03-18,M,Macy's,ola_resultados,7.765,17.2553,USD,15649,retro,2027-01-01 03:12,38.9
+2026-03-19|SIG|ola_resultados,2026-03-19,SIG,Signet Jewelers,ola_resultados,24.4,88.5976,USD,81078.3,retro,2027-01-01 03:12,49.5
+2026-03-19|FIVE|ola_resultados,2026-03-19,FIVE,Five Below,ola_resultados,22.072,235.17,USD,215211,retro,2027-01-01 03:12,69.1
+2026-03-24|2359.HK|ola_resultados,2026-03-24,2359.HK,"WuXi AppTec Co., Ltd.",ola_resultados,18.845,111.798,HKD,12994.8,retro,2027-01-01 03:12,52.8
+2026-03-25|CHWY|ola_resultados,2026-03-25,CHWY,Chewy,ola_resultados,22.919,26.57,USD,24374.3,retro,2027-01-01 03:12,54.6
+2026-03-25|AIR|ola_resultados,2026-03-25,AIR,AAR Corp.,ola_resultados,15.817,118.52,USD,108726,retro,2027-01-01 03:12,61.9
+2026-03-25|PDD|ola_resultados,2026-03-25,PDD,PDD (Temu),ola_resultados,7.995,102.61,USD,94130.3,retro,2027-01-01 03:12,51.4
+2026-03-26|JBS|ola_resultados,2026-03-26,JBS,JBS N.V.,ola_resultados,8.476,15.4056,USD,14122.1,retro,2027-01-01 03:12,62.3
+2026-03-27|AGX|ola_resultados,2026-03-27,AGX,"Argan, Inc.",ola_resultados,71.781,564.551,USD,523926,retro,2027-01-01 03:12,69.6
+2026-03-31|SNX|ola_resultados,2026-03-31,SNX,TD SYNNEX Corporation,ola_resultados,10.111,167.667,USD,155967,retro,2027-01-01 03:12,63.8
+2026-03-31|FDS|ola_resultados,2026-03-31,FDS,FactSet,ola_resultados,9.351,214.353,USD,199396,retro,2027-01-01 03:12,55.5
+2026-04-01|PVH|ola_resultados,2026-04-01,PVH,PVH Corp.,ola_resultados,15.114,76.4599,USD,70810.3,retro,2027-01-01 03:12,75.2
+2026-04-01|CALM|ola_resultados,2026-04-01,CALM,"Cal-Maine Foods, Inc.",ola_resultados,8.614,82.9771,USD,76845.9,retro,2027-01-01 03:12,52.7
+2026-04-02|PENG|ola_resultados,2026-04-02,PENG,"Penguin Solutions, Inc.",ola_resultados,28.725,20.69,USD,18878.8,retro,2027-01-01 03:12,64.3
+2026-04-08|RPM|ola_resultados,2026-04-08,RPM,RPM International,ola_resultados,18.163,106.978,USD,98041.3,retro,2027-01-01 03:12,62.8
+2026-04-09|STZ|ola_resultados,2026-04-09,STZ,Constellation Brands,ola_resultados,12.996,159.453,USD,143066,retro,2027-01-01 03:12,65.6
+2026-04-10|9983.T|ola_resultados,2026-04-10,9983.T,Fast Retailing (Uniqlo),ola_resultados,21.239,74980.4,JPY,420169,retro,2027-01-01 03:12,78.5
+2026-04-13|6506.T|ola_resultados,2026-04-13,6506.T,YASKAWA Electric Corporation,ola_resultados,15.443,5200.38,JPY,29129.7,retro,2027-01-01 03:12,66
+2026-04-15|3994.T|ola_resultados,2026-04-15,3994.T,"Money Forward, Inc.",ola_resultados,36.502,4577,JPY,25544.6,retro,2027-01-01 03:12,71.6
+2026-04-16|JBHT|ola_resultados,2026-04-16,JBHT,J.B. Hunt,ola_resultados,10.662,236.989,USD,209723,retro,2027-01-01 03:12,70.7
+2026-04-17|ANGELONE.NS|ola_resultados,2026-04-17,ANGELONE.NS,Angel One Ltd,ola_resultados,24.996,319.941,INR,3046.88,retro,2027-01-01 03:12,80.5
+2026-04-17|WAFD|ola_resultados,2026-04-17,WAFD,"WaFd, Inc.",ola_resultados,13.668,34.3743,USD,30459.7,retro,2027-01-01 03:12,75.9
+2026-04-17|ALLY|ola_resultados,2026-04-17,ALLY,Ally Financial,ola_resultados,12.266,44.3323,USD,39283.8,retro,2027-01-01 03:12,74
+2026-04-17|ALV|ola_resultados,2026-04-17,ALV,Autoliv,ola_resultados,11.905,116.197,USD,102965,retro,2027-01-01 03:12,69.2
+2026-04-17|SFNC|ola_resultados,2026-04-17,SFNC,Simmons First National Corporation,ola_resultados,7.715,20.8657,USD,18489.5,retro,2027-01-01 03:12,70.9
+2026-04-21|GROWW.NS|ola_resultados,2026-04-21,GROWW.NS,Billionbrains Garage Ventures Limited,ola_resultados,22.358,214.01,INR,2025.16,retro,2027-01-01 03:12,73.5
+2026-04-21|VMI|ola_resultados,2026-04-21,VMI,Valmont Industries,ola_resultados,16.947,456.552,USD,402323,retro,2027-01-01 03:12,65.4
+2026-04-21|MLI|ola_resultados,2026-04-21,MLI,Mueller Industries,ola_resultados,16.587,66.7774,USD,58845.6,retro,2027-01-01 03:12,73.4
+2026-04-21|VICR|ola_resultados,2026-04-21,VICR,Vicor Corporation,ola_resultados,16.174,246.24,USD,216992,retro,2027-01-01 03:12,75.9
+2026-04-21|NTRS|ola_resultados,2026-04-21,NTRS,Northern Trust,ola_resultados,13.87,169.265,USD,149159,retro,2027-01-01 03:12,85.2
+2026-04-22|HCSG|ola_resultados,2026-04-22,HCSG,"Healthcare Services Group, Inc.",ola_resultados,38.074,22.89,USD,20416.5,retro,2027-01-01 03:12,74.1
+2026-04-22|RCI|ola_resultados,2026-04-22,RCI,Rogers Communications Inc.,ola_resultados,21.139,36.4144,USD,32479.4,retro,2027-01-01 03:12,60.8
+2026-04-22|4684.T|ola_resultados,2026-04-22,4684.T,"OBIC Co.,Ltd.",ola_resultados,19.386,4538.82,JPY,25401.7,retro,2027-01-01 03:12,71.4
+2026-04-22|MAS|ola_resultados,2026-04-22,MAS,Masco,ola_resultados,19.16,73.0064,USD,65117.3,retro,2027-01-01 03:12,74.6
+2026-04-22|ZWS|ola_resultados,2026-04-22,ZWS,Zurn Elkay Water Solutions Corp.,ola_resultados,14.852,52.0871,USD,46458.6,retro,2027-01-01 03:12,69.8
+2026-04-23|URI|ola_resultados,2026-04-23,URI,United Rentals,ola_resultados,41.713,981.333,USD,873121,retro,2027-01-01 03:12,82.5
+2026-04-23|TXN|ola_resultados,2026-04-23,TXN,Texas Instruments,ola_resultados,40.58,278.016,USD,247359,retro,2027-01-01 03:12,88.6
+2026-04-23|PENN|ola_resultados,2026-04-23,PENN,Penn Entertainment,ola_resultados,29.928,17.26,USD,15356.7,retro,2027-01-01 03:12,66.2
+2026-04-23|MOH|ola_resultados,2026-04-23,MOH,Molina Healthcare,ola_resultados,24.996,174.7,USD,155436,retro,2027-01-01 03:12,75.7
+2026-04-23|WST|ola_resultados,2026-04-23,WST,West Pharmaceutical Services,ola_resultados,23.515,309.07,USD,274989,retro,2027-01-01 03:12,81.1
+2026-04-24|MXL|ola_resultados,2026-04-24,MXL,"MaxLinear, Inc.",ola_resultados,186.447,60.32,USD,53954.4,retro,2027-01-01 03:12,97.2
+2026-04-24|SXT|ola_resultados,2026-04-24,SXT,Sensient Technologies,ola_resultados,56.157,121.895,USD,109032,retro,2027-01-01 03:12,81.6
+2026-04-24|INTC|ola_resultados,2026-04-24,INTC,Intel,ola_resultados,37.699,82.54,USD,73829.6,retro,2027-01-01 03:12,82.2
+2026-04-24|WKC|ola_resultados,2026-04-24,WKC,World Kinect Corporation,ola_resultados,24.635,25.5972,USD,22896,retro,2027-01-01 03:12,71.6
+2026-04-24|APPF|ola_resultados,2026-04-24,APPF,AppFolio,ola_resultados,18.139,169.29,USD,151425,retro,2027-01-01 03:12,59.2
+2026-04-27|6954.T|ola_resultados,2026-04-27,6954.T,Fanuc Corporation,ola_resultados,29.171,7167.43,JPY,40249.2,retro,2027-01-01 03:12,70.4
+2026-04-27|HINDZINC.NS|ola_resultados,2026-04-27,HINDZINC.NS,Hindustan Zinc Limited,ola_resultados,12.845,616.732,INR,5863.74,retro,2027-01-01 03:12,68.9
+2026-04-27|VBL.NS|ola_resultados,2026-04-27,VBL.NS,Varun Beverages Limited,ola_resultados,12.599,517.164,INR,4917.08,retro,2027-01-01 03:12,76.5
+2026-04-27|NE|ola_resultados,2026-04-27,NE,Noble Corporation,ola_resultados,12.481,51.7768,USD,46397.7,retro,2027-01-01 03:12,69.8
+2026-04-27|INDUSINDBK.NS|ola_resultados,2026-04-27,INDUSINDBK.NS,IndusInd Bank Limited,ola_resultados,12.321,898.694,INR,8544.58,retro,2027-01-01 03:12,63.6
+2026-04-28|OMCL|ola_resultados,2026-04-28,OMCL,Omnicell,ola_resultados,47.624,45.51,USD,40665,retro,2027-01-01 03:12,77.2
+2026-04-28|SANM|ola_resultados,2026-04-28,SANM,Sanmina Corporation,ola_resultados,31.043,215.46,USD,192522,retro,2027-01-01 03:12,84.5
+2026-04-28|7282.T|ola_resultados,2026-04-28,7282.T,"Toyoda Gosei Co., Ltd.",ola_resultados,28.471,898.454,JPY,5037.78,retro,2027-01-01 03:12,62.1
+2026-04-28|CNC|ola_resultados,2026-04-28,CNC,Centene Corporation,ola_resultados,25.464,49.57,USD,44292.8,retro,2027-01-01 03:12,82.9
+2026-04-28|6473.T|ola_resultados,2026-04-28,6473.T,JTEKT Corporation,ola_resultados,15.898,1779.65,JPY,9978.8,retro,2027-01-01 03:12,57.6
+2026-04-29|COCO|ola_resultados,2026-04-29,COCO,The Vita Coco Company,ola_resultados,66.771,66.95,USD,59660.5,retro,2027-01-01 03:12,77.8
+2026-04-29|EXTR|ola_resultados,2026-04-29,EXTR,"Extreme Networks, Inc.",ola_resultados,51.369,21.85,USD,19471,retro,2027-01-01 03:12,76.4
+2026-04-29|NXPI|ola_resultados,2026-04-29,NXPI,NXP Semiconductors,ola_resultados,47.184,285.84,USD,254718,retro,2027-01-01 03:12,82
+2026-04-29|PRG|ola_resultados,2026-04-29,PRG,"PROG Holdings, Inc.",ola_resultados,44.761,35.4471,USD,31587.6,retro,2027-01-01 03:12,66.8
+2026-04-29|RSI|ola_resultados,2026-04-29,RSI,"Rush Street Interactive, Inc.",ola_resultados,35.688,27.98,USD,24933.5,retro,2027-01-01 03:12,82.3
+2026-04-30|GKOS|ola_resultados,2026-04-30,GKOS,Glaukos,ola_resultados,46.711,143.67,USD,129945,retro,2027-01-01 03:12,75.8
+2026-04-30|PI|ola_resultados,2026-04-30,PI,"Impinj, Inc.",ola_resultados,39.542,144.92,USD,131076,retro,2027-01-01 03:12,77.3
+2026-04-30|MYRG|ola_resultados,2026-04-30,MYRG,"MYR Group, Inc.",ola_resultados,32.712,404.81,USD,366138,retro,2027-01-01 03:12,81.3
+2026-04-30|QCOM|ola_resultados,2026-04-30,QCOM,Qualcomm,ola_resultados,31.539,176.968,USD,160062,retro,2027-01-01 03:12,87.5
+2026-04-30|VIAV|ola_resultados,2026-04-30,VIAV,Viavi Solutions,ola_resultados,29.051,52.4,USD,47394.2,retro,2027-01-01 03:12,71.9
+2026-05-01|FIVN|ola_resultados,2026-05-01,FIVN,"Five9, Inc.",ola_resultados,71.776,22.24,USD,20026.5,retro,2027-01-01 03:12,80.6
+2026-05-01|TEAM|ola_resultados,2026-05-01,TEAM,Atlassian Corporation,ola_resultados,54.965,88.88,USD,80033.8,retro,2027-01-01 03:12,68
+2026-05-01|8053.T|ola_resultados,2026-05-01,8053.T,Sumitomo Corporation,ola_resultados,41.943,1688.96,JPY,9688.35,retro,2027-01-01 03:12,72.7
+2026-05-01|TWLO|ola_resultados,2026-05-01,TWLO,Twilio,ola_resultados,40.914,183.34,USD,165092,retro,2027-01-01 03:12,79.8
+2026-05-01|RDDT|ola_resultados,2026-05-01,RDDT,Reddit,ola_resultados,24.646,166.48,USD,149910,retro,2027-01-01 03:12,60.1
+2026-05-04|BHEL.NS|ola_resultados,2026-05-04,BHEL.NS,Bharat Heavy Electricals Limited,ola_resultados,15.445,375.838,INR,3561.24,retro,2027-01-01 03:12,82.9
+2026-05-04|KRYS|ola_resultados,2026-05-04,KRYS,Krystal Biotech,ola_resultados,13.008,286.95,USD,258040,retro,2027-01-01 03:12,64.1
+2026-05-04|TSN|ola_resultados,2026-05-04,TSN,Tyson Foods,ola_resultados,12.515,66.9855,USD,60236.7,retro,2027-01-01 03:12,68.1
+2026-05-05|STRL|ola_resultados,2026-05-05,STRL,Sterling Infrastructure,ola_resultados,120.351,806,USD,734846,retro,2027-01-01 03:12,86.2
+2026-05-05|DOCN|ola_resultados,2026-05-05,DOCN,DigitalOcean,ola_resultados,71.155,152.77,USD,139283,retro,2027-01-01 03:12,84.3
+2026-05-05|IART|ola_resultados,2026-05-05,IART,Integra Lifesciences Holdings,ola_resultados,48.143,13.22,USD,12052.9,retro,2027-01-01 03:12,72.6
+2026-05-05|CIFR|ola_resultados,2026-05-05,CIFR,Cipher Digital I,ola_resultados,37.733,22.1,USD,20149,retro,2027-01-01 03:12,68.5
+2026-05-05|FTRE|ola_resultados,2026-05-05,FTRE,Fortrea,ola_resultados,34.042,14.53,USD,13247.3,retro,2027-01-01 03:12,79.8
+2026-05-06|FLEX|ola_resultados,2026-05-06,FLEX,Flex Ltd.,ola_resultados,85.702,134.73,USD,121906,retro,2027-01-01 03:12,90.9
+2026-05-06|VECO|ola_resultados,2026-05-06,VECO,Veeco Instruments Inc.,ola_resultados,49.736,62.01,USD,56107.9,retro,2027-01-01 03:12,82.2
+2026-05-06|VCYT|ola_resultados,2026-05-06,VCYT,"Veracyte, Inc.",ola_resultados,49.623,41.19,USD,37269.5,retro,2027-01-01 03:12,73.3
+2026-05-06|SMCI|ola_resultados,2026-05-06,SMCI,Supermicro,ola_resultados,49.526,34.66,USD,31361.1,retro,2027-01-01 03:12,69.9
+2026-05-06|DVA|ola_resultados,2026-05-06,DVA,DaVita,ola_resultados,48.872,193.88,USD,175427,retro,2027-01-01 03:12,82.2
+2026-05-07|AAON|ola_resultados,2026-05-07,AAON,AAON,ola_resultados,77.123,128.823,USD,115440,retro,2027-01-01 03:12,78.7
+2026-05-07|DDOG|ola_resultados,2026-05-07,DDOG,Datadog,ola_resultados,69.528,188.73,USD,169125,retro,2027-01-01 03:12,83.8
+2026-05-07|SITM|ola_resultados,2026-05-07,SITM,SiTime,ola_resultados,52.16,265.77,USD,238162,retro,2027-01-01 03:12,86.8
+2026-05-07|WRBY|ola_resultados,2026-05-07,WRBY,Warby Parker,ola_resultados,47.944,27.2,USD,24374.5,retro,2027-01-01 03:12,64.7
+2026-05-07|FA|ola_resultados,2026-05-07,FA,First Advantage Corporation,ola_resultados,43.428,15.76,USD,14122.9,retro,2027-01-01 03:12,77.4
+2026-05-08|RKLB|ola_resultados,2026-05-08,RKLB,Rocket Lab Corporation,ola_resultados,65.671,105.47,USD,93917.9,retro,2027-01-01 03:12,68.8
+2026-05-08|AMN|ola_resultados,2026-05-08,AMN,"Amn Healthcare Services, Inc.",ola_resultados,64.835,28.97,USD,25796.9,retro,2027-01-01 03:12,83
+2026-05-08|AKAM|ola_resultados,2026-05-08,AKAM,Akamai Technologies,ola_resultados,53.449,147.71,USD,131531,retro,2027-01-01 03:12,78.2
+2026-05-08|WSC|ola_resultados,2026-05-08,WSC,WillScot Holdings Corp.,ola_resultados,46.722,27.8216,USD,24774.3,retro,2027-01-01 03:12,82
+2026-05-08|PGNY|ola_resultados,2026-05-08,PGNY,"Progyny, Inc.",ola_resultados,42.197,23.72,USD,21121.9,retro,2027-01-01 03:12,83.9
+2026-05-11|LQDA|ola_resultados,2026-05-11,LQDA,Liquidia Corporation,ola_resultados,62.714,53.13,USD,47401.5,retro,2027-01-01 03:12,82.7
+2026-05-11|CRCL|ola_resultados,2026-05-11,CRCL,Circle Internet,ola_resultados,30.328,131.76,USD,117554,retro,2027-01-01 03:12,65.7
+2026-05-11|AAF.L|ola_resultados,2026-05-11,AAF.L,Airtel Africa Plc,ola_resultados,24.243,420.13,GBP,5095.73,retro,2027-01-01 03:12,75.5
+2026-05-11|TATACONSUM.NS|ola_resultados,2026-05-11,TATACONSUM.NS,Tata Consumer Products Limited,ola_resultados,19.743,1260.34,INR,11908.3,retro,2027-01-01 03:12,77.9
+2026-05-11|KGS|ola_resultados,2026-05-11,KGS,"Kodiak Gas Services, Inc.",ola_resultados,13.715,73.6043,USD,65668.3,retro,2027-01-01 03:12,82.1
+2026-05-12|VSTS|ola_resultados,2026-05-12,VSTS,Vestis,ola_resultados,71.114,12,USD,10766.6,retro,2027-01-01 03:12,78.4
+2026-05-12|NOVT|ola_resultados,2026-05-12,NOVT,Novanta,ola_resultados,26.752,159.19,USD,142828,retro,2027-01-01 03:12,74.7
+2026-05-12|SE|ola_resultados,2026-05-12,SE,Sea Limited,ola_resultados,25.172,96.02,USD,86151.1,retro,2027-01-01 03:12,63.5
+2026-05-12|1803.T|ola_resultados,2026-05-12,1803.T,Shimizu Corporation,ola_resultados,22.609,3394.91,JPY,19372.7,retro,2027-01-01 03:12,72.7
+2026-05-12|ZBRA|ola_resultados,2026-05-12,ZBRA,Zebra Technologies,ola_resultados,21.75,241.79,USD,216939,retro,2027-01-01 03:12,62.1
+2026-05-13|NBIS|ola_resultados,2026-05-13,NBIS,Nebius Group N.V.,ola_resultados,25.225,207.27,USD,189229,retro,2027-01-01 03:12,69.7
+2026-05-13|VSH|ola_resultados,2026-05-13,VSH,Vishay Intertechnology,ola_resultados,24.743,38.1723,USD,34849.8,retro,2027-01-01 03:12,82.1
+2026-05-13|DIXON.NS|ola_resultados,2026-05-13,DIXON.NS,Dixon Technologies (India) Limited,ola_resultados,19.57,11115.4,INR,106114,retro,2027-01-01 03:12,53.2
+2026-05-13|4188.T|ola_resultados,2026-05-13,4188.T,Mitsubishi Chemical Group Corporation,ola_resultados,17.652,993.122,JPY,5750.46,retro,2027-01-01 03:12,65.8
+2026-05-13|BABA|ola_resultados,2026-05-13,BABA,Alibaba,ola_resultados,16.472,144.483,USD,131907,retro,2027-01-01 03:12,63.2
+2026-05-14|4005.T|ola_resultados,2026-05-14,4005.T,"Sumitomo Chemical Company, Limited",ola_resultados,26.392,595.179,JPY,3343.01,retro,2027-01-01 03:12,80.1
+2026-05-14|CSCO|ola_resultados,2026-05-14,CSCO,Cisco,ola_resultados,24.88,114.655,USD,101655,retro,2027-01-01 03:12,87.5
+2026-05-14|003230.KS|ola_resultados,2026-05-14,003230.KS,"Samyang Foods Co., Ltd.",ola_resultados,19.948,1.43578e+06,KRW,854448,retro,2027-01-01 03:12,63.6
+2026-05-14|CIPLA.NS|ola_resultados,2026-05-14,CIPLA.NS,Cipla Limited,ola_resultados,17.539,1423.35,INR,13187.3,retro,2027-01-01 03:12,71.6
+2026-05-14|VSNT|ola_resultados,2026-05-14,VSNT,"Versant Media Group, Inc.",ola_resultados,15.643,43.4472,USD,38521.2,retro,2027-01-01 03:12,71.8
+2026-05-15|454910.KS|ola_resultados,2026-05-15,454910.KS,Doosan Robotics Inc.,ola_resultados,47.247,127400,KRW,76294.6,retro,2027-01-01 03:12,75.3
+2026-05-15|6965.T|ola_resultados,2026-05-15,6965.T,Hamamatsu Photonics K.K.,ola_resultados,35.038,2633.95,JPY,14872.5,retro,2027-01-01 03:12,83.4
+2026-05-15|5714.T|ola_resultados,2026-05-15,5714.T,"Dowa Holdings Co., Ltd.",ola_resultados,30.884,11640,JPY,65725,retro,2027-01-01 03:12,71.1
+2026-05-15|7272.T|ola_resultados,2026-05-15,7272.T,"Yamaha Motor Co., Ltd.",ola_resultados,30.571,1273.18,JPY,7188.97,retro,2027-01-01 03:12,81.1
+2026-05-15|003550.KS|ola_resultados,2026-05-15,003550.KS,LG Corp.,ola_resultados,18.842,124942,KRW,74822.7,retro,2027-01-01 03:12,80.5
+2026-05-18|001450.KS|ola_resultados,2026-05-18,001450.KS,"Hyundai Marine & Fire Insurance Co., Ltd.",ola_resultados,36.724,38350,KRW,22995.7,retro,2027-01-01 03:12,79.8
+2026-05-18|BRC|ola_resultados,2026-05-18,BRC,Brady Corporation,ola_resultados,33.738,83.9488,USD,75363.3,retro,2027-01-01 03:12,58.8
+2026-05-18|4543.T|ola_resultados,2026-05-18,4543.T,Terumo Corporation,ola_resultados,33.645,2261.08,JPY,12778.8,retro,2027-01-01 03:12,70.5
+2026-05-18|SOLARINDS.NS|ola_resultados,2026-05-18,SOLARINDS.NS,Solar Industries India Limited,ola_resultados,8.54,18008.4,INR,168455,retro,2027-01-01 03:12,78.1
+2026-05-18|6178.T|ola_resultados,2026-05-18,6178.T,"Japan Post Holdings Co., Ltd.",ola_resultados,7.883,2030.16,JPY,11473.8,retro,2027-01-01 03:12,77.7
+2026-05-19|AGYS|ola_resultados,2026-05-19,AGYS,"Agilysys, Inc.",ola_resultados,30.497,78.94,USD,71085.5,retro,2027-01-01 03:12,66.6
+2026-05-20|ROIV|ola_resultados,2026-05-20,ROIV,Roivant Sciences,ola_resultados,25.613,32.41,USD,29332,retro,2027-01-01 03:12,70
+2026-05-20|LPG|ola_resultados,2026-05-20,LPG,Dorian LPG Ltd.,ola_resultados,24.318,45.4139,USD,41100.9,retro,2027-01-01 03:12,87.3
+2026-05-20|JHX|ola_resultados,2026-05-20,JHX,James Hardie Industries,ola_resultados,17.424,20.59,USD,18634.6,retro,2027-01-01 03:12,51.1
+2026-05-21|AAP|ola_resultados,2026-05-21,AAP,"Advance Auto Parts, Inc.",ola_resultados,33.15,58.0095,USD,52076.8,retro,2027-01-01 03:12,59
+2026-05-21|RL|ola_resultados,2026-05-21,RL,Ralph Lauren Corporation,ola_resultados,25.56,371.935,USD,333897,retro,2027-01-01 03:12,60.1
+2026-05-21|ENS|ola_resultados,2026-05-21,ENS,EnerSys,ola_resultados,18.679,237.738,USD,213424,retro,2027-01-01 03:12,64.9
+2026-05-21|GRASIM.NS|ola_resultados,2026-05-21,GRASIM.NS,Grasim Industries Limited,ola_resultados,13.194,3144.7,INR,29246.3,retro,2027-01-01 03:12,78.3
+2026-05-21|WSM|ola_resultados,2026-05-21,WSM,"Williams-Sonoma, Inc.",ola_resultados,9.724,190.724,USD,171219,retro,2027-01-01 03:12,60
+2026-05-22|0992.HK|ola_resultados,2026-05-22,0992.HK,Lenovo Group Limited,ola_resultados,44.687,15.4658,HKD,1773.51,retro,2027-01-01 03:12,81.7
+2026-05-22|HONASA.NS|ola_resultados,2026-05-22,HONASA.NS,Honasa Consumer,ola_resultados,16.205,381.972,INR,3567.92,retro,2027-01-01 03:12,76.7
+2026-05-22|9999.HK|ola_resultados,2026-05-22,9999.HK,"NetEase, Inc.",ola_resultados,9.086,181.146,HKD,20772.6,retro,2027-01-01 03:12,52.1
+2026-05-22|WDAY|ola_resultados,2026-05-22,WDAY,"Workday, Inc.",ola_resultados,7.748,128.14,USD,115113,retro,2027-01-01 03:12,53.1
+2026-05-26|ESLT|ola_resultados,2026-05-26,ESLT,Elbit Systems Ltd.,ola_resultados,17.426,849.005,USD,761311,retro,2027-01-01 03:12,58.5
+2026-05-27|DY|ola_resultados,2026-05-27,DY,Dycom Industries,ola_resultados,48.514,529.13,USD,472952,retro,2027-01-01 03:12,75.6
+2026-05-27|CUMMINSIND.NS|ola_resultados,2026-05-27,CUMMINSIND.NS,Cummins India Limited,ola_resultados,23.749,5977.92,INR,55713.9,retro,2027-01-01 03:12,77.2
+2026-05-27|ANF|ola_resultados,2026-05-27,ANF,Abercrombie & Fitch,ola_resultados,17.301,81.42,USD,72775.6,retro,2027-01-01 03:12,53.3
+2026-05-27|BBWI|ola_resultados,2026-05-27,BBWI,"Bath & Body Works, Inc.",ola_resultados,17.241,18.836,USD,16836.1,retro,2027-01-01 03:12,57.1
+2026-05-27|SIEMENS.NS|ola_resultados,2026-05-27,SIEMENS.NS,Siemens Limited,ola_resultados,10.804,3859.73,INR,35972.5,retro,2027-01-01 03:12,60.5
+2026-05-28|SNOW|ola_resultados,2026-05-28,SNOW,Snowflake Inc.,ola_resultados,80.607,239.2,USD,213852,retro,2027-01-01 03:12,84.9
+2026-05-28|KSS|ola_resultados,2026-05-28,KSS,Kohl's Corp.,ola_resultados,39.129,15.2857,USD,13665.9,retro,2027-01-01 03:12,66
+2026-05-28|DLTR|ola_resultados,2026-05-28,DLTR,Dollar Tree,ola_resultados,33.187,113,USD,101025,retro,2027-01-01 03:12,70.8
+2026-05-28|BBY|ola_resultados,2026-05-28,BBY,Best Buy,ola_resultados,30.763,72.2489,USD,64592.7,retro,2027-01-01 03:12,79.3
+2026-05-28|A|ola_resultados,2026-05-28,A,Agilent Technologies,ola_resultados,28.559,134.919,USD,120622,retro,2027-01-01 03:12,76.4
+2026-05-29|DELL|ola_resultados,2026-05-29,DELL,Dell Technologies,ola_resultados,75.646,419.634,USD,373882,retro,2027-01-01 03:12,89.4
+2026-05-29|OKTA|ola_resultados,2026-05-29,OKTA,"Okta, Inc.",ola_resultados,70.324,123.27,USD,109830,retro,2027-01-01 03:12,83.1
+2026-05-29|NTAP|ola_resultados,2026-05-29,NTAP,NetApp,ola_resultados,51.272,173.371,USD,154469,retro,2027-01-01 03:12,91.9
+2026-06-01|SAIC|ola_resultados,2026-06-01,SAIC,Science Applications Intl Corp,ola_resultados,20.083,114.379,USD,101752,retro,2027-01-01 03:12,81.4
+2026-06-02|VSXY|ola_resultados,2026-06-02,VSXY,Victoria's Secret,ola_resultados,95.959,80.06,USD,71408.7,retro,2027-01-01 03:12,79.7
+2026-06-02|HPE|ola_resultados,2026-06-02,HPE,Hewlett Packard Enterprise,ola_resultados,47.536,55.6437,USD,49630.9,retro,2027-01-01 03:12,91.1
+2026-06-02|2887.TW|ola_resultados,2026-06-02,2887.TW,"TS Financial Holding Co., Ltd.",ola_resultados,8.837,25.0991,TWD,714.539,retro,2027-01-01 03:12,70.6
+2026-06-02|DCI|ola_resultados,2026-06-02,DCI,Donaldson Company,ola_resultados,7.461,84.7334,USD,75577.1,retro,2027-01-01 03:12,53.4
+2026-06-03|GME|ola_resultados,2026-06-03,GME,GameStop,ola_resultados,9.314,22.18,USD,19735.8,retro,2027-01-01 03:12,47.1
+2026-06-05|COO|ola_resultados,2026-06-05,COO,Cooper Companies (The),ola_resultados,15.507,67.34,USD,60311.7,retro,2027-01-01 03:12,66.2
+2026-06-05|ABM|ola_resultados,2026-06-05,ABM,"ABM Industries, Inc.",ola_resultados,11.508,42.0082,USD,37623.8,retro,2027-01-01 03:12,67.8
+2026-06-05|GIII|ola_resultados,2026-06-05,GIII,"G-III Apparel Group, Ltd.",ola_resultados,10.107,33.3698,USD,29887,retro,2027-01-01 03:12,65.5
+2026-06-09|SJM|ola_resultados,2026-06-09,SJM,J.M. Smucker Company (The),ola_resultados,17.577,110.4,USD,101890,retro,2027-01-01 03:12,72.5
+2026-06-10|CBRL|ola_resultados,2026-06-10,CBRL,Cracker Barrel,ola_resultados,55.265,44.1079,USD,40421.8,retro,2027-01-01 03:12,80.8
+2026-06-10|CASY|ola_resultados,2026-06-10,CASY,Casey's,ola_resultados,38.308,914.036,USD,837650,retro,2027-01-01 03:12,70.3
+2026-06-16|WLY|ola_resultados,2026-06-16,WLY,John Wiley & Sons,ola_resultados,6.229,44.1086,USD,39255.3,retro,2027-01-01 03:12,64.3
+2026-06-17|LZB|ola_resultados,2026-06-17,LZB,"La-Z-Boy, Inc.",ola_resultados,36.19,39.5459,USD,35008.4,retro,2027-01-01 03:12,63.3
+2026-06-24|KBH|ola_resultados,2026-06-24,KBH,KB Home,ola_resultados,31.117,60.9432,USD,55669.8,retro,2027-01-01 03:12,72.5
+2026-06-25|AYI|ola_resultados,2026-06-25,AYI,Acuity Inc.[3],ola_resultados,35.807,358.941,USD,329587,retro,2027-01-01 03:12,70.7
+2026-06-25|WGO|ola_resultados,2026-06-25,WGO,"Winnebago Industries, Inc.",ola_resultados,20.525,30.5061,USD,28011.3,retro,2027-01-01 03:12,59.2
+2026-06-25|MLKN|ola_resultados,2026-06-25,MLKN,"MillerKnoll, Inc.",ola_resultados,19.022,18.9826,USD,17430.2,retro,2027-01-01 03:12,72.7
+2026-06-30|AVAV|ola_resultados,2026-06-30,AVAV,AeroVironment,ola_resultados,43.484,165.07,USD,152155,retro,2027-01-01 03:12,49.4
+2026-07-01|PRGS|ola_resultados,2026-07-01,PRGS,Progress Software Corporation,ola_resultados,33.017,39.16,USD,36088.7,retro,2027-01-01 03:12,73.7
+2026-07-01|GIS|ola_resultados,2026-07-01,GIS,General Mills,ola_resultados,13.596,36.4347,USD,33577.2,retro,2027-01-01 03:12,67.7
+2026-07-01|NKE|ola_resultados,2026-07-01,NKE,"Nike, Inc.",ola_resultados,8.64,42.1264,USD,38822.4,retro,2027-01-01 03:12,48.8
+2026-07-08|PENG|ola_resultados,2026-07-08,PENG,"Penguin Solutions, Inc.",ola_resultados,50.899,78.47,USD,72701.7,retro,2027-01-01 03:12,61.9
+2026-07-08|EPAC|ola_resultados,2026-07-08,EPAC,Enerpac Tool Group,ola_resultados,11.294,36.4195,USD,33742.3,retro,2027-01-01 03:12,56.6
+2026-07-10|WDFC|ola_resultados,2026-07-10,WDFC,WD-40 Company,ola_resultados,26.079,262.511,USD,243337,retro,2027-01-01 03:12,73.2
+2026-07-10|INDIANB.NS|ola_resultados,2026-07-10,INDIANB.NS,Indian Bank,ola_resultados,23.95,870.7,INR,8461.08,retro,2027-01-01 03:12,61.1
+2026-07-15|GROWW.NS|ola_resultados,2026-07-15,GROWW.NS,Billionbrains Garage Ventures Limited,ola_resultados,13.23,216.33,INR,2075.35,retro,2027-01-01 03:12,64.2
+2026-07-15|CTAS|ola_resultados,2026-07-15,CTAS,Cintas,ola_resultados,6.304,191.433,USD,177085,retro,2027-01-01 03:12,68.8
+2026-07-16|MAN|ola_resultados,2026-07-16,MAN,ManpowerGroup,ola_resultados,62.881,50.8511,USD,47010.8,retro,2027-01-01 03:12,79.6
+2026-07-16|ABT|ola_resultados,2026-07-16,ABT,Abbott Laboratories,ola_resultados,16.552,98.2253,USD,90807.4,retro,2027-01-01 03:12,64.9
+2026-07-16|JBHT|ola_resultados,2026-07-16,JBHT,J.B. Hunt,ola_resultados,12.297,297.295,USD,274844,retro,2027-01-01 03:12,64.3
+2026-07-16|6532.T|ola_resultados,2026-07-16,6532.T,"Baycurrent, Inc.",ola_resultados,9.561,6699.84,JPY,38216.8,retro,2027-01-01 03:12,61.9
+2026-07-16|BHEL.NS|ola_resultados,2026-07-16,BHEL.NS,Bharat Heavy Electricals Limited,ola_resultados,8.341,434,INR,4157.83,retro,2027-01-01 03:12,66.3
+2026-07-17|ORNBV.HE|ola_resultados,2026-07-17,ORNBV.HE,Orion Oyj,ola_resultados,23.518,76.6057,EUR,81020.9,retro,2027-01-01 03:12,69.5
+2026-07-17|FEDERALBNK.NS|ola_resultados,2026-07-17,FEDERALBNK.NS,The Federal Bank Limited,ola_resultados,16.8,347.812,INR,3325.57,retro,2027-01-01 03:12,75.8
+2026-07-17|TRV|ola_resultados,2026-07-17,TRV,Travelers Companies (The),ola_resultados,13.084,366.591,USD,338778,retro,2027-01-01 03:12,75.6
+2026-07-17|TECHM.NS|ola_resultados,2026-07-17,TECHM.NS,Tech Mahindra Limited,ola_resultados,8.729,780.001,INR,7457.89,retro,2027-01-01 03:12,68.7
+2026-07-17|TEL.OL|ola_resultados,2026-07-17,TEL.OL,Telenor ASA,ola_resultados,8.521,129.359,NOK,12368.9,retro,2027-01-01 03:12,35.9
+2026-07-21|HAS|ola_resultados,2026-07-21,HAS,Hasbro,ola_resultados,17.396,87.5976,USD,81796.9,retro,2027-01-01 03:12,65.7
+2026-07-21|MMM|ola_resultados,2026-07-21,MMM,3M,ola_resultados,13.611,169.304,USD,158092,retro,2027-01-01 03:12,68.5
+2026-07-22|RAND.AS|ola_resultados,2026-07-22,RAND.AS,Randstad N.V.,ola_resultados,25.24,36.28,EUR,38649.4,retro,2027-01-01 03:12,79
+2026-07-22|WAB|ola_resultados,2026-07-22,WAB,Wabtec,ola_resultados,19.787,289.393,USD,270342,retro,2027-01-01 03:12,69.9
+2026-07-22|EQT|ola_resultados,2026-07-22,EQT,EQT Corporation,ola_resultados,12.725,53.6724,USD,50139.1,retro,2027-01-01 03:12,61.6
+2026-07-22|BAJAJ-AUTO.NS|ola_resultados,2026-07-22,BAJAJ-AUTO.NS,Bajaj Auto Limited,ola_resultados,10.352,10998.5,INR,106647,retro,2027-01-01 03:12,71.5
+2026-07-22|RPM|ola_resultados,2026-07-22,RPM,RPM International,ola_resultados,8.403,106.814,USD,99782.8,retro,2027-01-01 03:12,54.3
+2026-07-23|THRM|ola_resultados,2026-07-23,THRM,Gentherm Incorporated,ola_resultados,58.474,42.8026,USD,40060.7,retro,2027-01-01 03:12,79.5
+2026-07-23|CLF|ola_resultados,2026-07-23,CLF,Cleveland-Cliffs,ola_resultados,29.578,10.96,USD,10257.9,retro,2027-01-01 03:12,57.6
+2026-07-23|MEDP|ola_resultados,2026-07-23,MEDP,Medpace,ola_resultados,27.705,605.82,USD,567011,retro,2027-01-01 03:12,75.4
+2026-07-23|ALLE|ola_resultados,2026-07-23,ALLE,Allegion,ola_resultados,18.057,153.559,USD,143722,retro,2027-01-01 03:12,75.4
+2026-07-23|LMT|ola_resultados,2026-07-23,LMT,Lockheed Martin,ola_resultados,17.697,561.763,USD,525777,retro,2027-01-01 03:12,68.5
+2026-07-24|RNG|ola_resultados,2026-07-24,RNG,"RingCentral, Inc.",ola_resultados,55.902,48.1307,USD,45333.8,retro,2027-01-01 03:12,68
+2026-07-24|THC|ola_resultados,2026-07-24,THC,Tenet Healthcare Corporation,ola_resultados,33.281,233.2,USD,219649,retro,2027-01-01 03:12,73.5
+2026-07-24|DLR|ola_resultados,2026-07-24,DLR,Digital Realty,ola_resultados,18.491,196.225,USD,184822,retro,2027-01-01 03:12,68.7
+2026-07-24|SLB|ola_resultados,2026-07-24,SLB,Schlumberger,ola_resultados,16.835,51.8391,USD,48826.8,retro,2027-01-01 03:12,65.7
+2026-07-24|2451.TW|ola_resultados,2026-07-24,2451.TW,"Transcend Information, Inc.",ola_resultados,15.865,264,TWD,7698.66,retro,2027-01-01 03:12,51.9
+2026-07-27|LAURUSLABS.NS|ola_resultados,2026-07-27,LAURUSLABS.NS,Laurus Labs Limited,ola_resultados,12.819,1712.67,INR,16777.6,retro,2027-01-01 03:12,76.5
+2026-07-27|316140.KS|ola_resultados,2026-07-27,316140.KS,Woori Financial Group Inc.,ola_resultados,10.605,32652.2,KRW,21185.5,retro,2027-01-01 03:12,64
+2026-07-28|ITRI|ola_resultados,2026-07-28,ITRI,"Itron, Inc.",ola_resultados,64.256,107.02,USD,100603,retro,2027-01-01 03:12,83.6
+2026-07-28|IQV|ola_resultados,2026-07-28,IQV,IQVIA,ola_resultados,28.237,242.94,USD,228373,retro,2027-01-01 03:12,79.5
+2026-07-28|COFORGE.NS|ola_resultados,2026-07-28,COFORGE.NS,Coforge Limited,ola_resultados,23.305,1682.08,INR,16509.9,retro,2027-01-01 03:12,70.6
+2026-07-28|CLS|ola_resultados,2026-07-28,CLS,Celestica Inc.,ola_resultados,20.049,350.2,USD,329202,retro,2027-01-01 03:12,52.1
+2026-07-28|PRK|ola_resultados,2026-07-28,PRK,Park National Corp.,ola_resultados,18.857,202.946,USD,190778,retro,2027-01-01 03:12,75.2
+2026-07-29|HURN|ola_resultados,2026-07-29,HURN,Huron Consulting Group,ola_resultados,92.271,170.37,USD,159190,retro,2027-01-01 03:12,83.5
+2026-07-29|9697.T|ola_resultados,2026-07-29,9697.T,"Capcom Co., Ltd.",ola_resultados,48.587,4206.82,JPY,23988,retro,2027-01-01 03:12,86.2
+2026-07-29|LAD|ola_resultados,2026-07-29,LAD,Lithia Motors,ola_resultados,47.286,425.673,USD,397740,retro,2027-01-01 03:12,85
+2026-07-29|MANH|ola_resultados,2026-07-29,MANH,Manhattan Associates,ola_resultados,42.419,204.02,USD,190632,retro,2027-01-01 03:12,78.2
+2026-07-29|GRMN|ola_resultados,2026-07-29,GRMN,Garmin,ola_resultados,34.195,292.583,USD,273384,retro,2027-01-01 03:12,80
+2026-07-30|CORT|ola_resultados,2026-07-30,CORT,Corcept Therapeutics,ola_resultados,53.547,118.32,USD,110619,retro,2027-01-01 03:12,76.6
+2026-07-30|9901.HK|ola_resultados,2026-07-30,9901.HK,New Oriental Education & Technology Group Inc.,ola_resultados,42.802,47.3267,HKD,5642.23,retro,2027-01-01 03:12,81.3
+2026-07-30|NEOG|ola_resultados,2026-07-30,NEOG,Neogen,ola_resultados,38.87,11.53,USD,10779.5,retro,2027-01-01 03:12,72.5
+2026-07-30|PWR|ola_resultados,2026-07-30,PWR,Quanta Services,ola_resultados,29.432,657.867,USD,615047,retro,2027-01-01 03:12,51.5
+2026-07-30|MSFT|ola_resultados,2026-07-30,MSFT,Microsoft,ola_resultados,28.679,449.384,USD,420134,retro,2027-01-01 03:12,71.8
+2026-07-31|AXTI|ola_resultados,2026-07-31,AXTI,Axt Inc,ola_resultados,53.265,60.43,USD,55900.8,retro,2027-01-01 03:12,51.3
+2026-07-31|IESC|ola_resultados,2026-07-31,IESC,IES Holdings,ola_resultados,45.261,372.27,USD,344368,retro,2027-01-01 03:12,60.2
+2026-07-31|6508.T|ola_resultados,2026-07-31,6508.T,Meidensha Corporation,ola_resultados,30.011,9550.93,JPY,55156.2,retro,2027-01-01 03:12,56.8
+2026-07-31|AMZN|ola_resultados,2026-07-31,AMZN,Amazon,ola_resultados,27.013,271.58,USD,251225,retro,2027-01-01 03:12,67.9
+2026-07-31|NWL|ola_resultados,2026-07-31,NWL,Newell Brands,ola_resultados,20.948,5.47272,USD,5062.54,retro,2027-01-01 03:12,60.2
+2026-08-03|6723.T|ola_resultados,2026-08-03,6723.T,Renesas Electronics Corporation,ola_resultados,21.162,3905,JPY,22871.4,retro,2027-01-01 03:12,47.3
+2026-08-03|SBH|ola_resultados,2026-08-03,SBH,"Sally Beauty Holdings, Inc.",ola_resultados,11.674,16.13,USD,14887.2,retro,2027-01-01 03:12,66.6
+2026-08-03|CNH|ola_resultados,2026-08-03,CNH,CNH Industrial,ola_resultados,9.994,10.8,USD,9967.86,retro,2027-01-01 03:12,52.2
+2026-08-03|ABB.NS|ola_resultados,2026-08-03,ABB.NS,ABB India Limited,ola_resultados,7.347,7512.56,INR,72678.8,retro,2027-01-01 03:12,63.1
+2026-08-04|PLTR|ola_resultados,2026-08-04,PLTR,Palantir Technologies,ola_resultados,64.895,162.66,USD,150405,retro,2027-01-01 03:12,72.8
+2026-08-04|ZBRA|ola_resultados,2026-08-04,ZBRA,Zebra Technologies,ola_resultados,50.652,368.83,USD,341042,retro,2027-01-01 03:12,85.2
+2026-08-04|UFPT|ola_resultados,2026-08-04,UFPT,"UFP Technologies, Inc.",ola_resultados,44.451,334.84,USD,309613,retro,2027-01-01 03:12,80.6
+2026-08-04|DORM|ola_resultados,2026-08-04,DORM,"Dorman Products, Inc.",ola_resultados,38.599,147.8,USD,136665,retro,2027-01-01 03:12,61.5
+2026-08-04|INSP|ola_resultados,2026-08-04,INSP,"Inspire Medical Systems, Inc.",ola_resultados,37.794,64.14,USD,59307.7,retro,2027-01-01 03:12,76.8
+2026-08-05|MTRN|ola_resultados,2026-08-05,MTRN,Materion Corp.,ola_resultados,51.199,296.69,USD,271311,retro,2027-01-01 03:12,66.5
+2026-08-05|PRGO|ola_resultados,2026-08-05,PRGO,Perrigo,ola_resultados,39.216,12.7709,USD,11678.5,retro,2027-01-01 03:12,75.8
+2026-08-05|SHOP|ola_resultados,2026-08-05,SHOP,Shopify Inc.,ola_resultados,36.972,144.24,USD,131902,retro,2027-01-01 03:12,67.8
+2026-08-05|FRPT|ola_resultados,2026-08-05,FRPT,Freshpet,ola_resultados,35.049,71.47,USD,65356.5,retro,2027-01-01 03:12,75.7
+2026-08-05|SHAK|ola_resultados,2026-08-05,SHAK,"Shake Shack, Inc.",ola_resultados,26.609,74.33,USD,67971.8,retro,2027-01-01 03:12,78
+2026-08-06|INSM|ola_resultados,2026-08-06,INSM,Insmed Incorporated,ola_resultados,72.45,132.55,USD,121087,retro,2027-01-01 03:12,75.9
+2026-08-06|PAYC|ola_resultados,2026-08-06,PAYC,Paycom,ola_resultados,52.542,215.282,USD,196664,retro,2027-01-01 03:12,83.2
+2026-08-06|CHYM|ola_resultados,2026-08-06,CHYM,Chime Financial,ola_resultados,50.37,31.25,USD,28547.5,retro,2027-01-01 03:12,86.4
+2026-08-06|VAC|ola_resultados,2026-08-06,VAC,Marriott Vacations Worldwide,ola_resultados,48.985,122.93,USD,112299,retro,2027-01-01 03:12,78
+2026-08-06|SITM|ola_resultados,2026-08-06,SITM,SiTime,ola_resultados,47.828,229.167,USD,209348,retro,2027-01-01 03:12,60.6
+2026-08-07|QNST|ola_resultados,2026-08-07,QNST,"QuinStreet, Inc.",ola_resultados,94.31,21.08,USD,19296.2,retro,2027-01-01 03:12,78.6
+2026-08-07|DOCS|ola_resultados,2026-08-07,DOCS,Doximity,ola_resultados,79.911,27.4,USD,25081.4,retro,2027-01-01 03:12,74.1
+2026-08-07|TEAM|ola_resultados,2026-08-07,TEAM,Atlassian Corporation,ola_resultados,77.263,149.07,USD,136456,retro,2027-01-01 03:12,78.6
+2026-08-07|TWLO|ola_resultados,2026-08-07,TWLO,Twilio,ola_resultados,51.115,241.28,USD,220863,retro,2027-01-01 03:12,73.6
+2026-08-07|HALO|ola_resultados,2026-08-07,HALO,Halozyme,ola_resultados,43.193,103.12,USD,94394,retro,2027-01-01 03:12,87.5
+2026-08-10|POWERINDIA.NS|ola_resultados,2026-08-10,POWERINDIA.NS,Hitachi Energy India Limited,ola_resultados,25.923,36041.4,INR,345422,retro,2027-01-01 03:12,67.2
+2026-08-10|5713.T|ola_resultados,2026-08-10,5713.T,"Sumitomo Metal Mining Co., Ltd.",ola_resultados,22.926,9955.66,JPY,57536.8,retro,2027-01-01 03:12,71.9
+2026-08-10|2474.TW|ola_resultados,2026-08-10,2474.TW,"Catcher Technology Co., Ltd.",ola_resultados,11.476,197.55,TWD,5592.17,retro,2027-01-01 03:12,63
+2026-08-10|RDNT|ola_resultados,2026-08-10,RDNT,"RadNet, Inc.",ola_resultados,10.404,77.28,USD,70518,retro,2027-01-01 03:12,75.4
+2026-08-10|NAUKRI.NS|ola_resultados,2026-08-10,NAUKRI.NS,Info Edge (India) Limited,ola_resultados,8.561,1278.84,INR,12256.5,retro,2027-01-01 03:12,68.4
+2026-08-11|SE|ola_resultados,2026-08-11,SE,Sea Limited,ola_resultados,27.104,131.51,USD,120330,retro,2027-01-01 03:12,76.8
+2026-08-11|3044.TW|ola_resultados,2026-08-11,3044.TW,Tripod Technology Corporation,ola_resultados,16.748,441.5,TWD,12535,retro,2027-01-01 03:12,58.5
+2026-08-11|ZYDUSLIFE.NS|ola_resultados,2026-08-11,ZYDUSLIFE.NS,Zydus Lifesciences Limited,ola_resultados,15.761,1191,INR,11423.4,retro,2027-01-01 03:12,68.5
+2026-08-11|ARMK|ola_resultados,2026-08-11,ARMK,Aramark,ola_resultados,12.374,60.2108,USD,55092.3,retro,2027-01-01 03:12,70.7
+2026-08-11|CIB|ola_resultados,2026-08-11,CIB,Grupo Cibest S.A.,ola_resultados,11.857,93.3701,USD,85432.7,retro,2027-01-01 03:12,74.7
+2026-08-12|NBIS|ola_resultados,2026-08-12,NBIS,Nebius Group N.V.,ola_resultados,55.557,259.2,USD,236784,retro,2027-01-01 03:12,62
+2026-08-12|VWS.CO|ola_resultados,2026-08-12,VWS.CO,Vestas Wind Syst,ola_resultados,48.159,211.8,DKK,29879,retro,2027-01-01 03:12,75
+2026-08-12|103590.KS|ola_resultados,2026-08-12,103590.KS,"Iljin Electric Co.,Ltd",ola_resultados,37.515,72500,KRW,46899.3,retro,2027-01-01 03:12,59.6
+2026-08-12|SMCI|ola_resultados,2026-08-12,SMCI,Supermicro,ola_resultados,34.923,37.61,USD,34357.5,retro,2027-01-01 03:12,67.5
+2026-08-12|CRWV|ola_resultados,2026-08-12,CRWV,"CoreWeave, Inc.",ola_resultados,34.132,107.73,USD,98413.5,retro,2027-01-01 03:12,65
+2026-08-13|0992.HK|ola_resultados,2026-08-13,0992.HK,Lenovo Group Limited,ola_resultados,37.615,34.7355,HKD,4046.66,retro,2027-01-01 03:12,79.3
+2026-08-13|7911.T|ola_resultados,2026-08-13,7911.T,TOPPAN Holdings Inc.,ola_resultados,22.066,2707.69,JPY,15534.4,retro,2027-01-01 03:12,69.6
+2026-08-13|SOLARINDS.NS|ola_resultados,2026-08-13,SOLARINDS.NS,Solar Industries India Limited,ola_resultados,20.846,20324,INR,194851,retro,2027-01-01 03:12,73.2
+2026-08-13|MAERSK-B.CO|ola_resultados,2026-08-13,MAERSK-B.CO,Ap Moller-B,ola_resultados,16.502,19035,DKK,2.68335e+06,retro,2027-01-01 03:12,72.5
+2026-08-13|3406.TW|ola_resultados,2026-08-13,3406.TW,"Genius Electronic Optical Co.,Ltd.",ola_resultados,15.966,629,TWD,17854.7,retro,2027-01-01 03:12,64.4
+2026-08-14|7936.T|ola_resultados,2026-08-14,7936.T,ASICS Corporation,ola_resultados,26.468,5248.39,JPY,30089.4,retro,2027-01-01 03:12,65.4
+2026-08-14|2324.TW|ola_resultados,2026-08-14,2324.TW,"Compal Electronics, Inc.",ola_resultados,24.308,43.2,TWD,1229.13,retro,2027-01-01 03:12,71.8
+2026-08-14|307950.KS|ola_resultados,2026-08-14,307950.KS,Hyundai Autoever Corporation,ola_resultados,13.939,489500,KRW,315773,retro,2027-01-01 03:12,60.5
+2026-08-14|6770.TW|ola_resultados,2026-08-14,6770.TW,Powerchip Semiconductor Manufacturing Corporation,ola_resultados,7.448,78.1431,TWD,2223.34,retro,2027-01-01 03:12,64.6
+2026-08-17|2615.TW|ola_resultados,2026-08-17,2615.TW,Wan Hai Lines Ltd.,ola_resultados,20.118,99.6,TWD,2842.89,retro,2027-01-01 03:12,81
+2026-08-17|7747.T|ola_resultados,2026-08-17,7747.T,"Asahi Intecc Co., Ltd.",ola_resultados,10.6,4103,JPY,23529.6,retro,2027-01-01 03:12,73.5
+2026-08-19|EL|ola_resultados,2026-08-19,EL,Estée Lauder Companies (The),ola_resultados,39.219,97.373,USD,89869.5,retro,2027-01-01 03:12,73.1
+2026-08-19|JKHY|ola_resultados,2026-08-19,JKHY,Jack Henry & Associates,ola_resultados,9.636,161.859,USD,149386,retro,2027-01-01 03:12,63.7
+2026-08-19|TGT|ola_resultados,2026-08-19,TGT,Target Corporation,ola_resultados,6.767,157.888,USD,145721,retro,2027-01-01 03:12,72.3
+2026-08-19|TOL|ola_resultados,2026-08-19,TOL,Toll Brothers,ola_resultados,6.147,148.293,USD,136866,retro,2027-01-01 03:12,48.7
+2026-08-20|1093.HK|ola_resultados,2026-08-20,1093.HK,CSPC Pharmaceutical Group Limited,ola_resultados,23.55,9.32703,HKD,1095.87,retro,2027-01-01 03:12,71.1
+2026-08-20|NDSN|ola_resultados,2026-08-20,NDSN,Nordson Corporation,ola_resultados,15.525,332.734,USD,306502,retro,2027-01-01 03:12,75.6
+2026-08-20|DE|ola_resultados,2026-08-20,DE,Deere & Company,ola_resultados,12.046,617.784,USD,569078,retro,2027-01-01 03:12,55.4
+2026-08-20|3759.HK|ola_resultados,2026-08-20,3759.HK,"Pharmaron Beijing Co., Ltd.",ola_resultados,10.951,33.86,HKD,3978.36,retro,2027-01-01 03:12,80.7
+2026-08-21|NIBE-B.ST|ola_resultados,2026-08-21,NIBE-B.ST,NIBE Industrier AB (publ),ola_resultados,21.581,41.99,SEK,4087.24,retro,2027-01-01 03:12,73.5
+2026-08-21|BJ|ola_resultados,2026-08-21,BJ,BJ's Wholesale Club,ola_resultados,8.958,96.42,USD,88925.3,retro,2027-01-01 03:12,57.7
+2026-08-21|BEKE|ola_resultados,2026-08-21,BEKE,KE Holdings,ola_resultados,7.522,17.75,USD,16370.3,retro,2027-01-01 03:12,60.3
+2026-08-21|ROST|ola_resultados,2026-08-21,ROST,Ross Stores,ola_resultados,7.313,238.039,USD,219537,retro,2027-01-01 03:12,48.5
+2026-08-21|9999.HK|ola_resultados,2026-08-21,9999.HK,"NetEase, Inc.",ola_resultados,6.794,201.755,HKD,23723.2,retro,2027-01-01 03:12,54.2
+2026-08-25|BNS|ola_resultados,2026-08-25,BNS,The Bank of Nova Scotia,ola_resultados,10.594,92.275,USD,84172.3,retro,2027-01-01 03:12,63.7
+2026-08-26|ANF|ola_resultados,2026-08-26,ANF,Abercrombie & Fitch,ola_resultados,87.385,147.75,USD,134862,retro,2027-01-01 03:12,79.1
+2026-08-26|SMTC|ola_resultados,2026-08-26,SMTC,Semtech,ola_resultados,20.298,140.8,USD,128518,retro,2027-01-01 03:12,54.7
+2026-08-26|4977.TW|ola_resultados,2026-08-26,4977.TW,Pcl Tech,ola_resultados,15.481,165.431,TWD,4742.18,retro,2027-01-01 03:12,59
+2026-08-26|BBWI|ola_resultados,2026-08-26,BBWI,"Bath & Body Works, Inc.",ola_resultados,12.585,18.7001,USD,17068.9,retro,2027-01-01 03:12,46.8
+2026-08-26|SJM|ola_resultados,2026-08-26,SJM,J.M. Smucker Company (The),ola_resultados,6.823,129.787,USD,118466,retro,2027-01-01 03:12,71.1
+2026-08-27|OKTA|ola_resultados,2026-08-27,OKTA,"Okta, Inc.",ola_resultados,69.245,172.91,USD,158942,retro,2027-01-01 03:12,70.4
+2026-08-27|CRM|ola_resultados,2026-08-27,CRM,Salesforce,ola_resultados,48.784,250.901,USD,230633,retro,2027-01-01 03:12,80
+2026-08-27|CRWD|ola_resultados,2026-08-27,CRWD,CrowdStrike,ola_resultados,35.091,227.96,USD,209545,retro,2027-01-01 03:12,64
+2026-08-27|VEEV|ola_resultados,2026-08-27,VEEV,Veeva Systems,ola_resultados,29.364,282.13,USD,259340,retro,2027-01-01 03:12,79.6
+2026-08-27|SNPS|ola_resultados,2026-08-27,SNPS,Synopsys,ola_resultados,21.583,464.89,USD,427336,retro,2027-01-01 03:12,71.7
+2026-08-28|GAP|ola_resultados,2026-08-28,GAP,Gap Inc.,ola_resultados,25.882,23.3073,USD,21504.9,retro,2027-01-01 03:12,71.1
+2026-08-31|1658.HK|ola_resultados,2026-08-31,1658.HK,"Postal Savings Bank of China Co., Ltd.",ola_resultados,17.055,5.15216,HKD,612.173,retro,2027-01-01 03:12,73.7
+2026-08-31|3988.HK|ola_resultados,2026-08-31,3988.HK,Bank of China Limited,ola_resultados,12.714,5.76467,HKD,684.952,retro,2027-01-01 03:12,76.7
+2026-09-02|DELL|ola_resultados,2026-09-02,DELL,Dell Technologies,ola_resultados,38.731,491.519,USD,459885,retro,2027-01-01 03:12,58.9
+2026-09-03|SNOW|ola_resultados,2026-09-03,SNOW,Snowflake Inc.,ola_resultados,37.209,356.47,USD,334226,retro,2027-01-01 03:12,66.2
+2026-09-03|HPE|ola_resultados,2026-09-03,HPE,Hewlett Packard Enterprise,ola_resultados,10.126,54.107,USD,50730.7,retro,2027-01-01 03:12,55.4
+2026-09-08|ABM|ola_resultados,2026-09-08,ABM,"ABM Industries, Inc.",ola_resultados,13.004,50.2949,USD,46969.9,retro,2027-01-01 03:12,70.2
+2026-09-09|SIG|ola_resultados,2026-09-09,SIG,Signet Jewelers,ola_resultados,58.696,102.173,USD,94452,retro,2027-01-01 03:12,70.5
+2026-09-09|ASO|ola_resultados,2026-09-09,ASO,Academy Sports + Outdoors,ola_resultados,25.983,50.8657,USD,47021.7,retro,2027-01-01 03:12,66.7
+2026-09-09|SUNB|ola_resultados,2026-09-09,SUNB,"Sunbelt Rentals Holdings, Inc.",ola_resultados,9.121,72.8485,USD,67343.3,retro,2027-01-01 03:12,49.1
+2026-09-10|AVAV|ola_resultados,2026-09-10,AVAV,AeroVironment,ola_resultados,10.857,147.07,USD,136215,retro,2027-01-01 03:12,43.5
+2026-09-22|THO|ola_resultados,2026-09-22,THO,Thor Industries,ola_resultados,7.832,72.649,USD,68832.7,retro,2027-01-01 03:12,49.7
+2026-09-23|CBRL|ola_resultados,2026-09-23,CBRL,Cracker Barrel,ola_resultados,7.746,47.3438,USD,44822.7,retro,2027-01-01 03:12,41.4
+2026-09-25|4716.T|ola_resultados,2026-09-25,4716.T,Oracle Corporation Japan,ola_resultados,16.069,9890,JPY,59942.4,retro,2027-01-01 03:12,65.6
+2026-09-29|CCL|ola_resultados,2026-09-29,CCL,Carnival Corporation,ola_resultados,24.085,24.9827,USD,24164.5,retro,2027-01-01 03:12,61.6
+2026-09-29|KMX|ola_resultados,2026-09-29,KMX,"CarMax, Inc.",ola_resultados,10.74,59.23,USD,57290.2,retro,2027-01-01 03:12,51.2
+2026-09-30|6594.T|ola_resultados,2026-09-30,6594.T,Nidec Corporation,ola_resultados,6.84,2355,JPY,14557.5,retro,2027-01-01 03:12,36.4
+2026-10-01|ACN|ola_resultados,2026-10-01,ACN,Accenture,ola_resultados,36.784,210.61,USD,204857,retro,2027-01-01 03:12,70
+2026-10-06|LW|ola_resultados,2026-10-06,LW,Lamb Weston,ola_resultados,15.409,47.5795,USD,46277.2,retro,2027-01-01 03:12,54.8
+2026-10-07|PENG|ola_resultados,2026-10-07,PENG,"Penguin Solutions, Inc.",ola_resultados,32.044,72.61,USD,70641.5,retro,2027-01-01 03:12,74.7
+2026-10-09|6323.T|ola_resultados,2026-10-09,6323.T,Rorze Corporation,ola_resultados,38.67,5134,JPY,31770.7,retro,2027-01-01 03:12,80
+2026-10-14|BHEL.NS|ola_resultados,2026-10-14,BHEL.NS,Bharat Heavy Electricals Limited,ola_resultados,9.738,464,INR,4781.55,retro,2027-01-01 03:12,65.7
+2026-10-15|ERIC|ola_resultados,2026-10-15,ERIC,Telefonaktiebolaget LM Ericsson (publ),ola_resultados,25.571,10.71,USD,10547.9,retro,2027-01-01 03:12,70
+2026-10-15|7453.T|ola_resultados,2026-10-15,7453.T,"Ryohin Keikaku Co., Ltd.",ola_resultados,19.103,4804,JPY,29952.9,retro,2027-01-01 03:12,79.1
+2026-10-15|7581.T|ola_resultados,2026-10-15,7581.T,"Saizeriya Co.,Ltd.",ola_resultados,18.698,7050,JPY,43956.7,retro,2027-01-01 03:12,59.4
+2026-10-15|ERIC-B.ST|ola_resultados,2026-10-15,ERIC-B.ST,Ericsson,ola_resultados,14.123,103.7,SEK,10229,retro,2027-01-01 03:12,71
+2026-10-15|TECHM.NS|ola_resultados,2026-10-15,TECHM.NS,Tech Mahindra Limited,ola_resultados,9.28,818.234,INR,8469.1,retro,2027-01-01 03:12,65.9
+2026-10-16|WIPRO.NS|ola_resultados,2026-10-16,WIPRO.NS,Wipro Limited,ola_resultados,10.67,184.4,INR,1913.92,retro,2027-01-01 03:12,72.8
+2026-10-16|1818.HK|ola_resultados,2026-10-16,1818.HK,Zhaojin Mining Industry Company Limited,ola_resultados,6.789,18.19,HKD,2274.19,retro,2027-01-01 03:12,44.2
+2026-10-19|CLF|ola_resultados,2026-10-19,CLF,Cleveland-Cliffs,ola_resultados,36.101,14.1,USD,13800.5,retro,2027-01-01 03:12,66.7
+2026-10-19|PNB.NS|ola_resultados,2026-10-19,PNB.NS,Punjab National Bank,ola_resultados,11.443,121.9,INR,1256.2,retro,2027-01-01 03:12,63.8
+2026-10-20|HAS|ola_resultados,2026-10-20,HAS,Hasbro,ola_resultados,23.086,108.872,USD,106762,retro,2027-01-01 03:12,83.3
+2026-10-20|MMM|ola_resultados,2026-10-20,MMM,3M,ola_resultados,9.4,170.652,USD,167345,retro,2027-01-01 03:12,59.9
+2026-10-20|MSCI|ola_resultados,2026-10-20,MSCI,MSCI,ola_resultados,7.828,589.828,USD,578397,retro,2027-01-01 03:12,65.5
+2026-10-20|NOC|ola_resultados,2026-10-20,NOC,Northrop Grumman,ola_resultados,6.549,531.651,USD,521347,retro,2027-01-01 03:12,62.8
+2026-10-20|KEY|ola_resultados,2026-10-20,KEY,KeyCorp,ola_resultados,6.389,20.6003,USD,20201,retro,2027-01-01 03:12,56.6
+2026-10-21|RAND.AS|ola_resultados,2026-10-21,RAND.AS,Randstad N.V.,ola_resultados,34.695,41.25,EUR,45143.8,retro,2027-01-01 03:12,72.4
+2026-10-21|DSV.CO|ola_resultados,2026-10-21,DSV.CO,DSV,ola_resultados,27.708,1381.5,DKK,202297,retro,2027-01-01 03:12,68.3
+2026-10-21|WGO|ola_resultados,2026-10-21,WGO,"Winnebago Industries, Inc.",ola_resultados,18.008,25.64,USD,24994.1,retro,2027-01-01 03:12,50.8
+2026-10-21|WFRD|ola_resultados,2026-10-21,WFRD,Weatherford International,ola_resultados,12.77,85.2044,USD,83058.1,retro,2027-01-01 03:12,59.8
+2026-10-21|SPCX|ola_resultados,2026-10-21,SPCX,Space Exploration Technologies Corp.,ola_resultados,12.595,159.31,USD,155297,retro,2027-01-01 03:12,56.3
+2026-10-22|POOL|ola_resultados,2026-10-22,POOL,Pool Corporation,ola_resultados,23.916,196.05,USD,191733,retro,2027-01-01 03:12,74.4
+2026-10-22|BMI|ola_resultados,2026-10-22,BMI,"Badger Meter, Inc.",ola_resultados,23.588,149.253,USD,145966,retro,2027-01-01 03:12,74.3
+2026-10-22|SPOT|ola_resultados,2026-10-22,SPOT,Spotify Technology S.A.,ola_resultados,19.965,583.66,USD,570808,retro,2027-01-01 03:12,70.5
+2026-10-22|WCN|ola_resultados,2026-10-22,WCN,"Waste Connections, Inc.",ola_resultados,16.834,184.509,USD,180446,retro,2027-01-01 03:12,80.1
+2026-10-22|ROP|ola_resultados,2026-10-22,ROP,Roper Technologies,ola_resultados,16.089,436.23,USD,426624,retro,2027-01-01 03:12,80.2
+2026-10-23|RHI|ola_resultados,2026-10-23,RHI,Robert Half,ola_resultados,42.402,45.1871,USD,44523.3,retro,2027-01-01 03:12,76.1
+2026-10-23|FCNCA|ola_resultados,2026-10-23,FCNCA,"First Citizens BancShares, Inc.",ola_resultados,17.776,2373.38,USD,2.33852e+06,retro,2027-01-01 03:12,78.2
+2026-10-23|CUBI|ola_resultados,2026-10-23,CUBI,"Customers Bancorp, Inc.",ola_resultados,14.382,84.54,USD,83298.1,retro,2027-01-01 03:12,76.1
+2026-10-23|RITM|ola_resultados,2026-10-23,RITM,Rithm Capital,ola_resultados,11.96,9.11285,USD,8978.98,retro,2027-01-01 03:12,62.8
+2026-10-23|REXR|ola_resultados,2026-10-23,REXR,Rexford Industrial Realty,ola_resultados,10.762,38.251,USD,37689.1,retro,2027-01-01 03:12,61.1
+2026-10-26|ATHERENERG.NS|ola_resultados,2026-10-26,ATHERENERG.NS,Ather Energy Limited,ola_resultados,24.659,1575,INR,15919.4,retro,2027-01-01 03:12,60.7
+2026-10-26|DRREDDY.NS|ola_resultados,2026-10-26,DRREDDY.NS,Dr. Reddy's Laboratories Limited,ola_resultados,13.927,1310.9,INR,13250,retro,2027-01-01 03:12,71.3
+2026-10-26|COFORGE.NS|ola_resultados,2026-10-26,COFORGE.NS,Coforge Limited,ola_resultados,6.895,1993,INR,20144.4,retro,2027-01-01 03:12,64.8
+2026-10-27|JBLU|ola_resultados,2026-10-27,JBLU,JetBlue,ola_resultados,29.009,2.82,USD,2790.31,retro,2027-01-01 03:12,32.7
+2026-10-27|SOFI|ola_resultados,2026-10-27,SOFI,Sofi Technologie,ola_resultados,25.492,16.4,USD,16227.3,retro,2027-01-01 03:12,57.4
+2026-10-27|HWKN|ola_resultados,2026-10-27,HWKN,"Hawkins, Inc.",ola_resultados,23.731,153.651,USD,152033,retro,2027-01-01 03:12,81.8
+2026-10-27|CLS|ola_resultados,2026-10-27,CLS,Celestica Inc.,ola_resultados,22.355,276.54,USD,273628,retro,2027-01-01 03:12,38
+2026-10-27|SONACOMS.NS|ola_resultados,2026-10-27,SONACOMS.NS,Sona BLW Precision Forgings Limited,ola_resultados,21.914,851.85,INR,8854.99,retro,2027-01-01 03:12,63.5
+2026-10-28|VRT|ola_resultados,2026-10-28,VRT,Vertiv,ola_resultados,30.084,242.81,USD,239362,retro,2027-01-01 03:12,57
+2026-10-28|5344.T|ola_resultados,2026-10-28,5344.T,"Maruwa Co.,Ltd.",ola_resultados,27.255,54000,JPY,336934,retro,2027-01-01 03:12,53
+2026-10-28|STLAM.MI|ola_resultados,2026-10-28,STLAM.MI,Stellantis N.V.,ola_resultados,26.222,4.2805,EUR,4696.4,retro,2027-01-01 03:12,59.8
+2026-10-28|HAYW|ola_resultados,2026-10-28,HAYW,"Hayward Holdings, Inc.",ola_resultados,21.858,14.79,USD,14580,retro,2027-01-01 03:12,78.8
+2026-10-28|WING|ola_resultados,2026-10-28,WING,Wingstop,ola_resultados,21.597,138.283,USD,136319,retro,2027-01-01 03:12,68.1
+2026-10-29|GKOS|ola_resultados,2026-10-29,GKOS,Glaukos,ola_resultados,75.242,242.48,USD,239417,retro,2027-01-01 03:12,87.1
+2026-10-29|CROX|ola_resultados,2026-10-29,CROX,Crocs,ola_resultados,55.465,150.26,USD,148362,retro,2027-01-01 03:12,77.6
+2026-10-29|UPBD|ola_resultados,2026-10-29,UPBD,"Upbound Group, Inc.",ola_resultados,30.619,19.7243,USD,19475.2,retro,2027-01-01 03:12,77.3
+2026-10-29|KOG.OL|ola_resultados,2026-10-29,KOG.OL,Kongsberg Gruppen ASA,ola_resultados,28.436,352.7,NOK,37653.5,retro,2027-01-01 03:12,72.7
+2026-10-29|INSM|ola_resultados,2026-10-29,INSM,Insmed Incorporated,ola_resultados,27.929,111.59,USD,110181,retro,2027-01-01 03:12,61.7
+2026-10-30|FMC|ola_resultados,2026-10-30,FMC,FMC Corporation,ola_resultados,44.324,6.2,USD,6124.79,retro,2027-01-01 03:12,42.8
+2026-10-30|REGN|ola_resultados,2026-10-30,REGN,Regeneron Pharmaceuticals,ola_resultados,28.401,926.945,USD,915702,retro,2027-01-01 03:12,79.1
+2026-10-30|FDXF|ola_resultados,2026-10-30,FDXF,FedEx Freight,ola_resultados,24.044,126.04,USD,124511,retro,2027-01-01 03:12,67.3
+2026-10-30|CVCO|ola_resultados,2026-10-30,CVCO,"Cavco Industries, Inc.",ola_resultados,20.866,619,USD,611492,retro,2027-01-01 03:12,68.2
+2026-10-30|BTSG|ola_resultados,2026-10-30,BTSG,BrightSpring Health Services,ola_resultados,18.623,66.89,USD,66078.6,retro,2027-01-01 03:12,67.3
+2026-11-02|IDXX|ola_resultados,2026-11-02,IDXX,Idexx Laboratories,ola_resultados,40.969,671.64,USD,666549,retro,2027-01-01 03:12,76.7
+2026-11-02|DIXON.NS|ola_resultados,2026-11-02,DIXON.NS,Dixon Technologies (India) Limited,ola_resultados,29.211,12319,INR,128820,retro,2027-01-01 03:12,51.3
+2026-11-02|RELIANCE.NS|ola_resultados,2026-11-02,RELIANCE.NS,Reliance Industries,ola_resultados,28.095,1300,INR,13594.1,retro,2027-01-01 03:12,66.7
+2026-11-02|3898.HK|ola_resultados,2026-11-02,3898.HK,"Zhuzhou CRRC Times Electric Co., Ltd.",ola_resultados,16.805,27.865,HKD,3525.53,retro,2027-01-01 03:12,53.6
+2026-11-02|6869.HK|ola_resultados,2026-11-02,6869.HK,Yangtze Optical Fibre And Cable Joint Stock Limited Company,ola_resultados,16.436,107.2,HKD,13563.1,retro,2027-01-01 03:12,35.5
+2026-11-03|GPK|ola_resultados,2026-11-03,GPK,Graphic Packaging,ola_resultados,36.858,11.1954,USD,10938.2,retro,2027-01-01 03:12,76.9
+2026-11-03|MARICO.NS|ola_resultados,2026-11-03,MARICO.NS,Marico Limited,ola_resultados,24.493,878.4,INR,9060.02,retro,2027-01-01 03:12,76.1
+2026-11-03|NBIX|ola_resultados,2026-11-03,NBIX,Neurocrine Biosciences,ola_resultados,24.341,164.85,USD,161062,retro,2027-01-01 03:12,76.5
+2026-11-03|FN|ola_resultados,2026-11-03,FN,Fabrinet,ola_resultados,23.526,363.33,USD,354981,retro,2027-01-01 03:12,46.9
+2026-11-03|FISV|ola_resultados,2026-11-03,FISV,Fiserv,ola_resultados,23.013,58.4,USD,57058,retro,2027-01-01 03:12,77.6
+2026-11-04|DUOL|ola_resultados,2026-11-04,DUOL,Duolingo,ola_resultados,63.668,161.27,USD,158269,retro,2027-01-01 03:12,62.6
+2026-11-04|KD|ola_resultados,2026-11-04,KD,Kyndryl,ola_resultados,58.508,16.84,USD,16526.6,retro,2027-01-01 03:12,71.5
+2026-11-04|YOU|ola_resultados,2026-11-04,YOU,"Clear Secure, Inc.",ola_resultados,54.166,58.92,USD,57823.5,retro,2027-01-01 03:12,86.4
+2026-11-04|LIVN|ola_resultados,2026-11-04,LIVN,LivaNova,ola_resultados,43.809,94.19,USD,92437.1,retro,2027-01-01 03:12,78.5
+2026-11-04|6370.T|ola_resultados,2026-11-04,6370.T,Kurita Water Industries Ltd.,ola_resultados,36.898,5347,JPY,33113.7,retro,2027-01-01 03:12,29.3
+2026-11-05|APP|ola_resultados,2026-11-05,APP,AppLovin,ola_resultados,70.239,356.1,USD,343612,retro,2027-01-01 03:12,71.8
+2026-11-05|ADMA|ola_resultados,2026-11-05,ADMA,"ADMA Biologics, Inc.",ola_resultados,54.971,13.21,USD,12746.7,retro,2027-01-01 03:12,71.6
+2026-11-05|ECPG|ola_resultados,2026-11-05,ECPG,"Encore Capital Group, Inc.",ola_resultados,48.082,126.17,USD,121745,retro,2027-01-01 03:12,79
+2026-11-05|WRBY|ola_resultados,2026-11-05,WRBY,Warby Parker,ola_resultados,43.135,26.08,USD,25165.4,retro,2027-01-01 03:12,55.2
+2026-11-05|EPAM|ola_resultados,2026-11-05,EPAM,EPAM Systems,ola_resultados,37.354,165.7,USD,159889,retro,2027-01-01 03:12,78.4
+2026-11-06|KRMN|ola_resultados,2026-11-06,KRMN,Karman Holdings,ola_resultados,73.982,45.61,USD,44591.5,retro,2027-01-01 03:12,64.2
+2026-11-06|TMDX|ola_resultados,2026-11-06,TMDX,"TransMedics Group, Inc.",ola_resultados,56.098,88.24,USD,86269.6,retro,2027-01-01 03:12,66.6
+2026-11-06|OKLO|ola_resultados,2026-11-06,OKLO,Oklo Inc,ola_resultados,36.908,23.55,USD,23024.1,retro,2027-01-01 03:12,36.9
+2026-11-06|SAILIFE.NS|ola_resultados,2026-11-06,SAILIFE.NS,Sai Life Science,ola_resultados,29.28,1785.1,INR,18476.2,retro,2027-01-01 03:12,80.1
+2026-11-06|UI|ola_resultados,2026-11-06,UI,Ubiquiti Inc.,ola_resultados,21.703,591.955,USD,578736,retro,2027-01-01 03:12,51.9
+2026-11-09|FERG|ola_resultados,2026-11-09,FERG,Ferguson Enterprises,ola_resultados,18.208,258.995,USD,247337,retro,2027-01-01 03:12,70.4
+2026-11-09|6446.TW|ola_resultados,2026-11-09,6446.TW,PharmaEssentia Corporation,ola_resultados,12.282,1370,TWD,39936.6,retro,2027-01-01 03:12,66.1
+2026-11-09|HE|ola_resultados,2026-11-09,HE,"Hawaiian Electric Industries, Inc.",ola_resultados,11.378,9.07,USD,8661.75,retro,2027-01-01 03:12,56.3
+2026-11-09|TGTX|ola_resultados,2026-11-09,TGTX,TG Therapeutics,ola_resultados,10.252,63.38,USD,60527.2,retro,2027-01-01 03:12,65.8
+2026-11-09|UCG.MI|ola_resultados,2026-11-09,UCG.MI,UniCredit,ola_resultados,9.702,78.4885,EUR,83555.1,retro,2027-01-01 03:12,62.6
+2026-11-10|AAON|ola_resultados,2026-11-10,AAON,AAON,ola_resultados,37.028,74.9101,USD,72608.8,retro,2027-01-01 03:12,53.3
+2026-11-10|6269.T|ola_resultados,2026-11-10,6269.T,Modec Inc,ola_resultados,35.803,8265.92,JPY,50714.3,retro,2027-01-01 03:12,53.7
+2026-11-10|3661.TW|ola_resultados,2026-11-10,3661.TW,"Alchip Technologies, Limited",ola_resultados,15.635,3420,TWD,101100,retro,2027-01-01 03:12,47.9
+2026-11-10|4186.T|ola_resultados,2026-11-10,4186.T,"Tokyo Ohka Kogyo Co., Ltd.",ola_resultados,14.123,7309.47,JPY,44846.1,retro,2027-01-01 03:12,43.3
+2026-11-10|TTWO|ola_resultados,2026-11-10,TTWO,Take-Two Interactive,ola_resultados,14.057,224.64,USD,217739,retro,2027-01-01 03:12,64.5
+2026-11-11|REZI|ola_resultados,2026-11-11,REZI,"Resideo Technologies, Inc.",ola_resultados,41.612,23,USD,22614.8,retro,2027-01-01 03:12,74.5
+2026-11-11|CRWV|ola_resultados,2026-11-11,CRWV,"CoreWeave, Inc.",ola_resultados,37.243,60.77,USD,59752.1,retro,2027-01-01 03:12,49.7
+2026-11-11|AZTA|ola_resultados,2026-11-11,AZTA,"Azenta, Inc.",ola_resultados,34.373,48.9,USD,48080.9,retro,2027-01-01 03:12,71.3
+2026-11-11|SONO|ola_resultados,2026-11-11,SONO,"Sonos, Inc.",ola_resultados,27.142,19.06,USD,18740.7,retro,2027-01-01 03:12,66
+2026-11-11|6965.T|ola_resultados,2026-11-11,6965.T,Hamamatsu Photonics K.K.,ola_resultados,25.437,2357.5,JPY,14605.8,retro,2027-01-01 03:12,60.7
+2026-11-12|ADEN.SW|ola_resultados,2026-11-12,ADEN.SW,Adecco Group AG,ola_resultados,32.274,26.16,CHF,30909.3,retro,2027-01-01 03:12,70.1
+2026-11-12|5714.T|ola_resultados,2026-11-12,5714.T,"Dowa Holdings Co., Ltd.",ola_resultados,22.15,8613,JPY,53025.3,retro,2027-01-01 03:12,58.6
+2026-11-12|9684.T|ola_resultados,2026-11-12,9684.T,"Square Enix Holdings Co., Ltd.",ola_resultados,16.856,3461,JPY,21307.4,retro,2027-01-01 03:12,71.4
+2026-11-12|9147.T|ola_resultados,2026-11-12,9147.T,"Nippon Express Holdings, Inc.",ola_resultados,8.371,5902.05,JPY,36335.5,retro,2027-01-01 03:12,57.8
+2026-11-12|TTEK|ola_resultados,2026-11-12,TTEK,Tetra Tech,ola_resultados,7.598,39.3527,USD,38699.1,retro,2027-01-01 03:12,58.6
+2026-11-13|POWERINDIA.NS|ola_resultados,2026-11-13,POWERINDIA.NS,Hitachi Energy India Limited,ola_resultados,25.804,31595,INR,334051,retro,2027-01-01 03:12,62.3
+2026-11-13|CBRS|ola_resultados,2026-11-13,CBRS,Cerebras Systems Inc.,ola_resultados,20.351,108.72,USD,108091,retro,2027-01-01 03:12,44.6
+2026-11-13|6113.T|ola_resultados,2026-11-13,6113.T,"Amada Co., Ltd.",ola_resultados,16.052,2468,JPY,15347.7,retro,2027-01-01 03:12,55.1
+2026-11-13|039490.KS|ola_resultados,2026-11-13,039490.KS,"Kiwoom Securities Co., Ltd.",ola_resultados,7.147,186963,KRW,139364,retro,2027-01-01 03:12,42.9
+2026-11-16|BELRISE.NS|ola_resultados,2026-11-16,BELRISE.NS,Belrise Industri,ola_resultados,22.64,235.09,INR,2432.45,retro,2027-01-01 03:12,62.1
+2026-11-16|TSN|ola_resultados,2026-11-16,TSN,Tyson Foods,ola_resultados,13.006,63.4205,USD,61839.5,retro,2027-01-01 03:12,77.1
+2026-11-17|ENR|ola_resultados,2026-11-17,ENR,Energizer,ola_resultados,23.033,27.1163,USD,27049.6,retro,2027-01-01 03:12,72.5
+2026-11-17|ACM|ola_resultados,2026-11-17,ACM,AECOM,ola_resultados,19.684,80.53,USD,80331.9,retro,2027-01-01 03:12,86.2
+2026-11-17|2423.HK|ola_resultados,2026-11-17,2423.HK,KE Holdings Inc.,ola_resultados,13.672,49.32,HKD,6270.29,retro,2027-01-01 03:12,59.5
+2026-11-17|TME|ola_resultados,2026-11-17,TME,Tencent Music,ola_resultados,9.872,9.47,USD,9446.7,retro,2027-01-01 03:12,63.9
+2026-11-17|VIK|ola_resultados,2026-11-17,VIK,Viking Holdings Ltd,ola_resultados,7.353,94.28,USD,94048.1,retro,2027-01-01 03:12,65.5
+2026-11-18|JJSF|ola_resultados,2026-11-18,JJSF,J&J Snack Foods Corp.,ola_resultados,15.773,98.3695,USD,97761.6,retro,2027-01-01 03:12,77.9
+2026-11-18|TJX|ola_resultados,2026-11-18,TJX,TJX Companies,ola_resultados,13.517,140.3,USD,139433,retro,2027-01-01 03:12,53.9
+2026-11-18|TGT|ola_resultados,2026-11-18,TGT,Target Corporation,ola_resultados,7.071,165.93,USD,164905,retro,2027-01-01 03:12,61.4
+2026-11-19|PDD|ola_resultados,2026-11-19,PDD,PDD (Temu),ola_resultados,22.282,86,USD,86498.8,retro,2027-01-01 03:12,64
+2026-11-19|VVV|ola_resultados,2026-11-19,VVV,Valvoline,ola_resultados,18.58,36.84,USD,37053.7,retro,2027-01-01 03:12,64.4
+2026-11-19|PANW|ola_resultados,2026-11-19,PANW,Palo Alto Networks,ola_resultados,10.716,361.73,USD,363828,retro,2027-01-01 03:12,54.6
+2026-11-19|WWD|ola_resultados,2026-11-19,WWD,"Woodward, Inc.",ola_resultados,9.363,335.72,USD,337667,retro,2027-01-01 03:12,56
+2026-11-19|P|ola_resultados,2026-11-19,P,Everpure,ola_resultados,7.591,105.5,USD,106112,retro,2027-01-01 03:12,43.2
+2026-11-20|GAP|ola_resultados,2026-11-20,GAP,Gap Inc.,ola_resultados,23.051,20.94,USD,21252.2,retro,2027-01-01 03:12,47.4
+2026-11-23|ZS|ola_resultados,2026-11-23,ZS,"Zscaler, Inc.",ola_resultados,43.277,229.24,USD,226999,retro,2027-01-01 03:12,59.2
+2026-11-24|AMTM|ola_resultados,2026-11-24,AMTM,Amentum,ola_resultados,47.308,24.8,USD,25205,retro,2027-01-01 03:12,69.3
+2026-11-24|ANF|ola_resultados,2026-11-24,ANF,Abercrombie & Fitch,ola_resultados,41.732,168.1,USD,170845,retro,2027-01-01 03:12,62.2
+2026-11-24|KSS|ola_resultados,2026-11-24,KSS,Kohl's Corp.,ola_resultados,33.903,25.1998,USD,25611.3,retro,2027-01-01 03:12,58.9
+2026-11-24|DKS|ola_resultados,2026-11-24,DKS,Dick's Sporting Goods,ola_resultados,24.907,151.698,USD,154175,retro,2027-01-01 03:12,58.3
+2026-11-24|DLTR|ola_resultados,2026-11-24,DLTR,Dollar Tree,ola_resultados,18.56,154.65,USD,157175,retro,2027-01-01 03:12,68.5
+2026-11-25|LI|ola_resultados,2026-11-25,LI,Li Auto,ola_resultados,20.725,11.88,USD,12266.7,retro,2027-01-01 03:12,55.4
+2026-11-25|HPQ|ola_resultados,2026-11-25,HPQ,HP Inc.,ola_resultados,18.942,30.8404,USD,31844.3,retro,2027-01-01 03:12,57.5
+2026-11-25|9626.HK|ola_resultados,2026-11-25,9626.HK,Bilibili Inc.,ola_resultados,17.144,89.45,HKD,11778.7,retro,2027-01-01 03:12,34.2
+2026-11-27|ENRIN.NS|ola_resultados,2026-11-27,ENRIN.NS,Siemens Energy India Limited,ola_resultados,6.629,3102,INR,34917.9,retro,2027-01-01 03:12,58
+2026-12-01|VSTS|ola_resultados,2026-12-01,VSTS,Vestis,ola_resultados,14.092,15.78,USD,16329.1,retro,2027-01-01 03:12,65.8
+2026-12-02|BOX|ola_resultados,2026-12-02,BOX,"Box, Inc.",ola_resultados,14.646,49.54,USD,50889.5,retro,2027-01-01 03:12,72.6
+2026-12-02|BMO|ola_resultados,2026-12-02,BMO,Bank of Montreal,ola_resultados,5.858,162.81,USD,167245,retro,2027-01-01 03:12,46.6
+2026-12-03|SAIC|ola_resultados,2026-12-03,SAIC,Science Applications Intl Corp,ola_resultados,26.036,169.18,USD,172789,retro,2027-01-01 03:12,75.1
+2026-12-04|DOCU|ola_resultados,2026-12-04,DOCU,Docusign,ola_resultados,29.906,88.28,USD,90874.5,retro,2027-01-01 03:12,64.9
+2026-12-04|ULTA|ola_resultados,2026-12-04,ULTA,Ulta Beauty,ola_resultados,9.003,673.89,USD,693696,retro,2027-01-01 03:12,62.9
+2026-12-08|UNFI|ola_resultados,2026-12-08,UNFI,United Natural Foods Inc,ola_resultados,22.636,55.39,USD,56935.9,retro,2027-01-01 03:12,65.1
+2026-12-08|WLY|ola_resultados,2026-12-08,WLY,John Wiley & Sons,ola_resultados,21.026,52.9065,USD,54383.1,retro,2027-01-01 03:12,68.2
+2026-12-09|AVAV|ola_resultados,2026-12-09,AVAV,AeroVironment,ola_resultados,82.89,140.05,USD,143931,retro,2027-01-01 03:12,67.6
+2026-12-09|CHWY|ola_resultados,2026-12-09,CHWY,Chewy,ola_resultados,69.186,26.38,USD,27111,retro,2027-01-01 03:12,75
+2026-12-09|TUI1.DE|ola_resultados,2026-12-09,TUI1.DE,TUI,ola_resultados,19.703,7.438,EUR,8306.1,retro,2027-01-01 03:12,61.3
+2026-12-09|SNPS|ola_resultados,2026-12-09,SNPS,Synopsys,ola_resultados,14.564,457.33,USD,470003,retro,2027-01-01 03:12,56.9
+2026-12-15|ORCL|ola_resultados,2026-12-15,ORCL,Oracle Corporation,ola_resultados,17.069,108.32,USD,111770,retro,2027-01-01 03:12,49.5
+2026-12-16|WOR|ola_resultados,2026-12-16,WOR,Worthington Enterprises,ola_resultados,45.943,64.95,USD,64780.4,retro,2027-01-01 03:12,65
+2026-12-16|JBL|ola_resultados,2026-12-16,JBL,Jabil,ola_resultados,42.009,287.42,USD,286670,retro,2027-01-01 03:12,65.3
+2026-12-17|KMX|ola_resultados,2026-12-17,KMX,"CarMax, Inc.",ola_resultados,24.961,56.29,USD,57119.2,retro,2027-01-01 03:12,61.9
+2026-12-18|CCL|ola_resultados,2026-12-18,CCL,Carnival Corporation,ola_resultados,14.049,31.25,USD,31640.6,retro,2027-01-01 03:12,62.9
+2026-12-18|DRI|ola_resultados,2026-12-18,DRI,Darden Restaurants,ola_resultados,11.018,245.37,USD,248437,retro,2027-01-01 03:12,63.2
+2026-12-31|ECL.SN|chile,2026-12-31,ECL.SN,Engie Energia Chile S.A.,chile,0.777,2150,CLP,2150,vivo,2027-01-01 03:12,59.2
+2026-12-31|ITAUCL.SN|chile,2026-12-31,ITAUCL.SN,Banco Itaú Chile,chile,0.741,23891,CLP,23891,vivo,2027-01-01 03:12,62.1
+2026-12-31|ILC.SN|chile,2026-12-31,ILC.SN,Inversiones La Construcción,chile,0.723,26454,CLP,26454,vivo,2027-01-01 03:12,60.4
+2026-12-31|ANDINA-B.SN|chile,2026-12-31,ANDINA-B.SN,Embotelladora Andina B,chile,0.67,4786.5,CLP,4786.5,vivo,2027-01-01 03:12,51.1
+2026-12-31|ENTEL.SN|chile,2026-12-31,ENTEL.SN,Empresa Nacional de Telecomunicaciones S.A.,chile,0.652,5755,CLP,5755,vivo,2027-01-01 03:12,60
+2026-12-31|BSANTANDER.SN|chile,2026-12-31,BSANTANDER.SN,Banco Santander Chile,chile,0.616,79.49,CLP,79.49,vivo,2027-01-01 03:12,49.9
+2026-12-31|CHILE.SN|chile,2026-12-31,CHILE.SN,Banco de Chile,chile,0.58,190.51,CLP,190.51,vivo,2027-01-01 03:12,48.8
+2026-12-31|VAPORES.SN|chile,2026-12-31,VAPORES.SN,Compañía Sud Americana de Vapores,chile,0.491,47.62,CLP,47.62,vivo,2027-01-01 03:12,44.3
+2026-12-31|229640.KS|corto,2026-12-31,229640.KS,LS Eco Energy Ltd.,corto,33.504,58500,KRW,44845.4,tardia,2027-01-01 03:12,68.5
+2026-12-31|3029.TW|corto,2026-12-31,3029.TW,"Zero One Technology Co., Ltd.",corto,29.073,194,TWD,5997.92,tardia,2027-01-01 03:12,76.6
+2026-12-31|AVPT|corto,2026-12-31,AVPT,AvePoint,corto,26.981,22.17,USD,22665.1,vivo,2027-01-01 03:12,78.4
+2026-12-31|4576.TW|corto,2026-12-31,4576.TW,Hiwin Mikrosystem Corporation,corto,22.978,317.5,TWD,9816.18,tardia,2027-01-01 03:12,67.9
+2026-12-31|PANW|grandes,2026-12-31,PANW,Palo Alto Networks,grandes,0.916,514.17,USD,525651,vivo,2027-01-01 03:12,71.5
+2026-12-31|OKTA|grandes,2026-12-31,OKTA,"Okta, Inc.",grandes,0.913,248.97,USD,254530,vivo,2027-01-01 03:12,66.2
+2026-12-31|RELY|grandes,2026-12-31,RELY,Remitly,grandes,0.912,26.98,USD,27582.5,vivo,2027-01-01 03:12,61.2
+2026-12-31|TRGP|grandes,2026-12-31,TRGP,Targa Resources,grandes,0.863,311.31,USD,318262,vivo,2027-01-01 03:12,55.4
+2026-12-31|2049.TW|grandes,2026-12-31,2049.TW,Hiwin Technologies Corporation,grandes,0.859,396.5,TWD,12258.6,tardia,2027-01-01 03:12,63.5
+2026-12-31|053800.KQ|grandes,2026-12-31,053800.KQ,"AhnLab, Inc.",grandes,0.852,383000,KRW,293603,vivo,2027-01-01 03:12,76.5
+2026-12-31|2395.TW|grandes,2026-12-31,2395.TW,"Advantech Co., Ltd.",grandes,0.851,801,TWD,24764.6,tardia,2027-01-01 03:12,62.6
+2026-12-31|SIRI|grandes,2026-12-31,SIRI,SiriusXM,grandes,0.813,33.1,USD,33839.1,vivo,2027-01-01 03:12,58.3
+2026-12-31|ANF|grandes,2026-12-31,ANF,Abercrombie & Fitch,grandes,0.804,185.14,USD,189274,vivo,2027-01-01 03:12,56.3
+2026-12-31|MRNA|grandes,2026-12-31,MRNA,Moderna,grandes,0.803,255.01,USD,260704,vivo,2027-01-01 03:12,56.8
+2026-12-31|SONACOMS.NS|lista,2026-12-31,SONACOMS.NS,Sona BLW Precision Forgings Limited,lista,0.966,1034,INR,11283.9,vivo,2027-01-01 03:12,68.9
+2026-12-31|SANSERA.NS|lista,2026-12-31,SANSERA.NS,Sansera Engineer,lista,0.963,5486.9,INR,59877.7,vivo,2027-01-01 03:12,65.9
+2026-12-31|RELY|lista,2026-12-31,RELY,Remitly,lista,0.889,26.98,USD,27582.5,vivo,2027-01-01 03:12,61.2
+2026-12-31|CON|lista,2026-12-31,CON,"Concentra Group Holdings Parent, Inc.",lista,0.882,45.4,USD,46413.8,vivo,2027-01-01 03:12,61.3
+2026-12-31|INSW|lista,2026-12-31,INSW,"International Seaways, Inc.",lista,0.878,117.76,USD,120390,vivo,2027-01-01 03:12,69.9
+2026-12-31|PANW|lista,2026-12-31,PANW,Palo Alto Networks,lista,0.877,514.17,USD,525651,vivo,2027-01-01 03:12,71.5
+2026-12-31|ATEN|lista,2026-12-31,ATEN,"A10 Networks, Inc.",lista,0.874,47.98,USD,49051.4,vivo,2027-01-01 03:12,75.1
+2026-12-31|6526.TW|lista,2026-12-31,6526.TW,Airoha Technology Corp.,lista,0.861,896,TWD,27701.7,tardia,2027-01-01 03:12,63.5
+2026-12-31|2049.TW|lista,2026-12-31,2049.TW,Hiwin Technologies Corporation,lista,0.847,396.5,TWD,12258.6,tardia,2027-01-01 03:12,63.5
+2026-12-31|BAMNB.AS|lista,2026-12-31,BAMNB.AS,Koninklijke BAM Groep nv,lista,0.846,14.55,EUR,15763.2,vivo,2027-01-01 03:12,67.5
+2026-12-31|SONACOMS.NS|mercado,2026-12-31,SONACOMS.NS,Sona BLW Precision Forgings Limited,mercado,0.966,1034,INR,11283.9,vivo,2027-01-01 03:12,68.9
+2026-12-31|SANSERA.NS|mercado,2026-12-31,SANSERA.NS,Sansera Engineer,mercado,0.963,5486.9,INR,59877.7,vivo,2027-01-01 03:12,65.9
+2026-12-31|AEGISLOG.NS|mercado,2026-12-31,AEGISLOG.NS,Aegis Logistics Limited,mercado,0.94,1660.6,INR,18121.9,vivo,2027-01-01 03:12,76.9
+2026-12-31|RELY|mercado,2026-12-31,RELY,Remitly,mercado,0.889,26.98,USD,27582.5,vivo,2027-01-01 03:12,61.2
+2026-12-31|CON|mercado,2026-12-31,CON,"Concentra Group Holdings Parent, Inc.",mercado,0.882,45.4,USD,46413.8,vivo,2027-01-01 03:12,61.3
+2026-12-31|INSW|mercado,2026-12-31,INSW,"International Seaways, Inc.",mercado,0.878,117.76,USD,120390,vivo,2027-01-01 03:12,69.9
+2026-12-31|6526.TW|mercado,2026-12-31,6526.TW,Airoha Technology Corp.,mercado,0.861,896,TWD,27701.7,tardia,2027-01-01 03:12,63.5
+2026-12-31|2049.TW|mercado,2026-12-31,2049.TW,Hiwin Technologies Corporation,mercado,0.847,396.5,TWD,12258.6,tardia,2027-01-01 03:12,63.5
+2026-12-31|2395.TW|mercado,2026-12-31,2395.TW,"Advantech Co., Ltd.",mercado,0.832,801,TWD,24764.6,tardia,2027-01-01 03:12,62.6
+2026-12-31|BAMNB.AS|mercado,2026-12-31,BAMNB.AS,Koninklijke BAM Groep nv,mercado,0.846,14.55,EUR,15763.2,vivo,2027-01-01 03:12,67.5
+2026-12-31|LOTB.BR|mercado,2026-12-31,LOTB.BR,Lotus Bakeries NV,mercado,0.799,14820,EUR,1.60557e+07,vivo,2027-01-01 03:12,61.1
+2026-12-31|SBMO.AS|mercado,2026-12-31,SBMO.AS,SBM Offshore N.V.,mercado,0.767,39.78,EUR,43096.8,vivo,2027-01-01 03:12,71.7
+2026-12-31|053800.KQ|mercado,2026-12-31,053800.KQ,"AhnLab, Inc.",mercado,0.844,383000,KRW,293603,vivo,2027-01-01 03:12,76.5
+2026-12-31|192820.KS|mercado,2026-12-31,192820.KS,"Cosmax, Inc.",mercado,0.794,330000,KRW,252974,tardia,2027-01-01 03:12,50.9
+2026-12-31|028050.KS|mercado,2026-12-31,028050.KS,"Samsung E&A Co., Ltd.",mercado,0.713,68100,KRW,52204.7,tardia,2027-01-01 03:12,53
+2026-12-31|3328.HK|mercado,2026-12-31,3328.HK,"Bank of Communications Co., Ltd.",mercado,0.836,8.875,HKD,1157.04,tardia,2027-01-01 03:12,66.7
+2026-12-31|1070.HK|mercado,2026-12-31,1070.HK,TCL Electronics Holdings Limited,mercado,0.787,17.75,HKD,2314.08,tardia,2027-01-01 03:12,75.2
+2026-12-31|3759.HK|mercado,2026-12-31,3759.HK,"Pharmaron Beijing Co., Ltd.",mercado,0.743,38.62,HKD,5034.91,tardia,2027-01-01 03:12,73.2
+2026-12-31|9107.T|mercado,2026-12-31,9107.T,"Kawasaki Kisen Kaisha, Ltd.",mercado,0.76,3542,JPY,22293.7,tardia,2027-01-01 03:12,72.2
+2026-12-31|2702.T|mercado,2026-12-31,2702.T,"McDonald's Holdings Company (Japan), Ltd.",mercado,0.756,10195,JPY,64168.2,tardia,2027-01-01 03:12,65.2
+2026-12-31|6532.T|mercado,2026-12-31,6532.T,"Baycurrent, Inc.",mercado,0.747,16055,JPY,101052,tardia,2027-01-01 03:12,69.5
+2026-12-31|JSLL.NS|ola_hoy,2026-12-31,JSLL.NS,Jeena Sikho Life,ola_hoy,42.04,261.75,INR,2856.44,vivo,2027-01-01 03:12,37.9
+2026-12-31|FCX|ola_hoy,2026-12-31,FCX,Freeport-McMoRan,ola_hoy,25.402,56.3,USD,57557.2,vivo,2027-01-01 03:12,60
+2026-12-31|6214.TW|ola_hoy,2026-12-31,6214.TW,Systex Corporation,ola_hoy,21.261,259,TWD,8007.53,tardia,2027-01-01 03:12,74.1
+2026-12-31|POLYCAB.NS|ola_hoy,2026-12-31,POLYCAB.NS,Polycab India Limited,ola_hoy,20.412,7300,INR,79663.8,vivo,2027-01-01 03:12,48.2
+2026-12-31|7861.TW|ola_hoy,2026-12-31,7861.TW,Bellwether Electronic Corp.,ola_hoy,18.785,484,TWD,14963.9,tardia,2027-01-01 03:12,43
+2026-12-31|6139.TW|ola_hoy,2026-12-31,6139.TW,"L&K Engineering Co., Ltd.",ola_hoy,16.391,659,TWD,20374.4,tardia,2027-01-01 03:12,62.1
+2026-12-31|3596.TW|ola_hoy,2026-12-31,3596.TW,Arcadyan Technology Corporation,ola_hoy,16.347,226,TWD,6987.27,tardia,2027-01-01 03:12,81.8
+2026-12-31|2634.TW|ola_hoy,2026-12-31,2634.TW,Aerospace Industrial Development Corporation,ola_hoy,14.615,60.9,TWD,1882.85,tardia,2027-01-01 03:12,69.7
+2026-12-31|6414.TW|ola_hoy,2026-12-31,6414.TW,Ennoconn Corporation,ola_hoy,13.754,395,TWD,12212.3,tardia,2027-01-01 03:12,67.9
+2026-12-31|RRKABEL.NS|ola_hoy,2026-12-31,RRKABEL.NS,Rr Kabel Ltd,ola_hoy,12.638,1573.5,INR,17171.4,vivo,2027-01-01 03:12,38.5
+2026-12-31|2464.TW|ola_semana,2026-12-31,2464.TW,Mirle Automation Corporation,ola_semana,28.525,207.5,TWD,6415.3,tardia,2027-01-01 03:12,63.8
+2026-12-31|229640.KS|ola_semana,2026-12-31,229640.KS,LS Eco Energy Ltd.,ola_semana,27.626,58500,KRW,44845.4,tardia,2027-01-01 03:12,68.5
+2026-12-31|3029.TW|ola_semana,2026-12-31,3029.TW,"Zero One Technology Co., Ltd.",ola_semana,21.758,194,TWD,5997.92,tardia,2027-01-01 03:12,76.6
+2026-12-31|AVPT|ola_semana,2026-12-31,AVPT,AvePoint,ola_semana,19.246,22.17,USD,22665.1,vivo,2027-01-01 03:12,78.4
+2026-12-31|6214.TW|ola_semana,2026-12-31,6214.TW,Systex Corporation,ola_semana,19.19,259,TWD,8007.53,tardia,2027-01-01 03:12,74.1
+2026-12-31|6139.TW|ola_semana,2026-12-31,6139.TW,"L&K Engineering Co., Ltd.",ola_semana,17.729,659,TWD,20374.4,tardia,2027-01-01 03:12,62.1
+2026-12-31|272210.KS|ola_semana,2026-12-31,272210.KS,"Hanwha Systems Co., Ltd.",ola_semana,17.247,81300,KRW,62323.6,tardia,2027-01-01 03:12,72.2
+2026-12-31|6324.T|ola_semana,2026-12-31,6324.T,Harmonic Drive Systems Inc.,ola_semana,17.156,6911,JPY,43498.4,tardia,2027-01-01 03:12,69.6
+2026-12-31|3311.HK|ola_semana,2026-12-31,3311.HK,China State Construction International Holdings Limited,ola_semana,16.615,10.09,HKD,1315.44,tardia,2027-01-01 03:12,87.3
+2026-12-31|005070.KS|ola_semana,2026-12-31,005070.KS,"Cosmo Advanced Materials & Technology Co., Ltd.",ola_semana,16.268,38050,KRW,29168.7,tardia,2027-01-01 03:12,59.2
+2026-12-31|KIMS.NS|pre_ola,2026-12-31,KIMS.NS,Krishna Institut,pre_ola,5.257,792.1,INR,8644.07,vivo,2027-01-01 03:12,61.5
+2026-12-31|SANSERA.NS|pre_ola,2026-12-31,SANSERA.NS,Sansera Engineer,pre_ola,5.183,5486.9,INR,59877.7,vivo,2027-01-01 03:12,65.9
+2026-12-31|FLUOROCHEM.NS|pre_ola,2026-12-31,FLUOROCHEM.NS,Gujarat Fluorochemicals Limited,pre_ola,4.796,5605.5,INR,61172,vivo,2027-01-01 03:12,60.1
+2026-12-31|CPPLUS.NS|pre_ola,2026-12-31,CPPLUS.NS,Aditya Infotech Limited,pre_ola,4.741,4579.5,INR,49975.4,vivo,2027-01-01 03:12,59
+2026-12-31|3197.T|pre_ola,2026-12-31,3197.T,"Skylark Holdings Co., Ltd.",pre_ola,4.69,3854,JPY,24257.4,tardia,2027-01-01 03:12,61.8
+2026-12-31|2049.TW|pre_ola,2026-12-31,2049.TW,Hiwin Technologies Corporation,pre_ola,4.681,396.5,TWD,12258.6,tardia,2027-01-01 03:12,63.5
+2026-12-31|UNOMINDA.NS|pre_ola,2026-12-31,UNOMINDA.NS,Uno Minda Limited,pre_ola,4.638,1420,INR,15496.2,vivo,2027-01-01 03:12,58
+2026-12-31|2603.TW|pre_ola,2026-12-31,2603.TW,Evergreen Marine Corporation (Taiwan) Ltd.,pre_ola,4.566,271,TWD,8378.54,tardia,2027-01-01 03:12,61.9
+2026-12-31|2229.T|pre_ola,2026-12-31,2229.T,"Calbee, Inc.",pre_ola,4.106,3476,JPY,21878.3,tardia,2027-01-01 03:12,63.5
+2026-12-31|7616.T|pre_ola,2026-12-31,7616.T,"Colowide Co.,Ltd.",pre_ola,4.106,2463,JPY,15502.3,tardia,2027-01-01 03:12,55.2
+2026-12-31|GEN|preola_aprendida,2026-12-31,GEN,Gen Digital,preola_aprendida,0.535,34.59,USD,35362.4,vivo,2027-01-01 03:12,68.9
+2026-12-31|INSW|recomendada,2026-12-31,INSW,"International Seaways, Inc.",recomendada,0.878,117.76,USD,120390,vivo,2027-01-01 03:12,69.9
+2026-12-31|2049.TW|recomendada,2026-12-31,2049.TW,Hiwin Technologies Corporation,recomendada,0.847,396.5,TWD,12258.6,tardia,2027-01-01 03:12,63.5
+2026-12-31|WELCORP.NS|tendencia,2026-12-31,WELCORP.NS,Welspun Corp Limited,tendencia,199.936,2345,INR,25590.6,vivo,2027-01-01 03:12,53.3
+2026-12-31|2464.TW|tendencia,2026-12-31,2464.TW,Mirle Automation Corporation,tendencia,157.756,207.5,TWD,6415.3,tardia,2027-01-01 03:12,63.8
+2026-12-31|SN|tendencia,2026-12-31,SN,SharkNinja,tendencia,111.47,239.71,USD,245063,vivo,2027-01-01 03:12,48.9
+2026-12-31|7867.T|tendencia,2026-12-31,7867.T,"TOMY Company, Ltd.",tendencia,94.996,5176,JPY,32578.2,tardia,2027-01-01 03:12,47.9
+2026-12-31|FTNT|tendencia,2026-12-31,FTNT,Fortinet,tendencia,81.173,213.67,USD,218441,vivo,2027-01-01 03:12,76.3
+2026-12-31|BRAV.ST|tendencia,2026-12-31,BRAV.ST,Bravida Holding AB (publ),tendencia,78.738,163.8,SEK,15816.2,vivo,2027-01-01 03:12,67.7
