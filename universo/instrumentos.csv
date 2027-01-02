@@ -894,7 +894,6 @@ PASUR.SN,Forestal Constructora y Comercial del Pacifico Sur SA,accion,Chile,,CLP
 CAP.SN,CAP S.A.,accion,Chile,,CLP,1,,1
 MULTI-X.SN,Multiexport Foods S.A.,accion,Chile,,CLP,1,,1
 INDISA.SN,Instituto de Diagnóstico S.A.,accion,Chile,,CLP,1,,1
-SALMOCAM.SN,Salmones Camanchaca S.A.,accion,Chile,,CLP,1,,1
 EISA.SN,Echeverría Izquierdo S.A.,accion,Chile,,CLP,1,,1
 VENTANAS.SN,Puerto Ventanas S.A.,accion,Chile,,CLP,1,,1
 LAS-CONDES.SN,Clínica Las Condes S.A.,accion,Chile,,CLP,1,,1
@@ -910,7 +909,6 @@ ABC.SN,abc S.A.,accion,Chile,,CLP,1,,1
 MASISA.SN,Masisa S.A.,accion,Chile,,CLP,1,,1
 NUTRAVALOR.SN,Inversiones Nutravalor S.A.,accion,Chile,,CLP,1,,1
 GASCOINV.SN,Gasco Inversiones S.A.,accion,Chile,,CLP,1,,1
-ENJOY.SN,Enjoy S.A.,accion,Chile,,CLP,1,,1
 CATCL.SN,Caterpillar Inc.,accion,Chile,,CLP,1,,1
 CFI4060ETF.SN,Singular Asset Management ADM GEN FD SA - FI Singular Core E,accion,Chile,,CLP,1,,1
 CFIADVAEFA.SN,Ameris Capital Adm Gen De FDOS SA - Diva E- Fund Fi,accion,Chile,,CLP,1,,1
@@ -949,6 +947,9 @@ CFIETFLP.SN,ETF Singular Chile Largo Plazo UNICA,accion,Chile,,CLP,1,,1
 CFIETFRFLP.SN,BTG Pactual ETF Total World Equities Fondo de Inversión,accion,Chile,,CLP,1,,1
 CFIETFUSA.SN,Btg Pactual Chile Sa Administradora General De Fon - Cuota F,accion,Chile,,CLP,1,,1
 CFIFALCDCW.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
+CFIFALCFIW.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
+CFIFALCGLA.SN,Falcon ADM General De Fondos SA - Fondo De Inversion Falcom ,accion,Chile,,CLP,1,,1
+CFIFALCSDW.SN,Falcom Administradora General De Fondos S.A. - Fondo De Inve,accion,Chile,,CLP,1,,1
 DANSKE.CO,Danske Bank A/S,accion,Dinamarca,,DKK,1,XTB,1
 ORSTED.CO,Ørsted A/S,accion,Dinamarca,,DKK,1,XTB,1
 CARL-A.CO,Carlsberg A/S,accion,Dinamarca,,DKK,1,XTB,1
@@ -1307,6 +1308,7 @@ WTB.L,Whitbread plc,accion,Reino Unido,,GBP,100,XTB,1
 BBY.L,Balfour Beatty plc,accion,Reino Unido,,GBP,100,XTB,1
 SCT.L,Softcat plc,accion,Reino Unido,,GBP,100,XTB,1
 BLND.L,British Land Company PLC,accion,Reino Unido,,GBP,100,XTB,1
+WPP.L,WPP plc,accion,Reino Unido,,GBP,100,XTB,1
 1398.HK,Industrial and Commercial Bank of China Limited,accion,Hong Kong,,HKD,1,XTB?,1
 1288.HK,Agricultural Bank of China Limited,accion,Hong Kong,,HKD,1,XTB?,1
 0005.HK,HSBC Holdings plc,accion,Hong Kong,,HKD,1,XTB?,1
@@ -1562,7 +1564,6 @@ IRES.IR,Irish Residential Properties REIT Plc,accion,Irlanda,,EUR,1,,1
 OIZ.IR,Origin Enterprises plc,accion,Irlanda,,EUR,1,,1
 MIO.IR,Mincon Group plc,accion,Irlanda,,EUR,1,,1
 HSW.IR,Hostelworld Group plc,accion,Irlanda,,EUR,1,,1
-MLC.IR,Malin Corporation plc,accion,Irlanda,,EUR,1,,1
 BLKX.IR,BLK GLOBAL PLC,accion,Irlanda,,EUR,1,,1
 JPL.NS,Jio Platforms Limited,accion,India,,INR,1,XTB?,1
 SBIN.NS,State Bank of India,accion,India,,INR,1,XTB?,1
@@ -1573,14 +1574,14 @@ SUNPHARMA.NS,Sun Pharmaceutical Industries Limited,accion,India,,INR,1,XTB?,1
 HINDUNILVR.NS,Hindustan Unilever Limited,accion,India,,INR,1,XTB?,1
 LICI.NS,Life Insurance Corporation of India,accion,India,,INR,1,XTB?,1
 AXISBANK.NS,Axis Bank Limited,accion,India,,INR,1,XTB?,1
-ADANIPORTS.NS,Adani Ports and Special Economic Zone Limited,accion,India,,INR,1,XTB?,1
 TITAN.NS,Titan Company Limited,accion,India,,INR,1,XTB?,1
+ADANIPORTS.NS,Adani Ports and Special Economic Zone Limited,accion,India,,INR,1,XTB?,1
 M&M.NS,Mahindra & Mahindra Limited,accion,India,,INR,1,XTB?,1
 MARUTI.NS,Maruti Suzuki India Limited,accion,India,,INR,1,XTB?,1
 ETERNAL.NS,Eternal Limited,accion,India,,INR,1,XTB?,1
 ITC.NS,ITC Limited,accion,India,,INR,1,XTB?,1
-HAL.NS,Hindustan Aeronautics Limited,accion,India,,INR,1,XTB?,1
 ADANIPOWER.NS,Adani Power Limited,accion,India,,INR,1,XTB?,1
+HAL.NS,Hindustan Aeronautics Limited,accion,India,,INR,1,XTB?,1
 DIVISLAB.NS,Divi's Laboratories Limited,accion,India,,INR,1,XTB?,1
 ULTRACEMCO.NS,UltraTech Cement Limited,accion,India,,INR,1,XTB?,1
 JSWSTEEL.NS,JSW Steel Limited,accion,India,,INR,1,XTB?,1
@@ -1592,12 +1593,13 @@ BAJAJFINSV.NS,Bajaj Finserv Ltd.,accion,India,,INR,1,XTB?,1
 ONGC.NS,Oil and Natural Gas Corporation Limited,accion,India,,INR,1,XTB?,1
 POWERGRID.NS,Power Grid Corporation of India Limited,accion,India,,INR,1,XTB?,1
 NESTLEIND.NS,Nestlé India Limited,accion,India,,INR,1,XTB?,1
+EICHERMOT.NS,Eicher Motors Limited,accion,India,,INR,1,XTB?,1
 COALINDIA.NS,Coal India Limited,accion,India,,INR,1,XTB?,1
 ASIANPAINT.NS,Asian Paints Limited,accion,India,,INR,1,XTB?,1
-EICHERMOT.NS,Eicher Motors Limited,accion,India,,INR,1,XTB?,1
 DMART.NS,Avenue Supermarts Limited,accion,India,,INR,1,XTB?,1
 HINDZINC.NS,Hindustan Zinc Limited,accion,India,,INR,1,XTB?,1
 GRASIM.NS,Grasim Industries Limited,accion,India,,INR,1,XTB?,1
+TVSMOTOR.NS,TVS Motor Company Limited,accion,India,,INR,1,XTB?,1
 INDIGO.NS,InterGlobe Aviation Limited,accion,India,,INR,1,XTB?,1
 IOC.NS,Indian Oil Corporation Limited,accion,India,,INR,1,XTB?,1
 HINDALCO.NS,Hindalco Industries Limited,accion,India,,INR,1,XTB?,1
@@ -1605,157 +1607,157 @@ SHRIRAMFIN.NS,Shriram Finance Limited,accion,India,,INR,1,XTB?,1
 TORNTPHARM.NS,Torrent Pharmaceuticals Limited,accion,India,,INR,1,XTB?,1
 TATASTEEL.NS,Tata Steel Limited,accion,India,,INR,1,XTB?,1
 DLF.NS,DLF Limited,accion,India,,INR,1,XTB?,1
-WIPRO.NS,Wipro Limited,accion,India,,INR,1,XTB?,1
 SOLARINDS.NS,Solar Industries India Limited,accion,India,,INR,1,XTB?,1
 TRENT.NS,Trent Limited,accion,India,,INR,1,XTB?,1
-MOTHERSON.NS,Samvardhana Motherson International Limited,accion,India,,INR,1,XTB?,1
+WIPRO.NS,Wipro Limited,accion,India,,INR,1,XTB?,1
 ADANIGREEN.NS,Adani Green Energy Limited,accion,India,,INR,1,XTB?,1
-SBILIFE.NS,SBI Life Insurance Company Limited,accion,India,,INR,1,XTB?,1
+MOTHERSON.NS,Samvardhana Motherson International Limited,accion,India,,INR,1,XTB?,1
 TECHM.NS,Tech Mahindra Limited,accion,India,,INR,1,XTB?,1
-BSE.NS,BSE Limited,accion,India,,INR,1,XTB?,1
 BOSCHLTD.NS,Bosch Limited,accion,India,,INR,1,XTB?,1
+BSE.NS,BSE Limited,accion,India,,INR,1,XTB?,1
+SBILIFE.NS,SBI Life Insurance Company Limited,accion,India,,INR,1,XTB?,1
 PNB.NS,Punjab National Bank,accion,India,,INR,1,XTB?,1
 PIDILITIND.NS,Pidilite Industries Limited,accion,India,,INR,1,XTB?,1
 ABB.NS,ABB India Limited,accion,India,,INR,1,XTB?,1
-BHEL.NS,Bharat Heavy Electricals Limited,accion,India,,INR,1,XTB?,1
 GROWW.NS,Billionbrains Garage Ventures Limited,accion,India,,INR,1,XTB?,1
 CHOLAFIN.NS,Cholamandalam Investment and Finance Company Limited,accion,India,,INR,1,XTB?,1
 ADANIENSOL.NS,Adani Energy Solutions Limited,accion,India,,INR,1,XTB?,1
+BHEL.NS,Bharat Heavy Electricals Limited,accion,India,,INR,1,XTB?,1
 UNIONBANK.NS,Union Bank of India,accion,India,,INR,1,XTB?,1
 BANKBARODA.NS,Bank of Baroda Limited,accion,India,,INR,1,XTB?,1
 HYUNDAI.NS,Hyundai Motor India Limited,accion,India,,INR,1,XTB?,1
+TMCV.NS,Tata Motors Limited,accion,India,,INR,1,XTB?,1
 ICICIAMC.NS,ICICI Prudential Asset Management Company Limited,accion,India,,INR,1,XTB?,1
 LAURUSLABS.NS,Laurus Labs Limited,accion,India,,INR,1,XTB?,1
 TATACAP.NS,Tata Capital Limited,accion,India,,INR,1,XTB?,1
-TMCV.NS,Tata Motors Limited,accion,India,,INR,1,XTB?,1
-VBL.NS,Varun Beverages Limited,accion,India,,INR,1,XTB?,1
 APOLLOHOSP.NS,Apollo Hospitals Enterprise Limited,accion,India,,INR,1,XTB?,1
 JIOFIN.NS,Jio Financial Services Limited,accion,India,,INR,1,XTB?,1
+VBL.NS,Varun Beverages Limited,accion,India,,INR,1,XTB?,1
 POWERINDIA.NS,Hitachi Energy India Limited,accion,India,,INR,1,XTB?,1
 VAML.NS,Vedanta Aluminium Metal Limited,accion,India,,INR,1,XTB?,1
+MEESHO.NS,Meesho Limited,accion,India,,INR,1,XTB?,1
 SIEMENS.NS,Siemens Limited,accion,India,,INR,1,XTB?,1
-INDHOTEL.NS,The Indian Hotels Company Limited,accion,India,,INR,1,XTB?,1
 BAJAJHLDNG.NS,Bajaj Holdings & Investment Limited,accion,India,,INR,1,XTB?,1
 ZYDUSLIFE.NS,Zydus Lifesciences Limited,accion,India,,INR,1,XTB?,1
-MEESHO.NS,Meesho Limited,accion,India,,INR,1,XTB?,1
-BPCL.NS,Bharat Petroleum Corporation Limited,accion,India,,INR,1,XTB?,1
-LODHA.NS,Lodha Developers Limited,accion,India,,INR,1,XTB?,1
-HDFCLIFE.NS,HDFC Life Insurance Company Limited,accion,India,,INR,1,XTB?,1
+INDHOTEL.NS,The Indian Hotels Company Limited,accion,India,,INR,1,XTB?,1
 LENSKART.NS,Lenskart Solutions Limited,accion,India,,INR,1,XTB?,1
-CIPLA.NS,Cipla Limited,accion,India,,INR,1,XTB?,1
-LTM.NS,LTM Limited,accion,India,,INR,1,XTB?,1
+BPCL.NS,Bharat Petroleum Corporation Limited,accion,India,,INR,1,XTB?,1
+HDFCLIFE.NS,HDFC Life Insurance Company Limited,accion,India,,INR,1,XTB?,1
+LODHA.NS,Lodha Developers Limited,accion,India,,INR,1,XTB?,1
 MARICO.NS,Marico Limited,accion,India,,INR,1,XTB?,1
+LTM.NS,LTM Limited,accion,India,,INR,1,XTB?,1
+CIPLA.NS,Cipla Limited,accion,India,,INR,1,XTB?,1
+ENRIN.NS,Siemens Energy India Limited,accion,India,,INR,1,XTB?,1
 CGPOWER.NS,CG Power and Industrial Solutions Limited,accion,India,,INR,1,XTB?,1
 GAIL.NS,GAIL (India) Limited,accion,India,,INR,1,XTB?,1
-ENRIN.NS,Siemens Energy India Limited,accion,India,,INR,1,XTB?,1
 MANKIND.NS,Mankind Pharma Limited,accion,India,,INR,1,XTB?,1
 CUMMINSIND.NS,Cummins India Limited,accion,India,,INR,1,XTB?,1
 HDFCAMC.NS,HDFC Asset Management Company Limited,accion,India,,INR,1,XTB?,1
+ABCAPITAL.NS,Aditya Birla Capital Limited,accion,India,,INR,1,XTB?,1
 INDIANB.NS,Indian Bank,accion,India,,INR,1,XTB?,1
 LGEINDIA.NS,LG Electronics India Limited,accion,India,,INR,1,XTB?,1
-ABCAPITAL.NS,Aditya Birla Capital Limited,accion,India,,INR,1,XTB?,1
-JINDALSTEL.NS,Jindal Steel Limited,accion,India,,INR,1,XTB?,1
-BRITANNIA.NS,Britannia Industries Limited,accion,India,,INR,1,XTB?,1
-AUROPHARMA.NS,Aurobindo Pharma Limited,accion,India,,INR,1,XTB?,1
 NYKAA.NS,FSN E-Commerce Ventures Limited,accion,India,,INR,1,XTB?,1
-IDEA.NS,Vodafone Idea Limited,accion,India,,INR,1,XTB?,1
-POLYCAB.NS,Polycab India Limited,accion,India,,INR,1,XTB?,1
+BRITANNIA.NS,Britannia Industries Limited,accion,India,,INR,1,XTB?,1
+JINDALSTEL.NS,Jindal Steel Limited,accion,India,,INR,1,XTB?,1
+AUROPHARMA.NS,Aurobindo Pharma Limited,accion,India,,INR,1,XTB?,1
+PAYTM.NS,One97 Communications Limited,accion,India,,INR,1,XTB?,1
 DRREDDY.NS,Dr. Reddy's Laboratories Limited,accion,India,,INR,1,XTB?,1
 CANBK.NS,Canara Bank,accion,India,,INR,1,XTB?,1
-PAYTM.NS,One97 Communications Limited,accion,India,,INR,1,XTB?,1
-MAXHEALTH.NS,Max Healthcare Institute Limited,accion,India,,INR,1,XTB?,1
+IDEA.NS,Vodafone Idea Limited,accion,India,,INR,1,XTB?,1
+POLYCAB.NS,Polycab India Limited,accion,India,,INR,1,XTB?,1
 TATACONSUM.NS,Tata Consumer Products Limited,accion,India,,INR,1,XTB?,1
+MAXHEALTH.NS,Max Healthcare Institute Limited,accion,India,,INR,1,XTB?,1
 HEROMOTOCO.NS,Hero MotoCorp Limited,accion,India,,INR,1,XTB?,1
 MANIPALHOS.NS,Manipal Health Enterprises Limited,accion,India,,INR,1,XTB?,1
 TATAPOWER.NS,The Tata Power Company Limited,accion,India,,INR,1,XTB?,1
-PFC.NS,Power Finance Corporation Limited,accion,India,,INR,1,XTB?,1
 SBIFUNDS.NS,SBI Funds Management Limited,accion,India,,INR,1,XTB?,1
-COFORGE.NS,Coforge Limited,accion,India,,INR,1,XTB?,1
 PERSISTENT.NS,Persistent Systems Limited,accion,India,,INR,1,XTB?,1
+PFC.NS,Power Finance Corporation Limited,accion,India,,INR,1,XTB?,1
 GVT&D.NS,GE Vernova T&D India Limited,accion,India,,INR,1,XTB?,1
+COFORGE.NS,Coforge Limited,accion,India,,INR,1,XTB?,1
 MUTHOOTFIN.NS,Muthoot Finance Limited,accion,India,,INR,1,XTB?,1
-GMRAIRPORT.NS,GMR Airports Limited,accion,India,,INR,1,XTB?,1
 IRFC.NS,Indian Railway Finance Corporation Limited,accion,India,,INR,1,XTB?,1
 LUPIN.NS,Lupin Limited,accion,India,,INR,1,XTB?,1
+GMRAIRPORT.NS,GMR Airports Limited,accion,India,,INR,1,XTB?,1
 UNITDSPR.NS,United Spirits Limited,accion,India,,INR,1,XTB?,1
 GLENMARK.NS,Glenmark Pharmaceuticals Limited,accion,India,,INR,1,XTB?,1
 INDUSTOWER.NS,Indus Towers Limited,accion,India,,INR,1,XTB?,1
 TMPV.NS,Tata Motors Passenger Vehicles Limited,accion,India,,INR,1,XTB?,1
-VEDL.NS,Vedanta Limited,accion,India,,INR,1,XTB?,1
 BHARATFORG.NS,Bharat Forge Limited,accion,India,,INR,1,XTB?,1
 JSWENERGY.NS,JSW Energy Limited,accion,India,,INR,1,XTB?,1
-ICICIGI.NS,ICICI Lombard General Insurance Company Limited,accion,India,,INR,1,XTB?,1
-PHOENIXLTD.NS,The Phoenix Mills Limited,accion,India,,INR,1,XTB?,1
-GODREJCP.NS,Godrej Consumer Products Limited,accion,India,,INR,1,XTB?,1
+VEDL.NS,Vedanta Limited,accion,India,,INR,1,XTB?,1
 MAHACOAL.NS,MAHANADI COALFIELDS LTD,accion,India,,INR,1,XTB?,1
+ICICIGI.NS,ICICI Lombard General Insurance Company Limited,accion,India,,INR,1,XTB?,1
+GODREJCP.NS,Godrej Consumer Products Limited,accion,India,,INR,1,XTB?,1
+PHOENIXLTD.NS,The Phoenix Mills Limited,accion,India,,INR,1,XTB?,1
 FEDERALBNK.NS,The Federal Bank Limited,accion,India,,INR,1,XTB?,1
+MOTILALOFS.NS,Motilal Oswal Financial Services Limited,accion,India,,INR,1,XTB?,1
+ATHERENERG.NS,Ather Energy Limited,accion,India,,INR,1,XTB?,1
 HINDPETRO.NS,Hindustan Petroleum Corporation Limited,accion,India,,INR,1,XTB?,1
 LLOYDSME.NS,Lloyds Metals and Energy Limited,accion,India,,INR,1,XTB?,1
-ATHERENERG.NS,Ather Energy Limited,accion,India,,INR,1,XTB?,1
 UNOMINDA.NS,Uno Minda Limited,accion,India,,INR,1,XTB?,1
-MOTILALOFS.NS,Motilal Oswal Financial Services Limited,accion,India,,INR,1,XTB?,1
-OFSS.NS,Oracle Financial Services Software Limited,accion,India,,INR,1,XTB?,1
 AMBUJACEM.NS,Ambuja Cements Limited,accion,India,,INR,1,XTB?,1
 SHREECEM.NS,Shree Cement Limited,accion,India,,INR,1,XTB?,1
-INDUSINDBK.NS,IndusInd Bank Limited,accion,India,,INR,1,XTB?,1
-AUBANK.NS,AU Small Finance Bank Limited,accion,India,,INR,1,XTB?,1
+INDOMIM.NS,INDO-MIM Limited,accion,India,,INR,1,XTB?,1
 ASHOKLEY.NS,Ashok Leyland Limited,accion,India,,INR,1,XTB?,1
-NHPC.NS,NHPC Limited,accion,India,,INR,1,XTB?,1
+OFSS.NS,Oracle Financial Services Software Limited,accion,India,,INR,1,XTB?,1
+AUBANK.NS,AU Small Finance Bank Limited,accion,India,,INR,1,XTB?,1
+INDUSINDBK.NS,IndusInd Bank Limited,accion,India,,INR,1,XTB?,1
 JSWINFRA.NS,JSW Infrastructure Limited,accion,India,,INR,1,XTB?,1
+NHPC.NS,NHPC Limited,accion,India,,INR,1,XTB?,1
 IDBI.NS,IDBI Bank Limited,accion,India,,INR,1,XTB?,1
 MAZDOCK.NS,Mazagon Dock Shipbuilders Limited,accion,India,,INR,1,XTB?,1
-ASTERDM.NS,Aster DM Quality Care Limited,accion,India,,INR,1,XTB?,1
-INDOMIM.NS,INDO-MIM Limited,accion,India,,INR,1,XTB?,1
 NAUKRI.NS,Info Edge (India) Limited,accion,India,,INR,1,XTB?,1
 SRF.NS,SRF Limited,accion,India,,INR,1,XTB?,1
 RECLTD.NS,REC Limited,accion,India,,INR,1,XTB?,1
+ASTERDM.NS,Aster DM Quality Care Limited,accion,India,,INR,1,XTB?,1
 BANKINDIA.NS,Bank of India,accion,India,,INR,1,XTB?,1
 BHARTIHEXA.NS,Bharti Hexacom Limited,accion,India,,INR,1,XTB?,1
 PRESTIGE.NS,Prestige Estates Projects Limited,accion,India,,INR,1,XTB?,1
 KALYANKJIL.NS,Kalyan Jewellers India Limited,accion,India,,INR,1,XTB?,1
 DIXON.NS,Dixon Technologies (India) Limited,accion,India,,INR,1,XTB?,1
-BIOCON.NS,Biocon Limited,accion,India,,INR,1,XTB?,1
 IDFCFIRSTB.NS,IDFC First Bank Limited,accion,India,,INR,1,XTB?,1
-OIL.NS,Oil India Limited,accion,India,,INR,1,XTB?,1
+BIOCON.NS,Biocon Limited,accion,India,,INR,1,XTB?,1
 FORTIS.NS,Fortis Healthcare Limited,accion,India,,INR,1,XTB?,1
-DABUR.NS,Dabur India Limited,accion,India,,INR,1,XTB?,1
-MAHABANK.NS,Bank of Maharashtra,accion,India,,INR,1,XTB?,1
-YESBANK.NS,Yes Bank Limited,accion,India,,INR,1,XTB?,1
+OIL.NS,Oil India Limited,accion,India,,INR,1,XTB?,1
 LTF.NS,L&T Finance Limited,accion,India,,INR,1,XTB?,1
+YESBANK.NS,Yes Bank Limited,accion,India,,INR,1,XTB?,1
+DABUR.NS,Dabur India Limited,accion,India,,INR,1,XTB?,1
 NTPCGREEN.NS,NTPC Green Energy Limited,accion,India,,INR,1,XTB?,1
+MAHABANK.NS,Bank of Maharashtra,accion,India,,INR,1,XTB?,1
 HAVELLS.NS,Havells India Limited,accion,India,,INR,1,XTB?,1
 SONACOMS.NS,Sona BLW Precision Forgings Limited,accion,India,,INR,1,XTB?,1
 BAJAJHFL.NS,Bajaj Housing Finance Limited,accion,India,,INR,1,XTB?,1
 RBLBANK.NS,RBL Bank Limited,accion,India,,INR,1,XTB?,1
-ALKEM.NS,Alkem Laboratories Limited,accion,India,,INR,1,XTB?,1
-TORNTPOWER.NS,Torrent Power Limited,accion,India,,INR,1,XTB?,1
-ICICILIFE.NS,ICICI Life Insurance Limited,accion,India,,INR,1,XTB?,1
 AEGISLOG.NS,Aegis Logistics Limited,accion,India,,INR,1,XTB?,1
+ALKEM.NS,Alkem Laboratories Limited,accion,India,,INR,1,XTB?,1
+ICICILIFE.NS,ICICI Life Insurance Limited,accion,India,,INR,1,XTB?,1
 NAM-INDIA.NS,Nippon Life India Asset Management Limited,accion,India,,INR,1,XTB?,1
 OBEROIRLTY.NS,Oberoi Realty Limited,accion,India,,INR,1,XTB?,1
-WELCORP.NS,Welspun Corp Limited,accion,India,,INR,1,XTB?,1
+TORNTPOWER.NS,Torrent Power Limited,accion,India,,INR,1,XTB?,1
 FLUOROCHEM.NS,Gujarat Fluorochemicals Limited,accion,India,,INR,1,XTB?,1
+WELCORP.NS,Welspun Corp Limited,accion,India,,INR,1,XTB?,1
 APARINDS.NS,APAR Industries Limited,accion,India,,INR,1,XTB?,1
 SAIL.NS,Steel Authority of India Limited,accion,India,,INR,1,XTB?,1
-ANTHEM.NS,Anthem Biosciences Limited,accion,India,,INR,1,XTB?,1
 POLICYBZR.NS,PB Fintech Limited,accion,India,,INR,1,XTB?,1
-COROMANDEL.NS,Coromandel International Limited,accion,India,,INR,1,XTB?,1
-RADICO.NS,Radico Khaitan Limited,accion,India,,INR,1,XTB?,1
+ANTHEM.NS,Anthem Biosciences Limited,accion,India,,INR,1,XTB?,1
 ABBOTINDIA.NS,Abbott India Limited,accion,India,,INR,1,XTB?,1
+SCHAEFFLER.NS,Schaeffler India Limited,accion,India,,INR,1,XTB?,1
+RADICO.NS,Radico Khaitan Limited,accion,India,,INR,1,XTB?,1
 JSL.NS,Jindal Stainless Limited,accion,India,,INR,1,XTB?,1
+COROMANDEL.NS,Coromandel International Limited,accion,India,,INR,1,XTB?,1
 NAVINFLUOR.NS,Navin Fluorine International Limited,accion,India,,INR,1,XTB?,1
 MRF.NS,MRF Limited,accion,India,,INR,1,XTB?,1
-SCHAEFFLER.NS,Schaeffler India Limited,accion,India,,INR,1,XTB?,1
-CPPLUS.NS,Aditya Infotech Limited,accion,India,,INR,1,XTB?,1
-NMDC.NS,NMDC Limited,accion,India,,INR,1,XTB?,1
 360ONE.NS,360 One Wam Limited,accion,India,,INR,1,XTB?,1
 GLAND.NS,Gland Pharma Limited,accion,India,,INR,1,XTB?,1
+NMDC.NS,NMDC Limited,accion,India,,INR,1,XTB?,1
+CPPLUS.NS,Aditya Infotech Limited,accion,India,,INR,1,XTB?,1
 GICRE.NS,General Insurance Corporation of India,accion,India,,INR,1,XTB?,1
-GODREJPROP.NS,Godrej Properties Limited,accion,India,,INR,1,XTB?,1
-SWIGGY.NS,Swiggy Limited,accion,India,,INR,1,XTB?,1
 WAAREEENER.NS,Waaree Energies Limited,accion,India,,INR,1,XTB?,1
+GODREJPROP.NS,Godrej Properties Limited,accion,India,,INR,1,XTB?,1
 IOB.NS,Indian Overseas Bank,accion,India,,INR,1,XTB?,1
 NATIONALUM.NS,National Aluminium Company Limited,accion,India,,INR,1,XTB?,1
+LINDEINDIA.NS,Linde India Limited,accion,India,,INR,1,XTB?,1
 G.MI,Assicurazioni Generali S.p.A.,accion,Italia,,EUR,1,XTB,1
 PST.MI,Poste Italiane S.p.A.,accion,Italia,,EUR,1,XTB,1
 LDO.MI,Leonardo S.p.a.,accion,Italia,,EUR,1,XTB,1
@@ -3258,7 +3260,6 @@ ZS,"Zscaler, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 CVE,Cenovus Energy Inc.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 FNV,Franco-Nevada Corporation,accion,EE.UU.,,USD,1,XTB|Fintual,1
 HEI,HEICO Corporation,accion,EE.UU.,,USD,1,XTB|Fintual,1
-JBS,JBS N.V.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 NOK,Nokia Oyj,accion,EE.UU.,,USD,1,XTB|Fintual,1
 TEVA,Teva Pharmaceutical Industries Limited,accion,EE.UU.,,USD,1,XTB|Fintual,1
 MT,ArcelorMittal S.A.,accion,EE.UU.,,USD,1,XTB|Fintual,1
@@ -3340,6 +3341,7 @@ GH,"Guardant Health, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 UTHR,United Therapeutics Corporation,accion,EE.UU.,,USD,1,XTB|Fintual,1
 AMRZ,Amrize Ltd,accion,EE.UU.,,USD,1,XTB|Fintual,1
 U,Unity Software Inc.,accion,EE.UU.,,USD,1,XTB|Fintual,1
+KOF,"Coca-Cola FEMSA, S.A.B. de C.V.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 USFD,US Foods Holding Corp.,accion,EE.UU.,,USD,1,XTB|Fintual,1
 ARXS,"Arxis, Inc.",accion,EE.UU.,,USD,1,XTB|Fintual,1
 MKL,Markel Group Inc.,accion,EE.UU.,,USD,1,XTB|Fintual,1
@@ -4367,7 +4369,6 @@ ITH.L,Ithaca Energy,accion,Reino Unido,,GBP,100,XTB,1
 JD.L,JD Sports,accion,Reino Unido,,GBP,100,XTB,1
 MTLN.L,Metlen Energy & Metals,accion,Reino Unido,,GBP,100,XTB,1
 BBOX.L,Tritax Big Box REIT,accion,Reino Unido,,GBP,100,XTB,1
-WPP.L,WPP,accion,Reino Unido,,GBP,100,XTB,1
 3IN.L,3i Infrastructure,accion,Reino Unido,,GBP,100,XTB,1
 FOUR.L,4imprint,accion,Reino Unido,,GBP,100,XTB,1
 AAS.L,Aberdeen Asia Focus,accion,Reino Unido,,GBP,100,XTB,1
@@ -4953,6 +4954,7 @@ KCHOL.IS,Koc Holding,accion,Turquía,,TRY,1,,1
 300408.SZ,Chaozhou Three-A,accion,China,,CNY,1,,1
 688041.SS,Hygon Informat-A,accion,China,,CNY,1,,1
 600641.SS,Shanghai Vital M,accion,China,,CNY,1,,1
+SWIGGY.NS,Swiggy Ltd,accion,India,,INR,1,XTB?,1
 002436.SZ,Shenzhen Fastp-A,accion,China,,CNY,1,,1
 TDPS.NS,Td Power Systems,accion,India,,INR,1,XTB?,1
 SIDO.JK,Industri Jamu Da,accion,Indonesia,,IDR,1,,1
@@ -6460,11 +6462,10 @@ PLAZ-B.ST,Plazb Ss,accion,Suecia,,SEK,1,XTB,1
 SWSOLAR.NS,Swsolar In,accion,India,,INR,1,XTB?,1
 ARGX.BR,Argx Bb,accion,Bélgica,,EUR,1,XTB,1
 BG.VI,Bawag Group Ag,accion,Austria,,EUR,1,,1
+JBS,JBS N.V.,accion,EE.UU.,,USD,1,XTB|Fintual,0
 CARL-B.CO,Carlsberg A/S,accion,Dinamarca,,DKK,1,XTB,0
-TVSMOTOR.NS,TVS Motor Company Limited,accion,India,,INR,1,XTB?,0
 EGL.LS,"Mota-Engil, SGPS, S.A.",accion,Portugal,,EUR,1,XTB,0
 WFC-PL,Wells Fargo & Company,accion,EE.UU.,,USD,1,XTB|Fintual,0
-KOF,"Coca-Cola FEMSA, S.A.B. de C.V.",accion,EE.UU.,,USD,1,XTB|Fintual,0
 PHM.MC,"Pharma Mar, S.A.",accion,España,,EUR,1,XTB,0
 3228.HK,"Shenzhen Kinwong Electronic Co., Ltd.",accion,Hong Kong,,HKD,1,XTB?,0
 6890.TW,"Lai Yih Footwear Co., Ltd.",accion,Taiwán,,TWD,1,XTB?,0
@@ -6501,7 +6502,6 @@ VTY.L,Vistry Group,accion,Reino Unido,,GBP,100,XTB,0
 8070.TW,Chang Wah Electromaterials Inc.,accion,Taiwán,,TWD,1,XTB?,0
 MERY.PA,Mercialys SA,accion,Francia,,EUR,1,XTB,0
 SEPL.L,Seplat Energy Plc,accion,Reino Unido,,GBP,100,XTB,0
-LINDEINDIA.NS,Linde India Limited,accion,India,,INR,1,XTB?,0
 6880.HK,Momenta Global Limited,accion,Hong Kong,,HKD,1,XTB?,0
 PHARM.AS,Pharming Group N.V.,accion,Países Bajos,,EUR,1,XTB,0
 6957.TW,"Horizon Fixture Group Co., Ltd.",accion,Taiwán,,TWD,1,XTB?,0
